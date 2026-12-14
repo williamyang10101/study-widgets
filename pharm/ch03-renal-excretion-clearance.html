@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch03 肾排泄三步与清除率 · Renal Excretion &amp; Clearance</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #2563eb 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 52px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active small { color: #1d4ed8; }
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .ctrl-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .toggle-btn {
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toggle-btn.on-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .toggle-btn.on-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .toggle-btn.on-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 620px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fafcff;
+  }
+  .stat-box.sec { background: var(--teal-soft); border-color: #99f6e4; }
+  .stat-box.reab { background: var(--amber-soft); border-color: #fde68a; }
+  .stat-box.filt { background: var(--blue-soft); border-color: #bfdbfe; }
+  .stat-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .stat-num { font-size: 20px; font-weight: 800; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .verdict-bar {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 14px;
+  }
+  .verdict-bar.sec { border-color: var(--teal); background: var(--teal-soft); }
+  .verdict-bar.reab { border-color: var(--amber); background: var(--amber-soft); }
+  .verdict-bar.filt { border-color: var(--blue); background: var(--blue-soft); }
+  .verdict-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .formula-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .formula-chip {
+    background: #f1f5f9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+  }
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { margin: 0 0 10px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 英方药理学 · Ch03 互动课件</div>
+    <h1>肾排泄三步与清除率判别 · Renal Excretion &amp; Clearance</h1>
+    <p class="subtitle">肾小球滤过（f<sub>u</sub>·GFR）＋ 近曲小管 OAT/OCT 分泌（丙磺舒竞争） − 远曲小管重吸收（尿 pH 调节）＝ 实时对比 CL<sub>R</sub> 与 f<sub>u</sub>·GFR</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">1. 选代表药或自由调参数 <span class="pill">6 个课件经典药物</span></h2>
+    <div class="preset-grid" id="preset-grid"></div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-panel">
+        <div class="slider-head">
+          <span>肾小球滤过率 GFR</span>
+          <span class="slider-val" id="val-gfr">120 mL/min</span>
+        </div>
+        <div class="range-wrap"><input type="range" id="sl-gfr" min="15" max="130" step="5" value="120"></div>
+        <div class="slider-head">
+          <span>血浆游离比例 f<sub>u</sub>（= 1 − 蛋白结合率）</span>
+          <span class="slider-val" id="val-fu">0.40 (60% 结合)</span>
+        </div>
+        <div class="range-wrap"><input type="range" id="sl-fu" min="0.02" max="1.00" step="0.02" value="0.40"></div>
+      </div>
+
+      <div class="ctrl-panel">
+        <div class="slider-head">
+          <span>近曲小管分泌强度（OAT / OCT）</span>
+          <span class="slider-val" id="val-sec">高（主动 OAT）</span>
+        </div>
+        <div class="range-wrap"><input type="range" id="sl-sec" min="0" max="420" step="10" value="320"></div>
+        <div class="action-row">
+          <button type="button" class="toggle-btn" id="btn-probenecid">💊 合用丙磺舒 Probenecid（竞争 OAT）：关</button>
+        </div>
+      </div>
+
+      <div class="ctrl-panel">
+        <div class="slider-head">
+          <span>远曲小管尿液 pH（4.5–8.0）</span>
+          <span class="slider-val" id="val-ph">6.0</span>
+        </div>
+        <div class="range-wrap"><input type="range" id="sl-ph" min="4.5" max="8.0" step="0.1" value="6.0"></div>
+        <div class="action-row">
+          <button type="button" class="toggle-btn" id="btn-alk">🧪 NaHCO₃ 碱化尿 (pH 7.8)</button>
+          <button type="button" class="toggle-btn" id="btn-acid">🧪 NH₄Cl 酸化尿 (pH 5.0)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">2. 肾单位三步排泄交互图 <span class="pill" id="drug-tag">Penicillin 青霉素</span></h2>
+    <div class="svg-box">
+      <svg id="nephron-svg" viewBox="0 0 900 370" role="img" aria-label="Nephron three-step renal excretion diagram">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+          </marker>
+        </defs>
+
+        <!-- Background regions -->
+        <rect x="12" y="16" width="265" height="338" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <rect x="292" y="16" width="286" height="338" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+        <rect x="593" y="16" width="295" height="338" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+
+        <!-- Titles -->
+        <text x="144" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">① 肾小球滤过 Filtration</text>
+        <text x="144" y="59" text-anchor="middle" font-size="11.5" fill="#3b82f6">仅游离小分子 (&lt; 20 kDa) · ~20% 肾血流</text>
+
+        <text x="435" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">② 近曲小管分泌 Secretion</text>
+        <text x="435" y="59" text-anchor="middle" font-size="11.5" fill="#0f766e">OAT (主动 Na⁺) / OCT (被动) / P-gp</text>
+
+        <text x="740" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">③ 远曲小管重吸收 Reabsorption</text>
+        <text x="740" y="59" text-anchor="middle" font-size="11.5" fill="#b45309">被动扩散（仅不带电脂溶性分子）· 受尿 pH 控</text>
+
+        <!-- Peritubular Blood Vessel (Top horizontal track) -->
+        <path d="M 35 125 L 860 125" stroke="#fecaca" stroke-width="34" stroke-linecap="round"/>
+        <path d="M 35 125 L 860 125" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,6" opacity="0.45"/>
+        <text x="44" y="102" font-size="12" font-weight="700" fill="#991b1b">血浆 / 管周毛细血管 Plasma (pH 7.4)</text>
+        <text x="745" y="102" font-size="11.5" font-weight="700" fill="#991b1b">→ 回到体循环血浆</text>
+
+        <!-- Renal Tubule Lumen (Bottom horizontal track) -->
+        <path d="M 145 255 L 860 255" stroke="#dbeafe" stroke-width="38" stroke-linecap="round"/>
+        <path d="M 145 255 L 860 255" stroke="#2563eb" stroke-width="2" opacity="0.35"/>
+        <!-- Bowman's Capsule -->
+        <circle cx="145" cy="255" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="145" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">鲍曼囊</text>
+        <text x="145" y="266" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Bowman's</text>
+
+        <!-- Urine Exit -->
+        <rect x="772" y="287" width="106" height="52" rx="10" fill="#1e3a8a"/>
+        <text x="825" y="309" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">最终排入尿液</text>
+        <text id="svg-urine-clr" x="825" y="328" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">CL_R = 0</text>
+
+        <!-- Step 1: Filtration arrow & protein bound indicator -->
+        <line id="arr-filt-line" x1="145" y1="145" x2="145" y2="215" stroke="#2563eb" stroke-width="6" marker-end="url(#arr-blue)"/>
+        <rect x="34" y="160" width="96" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="82" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">滤过清除率</text>
+        <text id="svg-filt-val" x="82" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2563eb">48 mL/min</text>
+
+        <!-- Protein-bound block badge -->
+        <circle cx="218" cy="125" r="13" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+        <text x="218" y="129" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Alb</text>
+        <text id="svg-bound-txt" x="218" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">蛋白结合 60%</text>
+        <text x="218" y="187" text-anchor="middle" font-size="10.5" fill="#dc2626">✖ 68 kDa 不能滤过</text>
+
+        <!-- Step 2: Secretion transporter box & arrow -->
+        <rect x="372" y="172" width="126" height="42" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+        <text id="svg-trans-name" x="435" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">OAT 主动分泌</text>
+        <text id="svg-sec-val" x="435" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d9488">+320 mL/min</text>
+        <line id="arr-sec-line" x1="435" y1="143" x2="435" y2="232" stroke="#0d9488" stroke-width="6" marker-end="url(#arr-teal)" opacity="0.9"/>
+
+        <!-- Probenecid blocker badge (hidden when off) -->
+        <g id="svg-prob-group" style="display:none;">
+          <rect x="498" y="152" width="74" height="38" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="535" y="169" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">丙磺舒阻断</text>
+          <text x="535" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">竞争 OAT!</text>
+        </g>
+
+        <text id="svg-dissoc-note" x="435" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">游离药被泵走 → 蛋白结合药迅速解离补充！</text>
+        <text x="435" y="332" text-anchor="middle" font-size="11" fill="#52607a">（因此高蛋白结合药仍可经分泌高效清除）</text>
+
+        <!-- Step 3: Reabsorption arrow (tubule UP to plasma) -->
+        <line id="arr-reab-line" x1="695" y1="234" x2="695" y2="145" stroke="#d97706" stroke-width="5" marker-end="url(#arr-amber)"/>
+        <rect x="610" y="167" width="144" height="48" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+        <text id="svg-reab-pct" x="682" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">重吸收率：25%</text>
+        <text id="svg-reab-val" x="682" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">−92 mL/min</text>
+
+        <text id="svg-ph-note" x="740" y="259" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">尿 pH 6.0 · 解离态 99.7%</text>
+        <text x="682" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">不带电脂溶态 → 回血</text>
+        <text x="682" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">带电离子态 → 留尿排出</text>
+      </svg>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box filt">
+        <div class="stat-label">① 肾小球滤过清除 (f<sub>u</sub> · GFR)</div>
+        <div class="stat-num" id="st-filt">48.0</div>
+        <div class="stat-sub">mL/min（仅游离小分子）</div>
+      </div>
+      <div class="stat-box sec">
+        <div class="stat-label">② 近曲小管分泌贡献 (+Sec)</div>
+        <div class="stat-num" id="st-sec">+320.0</div>
+        <div class="stat-sub" id="st-sec-sub">mL/min（OAT 主动分泌）</div>
+      </div>
+      <div class="stat-box reab">
+        <div class="stat-label">③ 远曲小管重吸收 (−Reab)</div>
+        <div class="stat-num" id="st-reab">−18.4</div>
+        <div class="stat-sub" id="st-reab-sub">mL/min（受尿 pH 调控）</div>
+      </div>
+      <div class="stat-box" id="st-clr-card">
+        <div class="stat-label">净肾清除率 CL<sub>R</sub> = (C<sub>U</sub>·V<sub>U</sub>)/C<sub>P</sub></div>
+        <div class="stat-num" id="st-clr">349.6</div>
+        <div class="stat-sub" id="st-ratio">CL<sub>R</sub> / (f<sub>u</sub>·GFR) = 7.28×</div>
+      </div>
+    </div>
+
+    <div class="verdict-bar sec" id="verdict-bar">
+      <div class="verdict-title" id="verdict-title">判别结果：CL<sub>R</sub> &gt; f<sub>u</sub>·GFR → 存在净肾小管分泌（Net Tubular Secretion）</div>
+      <div id="verdict-desc"></div>
+    </div>
+
+    <div class="formula-strip">
+      <div class="formula-chip">Excretion = Filtration + Secretion − Reabsorption</div>
+      <div class="formula-chip">CL<sub>R</sub> = (C<sub>U</sub> × V<sub>U</sub>) / C<sub>P</sub></div>
+      <div class="formula-chip">若 C<sub>P</sub> = 0.01 mg/mL, V<sub>U</sub> = 1.5 mL/min → 对应 C<sub>U</sub> = <span id="sim-cu">2.33</span> mg/mL</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">3. 考前快测（3 道双语 MCQ）<span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span></h2>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测</button>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const PRESETS = [
+    {
+      id: 'penicillin',
+      name: 'Penicillin 青霉素',
+      sub: '弱酸 · OAT 主动分泌',
+      type: 'acid',
+      pKa: 2.8,
+      fu: 0.40,
+      sec: 340,
+      transporter: 'OAT 主动分泌',
+      baseReabLipid: 0.20,
+      ph: 6.0,
+      probenecid: false,
+      note: '青霉素经近曲小管 OAT（利用 Na⁺ 梯度）几乎被完全主动提取分泌，CL_R 远超 f_u·GFR；打开「丙磺舒」开关即可看到 OAT 竞争性抑制使 CL_R 骤降、作用延长！'
+    },
+    {
+      id: 'inulin',
+      name: 'Inulin 菊粉 (A类)',
+      sub: '只滤过 · 金标准 GFR',
+      type: 'neutral',
+      pKa: 7.0,
+      fu: 1.00,
+      sec: 0,
+      transporter: '无分泌 (0)',
+      baseReabLipid: 0.0,
+      ph: 6.0,
+      probenecid: false,
+      note: '菊粉为外源性植物多糖（f_u = 1.0），在肾小球自由滤过且既不分泌也不重吸收，故 CL_R 严格等于 GFR（正常约 125 mL/min）！'
+    },
+    {
+      id: 'aspirin',
+      name: 'Aspirin 阿司匹林',
+      sub: '弱酸 pKa 3.5 · 碱化促排',
+      type: 'acid',
+      pKa: 3.5,
+      fu: 0.20,
+      sec: 20,
+      transporter: '少量 OAT 分泌',
+      baseReabLipid: 0.88,
+      ph: 5.0,
+      probenecid: false,
+      note: '阿司匹林/水杨酸为弱酸（pKa 3.5）：在偏酸尿（pH 5.0）中保留较多不带电 HA 而被远曲小管重吸收；点击「NaHCO₃ 碱化尿」升至 pH 7.8 后几乎 100% 解离为 A⁻，重吸收暴跌、CL_R 显著升高！'
+    },
+    {
+      id: 'meth',
+      name: 'Methamphetamine 甲基苯丙胺',
+      sub: '弱碱 pKa 9.9 · 酸化促排',
+      type: 'base',
+      pKa: 9.9,
+      fu: 0.80,
+      sec: 30,
+      transporter: 'OCT 被动分泌',
+      baseReabLipid: 0.92,
+      ph: 7.8,
+      probenecid: false,
+      note: '甲基苯丙胺是弱碱（pKa 9.9）：在碱性尿（pH 7.8）中较多不带电 B 被远曲小管重吸收（排泄极少）；点击「NH₄Cl 酸化尿」降至 pH 5.0 后高度质子化为 BH⁺，几乎无法重吸收（课件尿/血比升 1000 倍）！'
+    },
+    {
+      id: 'warfarin',
+      name: 'Warfarin 华法林',
+      sub: '98% 蛋白结合 · 难滤过',
+      type: 'acid',
+      pKa: 5.0,
+      fu: 0.02,
+      sec: 0,
+      transporter: '无明显分泌',
+      baseReabLipid: 0.85,
+      ph: 6.0,
+      probenecid: false,
+      note: '华法林约 98% 与白蛋白（~68 kDa）结合，f_u 仅 0.02，肾小球几乎无法滤过（f_u·GFR ≈ 2.4 mL/min），且脂溶性强易被远曲小管重吸收，故主要靠肝脏 CYP2C9 代谢消除。'
+    },
+    {
+      id: 'glucose',
+      name: 'Glucose 葡萄糖 (C类)',
+      sub: '100% 重吸收 · CL_R = 0',
+      type: 'glucose',
+      pKa: 7.0,
+      fu: 1.00,
+      sec: 0,
+      transporter: '无分泌 (0)',
+      baseReabLipid: 1.00,
+      ph: 6.0,
+      probenecid: false,
+      note: '正常血糖下葡萄糖自由滤过后在肾小管被 100% 主动重吸收，尿中无葡萄糖排出，故 CL_R = 0 mL/min（属于 Guyton & Hall 分类 C 类物质）。'
+    }
+  ];
+
+  let state = {
+    presetId: 'penicillin',
+    gfr: 120,
+    fu: 0.40,
+    sec: 340,
+    ph: 6.0,
+    probenecid: false
+  };
+
+  const presetGrid = document.getElementById('preset-grid');
+  const slGfr = document.getElementById('sl-gfr');
+  const slFu = document.getElementById('sl-fu');
+  const slSec = document.getElementById('sl-sec');
+  const slPh = document.getElementById('sl-ph');
+  const btnProb = document.getElementById('btn-probenecid');
+  const btnAlk = document.getElementById('btn-alk');
+  const btnAcid = document.getElementById('btn-acid');
+
+  function getPreset() {
+    return PRESETS.find(p => p.id === state.presetId) || PRESETS[0];
+  }
+
+  function renderPresets() {
+    presetGrid.innerHTML = '';
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-btn' + (p.id === state.presetId ? ' active' : '');
+      b.innerHTML = `<span>${p.name}</span><small>${p.sub}</small>`;
+      b.onclick = () => {
+        state.presetId = p.id;
+        state.fu = p.fu;
+        state.sec = p.sec;
+        state.ph = p.ph;
+        state.probenecid = p.probenecid;
+        slFu.value = p.fu;
+        slSec.value = p.sec;
+        slPh.value = p.ph;
+        renderPresets();
+        updateAll();
+      };
+      presetGrid.appendChild(b);
+    });
+  }
+
+  function calcIonisation(p, ph) {
+    if (p.type === 'acid') {
+      const ratio = Math.pow(10, ph - p.pKa); // [A-]/[HA]
+      const fracUnionised = 1 / (1 + ratio);
+      return { fracIonised: 1 - fracUnionised, fracUnionised };
+    } else if (p.type === 'base') {
+      const ratio = Math.pow(10, p.pKa - ph); // [BH+]/[B]
+      const fracUnionised = 1 / (1 + ratio);
+      return { fracIonised: 1 - fracUnionised, fracUnionised };
+    } else if (p.type === 'glucose') {
+      return { fracIonised: 0, fracUnionised: 1 };
+    }
+    return { fracIonised: 1, fracUnionised: 0 };
+  }
+
+  function updateAll() {
+    const p = getPreset();
+    const gfr = Number(state.gfr);
+    const fu = Number(state.fu);
+    const ph = Number(state.ph);
+    const rawSec = Number(state.sec);
+
+    // Probenecid blocks OAT secretion by ~75% if drug uses OAT (acids / penicillin / aspirin)
+    const probActive = state.probenecid && (p.type === 'acid' || p.id === 'penicillin');
+    const effSec = probActive ? rawSec * 0.25 : rawSec;
+
+    const filt = fu * gfr;
+    const enteringDistal = filt + effSec;
+
+    const ion = calcIonisation(p, ph);
+    let reabFrac = 0;
+    if (p.type === 'glucose') {
+      reabFrac = 1.0;
+    } else if (p.type === 'neutral') {
+      reabFrac = 0.0;
+    } else {
+      // Smooth pedagogical mapping: higher unionised fraction -> stronger passive distal reabsorption
+      // Use log-scaled visual sensitivity so aspirin (pKa 3.5) and meth (pKa 9.9) respond vividly across pH 4.5-8.0
+      if (p.type === 'acid') {
+        const diff = ph - p.pKa;
+        const sens = 1 / (1 + Math.pow(10, (diff - 2.3) * 0.9));
+        reabFrac = p.baseReabLipid * sens;
+      } else {
+        const diff = p.pKa - ph;
+        const sens = 1 / (1 + Math.pow(10, (diff - 2.8) * 0.9));
+        reabFrac = p.baseReabLipid * sens;
+      }
+    }
+    const reab = enteringDistal * reabFrac;
+    const clr = Math.max(0, enteringDistal - reab);
+
+    // Update controls text
+    document.getElementById('val-gfr').textContent = `${gfr} mL/min`;
+    document.getElementById('val-fu').textContent = `${fu.toFixed(2)} (${Math.round((1 - fu) * 100)}% 结合)`;
+    document.getElementById('val-sec').textContent = effSec > 0 ? `${effSec.toFixed(0)} mL/min` : '0 mL/min (无分泌)';
+    document.getElementById('val-ph').textContent = ph.toFixed(1);
+    document.getElementById('drug-tag').textContent = p.name;
+
+    btnProb.className = 'toggle-btn' + (state.probenecid ? ' on-red' : '');
+    btnProb.textContent = `💊 合用丙磺舒 Probenecid（竞争 OAT）：${state.probenecid ? '开（分泌↓75%）' : '关'}`;
+    btnAlk.className = 'toggle-btn' + (ph >= 7.5 ? ' on-teal' : '');
+    btnAcid.className = 'toggle-btn' + (ph <= 5.2 ? ' on-amber' : '');
+
+    // Update SVG dynamic elements
+    document.getElementById('svg-filt-val').textContent = `${filt.toFixed(1)} mL/min`;
+    document.getElementById('svg-bound-txt').textContent = `蛋白结合 ${Math.round((1 - fu) * 100)}%`;
+    document.getElementById('arr-filt-line').setAttribute('stroke-width', String(Math.max(2, Math.min(10, 2 + filt / 16))));
+
+    document.getElementById('svg-trans-name').textContent = p.transporter;
+    document.getElementById('svg-sec-val').textContent = `+${effSec.toFixed(1)} mL/min`;
+    const arrSec = document.getElementById('arr-sec-line');
+    arrSec.setAttribute('opacity', effSec > 1 ? '0.95' : '0.15');
+    arrSec.setAttribute('stroke-width', String(Math.max(2, Math.min(11, 2 + effSec / 45))));
+    document.getElementById('svg-prob-group').style.display = state.probenecid ? 'block' : 'none';
+
+    document.getElementById('svg-reab-pct').textContent = `重吸收比例：${Math.round(reabFrac * 100)}%`;
+    document.getElementById('svg-reab-val').textContent = `−${reab.toFixed(1)} mL/min`;
+    const arrReab = document.getElementById('arr-reab-line');
+    arrReab.setAttribute('opacity', reab > 0.5 ? '0.95' : '0.15');
+    arrReab.setAttribute('stroke-width', String(Math.max(2, Math.min(10, 2 + reab / 25))));
+
+    const ionPctStr = (ion.fracIonised * 100).toFixed(1);
+    document.getElementById('svg-ph-note').textContent = p.type === 'glucose'
+      ? `尿 pH ${ph.toFixed(1)} · 葡萄糖 100% 主动重吸收`
+      : (p.type === 'neutral'
+        ? `尿 pH ${ph.toFixed(1)} · 极性大分子无重吸收`
+        : `尿 pH ${ph.toFixed(1)} · 带电态 ${ionPctStr}%`);
+    document.getElementById('svg-urine-clr').textContent = `CL_R = ${clr.toFixed(1)}`;
+
+    // Stats cards
+    document.getElementById('st-filt').textContent = filt.toFixed(1);
+    document.getElementById('st-sec').textContent = `+${effSec.toFixed(1)}`;
+    document.getElementById('st-sec-sub').textContent = probActive ? 'mL/min（丙磺舒抑制中！）' : `mL/min（${p.transporter}）`;
+    document.getElementById('st-reab').textContent = `−${reab.toFixed(1)}`;
+    document.getElementById('st-reab-sub').textContent = `mL/min（重吸收 ${Math.round(reabFrac * 100)}%）`;
+    document.getElementById('st-clr').textContent = clr.toFixed(1);
+
+    const ratio = filt > 0.01 ? (clr / filt) : 0;
+    document.getElementById('st-ratio').innerHTML = `CL<sub>R</sub> / (f<sub>u</sub>·GFR) = <strong>${ratio.toFixed(2)}×</strong>`;
+
+    // Simulated C_U at C_P = 0.01 mg/mL, V_U = 1.5 mL/min -> C_U = CL_R * 0.01 / 1.5
+    const simCu = clr * 0.01 / 1.5;
+    document.getElementById('sim-cu').textContent = simCu.toFixed(2);
+
+    // Diagnostic Verdict comparing CL_R vs f_u * GFR
+    const vBar = document.getElementById('verdict-bar');
+    const vTitle = document.getElementById('verdict-title');
+    const vDesc = document.getElementById('verdict-desc');
+    const diffTol = Math.max(1.5, filt * 0.05);
+
+    if (clr > filt + diffTol) {
+      vBar.className = 'verdict-bar sec';
+      vTitle.innerHTML = `✅ 判别结论：CL<sub>R</sub> (${clr.toFixed(1)}) &gt; f<sub>u</sub>·GFR (${filt.toFixed(1)}) → 净肾小管分泌（Net Tubular Secretion）`;
+    } else if (clr < filt - diffTol) {
+      vBar.className = 'verdict-bar reab';
+      vTitle.innerHTML = `🟠 判别结论：CL<sub>R</sub> (${clr.toFixed(1)}) &lt; f<sub>u</sub>·GFR (${filt.toFixed(1)}) → 净肾小管重吸收（Net Tubular Reabsorption）`;
+    } else {
+      vBar.className = 'verdict-bar filt';
+      vTitle.innerHTML = `🔵 判别结论：CL<sub>R</sub> (${clr.toFixed(1)}) ≈ f<sub>u</sub>·GFR (${filt.toFixed(1)}) → 纯肾小球滤过（Pure Filtration，或分泌≈重吸收）`;
+    }
+    let extraProb = '';
+    if (state.probenecid && !probActive) {
+      extraProb = '<br><strong>提示：</strong>当前药物并非 OAT 阴离子底物，丙磺舒对其分泌无明显影响（试切回「青霉素」看丙磺舒阻断效应）。';
+    }
+    vDesc.innerHTML = `${p.note}${extraProb}`;
+  }
+
+  slGfr.addEventListener('input', () => { state.gfr = Number(slGfr.value); updateAll(); });
+  slFu.addEventListener('input', () => { state.fu = Number(slFu.value); updateAll(); });
+  slSec.addEventListener('input', () => { state.sec = Number(slSec.value); updateAll(); });
+  slPh.addEventListener('input', () => { state.ph = Number(slPh.value); updateAll(); });
+  btnProb.addEventListener('click', () => { state.probenecid = !state.probenecid; updateAll(); });
+  btnAlk.addEventListener('click', () => { state.ph = 7.8; slPh.value = 7.8; updateAll(); });
+  btnAcid.addEventListener('click', () => { state.ph = 5.0; slPh.value = 5.0; updateAll(); });
+
+  // 3 Bilingual MCQs
+  const QUESTIONS = [
+    {
+      stem: '1. A small-molecule drug is 60% bound to plasma albumin (f_u = 0.40) in a volunteer with GFR = 120 mL/min. Measured renal clearance is CL_R = 260 mL/min. What is the NET renal tubular handling mechanism?（某小分子药血浆蛋白结合率 60%、GFR 120 mL/min，实测 CL_R = 260 mL/min，其净肾小管处理方式是什么？）',
+      options: [
+        'A. Pure glomerular filtration only（纯肾小球滤过）',
+        'B. Net active tubular secretion, because CL_R (260 mL/min) ≫ f_u·GFR (48 mL/min)（净肾小管主动分泌）',
+        'C. Net passive tubular reabsorption（净肾小管被动重吸收）',
+        'D. Complete tubular reabsorption like glucose（类似葡萄糖的完全重吸收）'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch03 §8–9、§14）：滤过清除率 f_u·GFR = 0.40 × 120 = 48 mL/min；实测 CL_R = 260 mL/min 远大于 48 mL/min，说明存在强烈的近曲小管净分泌（即使 60% 蛋白结合，游离药被泵走后结合药立刻解离补充！）。'
+    },
+    {
+      stem: '2. Why does co-administering probenecid with penicillin prolong penicillin’s antibacterial action?（为何丙磺舒与青霉素合用能延长青霉素作用时间？）',
+      options: [
+        'A. Probenecid inhibits hepatic CYP3A4 metabolism of penicillin（抑制 CYP3A4）',
+        'B. Probenecid acidifies urine to increase penicillin reabsorption（酸化尿液促重吸收）',
+        'C. Probenecid competitively inhibits saturable proximal tubular OATs, reducing penicillin secretion and CL_R（竞争近曲小管可饱和 OAT，减少青霉素分泌）',
+        'D. Probenecid blocks OCTs which actively pump penicillin into Bowman’s capsule（阻断 OCT）'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch03 §9）：青霉素经近曲小管有机阴离子转运体（OAT，耗能主动转运）几乎被完全提取分泌；丙磺舒竞争 OAT 降低青霉素分泌，属于经典的有益药物相互作用！'
+    },
+    {
+      stem: '3. How should urine pH be altered to accelerate renal excretion in overdose of (i) a weak acid (aspirin) vs (ii) a weak base (methamphetamine, pKa 9.9)?（弱酸阿司匹林 vs 弱碱甲基苯丙胺过量时分别怎样调尿液 pH 促排？）',
+      options: [
+        'A. Acidify urine (NH₄Cl) for aspirin; alkalinise urine (NaHCO₃) for methamphetamine',
+        'B. Alkalinise urine with oral NaHCO₃ for aspirin (more A⁻ trapped); acidify urine with NH₄Cl for methamphetamine (more BH⁺ trapped)',
+        'C. Alkalinise urine for BOTH drugs because alkaline urine increases GFR',
+        'D. Urine pH only changes glomerular filtration and does not affect distal tubular reabsorption'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch03 §11）：远曲小管只被动重吸收不带电分子。口服 NaHCO₃ 碱化尿液使弱酸解离为 A⁻ 留尿排出；给 NH₄Cl 酸化尿液使弱碱（如甲基苯丙胺）质子化为 BH⁺ 留尿排出（pH 8→5 尿/血比升 1000 倍）！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderPresets();
+  updateAll();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

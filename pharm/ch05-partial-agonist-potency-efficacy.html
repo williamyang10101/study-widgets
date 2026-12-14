@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch05 部分激动剂、效价效能与反向激动剂 · Potency, Efficacy &amp; Partial/Inverse Agonists</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 60%, #0284c7 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .mode-btn strong { font-size: 14px; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--purple); background: var(--purple-soft); color: #4c1d95; }
+  .mode-btn.active small { color: #6d28d9; }
+
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ctrl-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .chip-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 14px; height: 4px; border-radius: 3px; display: inline-block; }
+
+  .insight-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+    border: 1.5px solid #bfdbfe;
+    font-size: 14px;
+  }
+  .insight-box strong { color: #1e3a8a; }
+
+  /* Two-state mini strip */
+  .state-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+  .state-table th, .state-table td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .state-table th { background: #f1f5f9; font-weight: 800; }
+
+  /* Quiz */
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { margin: 0 0 10px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--purple); background: var(--purple-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 英方药理学 · Ch05 互动课件</div>
+    <h1>部分激动剂、效价效能与反向激动剂 · Potency, Efficacy &amp; Partial / Inverse Agonists</h1>
+    <p class="subtitle">半对数 DRC 交互画板：自由调节 EC<sub>50</sub>（左右效价）与 E<sub>max</sub>（高低效能），演示部分激动剂如何把完全激动剂压低、以及反向激动剂如何压低组成性基础活性</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">1. 选择实验模式 <span class="pill">3 大核心药效学曲线场景</span></h2>
+    <div class="mode-bar" id="mode-bar">
+      <button type="button" class="mode-btn active" data-mode="potency">
+        <strong>① 效价 EC<sub>50</sub> vs 效能 E<sub>max</sub></strong>
+        <small>自由对比两药曲线 ＋ 镇痛药三药预设</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="partial">
+        <strong>② 部分激动剂的双重角色</strong>
+        <small>单用次最大平台 vs 合用完全激动剂变拮抗！</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="inverse">
+        <strong>③ 反向激动剂与二态模型 (R ⇄ R*)</strong>
+        <small>组成性基础活性 · 中性拮抗剂双阻断</small>
+      </button>
+    </div>
+
+    <div id="controls-area"></div>
+
+    <div class="svg-box">
+      <svg id="drc-svg" viewBox="0 0 860 390" role="img" aria-label="Interactive semilogarithmic dose-response curve"></svg>
+    </div>
+    <div class="legend-row" id="legend-row"></div>
+    <div class="insight-box" id="insight-box"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">2. 配体效能与二态平衡速查 <span class="pill">R ⇄ R* 考前一眼分清</span></h2>
+    <table class="state-table">
+      <thead>
+        <tr>
+          <th>配体类型 Ligand</th>
+          <th>内在效能 E</th>
+          <th>对 R / R* 偏好</th>
+          <th>半对数 DRC 关键特征</th>
+          <th>必背代表药 Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>完全激动剂 Full agonist</strong></td>
+          <td><code>E = 1</code></td>
+          <td>强偏好并稳定 <strong>R*</strong></td>
+          <td>达到 100% <code>E<sub>max</sub></code>（常有储备受体）</td>
+          <td>Morphine 吗啡、Phenylephrine</td>
+        </tr>
+        <tr>
+          <td><strong>部分激动剂 Partial agonist</strong></td>
+          <td><code>0 &lt; E &lt; 1</code></td>
+          <td>轻度偏好 <strong>R*</strong></td>
+          <td>占满 100% 受体仍低于 <code>E<sub>max</sub></code>；合用完全激动剂时充当竞争性拮抗剂</td>
+          <td>Buprenorphine 丁丙诺啡、Clonidine</td>
+        </tr>
+        <tr>
+          <td><strong>中性拮抗剂 Neutral antagonist</strong></td>
+          <td><code>E = 0</code></td>
+          <td>对 <strong>R 与 R*</strong> 亲和力相等</td>
+          <td>自身不改基础活性；可同时把激动剂与反向激动剂曲线向右移</td>
+          <td>Naloxone 纳洛酮</td>
+        </tr>
+        <tr>
+          <td><strong>反向激动剂 Inverse agonist</strong></td>
+          <td><code>E &lt; 0</code></td>
+          <td>偏好并稳定 <strong>R</strong></td>
+          <td>单用即将反应压低至<strong>组成性基础水平以下</strong></td>
+          <td>Risperidone 利培酮 (5-HT)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">3. 考前快测（3 道双语 MCQ）<span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span></h2>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测</button>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+</div>
+
+<script>
+(function() {
+  let mode = 'potency';
+  const st = {
+    // Mode 1: Potency vs Efficacy
+    logEcA: -8.0, emaxA: 65,
+    logEcB: -6.5, emaxB: 100,
+    showAnalgesics: false,
+    // Mode 2: Partial agonist dual role
+    pEfficacy: 0.45,
+    pLogKd: -8.5, // higher affinity than full agonist (-7.5)
+    fLogConc: -6.0, // fixed saturating full agonist concentration
+    // Mode 3: Inverse agonist & two-state
+    basal: 30,
+    addNeutral: false
+  };
+
+  const PAD = { l: 74, r: 34, t: 28, b: 56 };
+  const W = 860, H = 390;
+  const PW = W - PAD.l - PAD.r;
+  const PH = H - PAD.t - PAD.b;
+  const XMIN = -10, XMAX = -4; // log10 [Drug] (M)
+
+  function xToPx(x) { return PAD.l + ((x - XMIN) / (XMAX - XMIN)) * PW; }
+  function yToPx(y, yMin, yMax) { return PAD.t + PH - ((y - yMin) / (yMax - yMin)) * PH; }
+  function fmtConc(logC) {
+    const m = Math.pow(10, logC);
+    if (m >= 1e-6) return `${(m * 1e6).toFixed(1)} µM`;
+    if (m >= 1e-9) return `${(m * 1e9).toFixed(1)} nM`;
+    return `${(m * 1e12).toFixed(1)} pM`;
+  }
+
+  function hillPath(fn, yMin, yMax, steps = 120) {
+    let d = '';
+    for (let i = 0; i <= steps; i++) {
+      const lx = XMIN + (XMAX - XMIN) * (i / steps);
+      const y = fn(lx);
+      const px = xToPx(lx).toFixed(1);
+      const py = yToPx(y, yMin, yMax).toFixed(1);
+      d += (i === 0 ? `M${px},${py}` : ` L${px},${py}`);
+    }
+    return d;
+  }
+
+  function renderControls() {
+    const area = document.getElementById('controls-area');
+    if (mode === 'potency') {
+      area.innerHTML = `
+        <div class="action-row">
+          <button type="button" class="chip-btn ${!st.showAnalgesics ? 'active' : ''}" id="p-free">🎛 自由对比 药 A vs 药 B</button>
+          <button type="button" class="chip-btn ${st.showAnalgesics ? 'active' : ''}" id="p-analg">💊 课件原例：羟考酮 vs 可待因 vs 对乙酰氨基酚</button>
+        </div>
+        ${st.showAnalgesics ? '' : `
+        <div class="ctrl-grid">
+          <div class="ctrl-panel">
+            <div class="slider-head"><span style="color:#2563eb;">药 A 效价 log EC₅₀</span><span class="slider-val" id="v-eca">${fmtConc(st.logEcA)}</span></div>
+            <div class="range-wrap"><input type="range" id="s-eca" min="-9.2" max="-5.2" step="0.1" value="${st.logEcA}"></div>
+            <div class="slider-head"><span style="color:#2563eb;">药 A 最大效能 Emax</span><span class="slider-val" id="v-ema">${st.emaxA}%</span></div>
+            <div class="range-wrap"><input type="range" id="s-ema" min="20" max="100" step="5" value="${st.emaxA}"></div>
+          </div>
+          <div class="ctrl-panel">
+            <div class="slider-head"><span style="color:#d97706;">药 B 效价 log EC₅₀</span><span class="slider-val" id="v-ecb">${fmtConc(st.logEcB)}</span></div>
+            <div class="range-wrap"><input type="range" id="s-ecb" min="-9.2" max="-5.2" step="0.1" value="${st.logEcB}"></div>
+            <div class="slider-head"><span style="color:#d97706;">药 B 最大效能 Emax</span><span class="slider-val" id="v-emb">${st.emaxB}%</span></div>
+            <div class="range-wrap"><input type="range" id="s-emb" min="20" max="100" step="5" value="${st.emaxB}"></div>
+          </div>
+        </div>`}
+      `;
+      document.getElementById('p-free').onclick = () => { st.showAnalgesics = false; renderControls(); draw(); };
+      document.getElementById('p-analg').onclick = () => { st.showAnalgesics = true; renderControls(); draw(); };
+      if (!st.showAnalgesics) {
+        document.getElementById('s-eca').oninput = e => { st.logEcA = +e.target.value; document.getElementById('v-eca').textContent = fmtConc(st.logEcA); draw(); };
+        document.getElementById('s-ema').oninput = e => { st.emaxA = +e.target.value; document.getElementById('v-ema').textContent = st.emaxA + '%'; draw(); };
+        document.getElementById('s-ecb').oninput = e => { st.logEcB = +e.target.value; document.getElementById('v-ecb').textContent = fmtConc(st.logEcB); draw(); };
+        document.getElementById('s-emb').oninput = e => { st.emaxB = +e.target.value; document.getElementById('v-emb').textContent = st.emaxB + '%'; draw(); };
+      }
+    } else if (mode === 'partial') {
+      area.innerHTML = `
+        <div class="ctrl-grid">
+          <div class="ctrl-panel">
+            <div class="slider-head"><span style="color:#7c3aed;">部分激动剂内在效能 E (0 &lt; E &lt; 1)</span><span class="slider-val" id="v-pe">${st.pEfficacy.toFixed(2)} (${Math.round(st.pEfficacy*100)}%)</span></div>
+            <div class="range-wrap"><input type="range" id="s-pe" min="0.15" max="0.85" step="0.05" value="${st.pEfficacy}"></div>
+            <div class="slider-head"><span style="color:#7c3aed;">部分激动剂亲和力 log K_P</span><span class="slider-val" id="v-pkd">${fmtConc(st.pLogKd)}</span></div>
+            <div class="range-wrap"><input type="range" id="s-pkd" min="-9.2" max="-6.5" step="0.1" value="${st.pLogKd}"></div>
+          </div>
+          <div class="ctrl-panel">
+            <div class="slider-head"><span style="color:#dc2626;">固定完全激动剂（吗啡）背景浓度</span><span class="slider-val" id="v-fc">${fmtConc(st.fLogConc)}</span></div>
+            <div class="range-wrap"><input type="range" id="s-fc" min="-7.8" max="-5.2" step="0.2" value="${st.fLogConc}"></div>
+            <div style="font-size:12.5px;color:#52607a;margin-top:4px;">完全激动剂 K_F = 31.6 nM（log K_F = −7.5），E = 1.0。看红线：在吗啡已起效的病人身上逐渐加丁丙诺啡，总效应被拉低！</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('s-pe').oninput = e => { st.pEfficacy = +e.target.value; document.getElementById('v-pe').textContent = `${st.pEfficacy.toFixed(2)} (${Math.round(st.pEfficacy*100)}%)`; draw(); };
+      document.getElementById('s-pkd').oninput = e => { st.pLogKd = +e.target.value; document.getElementById('v-pkd').textContent = fmtConc(st.pLogKd); draw(); };
+      document.getElementById('s-fc').oninput = e => { st.fLogConc = +e.target.value; document.getElementById('v-fc').textContent = fmtConc(st.fLogConc); draw(); };
+    } else {
+      area.innerHTML = `
+        <div class="ctrl-grid">
+          <div class="ctrl-panel">
+            <div class="slider-head"><span style="color:#0d9488;">无配体时的组成性基础活性 (Constitutive R*)</span><span class="slider-val" id="v-basal">${st.basal}%</span></div>
+            <div class="range-wrap"><input type="range" id="s-basal" min="10" max="50" step="5" value="${st.basal}"></div>
+          </div>
+          <div class="ctrl-panel" style="display:flex;align-items:center;">
+            <button type="button" class="chip-btn ${st.addNeutral ? 'active-red' : ''}" id="btn-neutral" style="width:100%;">🛡️ 加入中性拮抗剂 Neutral Antagonist (E = 0)：${st.addNeutral ? '开（双曲线同步右移！）' : '关'}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('s-basal').oninput = e => { st.basal = +e.target.value; document.getElementById('v-basal').textContent = st.basal + '%'; draw(); };
+      document.getElementById('btn-neutral').onclick = () => { st.addNeutral = !st.addNeutral; renderControls(); draw(); };
+    }
+  }
+
+  function buildAxes(yMin, yMax, yStep, yLabel, xLabel) {
+    let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+    // Grid lines
+    for (let y = yMin; y <= yMax; y += yStep) {
+      const py = yToPx(y, yMin, yMax);
+      const isZero = Math.abs(y) < 1e-6;
+      s += `<line x1="${PAD.l}" y1="${py}" x2="${W - PAD.r}" y2="${py}" stroke="${isZero ? '#94a3b8' : '#e2e8f0'}" stroke-width="${isZero ? 1.5 : 1}"/>`;
+      s += `<text x="${PAD.l - 10}" y="${py + 4}" text-anchor="end" font-size="11.5" fill="#52607a">${y}</text>`;
+    }
+    for (let x = XMIN; x <= XMAX; x++) {
+      const px = xToPx(x);
+      s += `<line x1="${px}" y1="${PAD.t}" x2="${px}" y2="${H - PAD.b}" stroke="#eef2f7" stroke-width="1"/>`;
+      s += `<text x="${px}" y="${H - PAD.b + 20}" text-anchor="middle" font-size="11.5" fill="#52607a">10<tspan dy="-5" font-size="9">${x}</tspan></text>`;
+    }
+    // Axes frame
+    s += `<line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${H - PAD.b}" stroke="#334155" stroke-width="2"/>`;
+    s += `<line x1="${PAD.l}" y1="${H - PAD.b}" x2="${W - PAD.r}" y2="${H - PAD.b}" stroke="#334155" stroke-width="2"/>`;
+    // Axis titles
+    s += `<text x="${PAD.l + PW / 2}" y="${H - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="#172033">${xLabel}</text>`;
+    s += `<text x="20" y="${PAD.t + PH / 2}" text-anchor="middle" font-size="13" font-weight="800" fill="#172033" transform="rotate(-90 20 ${PAD.t + PH / 2})">${yLabel}</text>`;
+    return s;
+  }
+
+  function draw() {
+    const svg = document.getElementById('drc-svg');
+    const leg = document.getElementById('legend-row');
+    const ins = document.getElementById('insight-box');
+
+    if (mode === 'potency') {
+      if (st.showAnalgesics) {
+        let s = buildAxes(0, 100, 25, '镇痛效应 (% 最大镇痛评分)', 'log [镇痛药剂量]（示意对数标尺：左高右低效价）');
+        const oxy = lx => 100 / (1 + Math.pow(10, -8.2 - lx));
+        const cod = lx => 100 / (1 + Math.pow(10, -7.2 - lx));
+        const par = lx => 58 / (1 + Math.pow(10, -6.1 - lx));
+        s += `<path d="${hillPath(oxy, 0, 100)}" fill="none" stroke="#2563eb" stroke-width="3.5"/>`;
+        s += `<path d="${hillPath(cod, 0, 100)}" fill="none" stroke="#0d9488" stroke-width="3.5"/>`;
+        s += `<path d="${hillPath(par, 0, 100)}" fill="none" stroke="#d97706" stroke-width="3.5"/>`;
+        // Labels
+        s += `<text x="${xToPx(-8.5)}" y="${yToPx(64,0,100)}" font-size="12.5" font-weight="800" fill="#2563eb">Oxycodone 羟考酮</text>`;
+        s += `<text x="${xToPx(-7.3)}" y="${yToPx(42,0,100)}" font-size="12.5" font-weight="800" fill="#0d9488">Codeine 可待因</text>`;
+        s += `<text x="${xToPx(-6.0)}" y="${yToPx(24,0,100)}" font-size="12.5" font-weight="800" fill="#d97706">Paracetamol 对乙酰氨基酚</text>`;
+        s += `<line x1="${PAD.l}" y1="${yToPx(58,0,100)}" x2="${W-PAD.r}" y2="${yToPx(58,0,100)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,5"/>`;
+        s += `<text x="${W-PAD.r-6}" y="${yToPx(61,0,100)}" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">对乙酰氨基酚 Emax 较低 (~2.3/4)</text>`;
+        svg.innerHTML = s;
+        leg.innerHTML = `
+          <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>Oxycodone：最高效价 + 完全效能</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#0d9488;"></i>Codeine：中等效价 + 完全效能</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>Paracetamol：最低效价 + 较低效能</span>`;
+        ins.innerHTML = `<strong>课件 L11–12 p.30 经典辨析：</strong>效价排序 <code>Oxycodone &gt; Codeine &gt; Paracetamol</code>（曲线越靠左 EC<sub>50</sub> 越小）；但最大效能 <code>Oxycodone = Codeine &gt; Paracetamol</code>！加大可待因剂量可以追上羟考酮的镇痛顶峰，但再怎么加大对乙酰氨基酚剂量也达不到阿片类的最大镇痛效能（还会引发 NAPQI 肝毒性）！`;
+      } else {
+        let s = buildAxes(0, 100, 25, '反应强度 Response (% Max)', 'log [Drug] (M)');
+        const fA = lx => st.emaxA / (1 + Math.pow(10, st.logEcA - lx));
+        const fB = lx => st.emaxB / (1 + Math.pow(10, st.logEcB - lx));
+        // Dashed EC50 drop lines
+        const pxA = xToPx(st.logEcA), pyA = yToPx(st.emaxA / 2, 0, 100);
+        const pxB = xToPx(st.logEcB), pyB = yToPx(st.emaxB / 2, 0, 100);
+        s += `<line x1="${pxA}" y1="${pyA}" x2="${pxA}" y2="${H-PAD.b}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+        s += `<line x1="${PAD.l}" y1="${pyA}" x2="${pxA}" y2="${pyA}" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+        s += `<line x1="${pxB}" y1="${pyB}" x2="${pxB}" y2="${H-PAD.b}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+        s += `<line x1="${PAD.l}" y1="${pyB}" x2="${pxB}" y2="${pyB}" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+
+        s += `<path d="${hillPath(fA, 0, 100)}" fill="none" stroke="#2563eb" stroke-width="3.8"/>`;
+        s += `<path d="${hillPath(fB, 0, 100)}" fill="none" stroke="#d97706" stroke-width="3.8"/>`;
+        s += `<circle cx="${pxA}" cy="${pyA}" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>`;
+        s += `<circle cx="${pxB}" cy="${pyB}" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>`;
+        s += `<text x="${pxA}" y="${pyA - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">EC50(A)</text>`;
+        s += `<text x="${pxB}" y="${pyB - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">EC50(B)</text>`;
+        svg.innerHTML = s;
+
+        const potWinner = Math.abs(st.logEcA - st.logEcB) < 0.05 ? '两药效价相等' : (st.logEcA < st.logEcB ? '药 A 效价更高（更靠左）' : '药 B 效价更高（更靠左）');
+        const effWinner = st.emaxA === st.emaxB ? '两药效能相等' : (st.emaxA > st.emaxB ? '药 A 效能更高（平台更高）' : '药 B 效能更高（平台更高）');
+        leg.innerHTML = `
+          <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>药 A：EC₅₀ = ${fmtConc(st.logEcA)}，Emax = ${st.emaxA}%</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>药 B：EC₅₀ = ${fmtConc(st.logEcB)}，Emax = ${st.emaxB}%</span>`;
+        ins.innerHTML = `<strong>当前判读：</strong>左右看效价 → <strong>${potWinner}</strong>；高低看效能 → <strong>${effWinner}</strong>。临床选药时<strong>效能（E<sub>max</sub>）通常比效价更重要</strong>，因为效价低可以加大剂量弥补，而效能低无论加多少药都突破不了平台上限！`;
+      }
+    } else if (mode === 'partial') {
+      let s = buildAxes(0, 100, 25, '总受体激活 / 效应 (% Full Emax)', 'log [药物浓度] (M)');
+      const KF = Math.pow(10, -7.5);
+      const KP = Math.pow(10, st.pLogKd);
+      const CF = Math.pow(10, st.fLogConc);
+
+      // Curve 1: Full agonist alone
+      const fFull = lx => {
+        const c = Math.pow(10, lx);
+        return 100 * c / (c + KF);
+      };
+      // Curve 2: Partial agonist alone
+      const fPart = lx => {
+        const c = Math.pow(10, lx);
+        return (st.pEfficacy * 100) * c / (c + KP);
+      };
+      // Curve 3: Increasing Partial Agonist ADDED ON TOP OF fixed Full Agonist [CF]
+      const fMix = lx => {
+        const cp = Math.pow(10, lx);
+        const denom = 1 + CF / KF + cp / KP;
+        const occF = (CF / KF) / denom;
+        const occP = (cp / KP) / denom;
+        return 100 * (1.0 * occF + st.pEfficacy * occP);
+      };
+
+      const startMix = fMix(XMIN);
+      const endMix = fMix(XMAX);
+
+      // Ceiling guide line
+      const pyCeil = yToPx(st.pEfficacy * 100, 0, 100);
+      s += `<line x1="${PAD.l}" y1="${pyCeil}" x2="${W-PAD.r}" y2="${pyCeil}" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,5"/>`;
+      s += `<text x="${W-PAD.r-6}" y="${pyCeil - 6}" text-anchor="end" font-size="11.5" font-weight="800" fill="#6d28d9">部分激动剂天花板 = ${Math.round(st.pEfficacy*100)}%</text>`;
+
+      s += `<path d="${hillPath(fFull, 0, 100)}" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7,4"/>`;
+      s += `<path d="${hillPath(fPart, 0, 100)}" fill="none" stroke="#7c3aed" stroke-width="3.6"/>`;
+      s += `<path d="${hillPath(fMix, 0, 100)}" fill="none" stroke="#dc2626" stroke-width="4"/>`;
+
+      // Annotation arrow showing drop
+      s += `<text x="${xToPx(-9.7)}" y="${yToPx(Math.min(94, startMix + 4), 0, 100)}" font-size="12" font-weight="800" fill="#dc2626">合用起点: ${startMix.toFixed(0)}% (单用吗啡)</text>`;
+      s += `<text x="${xToPx(-5.5)}" y="${yToPx(Math.max(12, endMix - 8), 0, 100)}" font-size="12" font-weight="800" fill="#dc2626">被丁丙诺啡压低至 ${endMix.toFixed(0)}%!</text>`;
+
+      svg.innerHTML = s;
+      leg.innerHTML = `
+        <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>完全激动剂单用（如吗啡 E=1.0）</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#7c3aed;"></i>部分激动剂单用（如丁丙诺啡 E=${st.pEfficacy.toFixed(2)}）</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#dc2626;"></i>固定吗啡 ${fmtConc(st.fLogConc)} + 递增部分激动剂（表现为竞争性拮抗！）</span>`;
+      ins.innerHTML = `<strong>临床核心考点（丁丙诺啡 vs 吗啡）：</strong>紫色线显示部分激动剂单独使用时具有<strong>天花板效应（${Math.round(st.pEfficacy*100)}%）</strong>，呼吸抑制风险低；但看<strong>红线</strong>——在已服完全激动剂（吗啡，初始效应 <strong>${startMix.toFixed(0)}%</strong>）的患者身上加用高亲和力部分激动剂时，它会把吗啡从 μ 受体上挤走，把总效应<strong>拉低至 ${endMix.toFixed(0)}%</strong>，充当<strong>竞争性拮抗剂</strong>，不仅抵消镇痛还会诱发剧烈戒断！`;
+    } else {
+      let s = buildAxes(-10, 100, 20, '受体活性 Response (%)', 'log [配体浓度] (M)');
+      const B = st.basal;
+      const shift = st.addNeutral ? 1.5 : 0; // neutral competitive antagonist shifts BOTH right by 1.5 log units (~31.6x)
+      const fAg = lx => B + (100 - B) / (1 + Math.pow(10, (-7.5 + shift) - lx));
+      const fPart = lx => B + (0.45 * (100 - B)) / (1 + Math.pow(10, (-7.5 + shift) - lx));
+      const fInv = lx => B - B / (1 + Math.pow(10, (-7.5 + shift) - lx));
+      const fAg0 = lx => B + (100 - B) / (1 + Math.pow(10, -7.5 - lx));
+      const fInv0 = lx => B - B / (1 + Math.pow(10, -7.5 - lx));
+
+      // Basal constitutive line
+      const pyB = yToPx(B, -10, 100);
+      s += `<line x1="${PAD.l}" y1="${pyB}" x2="${W-PAD.r}" y2="${pyB}" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6,4"/>`;
+      s += `<text x="${W-PAD.r-6}" y="${pyB - 6}" text-anchor="end" font-size="12" font-weight="800" fill="#0f766e">组成性基础活性 Basal = ${B}%（中性拮抗剂 E=0 贴此线不变）</text>`;
+
+      if (st.addNeutral) {
+        s += `<path d="${hillPath(fAg0, -10, 100)}" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="5,5"/>`;
+        s += `<path d="${hillPath(fInv0, -10, 100)}" fill="none" stroke="#fca5a5" stroke-width="2.5" stroke-dasharray="5,5"/>`;
+      }
+      s += `<path d="${hillPath(fAg, -10, 100)}" fill="none" stroke="#2563eb" stroke-width="3.8"/>`;
+      s += `<path d="${hillPath(fPart, -10, 100)}" fill="none" stroke="#d97706" stroke-width="3"/>`;
+      s += `<path d="${hillPath(fInv, -10, 100)}" fill="none" stroke="#dc2626" stroke-width="3.8"/>`;
+
+      s += `<text x="${xToPx(-5.6)}" y="${yToPx(92, -10, 100)}" font-size="12" font-weight="800" fill="#2563eb">完全激动剂 (稳 R*)</text>`;
+      s += `<text x="${xToPx(-5.6)}" y="${yToPx(B + 0.45*(100-B) - 6, -10, 100)}" font-size="12" font-weight="800" fill="#b45309">部分激动剂</text>`;
+      s += `<text x="${xToPx(-5.9)}" y="${yToPx(4, -10, 100)}" font-size="12" font-weight="800" fill="#dc2626">反向激动剂 (如利培酮，稳 R)</text>`;
+      svg.innerHTML = s;
+
+      leg.innerHTML = `
+        <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>激动剂 (E=1，拉向 R*)</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>部分激动剂 (0&lt;E&lt;1)</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#0d9488;"></i>中性拮抗剂 (E=0，R/R* 等亲和)</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#dc2626;"></i>反向激动剂 (E&lt;0，压低于基础线)</span>`;
+      ins.innerHTML = st.addNeutral
+        ? `<strong>中性拮抗剂双阻断（L15–16 p.17 必考点！）：</strong>加入中性竞争性拮抗剂后（淡虚线为原曲线），<strong>激动剂（蓝线）和反向激动剂（红线）同时向右侧平行移动</strong>——因为中性拮抗剂同等结合 R 和 R*，抢占同一正构位点！`
+        : `<strong>二态受体模型（R ⇄ R*）：</strong>无配体时已有 <strong>${B}%</strong> 受体自发处于活性态 R*（组成性激活）。<strong>反向激动剂（如 5-HT 受体上的利培酮 risperidone）</strong>偏好并稳定无活性态 R，把活性一路压低到基础线 ${B}% 以下（E &lt; 0）；点击上方按钮试着加入中性拮抗剂！`;
+    }
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      renderControls();
+      draw();
+    });
+  });
+
+  // 3 Bilingual MCQs
+  const QUESTIONS = [
+    {
+      stem: '1. On a semilogarithmic DRC, Drug X has EC50 = 1 nM and Emax = 55%, whereas Drug Y has EC50 = 100 nM and Emax = 100%. Which statement is CORRECT?（半对数 DRC 上药 X EC50=1 nM/Emax=55%，药 Y EC50=100 nM/Emax=100%，哪项正确？）',
+      options: [
+        'A. Drug X has both higher potency and greater efficacy than Drug Y',
+        'B. Drug X is 100-fold more potent, whereas Drug Y has greater efficacy; clinically, efficacy is usually more important because low potency can be overcome by raising the dose',
+        'C. Drug Y is more potent because its EC50 value is larger',
+        'D. Raising the dose of Drug X 1000-fold will raise its maximal response to 100%'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch05 §3）：EC50 越小（曲线越靠左）效价越高，故 X 效价是 Y 的 100 倍；Emax 越高（平台越高）效能越高，故 Y 效能高于 X。临床上效能通常更重要，效价低可加量，效能低无法突破天花板！'
+    },
+    {
+      stem: '2. A patient stabilised on full-agonist morphine is given high-affinity partial agonist buprenorphine (0 < E < 1). What happens to total μ-opioid receptor activation?（长期用完全激动剂吗啡的患者加用高亲和力部分激动剂丁丙诺啡，总受体激活度如何变化？）',
+      options: [
+        'A. Total activation increases above 100% due to synergy',
+        'B. Buprenorphine competitively displaces morphine from μ-receptors and pulls total activation DOWN to buprenorphine’s sub-maximal plateau, acting as a functional antagonist and risking acute withdrawal',
+        'C. Total activation drops to below-baseline negative values (E < 0)',
+        'D. Nothing changes because partial agonists cannot bind when a full agonist is present'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch05 §13、§20）：高亲和力部分激动剂会竞争性置换完全激动剂，由于其内在效能 0 < E < 1，总效应被拉低到部分激动剂自己的次最大平台，从而表现为竞争性拮抗并诱发戒断！'
+    },
+    {
+      stem: '3. In the two-state receptor model (R ⇄ R*), how does an inverse agonist (e.g. risperidone at 5-HT receptors) differ from a neutral antagonist?（在二态模型 R ⇄ R* 中，反向激动剂利培酮与中性拮抗剂有何本质区别？）',
+      options: [
+        'A. An inverse agonist stabilises the inactive R state (E < 0) and reduces constitutive basal activity below zero/baseline, whereas a neutral antagonist has equal affinity for R and R* (E = 0) and leaves basal activity unchanged while blocking both agonists and inverse agonists',
+        'B. A neutral antagonist reduces basal constitutive activity below zero while an inverse agonist raises it',
+        'C. An inverse agonist binds covalently to an allosteric site and cannot be blocked by a neutral antagonist',
+        'D. Both have E = 0 and are completely indistinguishable in constitutively active tissues'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch05 §21–22）：反向激动剂偏好稳定无活性态 R（E < 0），单用即可压低组成性基础活性；中性拮抗剂对 R 与 R* 亲和力相等（E = 0），单用不改基础活性，但可竞争性阻断激动剂与反向激动剂（使两者曲线均右移）！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderControls();
+  draw();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N13 脊髓背角痛觉闸门控制与下行镇痛 · Pain Gate Control &amp; Descending Modulation</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --pain: #e11d48; --pain-soft: #fff1f2;
+    --touch: #2563eb; --touch-soft: #eff6ff;
+    --desc: #7c3aed; --desc-soft: #f5f3ff;
+    --inh: #0d9488; --inh-soft: #f0fdfa;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #9f1239 50%, #4338ca 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffe4e6;
+    color: #9f1239;
+  }
+  .pill.purple { background: #ede9fe; color: #5b21b6; }
+  .pill.teal { background: #ccfbf1; color: #115e59; }
+
+  /* 3-Mechanism Overview Strip */
+  .mech-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .mech-strip { grid-template-columns: 1fr; } }
+  .mech-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .mech-box strong { display: block; font-size: 13.8px; margin-bottom: 3px; }
+  .mech-box.pain { background: var(--pain-soft); border-color: #fecdd3; }
+  .mech-box.pain strong { color: #be123c; }
+  .mech-box.touch { background: var(--touch-soft); border-color: #bfdbfe; }
+  .mech-box.touch strong { color: #1d4ed8; }
+  .mech-box.desc { background: var(--desc-soft); border-color: #ddd6fe; }
+  .mech-box.desc strong { color: #6d28d9; }
+
+  /* Preset Buttons */
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) { .preset-row { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .preset-row { grid-template-columns: 1fr; } }
+  .preset-btn {
+    min-height: 68px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.16s ease;
+  }
+  .preset-btn .ptag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 999px;
+    width: fit-content;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .preset-btn strong { font-size: 13.8px; line-height: 1.3; }
+  .preset-btn small { font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active { border-color: #4f46e5; background: #eef2ff; }
+  .preset-btn.active .ptag { background: #4f46e5; color: #fff; }
+
+  /* 3 Independent Pathway Switches */
+  .toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 780px) { .toggle-grid { grid-template-columns: 1fr; } }
+  .toggle-card {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 12px 14px;
+    background: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 74px;
+    transition: all 0.16s ease;
+    user-select: none;
+  }
+  .toggle-info strong { display: block; font-size: 14px; line-height: 1.3; }
+  .toggle-info small { display: block; font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+  .switch-pill {
+    flex-shrink: 0;
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .switch-pill::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    transition: transform 0.18s ease;
+  }
+  .toggle-card.on[data-ch="pain"] { border-color: var(--pain); background: var(--pain-soft); }
+  .toggle-card.on[data-ch="pain"] .switch-pill { background: var(--pain); }
+  .toggle-card.on[data-ch="touch"] { border-color: var(--touch); background: var(--touch-soft); }
+  .toggle-card.on[data-ch="touch"] .switch-pill { background: var(--touch); }
+  .toggle-card.on[data-ch="desc"] { border-color: var(--desc); background: var(--desc-soft); }
+  .toggle-card.on[data-ch="desc"] .switch-pill { background: var(--desc); }
+  .toggle-card.on .switch-pill::after { transform: translateX(24px); }
+
+  /* Main Interactive Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  .flow-fast {
+    stroke-dasharray: 8 10;
+    animation: dashFlow 0.55s linear infinite;
+  }
+  .flow-med {
+    stroke-dasharray: 8 10;
+    animation: dashFlow 1.05s linear infinite;
+  }
+  .flow-slow {
+    stroke-dasharray: 6 12;
+    animation: dashFlow 1.9s linear infinite;
+  }
+  .dim { opacity: 0.24; }
+  .active-glow { filter: drop-shadow(0 0 5px rgba(225, 29, 72, 0.45)); }
+  .active-glow-blue { filter: drop-shadow(0 0 5px rgba(37, 99, 235, 0.45)); }
+  .active-glow-purple { filter: drop-shadow(0 0 5px rgba(124, 58, 237, 0.45)); }
+  .active-glow-teal { filter: drop-shadow(0 0 5px rgba(13, 148, 136, 0.45)); }
+
+  /* Signal Meter & Readout Panel */
+  .readout-panel {
+    border-radius: 14px;
+    border: 2px solid var(--pain);
+    padding: 16px;
+    background: #fff;
+  }
+  .meter-wrap {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .meter-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .meter-pct { font-size: 22px; font-weight: 900; }
+  .meter-track {
+    width: 100%;
+    height: 16px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .meter-sub {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.2px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .chip strong { display: block; font-size: 12.6px; margin-bottom: 1px; }
+  .chip.red { background: var(--pain-soft); border-color: #fda4af; color: #9f1239; }
+  .chip.blue { background: var(--touch-soft); border-color: #93c5fd; color: #1e40af; }
+  .chip.teal { background: var(--inh-soft); border-color: #5eead4; color: #115e59; }
+  .chip.purple { background: var(--desc-soft); border-color: #c4b5fd; color: #5b21b6; }
+  .chip.off { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+
+  .mech-list { margin: 8px 0 10px; padding-left: 18px; font-size: 13.4px; }
+  .mech-list li { margin-bottom: 4px; }
+  .en-quote {
+    background: #f8fafc;
+    border-left: 4px solid #4f46e5;
+    padding: 9px 11px;
+    border-radius: 0 10px 10px 0;
+    font-size: 12.6px;
+    color: #1e293b;
+  }
+  .note-box {
+    margin-top: 12px;
+    background: var(--amber-soft);
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 12.8px;
+    color: #78350f;
+  }
+
+  /* Quiz Section */
+  .quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { margin: 0 0 10px; font-size: 14.3px; font-weight: 700; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--pain); background: var(--pain-soft); color: #881337; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.2px;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--pain-soft); border: 1px solid #fda4af; color: #881337; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">SNU209 · Topic 3b Nociception · N13 痛觉调制互动课件</span>
+    <h1>脊髓背角痛觉闸门控制与下行抑制 · Pain Gate Control &amp; Descending Analgesia</h1>
+    <p class="subtitle">拨动下方 3 条独立通路开关或点选 4 种经典生理场景，直观观察「伤害纤维开闸门 → Aβ 搓揉关闸门 → 中脑 PAG–RVM 与脑啡肽下行压制」如何共同决定前外侧束（2° 投射神经元）的上行痛觉强度。</p>
+  </header>
+
+  <!-- 3 Mechanisms Quick Context -->
+  <div class="card">
+    <h2 class="section-title">先看全局：痛觉调制三路汇聚在脊髓背角（T3b L4 核心） <span class="pill teal">全部压低 2° 投射神经元输出</span></h2>
+    <div class="mech-strip">
+      <div class="mech-box pain">
+        <strong>① C / Aδ 伤害纤维（开闸门）</strong>
+        直接兴奋（+）背角 2° 投射神经元；经典闸门模型中同时抑制（−）抑制性中间神经元 → 解除刹车、闸门大开，强痛信号经前外侧束上传。
+      </div>
+      <div class="mech-box touch">
+        <strong>② Aβ 粗触觉纤维（搓揉关闸门）</strong>
+        揉按患处激活粗有髓 Aβ 纤维 → 兴奋（+）背角抑制性中间神经元 → 抑制（−）前外侧束 2° 投射神经元 → 痛感明显减轻。
+      </div>
+      <div class="mech-box desc">
+        <strong>③ PAG → RVM + 内源性阿片（下行镇痛）</strong>
+        前脑情绪/安慰剂驱动中脑 PAG → 延髓头端腹内侧核 RVM（中缝核 5-HT / 蓝斑 NA）→ 激活脑啡肽中间神经元，超极化伤害神经元、抑制传入痛信号。
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Simulator -->
+  <div class="card">
+    <h2 class="section-title">互动实验台：自由组合三条输入通路 <span class="pill purple">支持触屏单点</span></h2>
+
+    <!-- 4 Presets -->
+    <div class="preset-row" id="preset-row">
+      <button type="button" class="preset-btn active" data-preset="pain_only" onclick="applyPreset('pain_only')">
+        <span class="ptag">场景 1 · 开闸门</span>
+        <strong>仅伤害刺激（撞到桌角）</strong>
+        <small>C/Aδ 开 · Aβ 关 · 下行关</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="rub_gate" onclick="applyPreset('rub_gate')">
+        <span class="ptag">场景 2 · 闸门理论</span>
+        <strong>揉一揉伤处（Aβ 关闸门）</strong>
+        <small>C/Aδ 开 · Aβ 开 · 下行关</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="desc_opioid" onclick="applyPreset('desc_opioid')">
+        <span class="ptag">场景 3 · 下行 + 阿片</span>
+        <strong>战场/安慰剂下行镇痛</strong>
+        <small>C/Aδ 开 · Aβ 关 · PAG→RVM 开</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="all_on" onclick="applyPreset('all_on')">
+        <span class="ptag">场景 4 · 双重压制</span>
+        <strong>搓揉 + 下行阿片联合抑制</strong>
+        <small>三条开关全开 → 痛感压至最低</small>
+      </button>
+    </div>
+
+    <!-- 3 Independent Switches -->
+    <div class="toggle-grid">
+      <div class="toggle-card on" data-ch="pain" role="switch" aria-checked="true" tabindex="0" onclick="toggleChannel('pain')" onkeydown="if(event.key==='Enter'||event.key===' ')toggleChannel('pain')">
+        <div class="toggle-info">
+          <strong>🔥 C / Aδ 伤害纤维（Nociceptor）</strong>
+          <small>兴奋 2° 投射神经元 (+) · 抑制中间神经元 (−)</small>
+        </div>
+        <div class="switch-pill"></div>
+      </div>
+      <div class="toggle-card" data-ch="touch" role="switch" aria-checked="false" tabindex="0" onclick="toggleChannel('touch')" onkeydown="if(event.key==='Enter'||event.key===' ')toggleChannel('touch')">
+        <div class="toggle-info">
+          <strong>✋ Aβ 粗触觉纤维（搓揉 / TENS）</strong>
+          <small>兴奋背角抑制性中间神经元 (+) → 关闸门</small>
+        </div>
+        <div class="switch-pill"></div>
+      </div>
+      <div class="toggle-card" data-ch="desc" role="switch" aria-checked="false" tabindex="0" onclick="toggleChannel('desc')" onkeydown="if(event.key==='Enter'||event.key===' ')toggleChannel('desc')">
+        <div class="toggle-info">
+          <strong>🧠 PAG → RVM + 内源性阿片下行</strong>
+          <small>5-HT / NA → 脑啡肽中间神经元 → 超极化抑制</small>
+        </div>
+        <div class="switch-pill"></div>
+      </div>
+    </div>
+
+    <!-- Stage: SVG Diagram + Live Readout -->
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg" aria-label="脊髓背角痛觉闸门控制与下行抑制示意图">
+          <defs>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+            </marker>
+          </defs>
+
+          <!-- Background Regions -->
+          <!-- Midbrain / Brainstem Top Box -->
+          <rect x="278" y="12" width="346" height="104" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+          <text x="292" y="32" font-size="12" font-weight="800" fill="#5b21b6">高位中枢下行调制（Descending Modulation）</text>
+
+          <!-- PAG Box -->
+          <g id="node-pag">
+            <rect x="294" y="42" width="136" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="362" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4c1d95">中脑 PAG</text>
+            <text x="362" y="80" text-anchor="middle" font-size="10.2" fill="#5b21b6">导水管周围灰质</text>
+            <text x="362" y="94" text-anchor="middle" font-size="9.5" fill="#6d28d9">前脑情绪/安慰剂驱动</text>
+          </g>
+
+          <!-- PAG -> RVM arrow -->
+          <path id="path-pag-rvm" d="M 432 72 L 466 72" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arr-purple)"/>
+
+          <!-- RVM Box -->
+          <g id="node-rvm">
+            <rect x="470" y="42" width="140" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="540" y="63" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4c1d95">延髓 RVM / 脑干核</text>
+            <text x="540" y="79" text-anchor="middle" font-size="10.2" fill="#5b21b6">中缝核 (5-HT) · 蓝斑 (NA)</text>
+            <text x="540" y="94" text-anchor="middle" font-size="9.5" fill="#6d28d9">下行投射至脊髓背角</text>
+          </g>
+
+          <!-- Spinal Dorsal Horn Main Zone -->
+          <rect x="196" y="142" width="428" height="298" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="212" y="164" font-size="13" font-weight="800" fill="#334155">脊髓背角局部环路（Spinal Dorsal Horn · Laminae I–II / V）</text>
+
+          <!-- Peripheral Skin / DRG Inputs Left -->
+          <rect x="14" y="164" width="150" height="90" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="89" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Aβ 粗有髓触觉纤维</text>
+          <text x="89" y="204" text-anchor="middle" font-size="10.5" fill="#1e40af">机械感受器（搓揉/轻触）</text>
+          <text x="89" y="220" text-anchor="middle" font-size="10.2" fill="#3b82f6">35–75 m/s · 低阈值</text>
+          <text x="89" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb" id="lbl-ab-state">状态：静息</text>
+
+          <rect x="14" y="294" width="150" height="96" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="89" y="316" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">C / Aδ 伤害感受纤维</text>
+          <text x="89" y="334" text-anchor="middle" font-size="10.5" fill="#9f1239">游离神经末梢（痛刺激）</text>
+          <text x="89" y="350" text-anchor="middle" font-size="10.2" fill="#e11d48">Aδ 第一痛 · C 第二痛</text>
+          <text x="89" y="368" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c" id="lbl-c-state">状态：强放电！</text>
+
+          <!-- Aβ Main Branch to Dorsal Columns + Collateral to Inhibitory Interneuron -->
+          <g id="grp-ab">
+            <!-- Collateral to Dorsal Columns -->
+            <path d="M 164 192 L 245 192 Q 268 192 268 172 L 268 134" stroke="#2563eb" stroke-width="2.2" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+            <text x="200" y="130" font-size="10" font-weight="700" fill="#1d4ed8">同侧背柱 → 触觉上传</text>
+            <!-- Main branch to Inhibitory Interneuron -->
+            <path id="path-ab-in" d="M 164 210 L 296 210" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#arr-blue)"/>
+            <circle cx="270" cy="196" r="11" fill="#2563eb"/>
+            <text x="270" y="200" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">+</text>
+          </g>
+
+          <!-- C/Aδ Fibre Branches: (1) Direct + to Projection Neuron, (2) Classic - to Inhibitory Interneuron -->
+          <g id="grp-c">
+            <!-- Branch to Projection Neuron -->
+            <path id="path-c-proj" d="M 164 344 L 404 344" stroke="#e11d48" stroke-width="4.2" fill="none" marker-end="url(#arr-red)"/>
+            <circle cx="378" cy="360" r="11" fill="#e11d48"/>
+            <text x="378" y="364" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">+</text>
+            <text x="270" y="366" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">直接兴奋投射神经元</text>
+
+            <!-- Collateral inhibiting the inhibitory interneuron (Classic Melzack-Wall Gate Opening) -->
+            <path id="path-c-in" d="M 232 344 Q 232 256 300 232" stroke="#e11d48" stroke-width="3" fill="none" marker-end="url(#arr-red)"/>
+            <circle cx="262" cy="264" r="11" fill="#0f172a"/>
+            <text x="262" y="268" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text>
+            <text x="242" y="286" text-anchor="middle" font-size="9.6" font-weight="700" fill="#9f1239">抑制「刹车」</text>
+            <text x="242" y="298" text-anchor="middle" font-size="9.2" fill="#9f1239">(经典开闸门)</text>
+          </g>
+
+          <!-- Inhibitory Interneuron (Gate Keeper) -->
+          <g id="node-inh">
+            <rect x="304" y="182" width="132" height="68" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+            <text x="370" y="205" text-anchor="middle" font-size="12.2" font-weight="800" fill="#115e59">背角抑制性中间神经元</text>
+            <text x="370" y="221" text-anchor="middle" font-size="10.2" fill="#0f766e">Inhibitory Interneuron</text>
+            <text x="370" y="238" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0d9488" id="lbl-in-state">刹车状态：被压制</text>
+          </g>
+
+          <!-- Inhibitory Interneuron -> Projection Neuron (-) -->
+          <g id="grp-in-proj">
+            <path id="path-in-proj" d="M 388 252 Q 418 282 434 302" stroke="#0d9488" stroke-width="3.8" fill="none" marker-end="url(#arr-teal)"/>
+            <circle cx="404" cy="285" r="11" fill="#0d9488"/>
+            <text x="404" y="289" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text>
+          </g>
+
+          <!-- Descending RVM -> Enkephalin Interneuron -> Presynaptic/Postsynaptic Inhibition -->
+          <g id="grp-desc">
+            <path id="path-rvm-enk" d="M 540 104 L 540 180" stroke="#7c3aed" stroke-width="4" fill="none" marker-end="url(#arr-purple)"/>
+            <circle cx="556" cy="144" r="11" fill="#7c3aed"/>
+            <text x="556" y="148" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">+</text>
+            <text x="596" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">5-HT / NA</text>
+
+            <rect x="464" y="186" width="144" height="66" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="536" y="207" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">内源性阿片中间神经元</text>
+            <text x="536" y="223" text-anchor="middle" font-size="10.2" fill="#6d28d9">Enkephalin（脑啡肽）</text>
+            <text x="536" y="240" text-anchor="middle" font-size="10" font-weight="800" fill="#7c3aed" id="lbl-enk-state">状态：未激活</text>
+
+            <!-- Enkephalin inhibits C-fibre terminal & Projection neuron -->
+            <path id="path-enk-c" d="M 500 254 Q 444 294 396 332" stroke="#7c3aed" stroke-width="3.5" fill="none" marker-end="url(#arr-purple)"/>
+            <path id="path-enk-proj" d="M 532 254 Q 524 288 492 310" stroke="#7c3aed" stroke-width="3.2" fill="none" marker-end="url(#arr-purple)"/>
+            <circle cx="496" cy="285" r="11" fill="#6d28d9"/>
+            <text x="496" y="289" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text>
+            <text x="562" y="286" text-anchor="middle" font-size="9.6" font-weight="700" fill="#5b21b6">超极化抑制</text>
+            <text x="562" y="298" text-anchor="middle" font-size="9.2" fill="#6d28d9">伤害神经元</text>
+          </g>
+
+          <!-- Visual Gate Indicator Bar right before Projection Neuron -->
+          <g id="gate-visual">
+            <rect x="334" y="314" width="60" height="22" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6" id="gate-pill-bg"/>
+            <text x="364" y="329" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c" id="gate-pill-txt">闸门：大开</text>
+          </g>
+
+          <!-- 2nd-order Dorsal Horn Projection Neuron -->
+          <g id="node-proj">
+            <circle cx="452" cy="344" r="40" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+            <text x="452" y="335" text-anchor="middle" font-size="12" font-weight="800" fill="#881337">2° 投射神经元</text>
+            <text x="452" y="350" text-anchor="middle" font-size="9.8" fill="#9f1239">Projection Neuron</text>
+            <text x="452" y="365" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c" id="lbl-proj-rate">高频放电</text>
+          </g>
+
+          <!-- Ascending Output to Anterolateral System -> VPL -> S1 / Affective -->
+          <g id="grp-output">
+            <path id="path-out" d="M 494 358 Q 556 376 588 408" stroke="#e11d48" stroke-width="5.5" fill="none" marker-end="url(#arr-red)"/>
+            <rect x="444" y="406" width="172" height="52" rx="11" fill="#fff1f2" stroke="#e11d48" stroke-width="2" id="out-box"/>
+            <text x="530" y="424" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">脊髓交叉 → 对侧前外侧束</text>
+            <text x="530" y="439" text-anchor="middle" font-size="10" fill="#be123c">VPL → S1（定位）+ 中线核/前扣带（情绪）</text>
+            <text x="530" y="452" text-anchor="middle" font-size="9.8" font-weight="800" fill="#b91c1c" id="lbl-out-strength">上行痛觉信号：95%（剧痛）</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Right Side Dynamic Readout -->
+      <div class="readout-panel" id="readout-panel">
+        <div class="meter-wrap">
+          <div class="meter-top">
+            <span class="meter-title">上行痛觉信号强度（2° 神经元输出）</span>
+            <span class="meter-pct" id="meter-pct" style="color:#e11d48">95%</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="meter-fill" style="width:95%; background:#e11d48;"></div>
+          </div>
+          <div class="meter-sub">
+            <span id="meter-level">主观痛感：剧烈尖锐/灼痛（闸门大开）</span>
+            <span id="meter-gate-tag">闸门开度：OPEN</span>
+          </div>
+        </div>
+
+        <div class="status-grid" id="status-grid"></div>
+
+        <div style="font-size:14px; font-weight:800; margin-bottom:4px;" id="state-title">当前环路解析</div>
+        <ul class="mech-list" id="state-list"></ul>
+        <div class="en-quote" id="state-quote"></div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>💡 教材图示对比小贴士（防看图困惑）：</strong>本互动图按经典 Melzack–Wall 闸门控制理论绘制（伤害纤维 C/Aδ 直接兴奋 2° 投射神经元，同时抑制「刹车」抑制性中间神经元以打开闸门；粗触觉 Aβ 兴奋抑制性中间神经元以关闭闸门）。课程课件 T3b p.39（Purves Fig. 10.12B）则强调 Aβ 经背角抑制性中间神经元抑制 2° 投射神经元（图中 C 纤维分支标为 +）。<strong>无论哪个版本，2026 课堂写作题 3 的满分得分句完全一致</strong>：<em>Aβ fibres excite inhibitory interneurons in the spinal dorsal horn → inhibit the 2nd-order projection neurons of the anterolateral tract → suppress ascending pain signals.</em>
+    </div>
+  </div>
+
+  <!-- 3 Self-Test MCQs -->
+  <div class="card">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">随堂 3 题快测 · Gate Control &amp; Pain Modulation <span class="pill">2026 必考陷阱</span></h2>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置测验</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+  const state = { pain: true, touch: false, desc: false };
+
+  const presets = {
+    pain_only:   { pain: true,  touch: false, desc: false },
+    rub_gate:    { pain: true,  touch: true,  desc: false },
+    desc_opioid: { pain: true,  touch: false, desc: true  },
+    all_on:      { pain: true,  touch: true,  desc: true  }
+  };
+
+  function applyPreset(key) {
+    Object.assign(state, presets[key]);
+    updateUI();
+  }
+
+  function toggleChannel(ch) {
+    state[ch] = !state[ch];
+    updateUI();
+  }
+
+  function computeOutput() {
+    if (!state.pain) {
+      return {
+        pct: 0,
+        color: '#16a34a',
+        level: '主观痛感：无痛（无伤害性输入）',
+        gate: state.touch ? 'CLOSED（触觉保持闭合）' : (state.desc ? 'CLOSED（下行抑制待命）' : 'IDLE（无伤害刺激）'),
+        gateShort: state.touch || state.desc ? '闸门：闭合' : '闸门：静息',
+        projRate: '无痛觉放电',
+        title: '无伤害输入：前外侧束静息',
+        bullets: [
+          'C / Aδ 伤害感受纤维未受刺激，脊髓背角 2° 投射神经元没有伤害性兴奋驱动。',
+          state.touch ? 'Aβ 粗触觉纤维活跃：一方面经同侧背柱上传正常触觉，另一方面激活背角抑制性中间神经元将痛觉闸门维持在闭合状态。' : '未激活 Aβ 搓揉输入。',
+          state.desc ? '中脑 PAG → RVM 下行通路处于激活态，脑啡肽中间神经元使伤害末梢保持超极化戒备。' : '高位 PAG 下行镇痛通路处于基线静息态。'
+        ],
+        quote: '<strong>Exam Baseline (T3b L1):</strong> Sensations of pain depend on dedicated nociceptors (Aδ and C fibres), not ordinary touch receptors.'
+      };
+    }
+
+    if (state.pain && !state.touch && !state.desc) {
+      return {
+        pct: 95,
+        color: '#e11d48',
+        level: '主观痛感：剧烈痛感（闸门大开）',
+        gate: 'OPEN（完全打开）',
+        gateShort: '闸门：大开',
+        projRate: '极高频放电',
+        title: '经典「开闸门」状态：强痛信号直冲大脑',
+        bullets: [
+          'C / Aδ 伤害纤维强烈兴奋（+）背角 2° 投射神经元，同时压制（−）局部抑制性中间神经元（解除刹车）。',
+          '没有 Aβ 触觉搓揉，也没有 PAG→RVM 下行阿片抑制，2° 投射神经元火力全开。',
+          '强动作电位在脊髓前连合交叉后沿对侧前外侧束上行，经 VPL→S1 产生定位/强度痛感，经中线核→前扣带/岛叶/杏仁核产生恐惧与不适。'
+        ],
+        quote: '<strong>Exam Sentence (T3b L2):</strong> Nociceptive 1st-order fibres terminate in the dorsal horn; 2nd-order axons cross the midline in the spinal cord and ascend contralaterally in the anterolateral system to the VPL of the thalamus.'
+      };
+    }
+
+    if (state.pain && state.touch && !state.desc) {
+      return {
+        pct: 42,
+        color: '#2563eb',
+        level: '主观痛感：明显减轻（Aβ 关小闸门）',
+        gate: 'PARTIALLY CLOSED（部分关闭）',
+        gateShort: '闸门：关小',
+        projRate: '中低频放电',
+        title: '闸门控制理论（Gate Control Theory）：揉一揉不那么痛',
+        bullets: [
+          '搓揉伤处（或低强度 TENS 经皮电刺激）兴奋粗有髓、低阈值的 <strong>Aβ 机械感受纤维</strong>。',
+          'Aβ 侧支兴奋（+）脊髓背角的<strong>抑制性中间神经元</strong>，后者释放抑制性递质抑制（−）<strong>前外侧束 2° 投射神经元</strong>。',
+          '注意避坑：Aβ <strong>不是</strong>在皮肤直接抑制 C 纤维，而是经脊髓背角抑制性中间神经元压低 2° 投射神经元的上行痛觉输出！'
+        ],
+        quote: '<strong>Writing Exercise 3 Model Answer (T3b p.45):</strong> Mechanoreceptors (specifically Aβ fibres) are excited and connect to inhibitory interneurons in the dorsal horn of the spinal cord, which inhibit the 2nd-order neurons of the anterolateral tract, suppressing the ascending pain signal.'
+      };
+    }
+
+    if (state.pain && !state.touch && state.desc) {
+      return {
+        pct: 28,
+        color: '#7c3aed',
+        level: '主观痛感：显著镇痛（中枢下行 + 内源性阿片压制）',
+        gate: 'STRONGLY SUPPRESSED（强下行门控）',
+        gateShort: '闸门：下行压制',
+        projRate: '低频放电',
+        title: '中脑 PAG → 延髓 RVM 下行调制 + 内源性阿片镇痛',
+        bullets: [
+          '紧急情境（二战伤兵）、安慰剂、针刺或催眠经前脑（皮层、杏仁核、下丘脑）激活中脑<strong>导水管周围灰质（PAG）</strong>。',
+          'PAG 投射至延髓头端腹内侧核 RVM（如中缝核 5-HT、蓝斑 NA），下行兴奋脊髓背角的<strong>含脑啡肽（enkephalin）局部中间神经元</strong>。',
+          '内源性阿片肽（脑啡肽/内啡肽/强啡肽）使伤害感受神经元<strong>超极化（hyperpolarise）</strong>，大幅抑制传入痛信号（吗啡即模仿此机制）。'
+        ],
+        quote: '<strong>2022 Q3e Full-Mark Chain [3]:</strong> (1) Endogenous opioids are released by spinal interneurons; (2) opioids/enkephalin hyperpolarise nociceptive neurons; (3) opioids inhibit afferent pain signals.'
+      };
+    }
+
+    // All three ON
+    return {
+      pct: 12,
+      color: '#0d9488',
+      level: '主观痛感：极微弱（Aβ 闸门 + PAG 下行阿片双重合闸）',
+      gate: 'MAXIMALLY CLOSED（双重闭合）',
+      gateShort: '闸门：双重合闸',
+      projRate: '极低频放电',
+      title: '双重镇痛协同：局部 Aβ 闸门关闭 + 下行阿片超极化',
+      bullets: [
+        '外周自下而上：Aβ 触觉输入激活背角抑制性中间神经元，直接抑制前外侧束 2° 投射神经元。',
+        '中枢自上而下：PAG → RVM（5-HT / NA）驱动脊髓脑啡肽中间神经元释放内源性阿片，超极化伤害神经元、阻断突触前/后痛觉传递。',
+        '两套背角抑制回路叠加，将 2° 投射神经元上传至 VPL/S1 与前扣带/岛叶的痛觉信号压至最低水平。'
+      ],
+      quote: '<strong>Integrated Summary (T3b L4 p.43):</strong> Descending PAG modulation, dorsal horn gate control (Aβ → inhibitory interneuron) and spinal endogenous opioids all converge on the spinal dorsal horn to suppress ascending nociceptive output.'
+    };
+  }
+
+  function updateUI() {
+    // Sync toggle cards
+    ['pain', 'touch', 'desc'].forEach(ch => {
+      const el = document.querySelector(`.toggle-card[data-ch="${ch}"]`);
+      el.classList.toggle('on', state[ch]);
+      el.setAttribute('aria-checked', String(state[ch]));
+    });
+
+    // Sync preset buttons highlight
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      const p = presets[btn.dataset.preset];
+      const match = p.pain === state.pain && p.touch === state.touch && p.desc === state.desc;
+      btn.classList.toggle('active', match);
+    });
+
+    const out = computeOutput();
+
+    // Update Meter & Readout Panel
+    const panel = document.getElementById('readout-panel');
+    panel.style.borderColor = out.color;
+    document.getElementById('meter-pct').textContent = out.pct + '%';
+    document.getElementById('meter-pct').style.color = out.color;
+    const fill = document.getElementById('meter-fill');
+    fill.style.width = Math.max(4, out.pct) + '%';
+    fill.style.background = out.color;
+    document.getElementById('meter-level').textContent = out.level;
+    document.getElementById('meter-gate-tag').textContent = '闸门状态：' + out.gate;
+
+    // Status Chips
+    const inhActive = state.touch;
+    const chips = [
+      {
+        cls: state.pain ? 'red' : 'off',
+        title: 'C / Aδ 伤害传入',
+        txt: state.pain ? '活跃（直接兴奋 2° + 抑制刹车）' : '静息（无伤害刺激）'
+      },
+      {
+        cls: state.touch ? 'blue' : 'off',
+        title: 'Aβ 触觉传入',
+        txt: state.touch ? '活跃（搓揉 → 激活抑制性中间神经元）' : '静息（未搓揉患处）'
+      },
+      {
+        cls: inhActive ? 'teal' : (state.pain ? 'red' : 'off'),
+        title: '背角抑制性中间神经元',
+        txt: inhActive ? '强烈激活（抑制 2° 投射神经元）' : (state.pain ? '被 C 纤维压制（刹车失灵）' : '基线静息')
+      },
+      {
+        cls: state.desc ? 'purple' : 'off',
+        title: 'PAG → RVM + 脑啡肽',
+        txt: state.desc ? '活跃（5-HT/NA → 超极化伤害神经元）' : '静息（无强下行镇痛）'
+      }
+    ];
+    document.getElementById('status-grid').innerHTML = chips.map(c =>
+      `<div class="chip ${c.cls}"><strong>${c.title}</strong><span>${c.txt}</span></div>`
+    ).join('');
+
+    document.getElementById('state-title').textContent = out.title;
+    document.getElementById('state-list').innerHTML = out.bullets.map(b => `<li>${b}</li>`).join('');
+    document.getElementById('state-quote').innerHTML = out.quote;
+
+    // Update SVG dynamic visuals
+    // 1. C/Aδ group
+    const grpC = document.getElementById('grp-c');
+    const pathCProj = document.getElementById('path-c-proj');
+    const pathCIn = document.getElementById('path-c-in');
+    grpC.classList.toggle('dim', !state.pain);
+    pathCProj.classList.toggle('flow-fast', state.pain);
+    pathCIn.classList.toggle('flow-med', state.pain);
+    document.getElementById('lbl-c-state').textContent = state.pain ? '状态：强放电！' : '状态：静息';
+
+    // 2. Aβ group
+    const grpAb = document.getElementById('grp-ab');
+    const pathAbIn = document.getElementById('path-ab-in');
+    grpAb.classList.toggle('dim', !state.touch);
+    pathAbIn.classList.toggle('flow-fast', state.touch);
+    document.getElementById('lbl-ab-state').textContent = state.touch ? '状态：活跃（搓揉）' : '状态：静息';
+
+    // 3. Inhibitory interneuron & its inhibition onto 2° neuron
+    const nodeInh = document.getElementById('node-inh');
+    const grpInProj = document.getElementById('grp-in-proj');
+    const pathInProj = document.getElementById('path-in-proj');
+    nodeInh.classList.toggle('active-glow-teal', inhActive);
+    grpInProj.classList.toggle('dim', !inhActive);
+    pathInProj.classList.toggle('flow-fast', inhActive);
+    document.getElementById('lbl-in-state').textContent = inhActive
+      ? '刹车状态：激活关闸门！'
+      : (state.pain ? '刹车状态：被 C 压制' : '刹车状态：静息');
+
+    // 4. Descending PAG -> RVM -> Enkephalin
+    const nodePag = document.getElementById('node-pag');
+    const nodeRvm = document.getElementById('node-rvm');
+    const pathPagRvm = document.getElementById('path-pag-rvm');
+    const grpDesc = document.getElementById('grp-desc');
+    const pathRvmEnk = document.getElementById('path-rvm-enk');
+    const pathEnkC = document.getElementById('path-enk-c');
+    const pathEnkProj = document.getElementById('path-enk-proj');
+    nodePag.classList.toggle('dim', !state.desc);
+    nodeRvm.classList.toggle('dim', !state.desc);
+    pathPagRvm.classList.toggle('dim', !state.desc);
+    grpDesc.classList.toggle('dim', !state.desc);
+    nodePag.classList.toggle('active-glow-purple', state.desc);
+    pathRvmEnk.classList.toggle('flow-fast', state.desc);
+    pathEnkC.classList.toggle('flow-med', state.desc);
+    pathEnkProj.classList.toggle('flow-med', state.desc);
+    document.getElementById('lbl-enk-state').textContent = state.desc ? '状态：释放脑啡肽！' : '状态：未激活';
+
+    // 5. Gate visual pill & 2° Projection neuron + Output arrow
+    const gateBg = document.getElementById('gate-pill-bg');
+    const gateTxt = document.getElementById('gate-pill-txt');
+    gateBg.setAttribute('stroke', out.color);
+    gateTxt.setAttribute('fill', out.color);
+    gateTxt.textContent = out.gateShort;
+
+    const projCircle = document.querySelector('#node-proj circle');
+    projCircle.setAttribute('stroke', out.color);
+    document.getElementById('lbl-proj-rate').textContent = out.projRate;
+    document.getElementById('lbl-proj-rate').setAttribute('fill', out.color);
+
+    const pathOut = document.getElementById('path-out');
+    pathOut.setAttribute('stroke', out.color);
+    pathOut.setAttribute('stroke-width', out.pct === 0 ? '2.2' : (out.pct > 70 ? '6' : (out.pct > 30 ? '4' : '2.8')));
+    pathOut.classList.remove('flow-fast', 'flow-med', 'flow-slow', 'dim');
+    if (out.pct === 0) pathOut.classList.add('dim');
+    else if (out.pct > 70) pathOut.classList.add('flow-fast');
+    else if (out.pct > 30) pathOut.classList.add('flow-med');
+    else pathOut.classList.add('flow-slow');
+
+    const outBox = document.getElementById('out-box');
+    outBox.setAttribute('stroke', out.color);
+    document.getElementById('lbl-out-strength').textContent = `上行痛觉信号：${out.pct}%`;
+    document.getElementById('lbl-out-strength').setAttribute('fill', out.color);
+  }
+
+  // 3 High-Yield Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. According to the Gate Control Theory of pain (T3b Writing Exercise 3), HOW does rubbing an injured spot reduce pain perception?（按痛觉闸门理论，揉按伤处为何能减轻痛觉？）',
+      options: [
+        'A. Aβ mechanoreceptor fibres directly synapse onto and hyperpolarise C fibres in the skin（Aβ 纤维在皮肤直接超极化 C 纤维）',
+        'B. Aβ mechanoreceptor fibres excite inhibitory interneurons in the spinal dorsal horn, which inhibit 2nd-order projection neurons of the anterolateral tract（Aβ 纤维兴奋脊髓背角抑制性中间神经元，抑制前外侧束二级投射神经元）',
+        'C. Aβ fibres block VPL thalamic neurons directly without entering the spinal cord（Aβ 纤维不经脊髓直接阻断丘脑 VPL）',
+        'D. Rubbing activates Aδ fibres to increase firing of 2nd-order anterolateral neurons（搓揉激活 Aδ 纤维增强二级神经元放电）'
+      ],
+      ans: 1,
+      exp: '正确选 B（2026 课堂写作题 3 满分链条）：揉按激活粗有髓 <strong>Aβ 机械感受纤维</strong> → 兴奋脊髓背角的<strong>抑制性中间神经元（inhibitory interneurons）</strong>→ 抑制同时接收 C 纤维输入的<strong>前外侧束二级投射神经元（2nd-order neurons of the anterolateral tract）</strong>，从而减少上传到大脑的痛信息。切忌写成 Aβ 直接抑制 C 纤维！'
+    },
+    {
+      stem: '2. How do endogenous opioids (such as enkephalin) suppress pain transmission in the spinal cord (2022 Q3e)?（脊髓内源性阿片如脑啡肽怎样抑制痛觉传递？）',
+      options: [
+        'A. Released by spinal interneurons → hyperpolarise nociceptive neurons → inhibit afferent pain signals（由脊髓中间神经元释放 → 使伤害感受神经元超极化 → 抑制传入痛信号）',
+        'B. Released by primary C-fibre nociceptors → depolarise dorsal horn projection neurons（由初级 C 纤维释放 → 使背角投射神经元去极化）',
+        'C. Released by S1 pyramidal cells → open TRPV1 channels on the skin（由 S1 锥体细胞释放 → 打开皮肤 TRPV1 通道）',
+        'D. Released by Schwann cells → destroy myelinated Aβ fibres（由施万细胞释放 → 破坏 Aβ 有髓纤维）'
+      ],
+      ans: 0,
+      exp: '正确选 A（2022 Q3e 三分口诀「中·超·抑」）：① 由脊髓局部<strong>中间神经元（interneurons）</strong>释放；② 使伤害感受神经元<strong>超极化（hyperpolarise）</strong>（不是去极化！）；③ <strong>抑制传入痛信号（inhibit afferent pain signals）</strong>。'
+    },
+    {
+      stem: '3. In a pharmacology experiment, naloxone (an opioid receptor antagonist) significantly reduces analgesia produced by electrical stimulation of the midbrain periaqueductal gray (PAG). Which circuit link explains this finding?（在药理实验中，阿片受体拮抗剂纳洛酮显著削弱电刺激中脑 PAG 引发的镇痛，哪条环路连接解释了这一现象？）',
+      options: [
+        'A. PAG projects directly to peripheral Merkel cells via the ventral root（PAG 经腹根直接投射至外周 Merkel 细胞）',
+        'B. PAG activates brainstem nuclei (such as raphe nuclei / RVM), whose descending projections excite spinal enkephalin-releasing interneurons acting on opioid receptors in the dorsal horn（PAG 激活中缝核/RVM 等脑干核团，其下行投射兴奋脊髓释放脑啡肽的中间神经元并作用于阿片受体）',
+        'C. Naloxone physically cuts the dorsal columns in the medulla（纳洛酮在延髓物理切断背柱）',
+        'D. PAG analgesia relies exclusively on activating TRPV1 channels（PAG 镇痛完全依赖激活 TRPV1 通道）'
+      ],
+      ans: 1,
+      exp: '正确选 B：前脑情绪/安慰剂 → 中脑 <strong>PAG</strong> → 延髓头端腹内侧核（<strong>RVM / 中缝核</strong>等脑干核团）→ 兴奋脊髓背角含<strong>脑啡肽（enkephalin）</strong>的中间神经元 → 经阿片受体超极化抑制伤害信号。因此阿片受体拮抗剂纳洛酮会打断这一联结，削弱 PAG 与安慰剂下行镇痛。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  updateUI();
+  renderQuiz();
+</script>
+</body>
+</html>

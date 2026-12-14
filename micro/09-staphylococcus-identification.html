@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>09 葡萄球菌鉴定与致病物质 · Staphylococcus Lab &amp; Virulence</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --gold: #d97706; --gold-soft: #fffbeb; --gold-deep: #92400e;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #b91c1c;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #b45309 55%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  /* Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .mode-bar { grid-template-columns: 1fr; }
+  }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+  .mode-btn.active strong { color: var(--gold-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  /* Strain Picker & Test Trigger Bar */
+  .strain-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .strain-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .strain-btn {
+    min-height: 44px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .strain-btn.active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .test-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .test-btn {
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .test-btn.t-teal.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+  .test-btn.t-gold.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-deep); }
+  .test-btn.t-blue.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
+  .test-btn.t-red.active { border-color: var(--red); background: var(--red-soft); color: var(--red-deep); }
+  .test-btn.t-purple.active { border-color: var(--purple); background: var(--purple-soft); color: var(--purple-deep); }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .pulse { animation: pulseAnim 1.5s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .bubble { animation: riseAnim 1.6s ease-in-out infinite; }
+  @keyframes riseAnim {
+    0% { transform: translateY(0); opacity: 0.95; }
+    100% { transform: translateY(-14px); opacity: 0.2; }
+  }
+
+  .result-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .res-pos { background: var(--green-soft); border: 1.5px solid #86efac; color: #14532d; }
+  .res-neg { background: var(--red-soft); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+  .res-warn { background: var(--gold-soft); border: 1.5px solid #fcd34d; color: #78350f; }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Comparison Matrix inside Lab Mode */
+  .matrix-wrap {
+    margin-top: 14px;
+    overflow-x: auto;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 560px;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: center;
+  }
+  table.matrix th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  table.matrix tr.hl-row {
+    background: #fefce8;
+    font-weight: 700;
+  }
+  .tag-pos { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 12px; }
+  .tag-neg { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 12px; }
+  .tag-neu { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; font-weight: 700; font-size: 12px; }
+
+  /* Mode 2: 4 Major Virulence Cards */
+  .vir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) {
+    .vir-grid { grid-template-columns: 1fr; }
+  }
+  .vir-card {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+  .vir-card:hover { transform: translateY(-1px); }
+  .vir-card.active { box-shadow: 0 6px 18px rgba(23, 32, 51, 0.1); }
+  .vir-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .vir-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .vir-card h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; }
+  .vir-card .vir-en { font-size: 12.2px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .vir-card p { margin: 0; font-size: 13.3px; color: var(--ink); }
+
+  .vir-detail-box {
+    border-radius: 14px;
+    border: 2px solid var(--gold);
+    background: #fffdf7;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .step-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .step-node {
+    background: #fff;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: #78350f;
+  }
+  .step-arrow { font-weight: 800; color: #d97706; }
+
+  .summary-strip {
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.4px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 09 革兰阳性球菌 · 互动课件</div>
+    <h1>葡萄球菌鉴定实验台与四大致病物质</h1>
+    <p class="subtitle">Staphylococcus Identification Bench &amp; Major Virulence Factors — 模拟 5 项经典临床鉴定试验，拆解 SPA、凝固酶与毒素致病机制</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-lab" onclick="switchMode('lab')" role="tab" aria-selected="true">
+      <strong>① 临床微生物鉴定实验台（5 项核心试验）</strong>
+      <small>切换待检菌株 · 点击触发触酶 / 凝固酶 / 甘露醇 / 新生霉素 / SPA 协同凝集</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-vir" onclick="switchMode('vir')" role="tab" aria-selected="false">
+      <strong>② 葡萄球菌四大核心致病物质卡片</strong>
+      <small>凝固酶局限化 · 肠毒素 5-HT 呕吐链 · TSST-1 超抗原 · 表皮剥脱毒素 GM4 受体</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Interactive Clinical Microbiology Lab Bench -->
+  <section class="card mode-panel active" id="panel-lab">
+    <h2 class="section-title">模式一：临床微生物鉴定实验室互动台 <span class="pill">先选菌株，再点试验触发反应</span></h2>
+
+    <div class="strain-row" aria-label="选择待检临床菌株">
+      <span class="strain-label">待检菌株 Isolate：</span>
+      <button type="button" class="strain-btn active" data-strain="saureus" onclick="selectStrain('saureus')">金黄色葡萄球菌 S. aureus</button>
+      <button type="button" class="strain-btn" data-strain="sepidermidis" onclick="selectStrain('sepidermidis')">表皮葡萄球菌 S. epidermidis</button>
+      <button type="button" class="strain-btn" data-strain="ssaprophyticus" onclick="selectStrain('ssaprophyticus')">腐生葡萄球菌 S. saprophyticus</button>
+      <button type="button" class="strain-btn" data-strain="spyogenes" onclick="selectStrain('spyogenes')">对照：化脓性链球菌 S. pyogenes</button>
+    </div>
+
+    <div class="test-bar" aria-label="触发鉴定试验">
+      <button type="button" class="test-btn t-teal active" data-test="catalase" onclick="selectTest('catalase')">① 触酶试验 Catalase</button>
+      <button type="button" class="test-btn t-gold" data-test="coagulase" onclick="selectTest('coagulase')">② 血浆凝固酶 Coagulase</button>
+      <button type="button" class="test-btn t-blue" data-test="mannitol" onclick="selectTest('mannitol')">③ 甘露醇发酵 Mannitol</button>
+      <button type="button" class="test-btn t-red" data-test="novobiocin" onclick="selectTest('novobiocin')">④ 新生霉素敏感 Novobiocin</button>
+      <button type="button" class="test-btn t-purple" data-test="spa" onclick="selectTest('spa')">⑤ SPA–IgG Fc 协同凝集</button>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <div id="lab-svg-host"></div>
+        <div id="lab-result-banner" class="result-banner res-pos"></div>
+      </div>
+      <div class="detail-panel" id="lab-detail"></div>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix" aria-label="四种常见革兰阳性球菌鉴定结果速查表">
+        <thead>
+          <tr>
+            <th>待检菌株（当前高亮行）</th>
+            <th>① 触酶 Catalase</th>
+            <th>② 凝固酶 Coagulase</th>
+            <th>③ 甘露醇 Mannitol</th>
+            <th>④ 新生霉素 Novobiocin</th>
+            <th>⑤ SPA（IgG Fc）</th>
+            <th>临床核心定位</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Mode 2: 4 Major Pathogenic Substances -->
+  <section class="card mode-panel" id="panel-vir">
+    <h2 class="section-title">模式二：金黄色葡萄球菌四大核心致病物质 <span class="pill">点卡片展开机制链路与英文采分句</span></h2>
+    <div class="vir-grid" id="vir-grid"></div>
+    <div class="vir-detail-box" id="vir-detail"></div>
+    <div class="summary-strip">
+      <strong>致病性金葡菌五项鉴定指标 + 两类疾病框架速记：</strong><br>
+      • <strong>五项鉴定指标</strong>：产<strong>凝固酶</strong> · 产<strong>耐热核酸酶</strong> · 产<strong>金黄色脂溶性色素</strong> · 有 <strong>β 溶血环</strong> · 能<strong>发酵甘露醇</strong>（英文另含 SPA）。<br>
+      • <strong>两类疾病框架</strong>：① <strong>侵袭性/化脓性感染</strong>（皮肤软组织脓疱/毛囊炎/疖/痈，脓汁金黄粘稠、病灶局限；肺炎/骨髓炎/急性心内膜炎；尿路；败血症/脓毒血症）；② <strong>毒素性疾病</strong>（食物中毒 1–6 h 呕吐不发热 · SSSS 新生儿表皮剥脱 · TSS 中毒性休克）。<br>
+      • <strong>MRSA 分子机制</strong>：30% 携带 <code>SCCmec</code> 元件 → <code>mecA</code> 基因编码低亲和力 <strong>PBP2a</strong> → 医院感染最常见致病菌（一般不用青霉素，按药敏选万古霉素等）。
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">临床鉴定自测：3 道高频实战题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 09 互动课件 · 单文件离线可用 · 依据第 9 章葡萄球菌鉴定与致病物质要点制作</footer>
+</div>
+
+<script>
+  const strains = {
+    saureus: {
+      name: '金黄色葡萄球菌',
+      latin: 'Staphylococcus aureus',
+      short: 'S. aureus（凝固酶阳性，致病力最强）',
+      catalase: { pos: true, label: '阳性 (+)', summary: '滴加 3% H₂O₂ 立即产生大量 O₂ 气泡 → 确认为葡萄球菌属' },
+      coagulase: { pos: true, label: '阳性 (+)', summary: '玻片法（结合凝固酶）直接凝集 + 试管法（游离凝固酶）血浆凝固成块 → 锁定金葡菌！' },
+      mannitol: { pos: true, label: '发酵产酸 (+)', summary: '耐 10%–15% NaCl 且分解甘露醇产酸，指示剂由红转黄（致病株关键标志）' },
+      novobiocin: { pos: true, label: '敏感 (S)', summary: '抑菌圈大（敏感）；临床上已凭凝固酶 (+) 锁定金葡菌，新生霉素主要用于 CNS 内部再分型' },
+      spa: { pos: true, label: '阳性 (+)', summary: '菌体细胞壁表面富含 SPA，精准抓住 IgG1/IgG2/IgG4 的 Fc 段（不结合 IgG3），协同凝集阳性' },
+      clinic: '局限性金黄粘稠脓肿、急性心内膜炎、食物中毒、SSSS、TSS、MRSA 院感'
+    },
+    sepidermidis: {
+      name: '表皮葡萄球菌',
+      latin: 'Staphylococcus epidermidis',
+      short: 'S. epidermidis（CNS，新生霉素敏感）',
+      catalase: { pos: true, label: '阳性 (+)', summary: '滴加 3% H₂O₂ 产生大量气泡 → 确认为葡萄球菌属（排除链球菌）' },
+      coagulase: { pos: false, label: '阴性 (−)', summary: '玻片法无凝集、试管法血浆保持液态 → 归入凝固酶阴性葡萄球菌（CNS）' },
+      mannitol: { pos: false, label: '不发酵 (−)', summary: '虽能耐盐生长，但不发酵甘露醇，培养基仍保持原色（红色）' },
+      novobiocin: { pos: true, label: '敏感 (S)', summary: '对新生霉素敏感（出现明显抑菌圈）→ 与腐生葡萄球菌（耐药）明确区分！' },
+      spa: { pos: false, label: '阴性 (−)', summary: 'SPA 具种属特异性（金葡菌特有），表皮葡萄球菌表面无 SPA，不能发生 SPA 协同凝集' },
+      clinic: '皮肤常见共生菌；生物膜黏附人工瓣膜、导管、人工关节（植入物感染主力）'
+    },
+    ssaprophyticus: {
+      name: '腐生葡萄球菌',
+      latin: 'Staphylococcus saprophyticus',
+      short: 'S. saprophyticus（CNS，新生霉素耐药）',
+      catalase: { pos: true, label: '阳性 (+)', summary: '滴加 3% H₂O₂ 产生大量气泡 → 确认为葡萄球菌属' },
+      coagulase: { pos: false, label: '阴性 (−)', summary: '不产生结合/游离凝固酶，血浆仍为液态 → 归入凝固酶阴性葡萄球菌（CNS）' },
+      mannitol: { pos: false, label: '多阴性/不作主标', summary: '传统致病株甘露醇发酵主要指金葡菌；腐生葡萄球菌临床关键靠凝固酶 (−) + 新生霉素耐药识别' },
+      novobiocin: { pos: false, label: '耐药 (R)', summary: '新生霉素纸片周围无抑菌圈（耐药 R）→ 在 CNS 中精准锁定腐生葡萄球菌！' },
+      spa: { pos: false, label: '阴性 (−)', summary: '无金葡菌特有的细胞壁 SPA 蛋白，不与 IgG Fc 段结合' },
+      clinic: '青年女性急性膀胱炎/尿路感染重要病原菌（泌尿系感染中 CNS 仅次于大肠埃希菌）'
+    },
+    spyogenes: {
+      name: '化脓性链球菌（对照）',
+      latin: 'Streptococcus pyogenes',
+      short: 'S. pyogenes（G⁺ 链状，触酶阴性对照）',
+      catalase: { pos: false, label: '阴性 (−)', summary: '滴加 3% H₂O₂ 无气泡产生 → 第一步即可与全部葡萄球菌属明确分开！' },
+      coagulase: { pos: false, label: '阴性 (−)', summary: '链球菌不产凝固酶，反而产链激酶（SK）溶解血块，故脓液稀薄易扩散' },
+      mannitol: { pos: false, label: '不适用 (−)', summary: '链球菌苛养不耐高盐，普通高盐甘露醇平板不生长' },
+      novobiocin: { pos: false, label: '不适用', summary: '触酶已排除葡萄球菌；A 群链球菌用 PYR (+) 与杆菌肽敏感鉴定' },
+      spa: { pos: false, label: '阴性 (−)', summary: '表面菌毛样结构为 LTA + M 蛋白，不含葡萄球菌 SPA' },
+      clinic: '咽炎、丹毒（真皮浅层淋巴管边界清）、猩红热、风湿热、急性肾小球肾炎'
+    }
+  };
+
+  const tests = {
+    catalase: {
+      badge: '① 触酶试验 · Catalase Test（第一步分属）',
+      color: '#0d9488',
+      title: '过氧化氢酶（触酶）试验：区分葡萄球菌 vs 链球菌',
+      en: '2 H₂O₂ —(Catalase)→ 2 H₂O + O₂ ↑ (Immediate bubbling)',
+      points: [
+        '<strong>实验原理</strong>：具有触酶（过氧化氢酶）的细菌能迅速将 3% H₂O₂ 分解为水与氧气，玻片上立即冒出大量密集气泡。',
+        '<strong>鉴别价值</strong>：<strong>所有葡萄球菌属（金葡/表葡/腐生葡）均为触酶阳性 (+)</strong>，而<strong>链球菌属与肺炎链球菌均为触酶阴性 (−)</strong>——这是镜检见 G⁺ 球菌（尤其脓汁中葡萄球菌也可呈短链时！）的第一道分流闸门。',
+        '<strong>操作提醒</strong>：切勿从血琼脂上刮取红细胞（红细胞自身含过氧化氢酶，会造成假阳性！）。'
+      ],
+      quote: 'Biochemically, staphylococci are catalase-positive, which rapidly distinguishes them from catalase-negative streptococci.'
+    },
+    coagulase: {
+      badge: '② 血浆凝固酶试验 · Coagulase Test（核心致病指标）',
+      color: '#d97706',
+      title: '血浆凝固酶：区分金葡菌 vs 凝固酶阴性葡萄球菌（CNS）',
+      en: 'Bound Coagulase (Slide Clumping) + Free Coagulase (Tube Plasma Clot)',
+      points: [
+        '<strong>临床地位</strong>：凝固酶是<strong>鉴别葡萄球菌有无致病性的核心指标</strong>——阳性以<strong>金黄色葡萄球菌</strong>为主；阴性为 <strong>CNS</strong>（30 余种，最常见表皮、腐生葡萄球菌）。',
+        '<strong>结合凝固酶（凝聚因子 Clumping factor · 玻片法）</strong>：位于菌体表面的<strong>纤维蛋白原受体</strong>，直接与血浆纤维蛋白原结合使菌体肉眼凝集。',
+        '<strong>游离凝固酶（Free coagulase · 试管法）</strong>：分泌至胞外，被血浆中<strong>辅助因子（Cofactor）</strong>激活为<strong>凝血酶样物质</strong>，将液态纤维蛋白原转为固态纤维蛋白凝块。',
+        '<strong>理化性质</strong>：<strong>耐热（100℃ 30 min 仍保持活性）</strong>，但易被蛋白酶破坏。'
+      ],
+      quote: 'Coagulase is the key indicator of staphylococcal pathogenicity: bound coagulase (clumping factor) is a surface fibrinogen receptor, whereas free coagulase is activated by a plasma cofactor into a thrombin-like substance converting fibrinogen to fibrin.'
+    },
+    mannitol: {
+      badge: '③ 甘露醇发酵试验 · Mannitol Fermentation',
+      color: '#2563eb',
+      title: '高盐甘露醇发酵：致病性金葡菌的经典生化标志',
+      en: 'Salt tolerance (10%–15% NaCl) + Mannitol fermentation → Acid (Yellow)',
+      points: [
+        '<strong>耐盐筛选 + 糖发酵双验证</strong>：葡萄球菌耐 <strong>10%–15% NaCl</strong>（可抑制多数杂菌）；致病性金葡菌能<strong>发酵甘露醇产酸（不产气）</strong>，使酚红指示剂由红变黄。',
+        '<strong>对比其他糖类</strong>：葡萄球菌普遍缓慢分解葡萄糖、麦芽糖、蔗糖（产乳酸、不产气），但<strong>发酵甘露醇</strong>特异指向致病株（金葡菌 +，表皮葡菌 −）。',
+        '<strong>五项鉴定指标联动</strong>：凝固酶 (+) + 耐热核酸酶 (+) + 金黄色脂溶性色素 + 血平板 β 溶血环 + 甘露醇发酵 (+)。'
+      ],
+      quote: 'Staphylococci tolerate 10%–15% NaCl and slowly ferment glucose, maltose and sucrose producing acid without gas; pathogenic S. aureus strains characteristically ferment mannitol.'
+    },
+    novobiocin: {
+      badge: '④ 新生霉素敏感试验 · Novobiocin Susceptibility',
+      color: '#dc2626',
+      title: '新生霉素敏感性：精准拆分两大 CNS（表葡 vs 腐生葡）',
+      en: 'S. epidermidis (Susceptible) vs. S. saprophyticus (Resistant)',
+      points: [
+        '<strong>何时启用</strong>：当触酶 (+)、凝固酶 (−) 确认为<strong>凝固酶阴性葡萄球菌（CNS）</strong>后，临床需区分导管/植入物常见菌与青年女性尿路感染菌。',
+        '<strong>判读结果</strong>：<strong>表皮葡萄球菌（S. epidermidis）对新生霉素敏感（S，明显抑菌圈）</strong>；<strong>腐生葡萄球菌（S. saprophyticus）对新生霉素耐药（R，无抑菌圈）</strong>。',
+        '<strong>临床对应</strong>：CNS 在各类感染病原菌中居第 2 位（仅次于大肠埃希菌），其中表葡菌善靠荚膜多糖/生物膜黏附人工瓣膜与导管，腐生葡菌是年轻妇女急性膀胱炎的主要病原菌。'
+      ],
+      quote: 'Among coagulase-negative staphylococci (CNS), novobiocin susceptibility distinguishes novobiocin-sensitive S. epidermidis (implant infections) from novobiocin-resistant S. saprophyticus (acute cystitis in young women).'
+    },
+    spa: {
+      badge: '⑤ SPA 与 IgG Fc 段结合 · Coagglutination',
+      color: '#7c3aed',
+      title: '葡萄球菌 A 蛋白（SPA）：体内毒力因子 · 体外协同凝集工具',
+      en: 'Binds Fc of IgG1, IgG2, IgG4 (NOT IgG3) — Fab remains free!',
+      points: [
+        '<strong>种属特异性</strong>：SPA 是存在于<strong>金黄色葡萄球菌</strong>细胞壁表面的单链多肽完全抗原（非所有葡萄球菌共有）。',
+        '<strong>精准结合规则（必考坑）</strong>：非特异性结合人 <strong>IgG1、IgG2、IgG4 的 Fc 段</strong>，<strong>不结合 IgG3</strong>；结合后 <strong>Fab 段仍完全游离</strong>，可继续结合特异性抗原！',
+        '<strong>体内三大作用</strong>：① <strong>抗吞噬与抗补体</strong>（Fc 段被占据，吞噬细胞无法识别调理信号）；② <strong>促细胞分裂</strong>（丝裂原非特异性激活淋巴细胞）；③ <strong>引起变态反应、损伤血小板</strong>。',
+        '<strong>体外一项应用</strong>：④ <strong>协同凝集试验（Coagglutination）</strong>——将特异性 IgG 的 Fc 锚定在富含 SPA 的金葡菌表面、让 Fab 朝外，用于快速检测多种微生物抗原。'
+      ],
+      quote: 'Protein A (SPA) is a cell-wall component of S. aureus that binds the Fc portion of IgG1, IgG2 and IgG4 (except IgG3), leaving the Fab portion free to combine with specific antigen — antiphagocytic in vivo and the basis of coagglutination tests in vitro.'
+    }
+  };
+
+  const virulenceList = [
+    {
+      id: 'coagulase',
+      tag: '侵袭酶 · 核心指标',
+      color: '#d97706',
+      bg: '#fffbeb',
+      title: '① 血浆凝固酶（Coagulase）',
+      en: 'Bound (Clumping Factor) & Free Coagulase — Antiphagocytic & Localized Abscess',
+      brief: '沉积纤维蛋白裹成保护壳，造就「脓汁金黄粘稠、病灶界限清楚局限」',
+      steps: ['结合凝固酶（表面纤维蛋白原受体） / 游离凝固酶 + 血浆辅助因子', '凝血酶样物质转化：液态纤维蛋白原 → 固态纤维蛋白', '纤维蛋白沉积于菌体表面形成保护壳', '抗吞噬与胞内消化 · 抗血清杀菌 · 病灶局限化与血栓形成'],
+      points: [
+        '<strong>三大生物学活性</strong>：① 抗吞噬细胞的吞噬或胞内消化；② 保护病原菌不受血清中杀菌物质的破坏；③ 使病灶局限化并形成血栓。',
+        '<strong>「筑墙 vs 拆墙」对照</strong>：凝固酶筑起纤维蛋白围墙使脓肿局限；感染扩散期细菌又用<strong>纤维蛋白溶酶（Fibrinolysin）</strong>溶解纤维蛋白突破围墙。',
+        '<strong>常考混淆</strong>：丹毒（A 群链球菌）也有「界限清楚」，但链球菌不产凝固酶，其边界清楚是因为累及有解剖边界的<strong>真皮浅层淋巴管</strong>！'
+      ],
+      quote: 'Coagulase resists phagocytosis and intracellular digestion by depositing fibrin on the bacterial surface, protects the organism from bactericidal substances in serum, and makes the lesion localized while forming thrombi.'
+    },
+    {
+      id: 'enterotoxin',
+      tag: '外毒素 · 耐热例外',
+      color: '#2563eb',
+      bg: '#eff6ff',
+      title: '② 葡萄球菌肠毒素（Enterotoxin, SE）',
+      en: 'Heat-Stable Simple Protein (100 °C 30 min) · 5-HT / Vagus Vomiting Pathway',
+      brief: '耐 100℃ 30 min 且抗胃液蛋白酶；食物中毒以呕吐为主、不发热、一般不用抗菌药',
+      steps: ['食物中预先产毒（耐 100℃ 30 min、抗胃液蛋白酶）', '刺激肠黏膜肠嗜铬细胞释放 5-HT（5-羟色胺）', '5-HT 作用于肠壁迷走神经传入末梢 5-HT₃ 受体', '冲动经迷走神经上传延髓呕吐中枢 → 剧烈呕吐（1–6 h 潜伏，不发热）'],
+      points: [
+        '<strong>四条性质</strong>：约 <strong>50%</strong> 临床金葡菌产生；热稳定单纯蛋白（耐 <strong>100℃ 30 min</strong>）；抗胃液与空肠蛋白酶水解；兼具<strong>超抗原</strong>作用（可作生物战剂）。',
+        '<strong>临床核心：是「中毒」不是「感染」</strong>——起病急（潜伏期 <strong>1–6 h</strong>）、以呕吐为主不伴发热、1–2 天自愈；治疗以<strong>补液纠电解质为主，一般不用抗菌药物</strong>。',
+        '<strong>检测与预防</strong>：ELISA/乳胶凝集/PCR 测食物或呕吐物中 SE 或 sea–see 基因；管控食品从业人员<strong>手部化脓病灶与鼻前庭带菌</strong>，含盐高蛋白食物及时冷藏。'
+      ],
+      quote: 'Staphylococcal enterotoxins withstand 100 °C for 30 minutes and resist gastric proteases; they stimulate enterochromaffin cells to release 5-HT, activating vagal afferent 5-HT₃ receptors to stimulate the vomiting center in the medulla oblongata.'
+    },
+    {
+      id: 'tsst1',
+      tag: '超抗原 · 全身休克',
+      color: '#dc2626',
+      bg: '#fef2f2',
+      title: '③ 毒性休克综合征毒素-1（TSST-1）',
+      en: 'Superantigen Exotoxin — Fever, Rash, Multisystem Involvement & Shock',
+      brief: '不经 APC 处理同时交联 MHC-II 与 TCR，触发细胞因子风暴致休克',
+      steps: ['局部留置阴道塞 / 伤口填塞物 / 术后产后灶产毒', 'TSST-1 吸收入血（血培养常为阴性）', '超抗原不经 APC 处理同时结合 MHC-II 与 TCR', '大量 T 细胞多克隆活化 → 细胞因子风暴 → 发热、皮疹、多系统受累与休克'],
+      points: [
+        '<strong>本质与机制</strong>：典型细菌<strong>超抗原（Superantigen）</strong>外毒素，无需巨噬细胞/APC 加工处理即可同时桥接 MHC-II 与 TCR，引发灾难性细胞因子释放。',
+        '<strong>诱因与表现</strong>：与<strong>留置阴道塞、伤口填塞物</strong>高度相关，亦见于术后与产后感染；临床表现为突发高热、弥漫皮疹、低血压休克及多系统器官受累。',
+        '<strong>做题提醒</strong>：在选择题中（如问「哪种病不是毒素介导」），TSS 明确属于<strong>毒素介导疾病</strong>（与食物中毒、SSSS 并列，区别于毛囊炎/疖/痈等侵袭性感染）。'
+      ],
+      quote: 'Toxic shock syndrome toxin-1 (TSST-1) is a superantigen exotoxin of S. aureus absorbed into the bloodstream, causing fever, rash, multisystem involvement and shock.'
+    },
+    {
+      id: 'exfoliative',
+      tag: '外毒素 · 新生儿受体',
+      color: '#7c3aed',
+      bg: '#f5f3ff',
+      title: '④ 表皮剥脱毒素（Exfoliative Toxin）',
+      en: 'Serine Protease Binding Neonatal GM4-like Glycolipid → SSSS',
+      brief: '原发灶极小而皮损遍布全身；因受体 GM4 样糖脂特异性分布于新生儿皮肤',
+      steps: ['微小原发感染灶（如脐部、结膜）产毒并经血液播散', '结合新生儿皮肤特有的 GM4 样糖脂受体', '毒素发挥丝氨酸蛋白酶功能，裂解细胞间桥小体（Desmosomes）', '皮肤细胞连接破坏 → 葡萄球菌烫伤样皮肤综合征（SSSS）'],
+      points: [
+        '<strong>为何只见于新生儿（及免疫低下成人）</strong>：关键在于<strong>受体</strong>——<strong>GM4 样糖脂</strong>主要存在于新生儿皮肤，健康成人皮肤缺乏该受体，故即使感染也不发病。',
+        '<strong>为何原发灶极小却全身脱皮</strong>：致病依靠的是<strong>毒素经血液全身播散</strong>，而非细菌本身扩散至全身皮肤（皮损水疱液中常查不到细菌）。',
+        '<strong>抗原性</strong>：具良好抗原性，可制成<strong>类毒素（Toxoid）</strong>。'
+      ],
+      quote: 'The GM4-like glycolipid of newborn skin binds the exfoliative toxin, which then acts as a serine protease to cleave intercellular desmosomes and destroy the junctions between skin cells, causing staphylococcal scalded skin syndrome (SSSS).'
+    }
+  ];
+
+  let activeStrain = 'saureus';
+  let activeTest = 'catalase';
+  let activeVir = 'coagulase';
+
+  function buildLabSVG(strainId, testId) {
+    const s = strains[strainId];
+    const r = s[testId];
+    const pos = r.pos;
+
+    if (testId === 'catalase') {
+      const bubbles = pos ? `
+        <circle cx="242" cy="182" r="7" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <circle cx="262" cy="172" r="9" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <circle cx="282" cy="184" r="6" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <circle cx="252" cy="160" r="6" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <circle cx="274" cy="158" r="8" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <circle cx="294" cy="170" r="5" fill="#fff" stroke="#0d9488" stroke-width="2" class="bubble"/>
+        <text x="268" y="138" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">O₂ 大量气泡涌出！</text>
+      ` : `
+        <text x="268" y="155" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">液面平静 · 无任何气泡 (−)</text>
+      `;
+      return `
+        <svg viewBox="0 0 540 280" role="img" aria-label="触酶试验模拟图示">
+          <rect x="8" y="8" width="524" height="264" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+          <text x="270" y="34" font-size="14" font-weight="800" fill="#115e59" text-anchor="middle">① 触酶试验（3% H₂O₂ 玻片法）· ${s.name}</text>
+          <!-- Dropper -->
+          <path d="M 258 48 L 278 48 L 274 96 L 268 112 L 262 96 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          <rect x="256" y="42" width="24" height="14" rx="5" fill="#0d9488"/>
+          <text x="304" y="76" font-size="12" font-weight="700" fill="#0f766e">滴加 3% H₂O₂</text>
+          <!-- Glass slide -->
+          <rect x="86" y="176" width="368" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <!-- Colony puddle -->
+          <ellipse cx="268" cy="196" rx="58" ry="15" fill="${pos ? '#fde68a' : '#cbd5e1'}" stroke="${pos ? '#d97706' : '#64748b'}" stroke-width="2"/>
+          ${bubbles}
+          <text x="270" y="250" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">核心分流：葡萄球菌属 Catalase (+)　vs　链球菌属 Catalase (−)</text>
+        </svg>
+      `;
+    }
+
+    if (testId === 'coagulase') {
+      return `
+        <svg viewBox="0 0 540 280" role="img" aria-label="血浆凝固酶试验模拟图示">
+          <rect x="8" y="8" width="524" height="264" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+          <text x="270" y="34" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">② 血浆凝固酶试验（玻片结合 + 试管游离）· ${s.name}</text>
+
+          <!-- Left: Slide (Bound Coagulase) -->
+          <rect x="24" y="54" width="232" height="176" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="140" y="76" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">玻片法：结合凝固酶（凝聚因子）</text>
+          <rect x="46" y="114" width="188" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          ${pos ? `
+            <circle cx="96" cy="142" r="10" fill="#b45309"/><circle cx="110" cy="136" r="8" fill="#d97706"/>
+            <circle cx="152" cy="144" r="11" fill="#b45309"/><circle cx="166" cy="138" r="7" fill="#d97706"/>
+            <circle cx="128" cy="150" r="8" fill="#92400e"/>
+            <text x="140" y="196" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">菌体表面结合纤维蛋白原 → 明显凝集 (+)</text>
+          ` : `
+            <ellipse cx="140" cy="143" rx="64" ry="16" fill="#fde68a" opacity="0.55"/>
+            <text x="140" y="196" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">均匀乳浊，无凝集颗粒 (−)</text>
+          `}
+          <text x="140" y="216" font-size="11" fill="#64748b" text-anchor="middle">直接作用于纤维蛋白原（无需血浆辅助因子）</text>
+
+          <!-- Right: Tube (Free Coagulase) -->
+          <rect x="284" y="54" width="232" height="176" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="400" y="76" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">试管法：游离凝固酶（经典确证）</text>
+          <!-- Tilted Tube -->
+          <g transform="translate(345, 92) rotate(22)">
+            <rect x="0" y="0" width="110" height="36" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+            ${pos ? `
+              <rect x="4" y="4" width="60" height="28" rx="14" fill="#f59e0b"/>
+              <text x="34" y="22" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">固态凝块</text>
+            ` : `
+              <path d="M 16 18 L 104 18 L 104 28 Q 92 34 60 34 L 22 34 Q 8 30 16 18 Z" fill="#fde68a"/>
+              <text x="64" y="29" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">液态流动</text>
+            `}
+          </g>
+          <text x="400" y="196" font-size="12" font-weight="800" fill="${pos ? '#15803d' : '#b91c1c'}" text-anchor="middle">${pos ? '血浆凝固不动 → 游离凝固酶 (+)' : '倾斜仍呈液态 → 凝固酶阴性 (CNS)'}</text>
+          <text x="400" y="216" font-size="11" fill="#64748b" text-anchor="middle">需血浆辅助因子激活 → 凝血酶样物质</text>
+
+          <text x="270" y="256" font-size="12.5" font-weight="700" fill="#78350f" text-anchor="middle">判定金标准：凝固酶 (+) = 致病性金葡菌　|　凝固酶 (−) = 表葡/腐生葡等 CNS</text>
+        </svg>
+      `;
+    }
+
+    if (testId === 'mannitol') {
+      const isStrep = strainId === 'spyogenes';
+      return `
+        <svg viewBox="0 0 540 280" role="img" aria-label="甘露醇发酵试验模拟图示">
+          <rect x="8" y="8" width="524" height="264" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+          <text x="270" y="34" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">③ 高盐甘露醇发酵试验（MSA / 发酵管）· ${s.name}</text>
+          <!-- Petri dish -->
+          <circle cx="170" cy="146" r="76" fill="${pos ? '#fef08a' : (isStrep ? '#fca5a5' : '#fecaca')}" stroke="#2563eb" stroke-width="3"/>
+          ${!isStrep ? `
+            <circle cx="145" cy="126" r="10" fill="${pos ? '#eab308' : '#f8fafc'}" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="178" cy="144" r="11" fill="${pos ? '#eab308' : '#f8fafc'}" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="155" cy="168" r="9" fill="${pos ? '#eab308' : '#f8fafc'}" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="198" cy="124" r="8" fill="${pos ? '#eab308' : '#f8fafc'}" stroke="#94a3b8" stroke-width="1.5"/>
+          ` : `
+            <text x="170" y="150" font-size="12.5" font-weight="800" fill="#7f1d1d" text-anchor="middle">高盐抑制 · 不生长</text>
+          `}
+          <!-- Info Box -->
+          <rect x="276" y="72" width="234" height="148" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="393" y="98" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">反应判读与生化要点</text>
+          <text x="292" y="124" font-size="12" fill="#1e293b">• 耐盐性（10%–15% NaCl）：<tspan font-weight="800" fill="${isStrep ? '#b91c1c' : '#15803d'}">${isStrep ? '不耐受 (−)' : '耐受 (+)'}</tspan></text>
+          <text x="292" y="148" font-size="12" fill="#1e293b">• 甘露醇发酵产酸：<tspan font-weight="800" fill="${pos ? '#b45309' : '#b91c1c'}">${pos ? '阳性 (+) 变黄' : '阴性 (−) 保持红色'}</tspan></text>
+          <text x="292" y="172" font-size="12" fill="#1e293b">• 产气情况：<tspan font-weight="700">产酸不产气</tspan></text>
+          <text x="292" y="198" font-size="11.5" font-weight="700" fill="#475569">${pos ? '结论：符合致病性金黄色葡萄球菌特征' : (isStrep ? '结论：链球菌苛养且不耐高盐' : '结论：表皮/腐生菌不作致病性甘露醇阳性标')}</text>
+          <text x="270" y="254" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">五项致病指标之一：凝固酶 · 耐热核酸酶 · 金黄色素 · 溶血环 · 甘露醇发酵</text>
+        </svg>
+      `;
+    }
+
+    if (testId === 'novobiocin') {
+      const isSensitive = pos;
+      const isStrep = strainId === 'spyogenes';
+      return `
+        <svg viewBox="0 0 540 280" role="img" aria-label="新生霉素敏感试验模拟图示">
+          <rect x="8" y="8" width="524" height="264" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="2"/>
+          <text x="270" y="34" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">④ 新生霉素纸片敏感试验（CNS 内部分型）· ${s.name}</text>
+          <!-- Agar Lawn -->
+          <circle cx="176" cy="146" r="76" fill="#fde68a" stroke="#dc2626" stroke-width="3"/>
+          ${isSensitive ? `
+            <circle cx="176" cy="146" r="46" fill="#fff" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="176" y="114" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">明显抑菌圈 (敏感 S)</text>
+          ` : `
+            <text x="176" y="112" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">${isStrep ? '不用于链球菌分型' : '菌苔紧贴纸片 · 耐药 (R)'}</text>
+          `}
+          <circle cx="176" cy="146" r="14" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="176" y="150" font-size="10" font-weight="800" fill="#991b1b" text-anchor="middle">NB</text>
+
+          <!-- Clinical Comparison Card -->
+          <rect x="276" y="68" width="234" height="154" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+          <text x="393" y="94" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">CNS 两大主角核心鉴别</text>
+          <rect x="290" y="106" width="206" height="44" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+          <text x="300" y="124" font-size="12" font-weight="800" fill="#166534">表皮葡萄球菌：敏感 (S)</text>
+          <text x="300" y="141" font-size="11" fill="#14532d">人工瓣膜、导管、人工关节植入物感染</text>
+          <rect x="290" y="158" width="206" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="300" y="176" font-size="12" font-weight="800" fill="#991b1b">腐生葡萄球菌：耐药 (R)</text>
+          <text x="300" y="194" font-size="11" fill="#7f1d1d">青年女性急性膀胱炎（UTI 仅次于大肠）</text>
+          <text x="270" y="254" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">流程记忆：触酶 (+) → 凝固酶 (−) 进 CNS → 新生霉素拆分表葡 (S) 与腐生葡 (R)</text>
+        </svg>
+      `;
+    }
+
+    // SPA Coagglutination
+    return `
+      <svg viewBox="0 0 540 280" role="img" aria-label="SPA 与 IgG Fc 段结合协同凝集示意图">
+        <rect x="8" y="8" width="524" height="264" rx="14" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+        <text x="270" y="34" font-size="14" font-weight="800" fill="#5b21b6" text-anchor="middle">⑤ SPA 与 IgG Fc 段结合（体内抗吞噬 / 体外协同凝集）· ${s.name}</text>
+
+        <!-- Bacterium -->
+        <circle cx="130" cy="148" r="52" fill="${pos ? '#fde68a' : '#e2e8f0'}" stroke="${pos ? '#d97706' : '#64748b'}" stroke-width="3"/>
+        <text x="130" y="144" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">${s.name.slice(0, 6)}</text>
+        <text x="130" y="162" font-size="11" font-weight="700" fill="${pos ? '#7c3aed' : '#64748b'}" text-anchor="middle">${pos ? '细胞壁含 SPA' : '细胞壁无 SPA'}</text>
+
+        ${pos ? `
+          <!-- SPA peg -->
+          <rect x="180" y="138" width="32" height="20" rx="5" fill="#7c3aed"/>
+          <text x="196" y="152" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">SPA</text>
+          <!-- IgG Fc bound to SPA, Fab facing right -->
+          <path d="M 214 148 L 258 148 M 258 148 L 288 122 M 258 148 L 288 174" stroke="#2563eb" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <text x="236" y="134" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">Fc 段被占</text>
+          <text x="282" y="108" font-size="11" font-weight="800" fill="#0d9488" text-anchor="middle">Fab 游离!</text>
+          <!-- Target Antigen captured by Fab -->
+          <circle cx="304" cy="116" r="11" fill="#16a34a" class="pulse"/>
+          <text x="304" y="120" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Ag</text>
+          <circle cx="304" cy="180" r="11" fill="#16a34a" class="pulse"/>
+          <text x="304" y="184" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Ag</text>
+
+          <!-- Right explanation callout -->
+          <rect x="336" y="64" width="178" height="162" rx="12" fill="#fff" stroke="#a78bfa" stroke-width="2"/>
+          <text x="425" y="88" font-size="12.5" font-weight="800" fill="#5b21b6" text-anchor="middle">同一分子 · 双重角色</text>
+          <text x="348" y="112" font-size="11.5" font-weight="700" fill="#1e293b">✓ 结合：IgG1 · IgG2 · IgG4</text>
+          <text x="348" y="132" font-size="11.5" font-weight="800" fill="#dc2626">✕ 不结合：IgG3</text>
+          <text x="348" y="156" font-size="11.5" fill="#334155">• 体内：遮蔽 Fc 抗吞噬</text>
+          <text x="348" y="176" font-size="11.5" fill="#334155">• 体内：丝裂原 / 伤血小板</text>
+          <text x="348" y="196" font-size="11.5" font-weight="700" fill="#0f766e">• 体外：协同凝集测抗原</text>
+          <text x="348" y="216" font-size="10.5" fill="#64748b">（定向固定抗体，Fab 朝外）</text>
+        ` : `
+          <rect x="220" y="96" width="286" height="104" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="363" y="128" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">无 SPA 蛋白 · 协同凝集阴性 (−)</text>
+          <text x="363" y="154" font-size="12" fill="#475569" text-anchor="middle">SPA 具种属特异性，存在于金黄色葡萄球菌表面，</text>
+          <text x="363" y="174" font-size="12" fill="#475569" text-anchor="middle">并非所有葡萄球菌都具有 SPA！</text>
+        `}
+        <text x="270" y="254" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">高频考坑：SPA 只结合 IgG1 / IgG2 / IgG4 的 Fc 段（无 IgG3），并非所有葡萄球菌共有</text>
+      </svg>
+    `;
+  }
+
+  function renderLab() {
+    document.querySelectorAll('.strain-btn').forEach(b => b.classList.toggle('active', b.dataset.strain === activeStrain));
+    document.querySelectorAll('.test-btn').forEach(b => b.classList.toggle('active', b.dataset.test === activeTest));
+
+    const s = strains[activeStrain];
+    const r = s[activeTest];
+    const t = tests[activeTest];
+
+    document.getElementById('lab-svg-host').innerHTML = buildLabSVG(activeStrain, activeTest);
+
+    const banner = document.getElementById('lab-result-banner');
+    banner.className = 'result-banner ' + (r.pos ? 'res-pos' : 'res-neg');
+    banner.innerHTML = `<span>当前结果：${s.name} → ${r.label}</span><span style="font-weight:500;">${r.summary}</span>`;
+
+    const panel = document.getElementById('lab-detail');
+    panel.style.borderColor = t.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${t.color}">${t.badge}</span>
+      <h3 class="detail-title">${t.title}</h3>
+      <p class="detail-en">${t.en}</p>
+      <div class="detail-block">
+        <h3>核心考点与鉴别逻辑</h3>
+        <ul>${t.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>English Key Line：</strong>${t.quote}</div>
+    `;
+
+    renderMatrix();
+  }
+
+  function badgeHtml(obj) {
+    if (obj.label.indexOf('不适用') !== -1) return `<span class="tag-neu">${obj.label}</span>`;
+    return obj.pos ? `<span class="tag-pos">${obj.label}</span>` : `<span class="tag-neg">${obj.label}</span>`;
+  }
+
+  function renderMatrix() {
+    const tbody = document.getElementById('matrix-body');
+    tbody.innerHTML = Object.keys(strains).map(id => {
+      const st = strains[id];
+      return `
+        <tr class="${id === activeStrain ? 'hl-row' : ''}" style="cursor:pointer;" onclick="selectStrain('${id}')">
+          <td style="text-align:left;"><strong>${st.name}</strong><br><small style="color:#64748b;">${st.latin}</small></td>
+          <td>${badgeHtml(st.catalase)}</td>
+          <td>${badgeHtml(st.coagulase)}</td>
+          <td>${badgeHtml(st.mannitol)}</td>
+          <td>${badgeHtml(st.novobiocin)}</td>
+          <td>${badgeHtml(st.spa)}</td>
+          <td style="text-align:left; font-size:12px;">${st.clinic}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function selectStrain(id) {
+    activeStrain = id;
+    renderLab();
+  }
+
+  function selectTest(id) {
+    activeTest = id;
+    renderLab();
+  }
+
+  function renderVirulence() {
+    const grid = document.getElementById('vir-grid');
+    grid.innerHTML = virulenceList.map(v => {
+      const isAct = v.id === activeVir;
+      return `
+        <button type="button" class="vir-card ${isAct ? 'active' : ''}" style="border-color:${isAct ? v.color : '#dbe3ef'}; background:${isAct ? v.bg : '#fff'};" onclick="selectVir('${v.id}')">
+          <div class="vir-head">
+            <span class="vir-tag" style="background:${v.color}">${v.tag}</span>
+            <span style="font-size:12px; font-weight:700; color:${v.color};">${isAct ? '当前展开 ●' : '点击查看 →'}</span>
+          </div>
+          <h3>${v.title}</h3>
+          <div class="vir-en">${v.en}</div>
+          <p>${v.brief}</p>
+        </button>
+      `;
+    }).join('');
+
+    const cur = virulenceList.find(v => v.id === activeVir);
+    const box = document.getElementById('vir-detail');
+    box.style.borderColor = cur.color;
+    box.style.background = cur.bg;
+    box.innerHTML = `
+      <span class="detail-badge" style="background:${cur.color}">${cur.tag}</span>
+      <h3 class="detail-title">${cur.title}</h3>
+      <p class="detail-en">${cur.en}</p>
+      <div class="step-chain">
+        ${cur.steps.map((st, idx) => `<span class="step-node" style="border-color:${cur.color};">${st}</span>${idx < cur.steps.length - 1 ? `<span class="step-arrow" style="color:${cur.color};">→</span>` : ''}`).join('')}
+      </div>
+      <div class="detail-block" style="background:#fff;">
+        <h3>机制精讲与高频考坑</h3>
+        <ul>${cur.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>英文原句（大题/名词解释可用）：</strong>${cur.quote}</div>
+    `;
+  }
+
+  function selectVir(id) {
+    activeVir = id;
+    renderVirulence();
+  }
+
+  function switchMode(mode) {
+    const isLab = mode === 'lab';
+    document.getElementById('tab-lab').classList.toggle('active', isLab);
+    document.getElementById('tab-lab').setAttribute('aria-selected', String(isLab));
+    document.getElementById('tab-vir').classList.toggle('active', !isLab);
+    document.getElementById('tab-vir').setAttribute('aria-selected', String(!isLab));
+    document.getElementById('panel-lab').classList.toggle('active', isLab);
+    document.getElementById('panel-vir').classList.toggle('active', !isLab);
+  }
+
+  const questions = [
+    {
+      stem: '1. 一份深部皮下脓肿的粘稠金黄色脓汁标本直接涂片见革兰阳性球菌呈双球及短链排列；分离培养在普通琼脂上长出金黄色菌落，触酶 (+)、凝固酶 (+)、甘露醇发酵 (+)。最合理的临床鉴定结论是？',
+      options: [
+        'A. 化脓性链球菌（因涂片见短链排列，可直接排除葡萄球菌）',
+        'B. 金黄色葡萄球菌（脓汁中常呈双球或短链；普通琼脂生长 + 触酶/凝固酶/甘露醇阳性锁定金葡菌）',
+        'C. 表皮葡萄球菌（所有葡萄球菌均产凝固酶且发酵甘露醇）',
+        'D. 腐生葡萄球菌（触酶阳性、凝固酶阳性且对新生霉素耐药）'
+      ],
+      ans: 1,
+      exp: '正确选 B：葡萄球菌在脓汁和液体培养基中常呈双球或短链状（固体培养基才典型成葡萄串状），切勿据此误排除；普通培养基生长良好 + 触酶 (+) 确认为葡萄球菌属，凝固酶 (+) 与甘露醇发酵 (+) 明确锁定金黄色葡萄球菌。'
+    },
+    {
+      stem: '2. 一名 23 岁女性因急性尿频、尿急、尿痛就诊，中段尿培养分离出革兰阳性成簇球菌，生化鉴定：触酶 (+)、血浆凝固酶 (−)、新生霉素耐药 (R)。最可能的病原菌是？（Which organism fits this profile?）',
+      options: [
+        'A. 金黄色葡萄球菌（Staphylococcus aureus）',
+        'B. 表皮葡萄球菌（Staphylococcus epidermidis）',
+        'C. 腐生葡萄球菌（Staphylococcus saprophyticus）',
+        'D. 肺炎链球菌（Streptococcus pneumoniae）'
+      ],
+      ans: 2,
+      exp: '正确选 C：触酶 (+) 确认为葡萄球菌属，凝固酶 (−) 归入凝固酶阴性葡萄球菌（CNS），新生霉素耐药 (R) + 青年女性急性膀胱炎精准指向腐生葡萄球菌（表皮葡萄球菌对新生霉素敏感，多见于导管/人工瓣膜等植入物感染）。'
+    },
+    {
+      stem: '3. 关于葡萄球菌 A 蛋白（SPA）与葡萄球菌肠毒素（SE），下列哪项表述完全正确？（Which statement about SPA and enterotoxin is COMPLETELY accurate?）',
+      options: [
+        'A. SPA 普遍存在于所有葡萄球菌中，可结合 IgG3 的 Fab 段用于协同凝集试验',
+        'B. SPA 仅结合金葡菌自身产生的 IgM，故不能在体外检测其他微生物抗原',
+        'C. 金葡菌肠毒素不耐热（60℃ 10 min 灭活），引起食物中毒时必须静脉使用青霉素 G 杀菌',
+        'D. SPA 结合 IgG1、IgG2、IgG4 的 Fc 段（不结合 IgG3）而保留 Fab 游离；金葡菌肠毒素耐 100℃ 30 min，经肠嗜铬细胞释放 5-HT 刺激迷走神经上传延髓呕吐中枢'
+      ],
+      ans: 3,
+      exp: '正确选 D：SPA 为金葡菌特有，结合 IgG1/2/4 的 Fc 段（无 IgG3），体内抗吞噬、体外做协同凝集；肠毒素耐 100℃ 30 min 且抗胃液蛋白酶，走「肠嗜铬细胞→5-HT→迷走传入 5-HT₃→延髓呕吐中枢」链条，食物中毒属毒素中毒而非感染，以补液为主、一般不用抗菌药。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderLab();
+  renderVirulence();
+  renderQuiz();
+</script>
+</body>
+</html>

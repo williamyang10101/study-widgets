@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch05 四大药物靶点与四型受体 · Drug Targets &amp; Four Receptor Superfamilies</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  /* Target Cards */
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .t-btn {
+    min-height: 76px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .t-btn .t-name { font-weight: 800; font-size: 14.5px; }
+  .t-btn .t-sub { font-size: 12px; color: var(--muted); }
+  .t-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .t-btn.dna { border-style: dashed; }
+  .t-btn.dna.active { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .target-detail {
+    margin-top: 12px;
+    padding: 15px 16px;
+    border-radius: 14px;
+    background: #fafcff;
+    border: 1.5px solid #bfdbfe;
+  }
+  .target-detail h3 { margin: 0 0 6px; font-size: 16px; color: #1e3a8a; }
+  .target-detail p { margin: 4px 0; font-size: 14px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .drug-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--teal-soft);
+    color: #115e59;
+    border: 1px solid #99f6e4;
+  }
+  .warn-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  /* Timeline & Receptor Superfamilies */
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rec-btn {
+    min-height: 74px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .rec-btn .r-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .rec-btn .r-type { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .rec-btn .r-time {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--muted);
+  }
+  .rec-btn .r-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .rec-btn.active-1 { border-color: #2563eb; background: #eff6ff; }
+  .rec-btn.active-1 .r-time { background: #2563eb; color: #fff; }
+  .rec-btn.active-2 { border-color: #0d9488; background: #f0fdfa; }
+  .rec-btn.active-2 .r-time { background: #0d9488; color: #fff; }
+  .rec-btn.active-3 { border-color: #d97706; background: #fffbeb; }
+  .rec-btn.active-3 .r-time { background: #d97706; color: #fff; }
+  .rec-btn.active-4 { border-color: #7c3aed; background: #f5f3ff; }
+  .rec-btn.active-4 .r-time { background: #7c3aed; color: #fff; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 8px;
+    margin-bottom: 14px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 600px; }
+
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .sub-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sub-tab.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-cell {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fafcff;
+  }
+  .info-cell h4 { margin: 0 0 5px; font-size: 13px; color: var(--muted); }
+  .info-cell div { font-size: 13.8px; font-weight: 600; }
+
+  .trap-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #fde68a;
+    background: var(--amber-soft);
+    font-size: 13.5px;
+    color: #78350f;
+  }
+
+  /* Quiz */
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { margin: 0 0 10px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 英方药理学 · Ch05 互动课件</div>
+    <h1>四大药物靶点与四型受体超家族 · Drug Targets &amp; Receptor Superfamilies</h1>
+    <p class="subtitle">点击卡片掌握 4 大蛋白靶点（＋ 顺铂 DNA 例外），沿「毫秒 → 秒 → 小时 → 小时–天」时间轴拆解 I–IV 型受体结构与信号通路</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">1. 四大蛋白质药物靶点 ＋ 经典非蛋白例外 <span class="pill">点选卡片看代表药与机制</span></h2>
+    <div class="target-grid" id="target-grid"></div>
+    <div class="target-detail" id="target-detail"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">2. 四型受体超家族交互时间轴 <span class="pill">离 G 酶核 · 毫秒 / 秒 / 小时 / 小时–天</span></h2>
+
+    <!-- Onset Speed Timeline SVG -->
+    <div class="svg-box" style="margin-bottom:12px;">
+      <svg viewBox="0 0 880 105" role="img" aria-label="Receptor onset speed timeline">
+        <defs>
+          <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="35%" stop-color="#0d9488"/>
+            <stop offset="70%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <text x="20" y="22" font-size="12.5" font-weight="800" fill="#1e3a8a">起效速度最快 Fastest</text>
+        <text x="860" y="22" text-anchor="end" font-size="12.5" font-weight="800" fill="#6d28d9">最慢（需基因转录＋蛋白合成）Slowest</text>
+        <rect x="20" y="34" width="840" height="14" rx="7" fill="url(#speedGrad)"/>
+
+        <g id="tl-node-1" style="cursor:pointer;">
+          <circle cx="110" cy="41" r="14" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+          <text x="110" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">I</text>
+          <text x="110" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">配体门控离子通道</text>
+          <text x="110" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">毫秒 ms</text>
+        </g>
+
+        <g id="tl-node-2" style="cursor:pointer;">
+          <circle cx="330" cy="41" r="14" fill="#0d9488" stroke="#fff" stroke-width="3"/>
+          <text x="330" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">II</text>
+          <text x="330" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#115e59">GPCR (7TM)</text>
+          <text x="330" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d9488">秒 s</text>
+        </g>
+
+        <g id="tl-node-3" style="cursor:pointer;">
+          <circle cx="555" cy="41" r="14" fill="#d97706" stroke="#fff" stroke-width="3"/>
+          <text x="555" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">III</text>
+          <text x="555" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">激酶偶联受体</text>
+          <text x="555" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">小时 h</text>
+        </g>
+
+        <g id="tl-node-4" style="cursor:pointer;">
+          <circle cx="770" cy="41" r="14" fill="#7c3aed" stroke="#fff" stroke-width="3"/>
+          <text x="770" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">IV</text>
+          <text x="770" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">细胞内 / 核受体</text>
+          <text x="770" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">小时–天 h–days</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="timeline-bar" id="rec-selector"></div>
+    <div id="sub-tab-wrap" class="sub-tabs" style="display:none;"></div>
+    <div class="svg-box" id="rec-svg-container"></div>
+    <div class="info-grid" id="rec-info-grid"></div>
+    <div class="trap-box" id="rec-trap-box"></div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">3. 考前快测（3 道双语 MCQ）<span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span></h2>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测</button>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const TARGETS = [
+    {
+      id: 'receptors',
+      name: '① 受体 Receptors',
+      sub: 'I / II / III / IV 四大家族',
+      isDna: false,
+      title: '① 受体（Receptors）— 识别配体并转导细胞信号',
+      mech: '位于细胞膜或胞内的特异性靶蛋白，结合内源递质/激素或外源药物（配体 ligand）后启动下游离子流、第二信使或基因转录改变。',
+      drugs: ['nAChR (I 型)', 'β 受体 / μ 阿片受体 (II 型 GPCR)', '胰岛素受体 (III 型)', '类固醇激素受体 (IV 型)'],
+      trap: '样卷 P2a Q2C（4 分）直接要求写出药物的四大蛋白靶点：Receptors, Ion channels, Enzymes, Membrane transporters (carrier molecules)！'
+    },
+    {
+      id: 'channels',
+      name: '② 离子通道 Ion channels',
+      sub: '利多卡因 · 氨氯地平',
+      isDna: false,
+      title: '② 离子通道（Ion channels）— 改变离子流与膜电位',
+      mech: '此处特指电压门控等非配体门控跨膜通道蛋白；药物结合使通道开放或阻断关闭，改变 Na⁺ / Ca²⁺ / K⁺ 离子流与膜两侧电荷。',
+      drugs: ['Lidocaine 利多卡因：阻断电压门控 Na⁺ 通道 → 局部麻醉', 'Amlodipine 氨氯地平：阻断 L 型电压门控 Ca²⁺ 通道 → 扩动脉降血压'],
+      trap: '易错区分：利多卡因阻断的是「电压门控 Na⁺ 通道」，不是 I 型「配体门控离子通道受体」！'
+    },
+    {
+      id: 'enzymes',
+      name: '③ 酶 Enzymes',
+      sub: 'NSAIDs (COX) · ACEI',
+      isDna: false,
+      title: '③ 酶（Enzymes）— 抑制或增强胞内催化活性',
+      mech: '多数位于细胞内；药物抑制或激活靶酶活性，阻断致病介质生成。例如环氧合酶（COX）将花生四烯酸转化为致痛致炎的前列腺素（PGs）。',
+      drugs: ['Aspirin / NSAIDs：抑制 COX → 炎性前列腺素 ↓ → 镇痛抗炎', 'ACE inhibitors（ACEI）：抑制血管紧张素转换酶 → 降压'],
+      trap: '机制链必背：Arachidonic acid —(COX)→ Inflammatory PGs → Pain；NSAIDs 抑制 COX → PGs ↓ → 镇痛！'
+    },
+    {
+      id: 'transporters',
+      name: '④ 膜转运体 Transporters',
+      sub: '氟西汀 · 西酞普兰 (SSRIs)',
+      isDna: false,
+      title: '④ 膜转运体 / 载体分子（Membrane transporters / carrier molecules）',
+      mech: '负责把极性分子跨膜运送进出细胞（如突触前膜 5-HT 转运体回收突触间隙的 5-HT 以灭活信号）；药物阻断再摄取使递质蓄积。',
+      drugs: ['Fluoxetine 氟西汀 (SSRI)：阻断 5-HT 转运体再摄取 → 突触 5-HT ↑ → 改善情绪', 'Citalopram 西酞普兰 (SSRI)：阻断 5-HT 转运体再摄取 → 抗抑郁'],
+      trap: '高危陷阱：SSRIs 是「阻断 5-HT 再摄取（reuptake）」，绝不是「增加 5-HT 合成」！'
+    },
+    {
+      id: 'dna',
+      name: '⚡ 例外：DNA',
+      sub: '非蛋白靶点 · 顺铂',
+      isDna: true,
+      title: '经典非蛋白质靶点例外：顺铂（Cisplatin）→ 直接作用于 DNA',
+      mech: '绝大多数药物作用于上述四大类蛋白质靶点，但化疗药顺铂（cisplatin）是课件重点点名的例外——它不结合蛋白质，而是直接作用于细胞 DNA！',
+      drugs: ['Cisplatin 顺铂：化疗药，直接靶向 DNA'],
+      trap: '答 P2a Q2C 写完四大蛋白靶点后，顺手补一句「Exception: cisplatin acts directly on DNA」稳拿满分印象分！'
+    }
+  ];
+
+  const RECEPTORS = {
+    1: {
+      name: 'I 型 · 配体门控离子通道',
+      en: 'Ligand-gated ion channels (Ionotropic)',
+      time: '毫秒 ms（最快）',
+      color: '#2563eb',
+      structure: '3 / 4 / 5 个跨膜亚基围成中央离子孔道（如 nAChR 为五聚体 α₂βγδ）',
+      mechanism: '2 个 ACh 同时结合 α–γ 与 α–δ 界面 → 门控直接打开 → Na⁺ 顺电化学梯度内流 → 毫秒级去极化（或 Cl⁻ 内流超极化）',
+      examples: '五聚体：nAChR、GABA_A、5-HT₃（唯一离子型 5-HT！）；四聚体：NMDA；三聚体：嘌呤 P2X',
+      whySpeed: '受体本身就是离子通道，配体结合直接物理开门，无需第二信使或基因转录，因此起效最快（毫秒级）！',
+      trap: '⚠️ 两大必考陷阱：① 5-HT₃ 是唯一属于离子通道型的 5-HT 受体（其余全是 GPCR）；② GABA_A 是离子型 Cl⁻ 通道，而 GABA_B 是 GPCR！'
+    },
+    2: {
+      name: 'II 型 · G 蛋白偶联受体',
+      en: 'GPCRs (Metabotropic · 7TM)',
+      time: '秒 s',
+      color: '#0d9488',
+      structure: '7 次跨膜 α 螺旋（7TM）；人体最大受体家族（~750 基因，占基因组 3–4%，2012 诺贝尔化学奖）',
+      mechanism: '激动剂结合 → Gα 换上 GTP 与 βγ 解离（两者均可调效应器）→ 产生第二信使放大信号 → Gα 内在 GTPase 水解 GTP 回 GDP 关闭信号',
+      examples: 'β 肾上腺素受体、μ 阿片受体、M 胆碱受体、GABA_B、H3 受体；工具药：Forskolin（直激 AC）、Theophylline（抑 PDE）',
+      whySpeed: '需经 G 蛋白循环 + 效应酶生成第二信使 + 蛋白激酶磷酸化，耗时秒级；持续激动触发 GRK/β-arrestin 脱敏（秒–分）与 clathrin 内吞下调（小时）！',
+      trap: '⚠️ 必背细节：① 关闭信号靠 Gα 自身内在 GTPase；② 脱敏（解偶联，受体仍在膜表面）≠ 下调（clathrin 内吞溶酶体降解，表面受体↓、恢复需数天–周）！'
+    },
+    3: {
+      name: 'III 型 · 激酶偶联受体',
+      en: 'Enzyme- / Kinase-linked receptors',
+      time: '小时 h',
+      color: '#d97706',
+      structure: '单次跨膜 α 螺旋（single TM α-helix）：胞外配体结合域 ＋ 胞内酪氨酸激酶催化域',
+      mechanism: '配体结合 → 受体二聚化（dimerisation）→ 胞内激酶域酪氨酸自身磷酸化 → 激活蛋白激酶级联 → 改变基因转录与蛋白合成',
+      examples: '三条必背通路：① MAPK（EGF 受体、胰岛素受体 RTK）；② JAK/STAT（细胞因子受体）；③ PI3K/Akt（IGF 受体）',
+      whySpeed: '虽然磷酸化较快，但核心生理效应常依赖下游激酶级联进入胞核改变基因转录与蛋白合成，故耗时小时级！',
+      trap: '⚠️ 样卷 P1 MCQ 5 经典大坑：胰岛素（insulin）是多肽穿不过细胞膜，胰岛素受体是 III 型激酶偶联受体（2α+2β），绝不是 IV 型核受体！'
+    },
+    4: {
+      name: 'IV 型 · 细胞内 / 核受体',
+      en: 'Intracellular / Nuclear receptors',
+      time: '小时–天（最慢）',
+      color: '#7c3aed',
+      structure: '位于胞质和/或胞核内的可溶性蛋白（人体约 48 种，占英国处方药靶点 10–15%）',
+      mechanism: '疏水小分子配体扩散穿膜 → 结合受体并转位入核 → 结合 DNA 激素反应元件（HRE）→ 激活或抑制基因转录 → 翻译合成新蛋白',
+      examples: '类固醇激素受体：皮质醇（cortisol）、睾酮（testosterone）、雌二醇/雌激素（oestradiol/oestrogen）、孕酮（progesterone）',
+      whySpeed: '必须等待 DNA 基因转录（mRNA）与核糖体翻译合成全新蛋白质才能显现细胞效应，因此起效最慢（数小时至数天）！',
+      trap: '⚠️ 必考配体特性：配体必须能自己扩散穿过脂质双分子层，所以通常是小分子疏水物质（如类固醇激素）；HRE 可被激活也可被抑制！'
+    }
+  };
+
+  let curTarget = 'receptors';
+  let curRec = 1;
+  let curGpcrSub = 'Gs';
+
+  function renderTargets() {
+    const grid = document.getElementById('target-grid');
+    grid.innerHTML = '';
+    TARGETS.forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 't-btn' + (t.isDna ? ' dna' : '') + (t.id === curTarget ? ' active' : '');
+      btn.innerHTML = `<span class="t-name">${t.name}</span><span class="t-sub">${t.sub}</span>`;
+      btn.onclick = () => { curTarget = t.id; renderTargets(); };
+      grid.appendChild(btn);
+    });
+    const t = TARGETS.find(x => x.id === curTarget);
+    const det = document.getElementById('target-detail');
+    det.innerHTML = `
+      <h3>${t.title}</h3>
+      <p><strong>机制：</strong>${t.mech}</p>
+      <div class="chip-row">${t.drugs.map(d => `<span class="drug-chip">💊 ${d}</span>`).join('')}</div>
+      <div class="chip-row"><span class="warn-chip">${t.trap}</span></div>
+    `;
+  }
+
+  function renderReceptorSelector() {
+    const bar = document.getElementById('rec-selector');
+    bar.innerHTML = '';
+    [1, 2, 3, 4].forEach(id => {
+      const r = RECEPTORS[id];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rec-btn' + (curRec === id ? ` active-${id}` : '');
+      btn.innerHTML = `
+        <div class="r-top"><span class="r-type">${r.name}</span><span class="r-time">${r.time}</span></div>
+        <div class="r-sub">${r.en}</div>
+      `;
+      btn.onclick = () => { curRec = id; renderReceptorView(); };
+      bar.appendChild(btn);
+    });
+  }
+
+  function buildReceptorSVG(id, gpcrSub) {
+    if (id === 1) {
+      return `
+      <svg viewBox="0 0 860 270">
+        <rect x="0" y="0" width="860" height="270" rx="12" fill="#fafcff"/>
+        <!-- Membrane -->
+        <rect x="20" y="96" width="820" height="58" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="36" y="130" font-size="12" font-weight="700" fill="#92400e">细胞膜 Plasma Membrane</text>
+        <text x="36" y="34" font-size="12.5" font-weight="800" fill="#1e3a8a">胞外 Extracellular</text>
+        <text x="36" y="246" font-size="12.5" font-weight="800" fill="#1e3a8a">胞内 Intracellular</text>
+
+        <!-- Pentamer nAChR channel -->
+        <rect x="240" y="72" width="44" height="106" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="262" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">α</text>
+        <rect x="286" y="76" width="32" height="98" rx="8" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="302" y="129" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">γ</text>
+
+        <!-- Open Pore -->
+        <rect x="320" y="76" width="52" height="98" fill="#dbeafe"/>
+        <line x1="346" y1="32" x2="346" y2="218" stroke="#dc2626" stroke-width="5" stroke-dasharray="6,4"/>
+        <polygon points="346,228 338,212 354,212" fill="#dc2626"/>
+        <circle cx="346" cy="48" r="14" fill="#dc2626"/>
+        <text x="346" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Na⁺</text>
+
+        <rect x="374" y="72" width="44" height="106" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="396" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">α</text>
+        <rect x="420" y="76" width="32" height="98" rx="8" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="436" y="129" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">δ/β</text>
+
+        <!-- 2 ACh ligands -->
+        <circle cx="284" cy="68" r="13" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+        <text x="284" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ACh</text>
+        <circle cx="418" cy="68" r="13" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+        <text x="418" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ACh</text>
+        <text x="350" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">需同时结合 2 个 ACh（α–γ 与 α–δ 界面）</text>
+
+        <!-- Result box -->
+        <rect x="520" y="176" width="310" height="72" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="675" y="201" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">离子顺电化学梯度直接跨膜</text>
+        <text x="675" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">去极化 / 超极化 → 毫秒级 (ms) 反应！</text>
+        <text x="675" y="240" text-anchor="middle" font-size="11" fill="#52607a">五聚体: nAChR, GABA_A, 5-HT₃ | 四聚体: NMDA | 三聚体: P2X</text>
+      </svg>`;
+    }
+    if (id === 2) {
+      let effTitle = '腺苷酸环化酶 AC (+激活)', msg = 'ATP → cAMP ↑（级联放大）', kin = '激活 PKA → 磷酸化靶蛋白', subColor = '#0d9488';
+      if (gpcrSub === 'Gi') {
+        effTitle = '腺苷酸环化酶 AC (−抑制)'; msg = 'cAMP ↓（βγ 亦可开 K⁺ / 关 Ca²⁺）'; kin = 'PKA 活性 ↓ / 神经元超极化'; subColor = '#2563eb';
+      } else if (gpcrSub === 'Gq') {
+        effTitle = '磷脂酶 C (PLC) (+激活)'; msg = '水解 PIP₂ → IP₃（开 ER Ca²⁺↑）+ DAG'; kin = 'DAG + Ca²⁺ 协同激活 PKC'; subColor = '#d97706';
+      }
+      return `
+      <svg viewBox="0 0 860 280">
+        <rect x="0" y="0" width="860" height="280" rx="12" fill="#fafcff"/>
+        <rect x="20" y="76" width="820" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="32" y="109" font-size="11.5" font-weight="700" fill="#92400e">细胞膜</text>
+
+        <!-- 7TM serpentine GPCR -->
+        <path d="M 110 62 L 110 144 Q 120 156 130 144 L 130 66 Q 140 54 150 66 L 150 144 Q 160 156 170 144 L 170 66 Q 180 54 190 66 L 190 144 Q 200 156 210 144 L 210 66 Q 220 54 230 66 L 230 148" fill="none" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="170" cy="40" r="14" fill="#16a34a"/>
+        <text x="170" y="44" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Ag</text>
+        <text x="170" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">GPCR（7 次跨膜 α 螺旋 · 7TM）</text>
+
+        <!-- G protein dissociation -->
+        <rect x="125" y="168" width="122" height="44" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+        <text x="186" y="187" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">G${gpcrSub === 'Gs' ? 'αs' : (gpcrSub === 'Gi' ? 'αi/o' : 'αq/11')}-GTP</text>
+        <text x="186" y="204" text-anchor="middle" font-size="10.5" fill="#0f766e">GDP→GTP 解离 βγ</text>
+
+        <rect x="125" y="224" width="122" height="36" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <text x="186" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">内在 GTPase 关信号</text>
+
+        <!-- Arrow to Effector -->
+        <line x1="252" y1="190" x2="318" y2="190" stroke="${subColor}" stroke-width="4"/>
+        <polygon points="326,190 314,183 314,197" fill="${subColor}"/>
+
+        <!-- Effector -->
+        <rect x="330" y="160" width="190" height="60" rx="12" fill="#ffffff" stroke="${subColor}" stroke-width="2.5"/>
+        <text x="425" y="184" text-anchor="middle" font-size="12.5" font-weight="800" fill="${subColor}">效应器 Effector</text>
+        <text x="425" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#172033">${effTitle}</text>
+
+        <!-- Arrow to Second Messenger -->
+        <line x1="524" y1="190" x2="578" y2="190" stroke="${subColor}" stroke-width="4"/>
+        <polygon points="586,190 574,183 574,197" fill="${subColor}"/>
+
+        <!-- Second messenger & Kinase -->
+        <rect x="590" y="150" width="245" height="96" rx="12" fill="#f0fdfa" stroke="${subColor}" stroke-width="2"/>
+        <text x="712" y="175" text-anchor="middle" font-size="12.5" font-weight="800" fill="${subColor}">第二信使 Second Messenger</text>
+        <text x="712" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#172033">${msg}</text>
+        <text x="712" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${kin}</text>
+        <text x="712" y="238" text-anchor="middle" font-size="11" fill="#52607a">起效速度：秒级 (Seconds)</text>
+
+        <!-- Desensitisation badge -->
+        <rect x="330" y="16" width="505" height="44" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="582" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">持续激动关闭机制：GRK 磷酸化 → β-arrestin 解偶联 = 脱敏（秒–分，仍在膜上）</text>
+        <text x="582" y="51" text-anchor="middle" font-size="11" fill="#b91c1c">长期暴露 → β-arrestin 招 clathrin 包被小窝内吞 → 溶酶体降解 = 下调（小时，恢复需数天–周）</text>
+      </svg>`;
+    }
+    if (id === 3) {
+      return `
+      <svg viewBox="0 0 860 270">
+        <rect x="0" y="0" width="860" height="270" rx="12" fill="#fafcff"/>
+        <rect x="20" y="88" width="820" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="34" y="119" font-size="11.5" font-weight="700" fill="#92400e">细胞膜</text>
+
+        <!-- Single TM dimer -->
+        <rect x="180" y="42" width="38" height="46" rx="10" fill="#f59e0b"/>
+        <rect x="193" y="88" width="12" height="54" fill="#d97706"/>
+        <rect x="172" y="142" width="54" height="46" rx="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+        <text x="199" y="169" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">激酶域</text>
+
+        <rect x="242" y="42" width="38" height="46" rx="10" fill="#f59e0b"/>
+        <rect x="255" y="88" width="12" height="54" fill="#d97706"/>
+        <rect x="234" y="142" width="54" height="46" rx="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+        <text x="261" y="169" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">激酶域</text>
+
+        <circle cx="230" cy="36" r="14" fill="#dc2626"/>
+        <text x="230" y="40" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Ins</text>
+        <text x="230" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">单次跨膜 α 螺旋 → 配体诱导二聚化</text>
+
+        <!-- Phosphorylation badges -->
+        <circle cx="176" cy="184" r="11" fill="#dc2626"/>
+        <text x="176" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+        <circle cx="284" cy="184" r="11" fill="#dc2626"/>
+        <text x="284" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+        <text x="230" y="212" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">酪氨酸残基自身磷酸化</text>
+
+        <!-- Cascade arrow -->
+        <line x1="305" y1="185" x2="368" y2="185" stroke="#d97706" stroke-width="4"/>
+        <polygon points="376,185 364,178 364,192" fill="#d97706"/>
+
+        <!-- 3 pathways box -->
+        <rect x="382" y="152" width="235" height="98" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="499" y="174" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">三条必背蛋白激酶级联</text>
+        <text x="396" y="196" font-size="11.5" font-weight="700" fill="#172033">① MAPK：EGF、胰岛素受体 (RTK)</text>
+        <text x="396" y="216" font-size="11.5" font-weight="700" fill="#172033">② JAK/STAT：细胞因子受体</text>
+        <text x="396" y="236" font-size="11.5" font-weight="700" fill="#172033">③ PI3K/Akt：IGF 受体</text>
+
+        <line x1="622" y1="200" x2="664" y2="200" stroke="#d97706" stroke-width="4"/>
+        <polygon points="672,200 660,193 660,207" fill="#d97706"/>
+
+        <rect x="676" y="164" width="160" height="74" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="756" y="194" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">改变基因转录</text>
+        <text x="756" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">起效：小时级 (h)</text>
+      </svg>`;
+    }
+    return `
+      <svg viewBox="0 0 860 270">
+        <rect x="0" y="0" width="860" height="270" rx="12" fill="#fafcff"/>
+        <rect x="20" y="54" width="820" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="36" y="80" font-size="11.5" font-weight="700" fill="#92400e">细胞膜（小分子疏水配体直接扩散穿过！）</text>
+
+        <!-- Steroid diffusing across -->
+        <circle cx="150" cy="24" r="14" fill="#7c3aed"/>
+        <text x="150" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Ster</text>
+        <line x1="150" y1="40" x2="150" y2="128" stroke="#7c3aed" stroke-width="4" stroke-dasharray="5,4"/>
+        <polygon points="150,136 143,124 157,124" fill="#7c3aed"/>
+
+        <!-- Soluble Receptor -->
+        <rect x="92" y="142" width="144" height="58" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="164" y="166" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">可溶性核受体</text>
+        <text x="164" y="185" text-anchor="middle" font-size="11" fill="#6d28d9">胞质/胞核 (~48 种)</text>
+
+        <line x1="242" y1="171" x2="310" y2="171" stroke="#7c3aed" stroke-width="4"/>
+        <polygon points="318,171 306,164 306,178" fill="#7c3aed"/>
+        <text x="278" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">转位入核</text>
+
+        <!-- Nucleus oval -->
+        <rect x="324" y="112" width="510" height="142" rx="26" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7,4"/>
+        <text x="348" y="136" font-size="12" font-weight="800" fill="#5b21b6">细胞核 Nucleus</text>
+
+        <!-- DNA + HRE -->
+        <line x1="354" y1="184" x2="574" y2="184" stroke="#4c1d95" stroke-width="6" stroke-linecap="round"/>
+        <rect x="404" y="166" width="114" height="36" rx="8" fill="#7c3aed"/>
+        <text x="461" y="189" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">DNA · HRE</text>
+        <text x="461" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">激素反应元件 (激活或抑制转录)</text>
+
+        <line x1="582" y1="184" x2="634" y2="184" stroke="#7c3aed" stroke-width="4"/>
+        <polygon points="642,184 630,177 630,191" fill="#7c3aed"/>
+
+        <rect x="648" y="144" width="168" height="84" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="732" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">基因转录 → 蛋白合成</text>
+        <text x="732" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">最慢：小时–天</text>
+        <text x="732" y="214" text-anchor="middle" font-size="11" fill="#52607a">皮质醇/睾酮/雌二醇/孕酮</text>
+      </svg>`;
+  }
+
+  function renderReceptorView() {
+    renderReceptorSelector();
+    const r = RECEPTORS[curRec];
+    const subWrap = document.getElementById('sub-tab-wrap');
+    if (curRec === 2) {
+      subWrap.style.display = 'flex';
+      subWrap.innerHTML = '';
+      [
+        { id: 'Gs', label: 'Gαs（激活 AC → cAMP ↑ → PKA）' },
+        { id: 'Gi', label: 'Gαi/o（抑制 AC → cAMP ↓）' },
+        { id: 'Gq', label: 'Gαq/11（激活 PLC → IP₃/Ca²⁺ + DAG → PKC）' }
+      ].forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sub-tab' + (curGpcrSub === s.id ? ' active' : '');
+        b.textContent = s.label;
+        b.onclick = () => { curGpcrSub = s.id; renderReceptorView(); };
+        subWrap.appendChild(b);
+      });
+    } else {
+      subWrap.style.display = 'none';
+    }
+
+    document.getElementById('rec-svg-container').innerHTML = buildReceptorSVG(curRec, curGpcrSub);
+    document.getElementById('rec-info-grid').innerHTML = `
+      <div class="info-cell"><h4>结构特征 Structure</h4><div>${r.structure}</div></div>
+      <div class="info-cell"><h4>核心信号转导 Mechanism</h4><div>${r.mechanism}</div></div>
+      <div class="info-cell"><h4>必背代表受体 / 药物 Examples</h4><div>${r.examples}</div></div>
+      <div class="info-cell"><h4>为何是这个速度？Timescale</h4><div>${r.whySpeed}</div></div>
+    `;
+    document.getElementById('rec-trap-box').textContent = r.trap;
+  }
+
+  [1, 2, 3, 4].forEach(id => {
+    document.getElementById(`tl-node-${id}`).addEventListener('click', () => {
+      curRec = id;
+      renderReceptorView();
+    });
+  });
+
+  // 3 Bilingual MCQs
+  const QUESTIONS = [
+    {
+      stem: '1. Which of the following pairings correctly classifies the receptor superfamily AND onset speed of the insulin receptor, 5-HT₃ receptor, and oestrogen receptor?（下列哪项正确归类了胰岛素受体、5-HT₃ 受体和雌激素受体的分型与起效速度？）',
+      options: [
+        'A. Insulin receptor = Type IV nuclear (h); 5-HT₃ = Type II GPCR (s); Oestrogen receptor = Type III kinase-linked (h)',
+        'B. Insulin receptor = Type III kinase-linked (h); 5-HT₃ = Type I ligand-gated ion channel (ms); Oestrogen receptor = Type IV nuclear (h–days)',
+        'C. All three are Type II GPCRs responding within seconds',
+        'D. Insulin receptor = Type I ionotropic (ms); 5-HT₃ = Type IV nuclear (days); Oestrogen receptor = Type II GPCR (s)'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch05 §7、§8、§11、§12）：三大必考易错点一网打尽——胰岛素受体是 III 型激酶偶联受体（绝非核受体）；5-HT₃ 是唯一属于 I 型配体门控离子通道（五聚体、毫秒级）的 5-HT 受体；雌激素受体是 IV 型核受体（结合 DNA HRE，小时–天）。'
+    },
+    {
+      stem: '2. In the GPCR heterotrimeric G-protein cycle, what directly TERMINATES G-protein signalling, and which effector is stimulated by Gαq/11?（GPCR 循环中是什么直接终止 G 蛋白信号？Gαq/11 激活哪个效应酶？）',
+      options: [
+        'A. Phosphodiesterase (PDE) terminates G-protein signalling; Gαq/11 stimulates adenylyl cyclase',
+        'B. Intrinsic GTPase activity of the Gα subunit hydrolyses GTP back to GDP (re-associating with βγ); Gαq/11 stimulates phospholipase C (PLC) to generate IP₃ and DAG',
+        'C. β-arrestin hydrolyses ATP on the βγ dimer; Gαq/11 inhibits adenylyl cyclase',
+        'D. Forskolin terminates signalling; Gαq/11 opens voltage-gated Na⁺ channels'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch05 §9）：Gα 亚基自带的内在 GTPase 将 GTP 水解回 GDP，使 α-GDP 重新结合 βγ 关闭信号；Gαq/11 激活 PLC 水解 PIP₂ 生成 IP₃（开 ER Ca²⁺ 通道）和 DAG（与 Ca²⁺ 协同激活 PKC）。'
+    },
+    {
+      stem: '3. Which pairing correctly matches TWO mandatory L13–14 ℞ drugs with their exact non-receptor protein targets?（下列哪项正确匹配了 L13–14 必背药与其非受体蛋白靶点？）',
+      options: [
+        'A. Lidocaine = Type I ligand-gated ion channel; Fluoxetine = COX enzyme',
+        'B. Amlodipine = L-type voltage-gated Ca²⁺ channel (antihypertensive); Citalopram = 5-HT membrane transporter (blocks serotonin reuptake, antidepressant)',
+        'C. Cisplatin = 5-HT membrane transporter; Lidocaine = DNA',
+        'D. Aspirin = voltage-gated Na⁺ channel; Amlodipine = nuclear steroid receptor'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch05 §6）：氨氯地平阻断 L 型电压门控 Ca²⁺ 通道扩张外周动脉降压；西酞普兰/氟西汀（SSRIs）阻断 5-HT 膜转运体再摄取抗抑郁；利多卡因阻断电压门控 Na⁺ 通道；顺铂是直接作用于 DNA 的非蛋白例外！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderTargets();
+  renderReceptorView();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
