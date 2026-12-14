@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>12 肥达试验判读 · Widal Test Interactive Interpreter</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #7c3aed 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  /* Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+  .mode-btn.active strong { color: var(--blue-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  /* Case Presets */
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .preset-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .preset-btn {
+    min-height: 44px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .preset-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+  /* Main Layout */
+  .bench-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .bench-grid { grid-template-columns: 1fr; } }
+
+  /* Controls */
+  .ctrl-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fcfdff;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .ctrl-row:last-child { border-bottom: none; }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-name { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+  .ctrl-meta { font-size: 11.8px; color: var(--muted); }
+  .titer-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .t-btn {
+    min-height: 44px;
+    min-width: 56px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .t-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .t-btn.high.active { border-color: var(--red); background: var(--red); color: #fff; }
+
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tog-btn {
+    min-height: 44px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tog-btn.active { border-color: var(--purple); background: var(--purple-soft); color: var(--purple-deep); }
+  .tog-btn.vi-on.active { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-deep); }
+
+  /* Output SVG + Verdict */
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .verdict-box {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 15px;
+    background: #fff;
+  }
+  .v-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .v-title { margin: 0 0 3px; font-size: 18px; font-weight: 800; }
+  .v-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .v-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .v-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .v-block li { margin-bottom: 4px; }
+  .vi-alert {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    font-size: 13.2px;
+    font-weight: 700;
+  }
+  .case-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Mode 2: Timeline & 3-Genera Table */
+  .week-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 700px) { .week-bar { grid-template-columns: 1fr 1fr; } }
+  .week-btn {
+    min-height: 52px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .week-btn small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .week-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+
+  .week-detail {
+    border-radius: 14px;
+    border: 2px solid var(--teal);
+    background: #f0fdfa;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.2px;
+    min-width: 600px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+
+  .summary-strip {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.4px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 12 志贺菌与沙门菌 · 互动课件</div>
+    <h1>肥达试验（Widal Test）交互判读台</h1>
+    <p class="subtitle">Widal Test Serological Interpreter — 自由调节 TO / TH / 副伤寒甲乙丙 H 滴度与双份血清 4 倍动态，实时输出临床判读与 5 组经典病例</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-widal" onclick="switchMode('widal')" role="tab" aria-selected="true">
+      <strong>① 肥达试验实时判读台（5 抗原 + 双份动态 + 5 病例）</strong>
+      <small>自由调节伤寒 O/H、副伤寒甲/乙/丙 H、双份 4 倍变化与 Vi 带菌筛查</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-stage" onclick="switchMode('stage')" role="tab" aria-selected="false">
+      <strong>② 肠热症四周时间轴 · 按周采标本 · 局限性与定义</strong>
+      <small>为什么第 1 周查血、第 1–3 周查骨髓 · 假阳性/假阴性陷阱 · 必背英文定义</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Interactive Widal Interpreter -->
+  <section class="card mode-panel active" id="panel-widal">
+    <h2 class="section-title">模式一：肥达试验五抗原交互判读台 <span class="pill">点病例预设，或手动调滴度看实时判读</span></h2>
+
+    <div class="preset-bar" aria-label="临床病例预设">
+      <span class="preset-label">5 组临床病例预设：</span>
+      <button type="button" class="preset-btn active" data-preset="typhoid" onclick="applyPreset('typhoid')">病例 1：伤寒现症（4倍升）</button>
+      <button type="button" class="preset-btn" data-preset="parab" onclick="applyPreset('parab')">病例 2：乙型副伤寒现症</button>
+      <button type="button" class="preset-btn" data-preset="early" onclick="applyPreset('early')">病例 3：早期 / O交叉反应</button>
+      <button type="button" class="preset-btn" data-preset="vaccine" onclick="applyPreset('vaccine')">病例 4：既往接种 / 回忆反应</button>
+      <button type="button" class="preset-btn" data-preset="neg" onclick="applyPreset('neg')">病例 5：阴性 / 早用抗生素</button>
+    </div>
+
+    <div class="bench-grid">
+      <!-- Left: Controls -->
+      <div class="ctrl-card">
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">① 伤寒 O 抗体（TO · 菌体 LPS · IgM 早现早消）</span>
+            <span class="ctrl-meta">诊断阈值：<strong>≥ 1:80</strong></span>
+          </div>
+          <div class="titer-btns" id="btns-to"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">② 伤寒 H 抗体（TH · 鞭毛蛋白 · IgG 晚现久留）</span>
+            <span class="ctrl-meta">诊断阈值：<strong>≥ 1:160</strong></span>
+          </div>
+          <div class="titer-btns" id="btns-th"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">③ 副伤寒甲 H 抗体（PA）</span>
+            <span class="ctrl-meta">诊断阈值：<strong>≥ 1:80</strong></span>
+          </div>
+          <div class="titer-btns" id="btns-pa"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">④ 副伤寒乙 H 抗体（PB）</span>
+            <span class="ctrl-meta">诊断阈值：<strong>≥ 1:80</strong></span>
+          </div>
+          <div class="titer-btns" id="btns-pb"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">⑤ 副伤寒丙 H 抗体（PC）</span>
+            <span class="ctrl-meta">诊断阈值：<strong>≥ 1:80</strong></span>
+          </div>
+          <div class="titer-btns" id="btns-pc"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">⑥ 双份血清动态观察（间隔 7–10 天复查）</span>
+            <span class="ctrl-meta">升高 <strong>≥ 4 倍</strong> 具诊断价值</span>
+          </div>
+          <div class="toggle-row">
+            <button type="button" class="tog-btn" data-dyn="single" onclick="setDynamic('single')">单份血清（未复查）</button>
+            <button type="button" class="tog-btn" data-dyn="stable" onclick="setDynamic('stable')">双份效价稳定（&lt;4 倍）</button>
+            <button type="button" class="tog-btn active" data-dyn="rise4" onclick="setDynamic('rise4')">双份升高 ≥4 倍 ✓</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">⑦ 附加：Vi 抗体筛查（独立于常规肥达五项）</span>
+            <span class="ctrl-meta"><strong>≥ 1:10</strong> 提示带菌者</span>
+          </div>
+          <div class="toggle-row">
+            <button type="button" class="tog-btn active" data-vi="neg" onclick="setVi(false)">Vi &lt; 1:10（阴性）</button>
+            <button type="button" class="tog-btn vi-on" data-vi="pos" onclick="setVi(true)">Vi ≥ 1:10（阳性 · 提示带菌）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: SVG Bar Chart & Real-Time Interpretation -->
+      <div>
+        <div class="svg-box" id="widal-svg-host"></div>
+        <div class="verdict-box" id="verdict-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mode 2: Enteric Fever Timeline & Specimen Guide -->
+  <section class="card mode-panel" id="panel-stage">
+    <h2 class="section-title">模式二：肠热症四周时间轴、按周采样与肥达局限性 <span class="pill">点击每一周看临床与首选标本</span></h2>
+
+    <div class="week-bar" aria-label="选择肠热症病程周次">
+      <button type="button" class="week-btn active" data-week="0" onclick="selectWeek(0)">第 1 周 · 菌血症期<small>首选：外周血（+ 骨髓）</small></button>
+      <button type="button" class="week-btn" data-week="1" onclick="selectWeek(1)">第 2 周 · 极期<small>起采：粪便（+ 骨髓）</small></button>
+      <button type="button" class="week-btn" data-week="2" onclick="selectWeek(2)">第 3 周 · 并发症期<small>起采：尿液（+ 骨髓）</small></button>
+      <button type="button" class="week-btn" data-week="3" onclick="selectWeek(3)">第 4 周 · 恢复与带菌<small>胆道带菌：十二指肠引流液</small></button>
+    </div>
+
+    <div class="week-detail" id="week-detail"></div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="肥达试验五种经典结果与局限速查表">
+        <thead>
+          <tr>
+            <th>肥达试验结果组合</th>
+            <th>经典临床判读</th>
+            <th>免疫学原理 / 下一步行动</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>O 高（≥1:80）且 H 高（伤寒 ≥1:160 / 副伤寒 ≥1:80）</strong></td>
+            <td><strong>伤寒或相应副伤寒现症感染可能性大</strong></td>
+            <td>O、H 同升（尤其 7–10 天双份 ≥4 倍）；仍须血/骨髓/便培养确诊</td>
+          </tr>
+          <tr>
+            <td><strong>O 不高、H 高（O &lt;1:80，TH ≥1:160）</strong></td>
+            <td><strong>预防接种或非特异性回忆反应（既往感染）</strong></td>
+            <td>O 抗体（IgM）消退早，H 抗体（IgG）存留久且易受发热刺激非特异再升</td>
+          </tr>
+          <tr>
+            <td><strong>O 高、H 不高（O ≥1:80，H 正常）</strong></td>
+            <td><strong>感染早期，或其他共享 O 抗原沙门菌交叉反应</strong></td>
+            <td>早期 IgM 先出现而 IgG 未升；或肠炎沙门菌等共享 O 抗原交叉反应</td>
+          </tr>
+          <tr>
+            <td><strong>O 与 H 均低（整个病程始终阴性）</strong></td>
+            <td>患病可能性少；若临床高度怀疑须查假阴性</td>
+            <td>全病程阴性两大原因：<strong>早期大量用抗生素</strong> 或 <strong>免疫功能低下</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Vi 抗体 ≥ 1:10</strong></td>
+            <td><strong>提示无症状带菌者（1%–5%，多藏于胆囊/尿道）</strong></td>
+            <td>须<strong>反复取粪便</strong>（或十二指肠引流液）分离培养确诊</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-strip">
+      <strong>肥达试验局限性与英文标准定义（必背）：</strong><br>
+      • <strong>核心定位</strong>：肥达试验回答的是「像不像」，不是「是不是」——仅为<strong>辅助诊断</strong>，确诊仍靠培养或核酸检测。<br>
+      • <strong>假阳性</strong>：既往感染、疫苗接种、其他沙门菌交叉反应；<strong>疟疾、肝硬化、结核</strong>等亦可致非特异升高。<strong>假阴性</strong>：早期抗体尚未产生；已用抗生素削弱抗体反应。<br>
+      • <strong>English Definition</strong>: <em>The Widal test is a serological test that uses the known O and H antigens of Salmonella Typhi and the H antigens of Salmonella Paratyphi A, B, and C in a quantitative agglutination test with serial dilutions of the patient's serum, to assist the clinical diagnosis of typhoid and paratyphoid fever according to the content and dynamic changes of the antibodies.</em>
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">肥达判读自测：3 道临床实战题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 12 互动课件 · 单文件离线可用 · 依据第 10 章沙门菌与肥达试验判读要点制作</footer>
+</div>
+
+<script>
+  const LEVELS = [0, 40, 80, 160, 320, 640];
+  const LABELS = { 0: '<1:40', 40: '1:40', 80: '1:80', 160: '1:160', 320: '1:320', 640: '1:640' };
+
+  const PRESETS = {
+    typhoid: {
+      to: 320, th: 320, pa: 40, pb: 40, pc: 40, dyn: 'rise4', vi: false,
+      note: '病例 1（典型伤寒）：25 岁女性，高热 40℃、相对缓脉 85 次/分、肝脾肿大、玫瑰疹、WBC 4.2×10⁹/L。入院 TO 1:80/TH 1:80 → 第 12 天升至 TO 1:320/TH 1:320（4 倍升高），副伤寒均 1:40。确诊可做骨髓培养。'
+    },
+    parab: {
+      to: 160, th: 80, pa: 40, pb: 640, pc: 40, dyn: 'rise4', vi: false,
+      note: '病例 2（乙型副伤寒）：青年持续不规则发热半月，双份肥达试验连续升高，最终 TO 1:160、TH 1:80、PA 1:40、PB 1:640（超阈值 8 倍！）。高滴度副伤寒乙 H 指向乙型副伤寒（肖氏沙门菌）。'
+    },
+    early: {
+      to: 160, th: 40, pa: 0, pb: 0, pc: 0, dyn: 'single', vi: false,
+      note: '病例 3（O 高 H 不高）：患者仅发热第 5 天，TO 已达 1:160 而 TH 仍为 1:40。提示肠热症早期（IgM 型 O 抗体早现、IgG 型 H 抗体尚未上升），或与伤寒共享 O 抗原的其他沙门菌（如肠炎沙门菌）交叉反应。'
+    },
+    vaccine: {
+      to: 40, th: 320, pa: 40, pb: 40, pc: 40, dyn: 'stable', vi: false,
+      note: '病例 4（O 不高 H 高）：1 年前接种伤寒疫苗的健康者突发普通发热，查 TO 1:40、TH 1:320，10 天后复查效价无变化。因 IgG 型 H 抗体存留久且易受非特异刺激升高，判为预防接种或非特异性回忆反应。'
+    },
+    neg: {
+      to: 0, th: 0, pa: 0, pb: 0, pc: 0, dyn: 'stable', vi: false,
+      note: '病例 5（全病程阴性）：临床高度怀疑伤寒但连续两次肥达试验均 <1:40。若非排除伤寒，最常见原因为早期已使用大量抗生素抑制抗体产生，或患者免疫功能低下——此时应改做骨髓培养！'
+    }
+  };
+
+  let state = { to: 320, th: 320, pa: 40, pb: 40, pc: 40, dyn: 'rise4', vi: false, preset: 'typhoid' };
+
+  function evaluateWidal(st) {
+    const oHigh = st.to >= 80;
+    const thHigh = st.th >= 160;
+    const paHigh = st.pa >= 80;
+    const pbHigh = st.pb >= 80;
+    const pcHigh = st.pc >= 80;
+
+    // Identify highest Paratyphi H if elevated
+    const paraList = [
+      { key: 'pa', label: '甲型副伤寒（S. Paratyphi A）', val: st.pa },
+      { key: 'pb', label: '乙型副伤寒（肖氏沙门菌 S. Schottmuelleri）', val: st.pb },
+      { key: 'pc', label: '丙型副伤寒（希氏沙门菌 S. Hirschfeldii）', val: st.pc }
+    ].sort((a, b) => b.val - a.val);
+    const topPara = paraList[0];
+    const anyParaHigh = topPara.val >= 80;
+    const anyHHigh = thHigh || anyParaHigh;
+
+    let badge = '', color = '', title = '', en = '', reasons = [], nextStep = '';
+
+    if (oHigh && anyHHigh) {
+      // Compare whether Typhi H or Paratyphi H dominates
+      const paraDominates = anyParaHigh && (!thHigh || topPara.val > st.th);
+      if (paraDominates) {
+        badge = '判读结果：副伤寒现症可能性大';
+        color = '#7c3aed';
+        title = `高度提示：${topPara.label} 现症感染`;
+        en = 'Active Paratyphoid Fever Likely (Elevated O + Specific Paratyphoid H ≥1:80)';
+        reasons = [
+          `菌体 O 抗体（${LABELS[st.to]} ≥ 1:80）与${topPara.label} H 抗体（${LABELS[topPara.val]} ≥ 1:80）同时超过诊断阈值且后者占主导。`,
+          st.dyn === 'rise4' ? '双份血清间隔 7–10 天升高 ≥4 倍，极大增强现症感染的辅助诊断价值！' : (st.dyn === 'stable' ? '注意：双份血清未见 ≥4 倍动态升高，需结合临床表现警惕既往感染或非特异性升高。' : '当前为单份血清，建议 7–10 天后采第二份血清验证是否 ≥4 倍升高。')
+        ];
+        nextStep = '肥达试验仅为辅助诊断；第 1 周采外周血、第 2 周起采粪便、第 1–3 周采骨髓液分离培养方可确诊。';
+      } else {
+        badge = '判读结果：伤寒现症可能性大';
+        color = '#dc2626';
+        title = '高度提示：伤寒沙门菌（S. Typhi）现症感染';
+        en = 'Active Typhoid Fever Likely (Both TO ≥1:80 and TH ≥1:160 Elevated)';
+        reasons = [
+          `伤寒 O 抗体（${LABELS[st.to]} ≥ 1:80）与伤寒 H 抗体（${LABELS[st.th]} ≥ 1:160）均超过正常诊断阈值。`,
+          st.dyn === 'rise4' ? '双份血清间隔 7–10 天效价升高 ≥4 倍，符合典型急性伤寒血清学动态规律！' : (st.dyn === 'stable' ? '双份血清效价稳定（<4 倍），须结合高热、相对缓脉、玫瑰疹、白细胞减少等体征综合判断，排除疟疾/肝硬化/结核假阳性。' : '建议间隔 7–10 天复查双份血清，观察效价是否呈 ≥4 倍动态升高。')
+        ];
+        nextStep = '确诊依赖病原学：第 1 周首选血培养；若已用抗生素或第 2 周血培养阴性，首选骨髓液培养（阳性率最高）。';
+      }
+    } else if (!oHigh && anyHHigh) {
+      badge = '判读结果：O 不高 H 高';
+      color = '#d97706';
+      title = '提示：预防接种、既往感染或非特异性回忆反应';
+      en = 'Past Immunization, Past Infection, or Non-Specific Anamnestic (Recall) Reaction';
+      reasons = [
+        `H 抗体升高（${thHigh ? 'TH ' + LABELS[st.th] : topPara.label + ' ' + LABELS[topPara.val]}），但 O 抗体仍在正常范围（${LABELS[st.to]} < 1:80）。`,
+        '<strong>核心机制</strong>：O 抗体以 <strong>IgM</strong> 为主（出现早、消退快）；H 抗体以 <strong>IgG</strong> 为主（出现晚、持续久），既往接种疫苗或感染后在非伤寒发热刺激下可单独再次升高（回忆反应）。'
+      ];
+      nextStep = '不能据此诊断现症伤寒；询问疫苗接种史及既往伤寒史，必要时 7–10 天复查双份血清并查其他发热病因。';
+    } else if (oHigh && !anyHHigh) {
+      badge = '判读结果：O 高 H 不高';
+      color = '#2563eb';
+      title = '提示：感染早期，或 O 抗原交叉反应';
+      en = 'Early-Stage Enteric Fever OR Cross-Reaction with Other Salmonella Serovars';
+      reasons = [
+        `仅伤寒 O 抗体超过阈值（${LABELS[st.to]} ≥ 1:80），而伤寒 H（${LABELS[st.th]}）及副伤寒甲乙丙 H 均未超阈值。`,
+        '<strong>两种可能</strong>：① 肠热症<strong>感染早期</strong>——IgM 型 O 抗体先升，IgG 型 H 抗体尚未产生；② 与伤寒沙门菌共享相同 O 抗原的<strong>其他沙门菌（如肠炎沙门菌）</strong>引起的交叉反应。'
+      ];
+      nextStep = '间隔 7–10 天复查双份血清观察 H 抗体是否跟进升高，并尽早行血培养或骨髓培养以区分伤寒与其他沙门菌。';
+    } else {
+      badge = '判读结果：O 与 H 均低（阴性）';
+      color = '#0d9488';
+      title = '患病可能性少；若全病程阴性须警惕假阴性';
+      en = 'Low Likelihood of Active Disease — Rule Out Early Antibiotics or Immunodeficiency';
+      reasons = [
+        `所有五项抗体滴度均低于诊断阈值（TO ${LABELS[st.to]}，TH ${LABELS[st.th]}，PA/PB/PC 均 <1:80）。`,
+        '若单次检测在发病第 1 周内，可能因<strong>早期抗体尚未产生</strong>；若<strong>整个病程始终阴性</strong>但临床高度怀疑，经典两大原因是：① <strong>早期使用大量抗生素治疗</strong>；② <strong>机体免疫功能低下</strong>。'
+      ];
+      nextStep = '若临床仍见持续高热、相对缓脉、白细胞减少，切勿凭阴性肥达试验排除伤寒，应立即做血培养或骨髓液培养！';
+    }
+
+    return { badge, color, title, en, reasons, nextStep };
+  }
+
+  function buildWidalSVG(st) {
+    const bars = [
+      { key: 'to', name: '伤寒 O', sub: 'IgM ≥1:80', val: st.to, thr: 80, col: '#2563eb' },
+      { key: 'th', name: '伤寒 H', sub: 'IgG ≥1:160', val: st.th, thr: 160, col: '#dc2626' },
+      { key: 'pa', name: '副甲 H', sub: '≥1:80', val: st.pa, thr: 80, col: '#7c3aed' },
+      { key: 'pb', name: '副乙 H', sub: '≥1:80', val: st.pb, thr: 80, col: '#0d9488' },
+      { key: 'pc', name: '副丙 H', sub: '≥1:80', val: st.pc, thr: 80, col: '#d97706' }
+    ];
+    const levelToHeight = { 0: 14, 40: 42, 80: 76, 160: 112, 320: 146, 640: 180 };
+    const baseY = 224;
+
+    const barSvg = bars.map((b, i) => {
+      const x = 44 + i * 98;
+      const h = levelToHeight[b.val];
+      const y = baseY - h;
+      const isPos = b.val >= b.thr;
+      const thrY = baseY - levelToHeight[b.thr];
+      return `
+        <!-- Tube outline -->
+        <rect x="${x}" y="38" width="54" height="${baseY - 38}" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+        <!-- Titer fill -->
+        <rect x="${x + 4}" y="${y}" width="46" height="${h}" rx="8" fill="${isPos ? b.col : '#94a3b8'}" opacity="${isPos ? '0.92' : '0.55'}"/>
+        <!-- Threshold line for this antigen -->
+        <line x1="${x - 6}" y1="${thrY}" x2="${x + 60}" y2="${thrY}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Value label -->
+        <text x="${x + 27}" y="${y - 6}" font-size="11.5" font-weight="800" fill="${isPos ? b.col : '#475569'}" text-anchor="middle">${LABELS[b.val]}</text>
+        <!-- Clump dots if positive -->
+        ${isPos ? `
+          <circle cx="${x + 18}" cy="${baseY - 12}" r="3.5" fill="#fff" opacity="0.9"/>
+          <circle cx="${x + 29}" cy="${baseY - 18}" r="4" fill="#fff" opacity="0.9"/>
+          <circle cx="${x + 38}" cy="${baseY - 10}" r="3.2" fill="#fff" opacity="0.9"/>
+        ` : ''}
+        <!-- Axis Labels -->
+        <text x="${x + 27}" y="244" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">${b.name}</text>
+        <text x="${x + 27}" y="260" font-size="10.2" font-weight="700" fill="${isPos ? b.col : '#64748b'}" text-anchor="middle">${b.sub}</text>
+      `;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 540 282" role="img" aria-label="肥达试验五种抗原凝集滴度柱状图示">
+        <rect x="4" y="4" width="532" height="274" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <text x="18" y="24" font-size="12.5" font-weight="800" fill="#0f172a">五抗原定量凝集效价柱状图（红虚线 = 各自诊断界值）</text>
+        <text x="522" y="24" font-size="11" font-weight="700" fill="${st.dyn === 'rise4' ? '#16a34a' : '#64748b'}" text-anchor="end">
+          ${st.dyn === 'rise4' ? '双份动态：≥4 倍升高 ✓' : (st.dyn === 'stable' ? '双份动态：稳定 (<4 倍)' : '单份血清')}
+        </text>
+        ${barSvg}
+      </svg>
+    `;
+  }
+
+  function renderControls() {
+    const configs = [
+      { key: 'to', thr: 80 },
+      { key: 'th', thr: 160 },
+      { key: 'pa', thr: 80 },
+      { key: 'pb', thr: 80 },
+      { key: 'pc', thr: 80 }
+    ];
+    configs.forEach(cfg => {
+      const host = document.getElementById('btns-' + cfg.key);
+      host.innerHTML = LEVELS.map(lv => {
+        const isAct = state[cfg.key] === lv;
+        const isHigh = lv >= cfg.thr;
+        return `<button type="button" class="t-btn ${isHigh ? 'high' : ''} ${isAct ? 'active' : ''}" onclick="setTiter('${cfg.key}', ${lv})">${LABELS[lv]}</button>`;
+      }).join('');
+    });
+
+    document.querySelectorAll('[data-dyn]').forEach(b => b.classList.toggle('active', b.dataset.dyn === state.dyn));
+    document.querySelectorAll('[data-vi]').forEach(b => b.classList.toggle('active', (b.dataset.vi === 'pos') === state.vi));
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
+  }
+
+  function renderWidal() {
+    renderControls();
+    document.getElementById('widal-svg-host').innerHTML = buildWidalSVG(state);
+
+    const v = evaluateWidal(state);
+    const panel = document.getElementById('verdict-panel');
+    panel.style.borderColor = v.color;
+
+    const presetNote = state.preset && PRESETS[state.preset] ? `<div class="case-note"><strong>当前病例提示：</strong>${PRESETS[state.preset].note}</div>` : '';
+    const viAlert = state.vi
+      ? `<div class="vi-alert">⚠ Vi 抗体阳性（≥1:10）：提示可能为伤寒无症状带菌者（1%–5%，细菌藏于胆囊或尿道）！须反复采集粪便（或十二指肠引流液）进行分离培养确诊。</div>`
+      : '';
+
+    panel.innerHTML = `
+      <span class="v-badge" style="background:${v.color}">${v.badge}</span>
+      <h3 class="v-title">${v.title}</h3>
+      <p class="v-en">${v.en}</p>
+      <div class="v-block">
+        <strong>判读依据：</strong>
+        <ul>${v.reasons.map(r => `<li>${r}</li>`).join('')}</ul>
+      </div>
+      <div class="v-block" style="background:#f0fdf4; border-color:#bbf7d0;">
+        <strong>临床下一步与确诊建议：</strong>${v.nextStep}
+      </div>
+      ${viAlert}
+      ${presetNote}
+    `;
+  }
+
+  function setTiter(key, val) {
+    state[key] = val;
+    state.preset = null;
+    renderWidal();
+  }
+  function setDynamic(dyn) {
+    state.dyn = dyn;
+    state.preset = null;
+    renderWidal();
+  }
+  function setVi(flag) {
+    state.vi = flag;
+    renderWidal();
+  }
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    state = { to: p.to, th: p.th, pa: p.pa, pb: p.pb, pc: p.pc, dyn: p.dyn, vi: p.vi, preset: name };
+    renderWidal();
+  }
+
+  // Mode 2: 4-Week Enteric Fever Timeline
+  const WEEKS = [
+    {
+      title: '第 1 周 · 菌血症期（Bacteremic Phase）',
+      clinical: '体温呈阶梯状上升、相对缓脉、便秘；对应细菌经回肠末端 M 细胞 → 固有层巨噬细胞 → 肠系膜淋巴结/胸导管进入血流（第一次菌血症）。',
+      specimen: '<strong>首选外周血培养（阳性率最高！）</strong>；<strong>骨髓液第 1–3 周均可采</strong>。此时肥达试验抗体往往尚未升起，阴性绝不能排除伤寒！'
+    },
+    {
+      title: '第 2 周 · 极期（Peak Illness）',
+      clinical: '持续高热、<strong>玫瑰疹</strong>（血管内皮受损致毛细血管内血栓形成）、肝脾肿大、<strong>外周血白细胞减少</strong>（内毒素刺激释放 TNF-α/IL-1/IFN-γ 所致）。对应第二次菌血症。',
+      specimen: '<strong>第 2 周起采粪便培养</strong>（细菌自胆囊随胆汁排入肠道）；血培养阳性率已开始下降；<strong>骨髓液培养仍保持最高阳性率且不受已用抗生素影响</strong>；肥达试验开始出现诊断性升高。'
+    },
+    {
+      title: '第 3 周 · 并发症期（Complications — 最危险！）',
+      clinical: '体温开始回落，家属易误以为好转，但此时派伊尔集合淋巴结坏死脱落最易引发致命的<strong>肠出血与肠穿孔（多发生于回肠末端）</strong>！',
+      specimen: '<strong>第 3 周起采尿液培养</strong>（亦可持续查粪便与<strong>骨髓液</strong>）；双份肥达试验间隔 7–10 天对照观察是否 ≥4 倍升高。'
+    },
+    {
+      title: '第 4 周 · 恢复期与无症状带菌（Convalescence &amp; Carrier）',
+      clinical: '体温下降、症状缓解；胞内寄生特性决定病愈后以<strong>细胞免疫为主</strong>且较牢固。约 <strong>1%–5%</strong> 患者转为无症状带菌者（储存于<strong>胆囊或尿道</strong>；排菌 >3 个月为慢性带菌者，50 岁以上 >10%，女性为男性 2 倍）。',
+      specimen: '筛查带菌者先测 <strong>Vi 抗体（≥1:10 提示带菌）</strong>，再<strong>反复采粪便</strong>分离培养；<strong>胆道带菌者最可靠标本为十二指肠引流液</strong>。治疗主用<strong>环丙沙星</strong>，预防用<strong>伤寒 Vi 荚膜多糖疫苗</strong>。'
+    }
+  ];
+
+  let activeWeek = 0;
+  function selectWeek(idx) {
+    activeWeek = idx;
+    document.querySelectorAll('.week-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.week) === idx));
+    const w = WEEKS[idx];
+    document.getElementById('week-detail').innerHTML = `
+      <h3 style="margin:0 0 6px; font-size:16.5px; color:#115e59;">${w.title}</h3>
+      <p style="margin:0 0 6px; font-size:13.8px;"><strong>临床与病理：</strong>${w.clinical}</p>
+      <p style="margin:0; font-size:13.8px;"><strong>首选标本与检验策略：</strong>${w.specimen}</p>
+    `;
+  }
+
+  function switchMode(mode) {
+    const isWidal = mode === 'widal';
+    document.getElementById('tab-widal').classList.toggle('active', isWidal);
+    document.getElementById('tab-widal').setAttribute('aria-selected', String(isWidal));
+    document.getElementById('tab-stage').classList.toggle('active', !isWidal);
+    document.getElementById('tab-stage').setAttribute('aria-selected', String(!isWidal));
+    document.getElementById('panel-widal').classList.toggle('active', isWidal);
+    document.getElementById('panel-stage').classList.toggle('active', !isWidal);
+  }
+
+  const questions = [
+    {
+      stem: '1. 一名去年接种过伤寒疫苗的青年因病毒性感冒发热 3 天，查肥达试验示 TO 1:40、TH 1:320、PA 1:40、PB 1:40、PC 1:40，10 天后复查滴度完全不变。最准确的判读是？（How should normal O with elevated H be interpreted?）',
+      options: [
+        'A. 急性伤寒现症感染，须立即按第 3 周肠穿孔抢救',
+        'B. 预防接种或非特异性回忆反应（O 抗体 IgM 消退早，H 抗体 IgG 存留久且易非特异升高）',
+        'C. 伤寒感染极早期，提示 24 小时内 O 抗体必然升至 1:640',
+        'D. 乙型副伤寒现症感染合并无症状胆囊带菌'
+      ],
+      ans: 1,
+      exp: '正确选 B：O 抗体（IgM）出现早、消退快，H 抗体（IgG）出现晚、存留久且受其他发热刺激可非特异性再升。O 不高（<1:80）而 H 高（≥1:160）且双份稳定，典型提示预防接种或非特异性回忆反应。'
+    },
+    {
+      stem: '2. 一名持续发热 12 天、可见腹部玫瑰疹与白细胞偏低的患者，因院外早用大量抗生素导致两次血和便培养均阴性，但双份肥达试验 TO 与 TH 均由 1:80 升至 1:320。为进一步确诊，首选采集哪项标本？（Which specimen offers the highest diagnostic yield now?）',
+      options: [
+        'A. 骨髓液培养（第 1–3 周均可采，阳性率最高且受已用抗生素影响最小）',
+        'B. 咽拭子接种巧克力琼脂',
+        'C. 仅凭外斐试验 OX19 即可直接确诊伤寒',
+        'D. 痰液革兰染色寻找革兰阳性矛头状双球菌'
+      ],
+      ans: 0,
+      exp: '正确选 A：双份肥达试验 4 倍升高高度支持伤寒，但确诊仍靠病原分离；骨髓是网状内皮系统大本营，病程第 1–3 周均可采集骨髓液培养，阳性率最高且受既往抗生素影响最小。'
+    },
+    {
+      stem: '3. 某食堂厨师伤寒康复半年后无症状，体检筛查血清 Vi 抗体为 1:20。关于该结果及后续处理，下列哪项准确？（What does a Vi antibody titer ≥1:10 indicate in a food handler?）',
+      options: [
+        'A. 证明已获得终身无菌免疫，无需任何复查',
+        'B. 提示可能为伤寒无症状带菌者（细菌常藏于胆囊或尿道），须反复取粪便或十二指肠引流液分离培养',
+        'C. 证明感染了志贺菌，应立即使用 30% 甘油缓冲盐水采尿',
+        'D. 提示疟疾或肝硬化引起的假阳性，与伤寒无关'
+      ],
+      ans: 1,
+      exp: '正确选 B：Vi 抗原为伤寒沙门菌微荚膜多糖，Vi 抗体 ≥1:10 提示体内可能仍持续藏菌（无症状带菌者，排菌 >3 个月为慢性带菌者），尤其饮食从业人员必须反复采粪便或十二指肠引流液做分离培养。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderWidal();
+  selectWeek(0);
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch07 哮喘 β2 激动剂与吸入激素 · Asthma β2 Agonists &amp; ICS</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4338ca 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .drug-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 680px; }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-panel.theme-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-red { border-color: var(--red); background: var(--red-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .toggle-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toggle-btn.on { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .toggle-btn.on-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+
+  .safety-bar {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    border: 1.5px solid #fcd34d;
+    background: #fffbeb;
+    font-size: 13.5px;
+  }
+  .safety-bar.safe {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #14532d;
+  }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .step-btn {
+    min-height: 66px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .step-btn strong { display: block; font-size: 13.5px; }
+  .step-btn small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .step-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .step-detail {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 13.8px;
+  }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch07 互动图解（L17–L20）</div>
+    <h1>Ch07 哮喘 β₂ 激动剂与吸入激素机制</h1>
+    <p class="subtitle">Airway Smooth Muscle &amp; Inflammatory Cell Dual-Pathway Explorer — 切换四大类核心哮喘/COPD 药物，直观看懂支气管舒张、核受体抑炎协同、NG245 阶梯升级与 ICS 漱口防鹅口疮</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 支气管平滑肌 + 炎性细胞双图信号切换</span>
+      <span class="pill" id="active-class-pill">β₂ 激动剂 · SABA / LABA</span>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+
+    <div class="svg-box" id="svg-host"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>代表药与给药途径 Drugs &amp; Route</b>
+          <div id="i-drugs"></div>
+        </div>
+        <div class="info-card">
+          <b>核心分子通路 Signalling Pathway</b>
+          <div id="i-pathway"></div>
+        </div>
+        <div class="info-card">
+          <b>适应证边界与不良反应 Indications &amp; Side-Effects</b>
+          <div id="i-side"></div>
+        </div>
+      </div>
+
+      <!-- Contextual sub-interactive widget: Beta2 kinetics OR ICS rinse/spacer -->
+      <div id="sub-interactive"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 哮喘阶梯加药逻辑（NICE/BTS/SIGN NG245 2024 vs 旧版 NG80 / BTS-SIGN）</span>
+      <span class="pill">AIR → MART 核心升级</span>
+    </div>
+    <div class="step-grid" id="step-grid"></div>
+    <div class="step-detail" id="step-detail"></div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DRUGS = [
+    {
+      id: 'beta2',
+      btnTitle: 'SABA / LABA（β₂ 激动剂）',
+      btnSub: 'β₂ → Gs → ↑cAMP → PKA → 舒张',
+      activeCls: 'active-blue',
+      themeCls: '',
+      pill: 'β₂ 激动剂 · SABA / LABA',
+      title: 'β₂ 肾上腺素受体激动剂 · SABA / LABA（支气管扩张缓解药）',
+      role: '缓解药 Reliever · 哮喘 + COPD',
+      drugs: 'SABA：℞ Salbutamol（沙丁胺醇）、℞ Terbutaline；LABA：℞ Formoterol（福莫特罗，快且长→可做 MART）、℞ Salmeterol（慢且长，不可救急）、Indacaterol、Vilanterol（均吸入）。',
+      pathway: '结合气道平滑肌 β₂ 受体（注意：人类 ASM 无直接交感支配！）→ 激活 Gs → 腺苷酸环化酶（AC）将 ATP 转为 ↑cAMP → 激活 PKA → 开放 KCa 通道并抑制 PI/Ca²⁺ 信号与肌球蛋白轻链激酶（MLCK）活性 → 支气管平滑肌舒张。',
+      side: '只扩气道，不治底层气道炎症！不良反应：手部骨骼肌细颤、心动过速/心律失常（CVD 慎用）、低血钾（查 K⁺）、高血糖（糖尿病查血糖）、头痛、神经紧张。'
+    },
+    {
+      id: 'ics',
+      btnTitle: 'ICS（吸入糖皮质激素）',
+      btnSub: '核受体 GR/GRE 抑炎 + 升 β₂ 表达',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: '吸入糖皮质激素 · ICS',
+      title: '吸入糖皮质激素 · Inhaled Corticosteroids (ICS 抗炎预防药)',
+      role: '预防药 Preventer · 哮喘首选（+ COPD 减加重）',
+      drugs: '吸入：℞ Beclometasone（Qvar® 比 Clenil® 强 2 倍，按品牌开方！）、℞ Budesonide、℞ Fluticasone；重症急性哮喘用 IV Hydrocortisone + 口服 Prednisolone；COPD 急性加重口服 Prednisolone 7–14 天。',
+      pathway: '亲脂进入胞内结合糖皮质激素核受体（GR）→ 入核结合 GRE → 抑制多种促炎基因转录并抑制最上游 PLA₂（同时减少 COX 前列腺素与 5-LOX 白三烯），抑制嗜酸/肥大/Th2 炎症，并上调气道平滑肌 β₂ 受体表达（与 LABA 强协同！）。',
+      side: '局部副作用（60–90% 沉在口咽）：声嘶、咳嗽、咽痛、口咽念珠菌病（鹅口疮）→ 吸后必漱口 + 用 Spacer！长期口服 >3 周致库欣样与肾上腺抑制（渐减 + 带激素卡）；COPD 用 ICS 增肺炎风险。'
+    },
+    {
+      id: 'ama',
+      btnTitle: 'SAMA / LAMA（抗毒蕈碱）',
+      btnSub: '阻断迷走 ACh → M₃ → Gq/PLC',
+      activeCls: 'active-teal',
+      themeCls: 'theme-teal',
+      pill: '抗毒蕈碱支扩剂 · SAMA / LAMA',
+      title: '吸入抗毒蕈碱支扩剂 · SAMA / LAMA（阻断 M₃ 解除迷走张力）',
+      role: '缓解/维持支扩 · 清单列 COPD only（哮喘后期可加试 LAMA）',
+      drugs: 'SAMA：℞ Ipratropium（Atrovent®）；LAMA：℞ Tiotropium（Spiriva®）、℞ Aclidinium、℞ Glycopyrronium（及复方 Umeclidinium），全部吸入。',
+      pathway: '竞争性阻断气道平滑肌与腺体的 M₃ 受体 → 拦下迷走神经 ACh 激活的 Gq → PLC（PIP₂ 水解）两条支路：① IP₃ → Ca²⁺↑ 平滑肌收缩；② DAG → PKC → MAPK1/2 平滑肌增生，同时减少黏液分泌。',
+      side: 'COPD 可逆性收缩主要来自迷走张力，故为核心支扩药。不良反应：口干（最常见）、视物模糊、闭角型青光眼加重、眼干、咳嗽、心动过速、便秘、尿潴留（青光眼与前列腺增生慎用）。'
+    },
+    {
+      id: 'ltra',
+      btnTitle: 'LTRA（白三烯拮抗剂）',
+      btnSub: 'Montelukast 阻 CysLT₁（对比 Zileuton）',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: '白三烯通路药 · LTRA / 5-LOX',
+      title: '白三烯受体拮抗剂 · LTRA（Montelukast）与 5-LOX 抑制剂（Zileuton）',
+      role: '口服抗炎预防药 · Asthma ONLY（只用于哮喘）',
+      drugs: 'LTRA：℞ Montelukast（孟鲁司特，及 Zafirlukast）；5-LOX 抑制剂：℞ Zileuton（齐留通）；均为口服给药。',
+      pathway: '花生四烯酸经 5-LOX 生成 LTB₄（趋化/黏液）与半胱氨酰白三烯 LTC₄/D₄/E₄（强支气管收缩剂）。Zileuton 抑制 5-LOX 减少合成；Montelukast 竞争阻断平滑肌/炎性细胞上的 CysLT₁ 受体，减轻收缩、水肿与嗜酸迁移。',
+      side: '严格只用于哮喘（不用于 COPD）。指南定位：NICE NG80 为低剂量 ICS 后第一附加药；NG245（2024）在中剂量 MART 未控制且 FeNO/嗜酸不高时加试 LTRA 或 LAMA 8–12 周。'
+    },
+    {
+      id: 'xanthine',
+      btnTitle: '黄嘌呤类（茶碱 PDE 抑制）',
+      btnSub: '抑 PDE 保 cAMP · 治疗窗窄需 TDM',
+      activeCls: 'active-red',
+      themeCls: 'theme-red',
+      pill: '黄嘌呤类 · Theophylline / Aminophylline',
+      title: '黄嘌呤类支扩剂 · Xanthines（与 β₂ 激动剂在 cAMP 汇合）',
+      role: '支扩缓解药 · 哮喘 + COPD（窄治疗窗）',
+      drugs: '℞ Theophylline（茶碱，口服/雾化）、℞ Aminophylline（氨茶碱，口服/静注/静滴）。注意区分口服 PDE4 抑制剂 ℞ Roflumilast（抗炎预防药、只用于 COPD）。',
+      pathway: '抑制气道平滑肌磷酸二酯酶（PDE），阻止 cAMP 降解为无活性的 5′-AMP，从而升高胞内 cAMP → 激活 PKA → 支气管舒张（与 β₂ 激动剂「促生成 vs 减降解」殊途同归）。',
+      side: '最大临床限制：治疗窗极窄（narrow therapeutic window），易中毒，必须做血药浓度监测（TDM），并警惕 CYP 抑制剂/诱导剂相互作用。'
+    }
+  ];
+
+  const STEPS = [
+    {
+      id: 's1',
+      title: 'Step 1 · AIR 疗法（NG245 2024）',
+      sub: '按需低剂量 ICS/福莫特罗',
+      body: '<strong>2024 最新联合指南 NG245 最大变革：彻底取消单用 SABA！</strong>新诊断 ≥12 岁哮喘第一步即给予<strong>按需低剂量 ICS / 福莫特罗复方吸入器（AIR, anti-inflammatory reliever）</strong>——每次缓解症状时同步送入抗炎激素，解决单用 SABA 只扩气道不治炎症的致命缺陷。（注：旧版 BTS/SIGN 2019 与 NG80 从偶发单用 SABA → 低剂量 ICS 起步；若 SABA ≥3 次/周须升级）。'
+    },
+    {
+      id: 's2',
+      title: 'Step 2 · 低剂量 MART',
+      sub: '同支 ICS/福莫特罗维持 + 缓解',
+      body: '若 AIR 控制不佳（或初诊即高度症状/重度急性加重），升至<strong>低剂量 MART（Maintenance and Reliever Therapy）</strong>：同一支低剂量 ICS/福莫特罗复方既每日早晚规律抗炎，又在发作时按需救急。<strong>为何只能用福莫特罗？</strong>因为福莫特罗为两亲性（P≈3），起效与沙丁胺醇一样快且作用长；强亲脂沙美特罗（P≈63）起效慢，绝不可做 MART！'
+    },
+    {
+      id: 's3',
+      title: 'Step 3 · 中剂量 MART',
+      sub: '升级前必先核查 6 项原因',
+      body: '低剂量 MART 未控制（任何需口服激素的急性加重，或缓解药 ≥3 天/周，或夜间憋醒 ≥1 次/周），<strong>升级前务必先查 6 件事</strong>：依从性、吸入技术、其他诊断/合并症、主动/被动吸烟（含电子烟）、职业暴露、季节/环境诱因。确认无误后升至<strong>中剂量 MART</strong>（ICS 升剂量增强抗炎并继续上调 β₂ 受体表达）。'
+    },
+    {
+      id: 's4',
+      title: 'Step 4 · 查 FeNO / 嗜酸 → 试 LTRA/LAMA 或转专科',
+      sub: '重症急性发作：IV 氢化可的松 + 口服泼尼松龙',
+      body: '中剂量 MART 依从性良好仍未控制：检测 <strong>FeNO 与血嗜酸性粒细胞</strong>——<strong>任一升高直接转专科</strong>（评估抗 IgE 奥马珠单抗或抗 IL-5 美泊利/瑞利珠单抗）；<strong>均不高则加试 LTRA（孟鲁司特）或 LAMA 8–12 周</strong>（有效继续；部分改善留并加试另一种；无效换另一种；仍未控转专科）。若突发<strong>重度急性哮喘（status asthmaticus）</strong>：立即给氧、支扩 + <strong>IV 氢化可的松 + 口服泼尼松龙</strong>！'
+    }
+  ];
+
+  let activeDrug = 'beta2';
+  let activeBetaSub = 'formoterol';
+  let icsRinse = false;
+  let icsSpacer = false;
+  let activeStep = 's1';
+
+  function buildDualSvg() {
+    const hiB2 = activeDrug === 'beta2';
+    const hiIcs = activeDrug === 'ics';
+    const hiAma = activeDrug === 'ama';
+    const hiLtra = activeDrug === 'ltra';
+    const hiXan = activeDrug === 'xanthine';
+
+    const lumenRx = (hiB2 || hiAma || hiXan) ? 34 : (hiIcs || hiLtra ? 29 : 22);
+    const lumenLabel = hiB2 ? '显著舒张 (↑cAMP→PKA)' : hiAma ? '解除迷走收缩 (阻 M₃)' : hiXan ? '舒张 (抑 PDE 保 cAMP)' : hiIcs ? '黏膜水肿↓ + β₂ 表达↑' : '阻断白三烯收缩与水肿';
+    const wallStroke = hiIcs ? '#16a34a' : (hiLtra ? '#7c3aed' : '#dc2626');
+    const wallWidth = hiIcs ? 5 : 9;
+
+    return `
+    <svg viewBox="0 0 920 465" aria-label="气道平滑肌与炎性细胞双通路交互图">
+      <defs>
+        <marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+        </marker>
+        <marker id="ar-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+        </marker>
+        <marker id="ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="920" height="465" rx="12" fill="#fbfdff"/>
+
+      <!-- Top live airway cross-section status bar -->
+      <rect x="16" y="12" width="888" height="72" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="72" cy="48" r="28" fill="#ffe4e6" stroke="${wallStroke}" stroke-width="${wallWidth}"/>
+      <ellipse cx="72" cy="48" rx="${lumenRx * 0.56}" ry="${lumenRx * 0.56}" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+      <text x="118" y="38" font-size="13.5" font-weight="800" fill="#0f172a">气道横切面动态示意 Airway Lumen Status：${lumenLabel}</text>
+      <text x="118" y="60" font-size="12" fill="#475569">左图 = 支气管平滑肌细胞（舒张/收缩即时调控） ｜ 右图 = 气道炎性细胞/核受体与花生四烯酸级联（病因抗炎）</text>
+
+      <!-- LEFT PANEL: Airway Smooth Muscle (ASM) -->
+      <rect x="16" y="96" width="442" height="354" rx="14" fill="#f8fbff" stroke="${(hiB2 || hiAma || hiXan) ? '#2563eb' : '#cbd5e1'}" stroke-width="${(hiB2 || hiAma || hiXan) ? '3' : '1.8'}"/>
+      <text x="32" y="120" font-size="13.5" font-weight="800" fill="#1e3a8a">左图 · 支气管平滑肌细胞 (ASM Cell)</text>
+
+      <!-- Cell membrane line -->
+      <rect x="30" y="138" width="414" height="12" rx="6" fill="#bfdbfe"/>
+      <text x="438" y="134" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">细胞膜 ASM Membrane</text>
+
+      <!-- Beta2 receptor + Gs + AC + cAMP + PKA + MLCK -->
+      <g opacity="${(hiB2 || hiXan || hiIcs) ? 1 : 0.42}">
+        <rect x="44" y="126" width="96" height="34" rx="10" fill="${hiB2 ? '#2563eb' : '#60a5fa'}" stroke="${hiIcs ? '#d97706' : 'none'}" stroke-width="${hiIcs ? '3' : '0'}"/>
+        <text x="92" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">β₂ 受体 (Gs)</text>
+        ${hiIcs ? '<text x="92" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">↑ ICS 上调 β₂ 表达</text>' : ''}
+
+        <line x1="92" y1="160" x2="92" y2="188" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar-blue)"/>
+        <rect x="42" y="190" width="100" height="34" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="92" y="211" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">AC (ATP→cAMP)</text>
+
+        <line x1="92" y1="224" x2="92" y2="250" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar-blue)"/>
+        <rect x="46" y="252" width="92" height="34" rx="9" fill="${(hiB2 || hiXan) ? '#dbeafe' : '#eff6ff'}" stroke="#2563eb" stroke-width="2.4"/>
+        <text x="92" y="273" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">cAMP ↑↑</text>
+
+        <!-- PDE side branch -->
+        <line x1="138" y1="269" x2="188" y2="269" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#ar-red)"/>
+        <rect x="190" y="252" width="84" height="34" rx="9" fill="${hiXan ? '#fee2e2' : '#f8fafc'}" stroke="${hiXan ? '#dc2626' : '#94a3b8'}" stroke-width="2.2"/>
+        <text x="232" y="267" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">PDE → 5′AMP</text>
+        <text x="232" y="281" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">⊖ 茶碱抑制</text>
+
+        <line x1="92" y1="286" x2="92" y2="312" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar-blue)"/>
+        <rect x="34" y="314" width="128" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="98" y="333" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">PKA 激活</text>
+        <text x="98" y="349" text-anchor="middle" font-size="10.5" fill="#1d4ed8">开 KCa · 抑 PI/Ca²⁺ 与 MLCK</text>
+
+        <line x1="98" y1="358" x2="98" y2="386" stroke="#16a34a" stroke-width="2.8" marker-end="url(#ar-teal)"/>
+        <rect x="34" y="388" width="142" height="42" rx="11" fill="#16a34a"/>
+        <text x="105" y="407" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">支气管平滑肌舒张</text>
+        <text x="105" y="422" text-anchor="middle" font-size="10.5" fill="#dcfce7">Bronchodilation</text>
+      </g>
+
+      <!-- M3 + CysLT1 contraction side -->
+      <g opacity="${(hiAma || hiLtra) ? 1 : 0.48}">
+        <!-- M3 receptor -->
+        <rect x="196" y="126" width="108" height="34" rx="10" fill="${hiAma ? '#0d9488' : '#f97316'}"/>
+        <text x="250" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">M₃ 受体 (Gq)</text>
+        ${hiAma ? '<rect x="184" y="166" width="132" height="22" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/><text x="250" y="181" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59">⊖ SAMA/LAMA 阻断</text>' : ''}
+
+        <!-- CysLT1 receptor -->
+        <rect x="322" y="126" width="112" height="34" rx="10" fill="${hiLtra ? '#7c3aed' : '#a855f7'}"/>
+        <text x="378" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">CysLT₁ 受体</text>
+        ${hiLtra ? '<rect x="314" y="166" width="130" height="22" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/><text x="379" y="181" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">⊖ Montelukast 阻断</text>' : ''}
+
+        <line x1="250" y1="190" x2="295" y2="218" stroke="#dc2626" stroke-width="2" marker-end="url(#ar-red)"/>
+        <line x1="378" y1="190" x2="340" y2="218" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar-purple)"/>
+
+        <rect x="242" y="220" width="184" height="26" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="334" y="237" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">PLC → PIP₂ → IP₃/Ca²⁺ ↑ &amp; DAG</text>
+
+        <line x1="334" y1="246" x2="334" y2="306" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-red)"/>
+        <rect x="288" y="308" width="152" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="364" y="327" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">平滑肌收缩 &amp; 黏液↑</text>
+        <text x="364" y="343" text-anchor="middle" font-size="10" fill="#b91c1c">DAG→PKC→MAPK 平滑肌增生</text>
+
+        <rect x="288" y="388" width="152" height="42" rx="11" fill="${(hiAma || hiLtra) ? '#0d9488' : '#ef4444'}"/>
+        <text x="364" y="407" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${hiAma ? '迷走收缩被解除' : hiLtra ? '白三烯收缩被阻断' : '支气管收缩通路'}</text>
+        <text x="364" y="422" text-anchor="middle" font-size="10" fill="#fff">${hiAma ? 'COPD 核心支扩' : hiLtra ? '哮喘专属预防' : 'ACh / LTC₄·D₄·E₄'}</text>
+      </g>
+
+      <!-- RIGHT PANEL: Inflammatory Cell & Arachidonic Acid / Nuclear Receptor -->
+      <rect x="472" y="96" width="432" height="354" rx="14" fill="#fffdf7" stroke="${(hiIcs || hiLtra) ? '#d97706' : '#cbd5e1'}" stroke-width="${(hiIcs || hiLtra) ? '3' : '1.8'}"/>
+      <text x="488" y="120" font-size="13.5" font-weight="800" fill="#92400e">右图 · 气道炎性细胞（肥大细胞 / 嗜酸 / 核受体）</text>
+
+      <!-- Arachidonic Acid Cascade -->
+      <g opacity="${(hiIcs || hiLtra) ? 1 : 0.45}">
+        <rect x="492" y="136" width="176" height="34" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="580" y="157" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">膜磷脂 Membrane Phospholipids</text>
+
+        <line x1="580" y1="170" x2="580" y2="206" stroke="#d97706" stroke-width="2.2" marker-end="url(#ar-amber)"/>
+        <rect x="502" y="176" width="156" height="22" rx="6" fill="${hiIcs ? '#dc2626' : '#fff7ed'}" stroke="#d97706" stroke-width="1.5"/>
+        <text x="580" y="191" text-anchor="middle" font-size="10.5" font-weight="800" fill="${hiIcs ? '#fff' : '#9a3412'}">PLA₂ ${hiIcs ? '← ⊖ ICS 强力抑制!' : '(花生四烯酸释放)'}</text>
+
+        <rect x="514" y="208" width="132" height="28" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+        <text x="580" y="226" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">花生四烯酸 AA</text>
+
+        <!-- COX vs 5-LOX -->
+        <line x1="540" y1="236" x2="516" y2="268" stroke="#64748b" stroke-width="1.8" marker-end="url(#ar-amber)"/>
+        <line x1="615" y1="236" x2="646" y2="268" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)"/>
+
+        <rect x="484" y="270" width="90" height="44" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="529" y="288" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">COX 通路</text>
+        <text x="529" y="304" text-anchor="middle" font-size="10" fill="#475569">PGD₂ / TXA₂</text>
+
+        <rect x="586" y="270" width="132" height="44" rx="9" fill="${hiLtra ? '#f5f3ff' : '#fff'}" stroke="#7c3aed" stroke-width="2"/>
+        <text x="652" y="288" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">5-LOX (⊖ Zileuton)</text>
+        <text x="652" y="304" text-anchor="middle" font-size="10" fill="#6d28d9">→ LTB₄ + LTC₄/D₄/E₄</text>
+      </g>
+
+      <!-- Nuclear Receptor GR -> GRE box -->
+      <g opacity="${hiIcs ? 1 : 0.45}">
+        <rect x="730" y="136" width="160" height="178" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="${hiIcs ? '3' : '1.8'}" stroke-dasharray="6 3"/>
+        <text x="810" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">细胞核 Nucleus</text>
+        <rect x="744" y="168" width="132" height="36" rx="9" fill="#d97706"/>
+        <text x="810" y="185" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">ICS + 核受体 GR</text>
+        <text x="810" y="199" text-anchor="middle" font-size="10" fill="#fef3c7">结合 DNA · GRE 位点</text>
+
+        <line x1="810" y1="204" x2="810" y2="226" stroke="#b45309" stroke-width="2.2" marker-end="url(#ar-amber)"/>
+        <rect x="742" y="228" width="136" height="36" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="810" y="244" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">⊖ 抑制炎症基因</text>
+        <text x="810" y="258" text-anchor="middle" font-size="10" fill="#7f1d1d">细胞因子 / 嗜酸 / 黏液↓</text>
+
+        <rect x="742" y="272" width="136" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="810" y="288" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">⊕ 上调 β₂ 受体表达</text>
+        <text x="810" y="301" text-anchor="middle" font-size="9.5" fill="#1d4ed8">防止 β₂ 脱敏 · 协同 LABA</text>
+      </g>
+
+      <!-- Bottom Right: ICS Deposition & Oral Thrush visual -->
+      <rect x="488" y="328" width="402" height="106" rx="12" fill="${(icsRinse || icsSpacer) ? '#f0fdf4' : '#fef2f2'}" stroke="${(icsRinse || icsSpacer) ? '#16a34a' : '#f87171'}" stroke-width="2"/>
+      <text x="504" y="349" font-size="12" font-weight="800" fill="${(icsRinse || icsSpacer) ? '#14532d' : '#991b1b'}">ICS 吸入去向与防鹅口疮（L19–20 p.34）</text>
+      <text x="504" y="369" font-size="11.5" fill="#334155">• 裸吸 pMDI：仅 10–40% 入肺，高达 60–90% 撞在口咽并吞下</text>
+      <text x="504" y="388" font-size="11.5" fill="${icsSpacer ? '#15803d' : '#b91c1c'}" font-weight="700">• Spacer 储雾罐：${icsSpacer ? '✅ 已开启！大颗粒留罐内，口咽沉积与吞咽大幅下降' : '未开启（口咽大颗粒撞击高 → 声嘶/鹅口疮风险高）'}</text>
+      <text x="504" y="407" font-size="11.5" fill="${icsRinse ? '#15803d' : '#b91c1c'}" font-weight="700">• 吸后清水漱口：${icsRinse ? '✅ 已开启！冲走口咽残留激素，显著预防口咽念珠菌病（鹅口疮）' : '未开启（局部免疫受抑 → 易发口咽鹅口疮 oral thrush）'}</text>
+      <text x="504" y="424" font-size="10.5" fill="#475569">注：Spacer 每月洗 ≤1 次，清水+洗洁精自然晾干防静电（绝不擦干）！</text>
+    </svg>`;
+  }
+
+  function renderSubInteractive() {
+    const host = document.getElementById('sub-interactive');
+    if (activeDrug === 'beta2') {
+      const kMap = {
+        salbutamol: '<strong>Salbutamol 沙丁胺醇（SABA，亲水 P ≈ 0.002）</strong>：直接从水相快速结合 β₂ 受体，不储存在膜脂质中 → <strong>起效快、作用短</strong>（按需缓解）。',
+        formoterol: '<strong>Formoterol 福莫特罗（LABA，两亲 P ≈ 3）</strong>：一部分从水相直接快速结合（起效如沙丁胺醇一样快），另一部分储存在膜脂质库缓释 → <strong>起效快且作用长，是唯一获批 AIR/MART 的 LABA！</strong>',
+        salmeterol: '<strong>Salmeterol 沙美特罗（LABA，强亲脂 P ≈ 63）</strong>：必须先溶入细胞膜脂质再缓慢侧向扩散至 β₂ 受体 → <strong>起效慢、作用长，绝不可用作急性缓解药或 MART！</strong>'
+      };
+      host.innerHTML = `
+        <div class="sub-controls">
+          <span style="font-size:13px;font-weight:800;color:#1e3a8a;">对比三种 β₂ 激动剂脂溶性动力学（P 值）：</span>
+          <button type="button" class="toggle-btn ${activeBetaSub === 'salbutamol' ? 'on-blue' : ''}" data-b="salbutamol">沙丁胺醇 (P≈0.002)</button>
+          <button type="button" class="toggle-btn ${activeBetaSub === 'formoterol' ? 'on-blue' : ''}" data-b="formoterol">福莫特罗 (P≈3 · MART)</button>
+          <button type="button" class="toggle-btn ${activeBetaSub === 'salmeterol' ? 'on-blue' : ''}" data-b="salmeterol">沙美特罗 (P≈63 · 慢)</button>
+        </div>
+        <div class="safety-bar safe" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;">${kMap[activeBetaSub]}</div>
+      `;
+      host.querySelectorAll('[data-b]').forEach((b) => {
+        b.onclick = () => { activeBetaSub = b.getAttribute('data-b'); renderMain(); };
+      });
+    } else if (activeDrug === 'ics') {
+      host.innerHTML = `
+        <div class="sub-controls">
+          <span style="font-size:13px;font-weight:800;color:#92400e;">演练 ICS 局部与全身副作用防护开关：</span>
+          <button type="button" class="toggle-btn ${icsRinse ? 'on' : ''}" id="btn-rinse">${icsRinse ? '✅ 吸后已漱口' : '点击模拟：吸后漱口 Rinse Mouth'}</button>
+          <button type="button" class="toggle-btn ${icsSpacer ? 'on' : ''}" id="btn-spacer">${icsSpacer ? '✅ 已接 Spacer 储雾罐' : '点击模拟：接 Spacer 储雾罐'}</button>
+        </div>
+        <div class="safety-bar ${(icsRinse && icsSpacer) ? 'safe' : ''}">
+          ${(icsRinse && icsSpacer)
+            ? '✅ <strong>双重防护到位！</strong>Spacer 拦截大颗粒进入口咽、提高小气道沉积；吸后漱口清除残留 ICS，把鹅口疮（oral thrush）、声嘶和吞下经肝首过后的全身暴露降至最低！'
+            : '⚠️ <strong>注意防护：</strong>未配合漱口或 Spacer 时，高达 60–90% 的 ICS 留在口咽引起声嘶、咽痛、鹅口疮并被吞下。点按上方两个按钮看右图下方变化！'}
+        </div>
+      `;
+      document.getElementById('btn-rinse').onclick = () => { icsRinse = !icsRinse; renderMain(); };
+      document.getElementById('btn-spacer').onclick = () => { icsSpacer = !icsSpacer; renderMain(); };
+    } else {
+      host.innerHTML = '';
+    }
+  }
+
+  function renderMain() {
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    DRUGS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (d.id === activeDrug ? ' ' + d.activeCls : '');
+      btn.innerHTML = `<span>${d.btnTitle}</span><small>${d.btnSub}</small>`;
+      btn.onclick = () => { activeDrug = d.id; renderMain(); };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = DRUGS.find((d) => d.id === activeDrug) || DRUGS[0];
+    document.getElementById('active-class-pill').textContent = cur.pill;
+    document.getElementById('svg-host').innerHTML = buildDualSvg();
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-drugs').textContent = cur.drugs;
+    document.getElementById('i-pathway').textContent = cur.pathway;
+    document.getElementById('i-side').textContent = cur.side;
+
+    renderSubInteractive();
+  }
+
+  function renderSteps() {
+    const g = document.getElementById('step-grid');
+    g.innerHTML = '';
+    STEPS.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-btn' + (s.id === activeStep ? ' active' : '');
+      btn.innerHTML = `<strong>${s.title}</strong><small>${s.sub}</small>`;
+      btn.onclick = () => { activeStep = s.id; renderSteps(); };
+      g.appendChild(btn);
+    });
+    const cur = STEPS.find((s) => s.id === activeStep) || STEPS[0];
+    document.getElementById('step-detail').innerHTML = cur.body;
+  }
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why is formoterol (but NOT salmeterol) licensed for as-needed symptom relief and MART in asthma (NICE/BTS/SIGN NG245)?（为何只有福莫特罗而不能用沙美特罗做哮喘 AIR/MART 方案？）',
+      options: [
+        'A. Salmeterol is an antimuscarinic LAMA whereas formoterol is an ICS',
+        'B. Formoterol is amphiphilic (P ≈ 3), giving rapid onset (like salbutamol) PLUS long duration (membrane lipid depot), whereas lipophilic salmeterol (P ≈ 63) diffuses slowly to β₂ receptors giving slow onset',
+        'C. Salmeterol inhibits PLA₂ too slowly, whereas formoterol blocks CysLT₁ receptors immediately',
+        'D. Formoterol is completely hydrophilic (P ≈ 0.002) and lasts only 30 minutes'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch07 §18–19）：福莫特罗两亲（P≈3）兼顾水相快速结合与膜脂缓释，起效和沙丁胺醇一样快且持久，故可单支兼做每日维持与按需缓解（AIR/MART）；沙美特罗强亲脂（P≈63）起效慢，严禁用于急性缓解！'
+    },
+    {
+      stem: '2. Why should a patient using an inhaled corticosteroid (ICS) be advised to rinse their mouth after inhalation (and consider a spacer at high doses)?（为何必须嘱咐吸入 ICS 患者吸后漱口并在高剂量时加用储雾罐？）',
+      options: [
+        'A. 60–90% of an inhaled ICS dose deposits in the mouth/pharynx and is swallowed, causing local hoarseness, sore throat and oral candidiasis (thrush) plus systemic exposure after GI absorption',
+        'B. Rinsing activates PLA₂ in saliva to boost bronchodilation',
+        'C. ICS particles are < 1 µm and dissolve tooth enamel unless rinsed immediately',
+        'D. Spacers increase particle size above 10 µm to maximise swallowing'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch07 §15、§17）：吸入 ICS 仅 10–40% 达肺，高达 60–90% 留在口咽并吞下；吸后漱口与用 spacer 既防鹅口疮、声嘶等局部副作用，又减少吞下经胃肠吸收导致的全身暴露！'
+    },
+    {
+      stem: '3. Which intracellular mechanism correctly pairs (i) salbutamol, (ii) tiotropium, and (iii) montelukast in airway pharmacology?（沙丁胺醇、噻托溴铵与孟鲁司特的信号机制配对哪项完全正确？）',
+      options: [
+        'A. Salbutamol blocks M₃ (↓IP₃); Tiotropium activates β₂ (↑cAMP); Montelukast inhibits 5-LOX',
+        'B. Salbutamol activates β₂ → Gs → AC → ↑cAMP → PKA (MLCK↓, KCa↑); Tiotropium blocks M₃ → Gq → PLC → IP₃/Ca²⁺; Montelukast blocks CysLT₁ receptors (asthma only)',
+        'C. All three inhibit phosphodiesterase (PDE) identically and require TDM',
+        'D. Salbutamol inhibits nuclear GRE; Tiotropium stabilises mast cells; Montelukast is COPD only'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch07 §17–18）：沙丁胺醇走 β₂→Gs→↑cAMP→PKA 舒张平滑肌；噻托溴铵阻 M₃ 断 Gq→PLC→IP₃/Ca²⁺ 解除迷走收缩（清单列 COPD only）；孟鲁司特阻 CysLT₁ 受体（只用于哮喘，区别于抑 5-LOX 的齐留通）。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderMain();
+  renderSteps();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch06 胆碱能与肾上腺能突触药物作用点 · Autonomic Synapse Drug Targets</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tab-btn small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .tab-btn.active-na {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .tab-btn.active-na small { color: #b91c1c; }
+  .tab-btn.active-ach {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .tab-btn.active-ach small { color: #0f766e; }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .target-btn {
+    min-height: 48px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .target-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .target-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+  .target-btn.active small { color: #1d4ed8; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 640px; }
+  .svg-node { cursor: pointer; transition: opacity 0.16s ease; }
+  .svg-node:hover { opacity: 0.92; }
+  .hotspot-ring {
+    fill: none;
+    stroke: #2563eb;
+    stroke-width: 4;
+    stroke-dasharray: 6 4;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .svg-node.selected .hotspot-ring { opacity: 1; }
+
+  .detail-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: #f8fbff;
+    padding: 16px;
+  }
+  .detail-panel.dir-up { border-color: var(--teal); background: var(--teal-soft); }
+  .detail-panel.dir-down { border-color: var(--red); background: var(--red-soft); }
+  .detail-panel.dir-dual { border-color: var(--purple); background: var(--purple-soft); }
+  .detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .detail-title { font-size: 17px; font-weight: 800; margin: 0; }
+  .effect-tag {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .detail-box {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+  }
+  .detail-box b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .trap-strip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fcd34d;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .cmp-table th { background: #f1f5f9; font-weight: 800; }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+  .hint-note { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch06 互动图解（L15–L18）</div>
+    <h1>Ch06 胆碱能与肾上腺能突触药物作用点</h1>
+    <p class="subtitle">Noradrenergic vs Cholinergic Synapse Drug Targets — 切换双突触，点击图上任意靶点亮出代表药（含 ℞ 必背）、分子机制、突触效应与临床用途</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 切换突触类型并点选药物靶点</span>
+      <span class="pill" id="mode-pill">去甲肾上腺素能突触 · 9 个靶点</span>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active-na" id="tab-na" role="tab" aria-selected="true">
+        <span>去甲肾上腺素能突触（交感 NA）</span>
+        <small>Noradrenergic Synapse · 合成/VMAT/MAO/NET/α₂/突触后</small>
+      </button>
+      <button type="button" class="tab-btn" id="tab-ach" role="tab" aria-selected="false">
+        <span>胆碱能突触（副交感 / NMJ ACh）</span>
+        <small>Cholinergic Synapse · 胆碱回收/VAChT/胞吐/AChE/M·N 受体</small>
+      </button>
+    </div>
+
+    <p class="hint-note">提示：可直接点击下方靶点按钮，或直接点击 SVG 突触图中的任意彩色靶点节点（支持 iPad 触屏）。</p>
+    <div class="target-grid" id="target-grid"></div>
+
+    <div class="svg-box" id="svg-host"></div>
+
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-head">
+        <h2 class="detail-title" id="d-title"></h2>
+        <span class="effect-tag" id="d-effect"></span>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <b>代表药 Representative Drugs</b>
+          <div id="d-drugs"></div>
+        </div>
+        <div class="detail-box">
+          <b>分子机制 Molecular Mechanism</b>
+          <div id="d-mech"></div>
+        </div>
+        <div class="detail-box">
+          <b>临床用途 / 效应 Clinical Use &amp; Effect</b>
+          <div id="d-use"></div>
+        </div>
+      </div>
+      <div class="trap-strip" id="d-trap"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 两大突触高频对比速览</span>
+      <span class="pill">考试必考差异</span>
+    </div>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>对比维度 Aspect</th>
+          <th>去甲肾上腺素能突触 Noradrenergic (NA)</th>
+          <th>胆碱能突触 Cholinergic (ACh)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>前体与限速/合成酶</strong></td>
+          <td>酪氨酸 Tyrosine → <strong>酪氨酸羟化酶（限速）</strong> → L-DOPA → DA → 囊泡内 <strong>DβH</strong> → NA</td>
+          <td>胆碱 Choline + 乙酰辅酶 A → <strong>ChAT（CAT）</strong> → ACh</td>
+        </tr>
+        <tr>
+          <td><strong>囊泡转运体与阻滞剂</strong></td>
+          <td><strong>VMAT</strong>（利血平 Reserpine 阻断 → NA 被 MAO 降解而耗竭）</td>
+          <td><strong>VAChT</strong>（维沙密 Vesamicol 阻断 → 囊泡 ACh 减少）</td>
+        </tr>
+        <tr>
+          <td><strong>信号终止主途径（必考！）</strong></td>
+          <td><strong>突触前 NET（uptake 1）再摄取完整 NA</strong>，后在胞内由 MAO / COMT 降解</td>
+          <td><strong>突触间隙 AChE 迅速水解</strong>为胆碱 + 乙酸（仅回收<strong>胆碱</strong>，不回收完整 ACh！）</td>
+        </tr>
+        <tr>
+          <td><strong>突触前自身受体反馈</strong></td>
+          <td>突触前 <strong>α₂ 受体（Gαi）→ 负反馈（−）</strong>抑制 NA 释放（可乐定降压）</td>
+          <td>运动末梢突触前 <strong>nAChR → 正反馈（+）</strong>促进 ACh 释放（注：气道副交感 M₂ 为负反馈）</td>
+        </tr>
+        <tr>
+          <td><strong>突触后主要受体</strong></td>
+          <td>全部为 GPCR：<strong>α₁ (Gq)、β₁/β₂/β₃ (Gs)</strong>（α₂ 多在突触前 Gi）</td>
+          <td><strong>mAChR (GPCR：M₁/M₃/M₅ Gq；M₂/M₄ Gi)</strong> 与 <strong>nAChR (五聚体 Na⁺ 通道)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DATA = {
+    na: {
+      pill: '去甲肾上腺素能突触 · 9 个靶点',
+      targets: [
+        {
+          id: 'na-synth',
+          short: '① 合成限速酶',
+          sub: 'Tyrosine hydroxylase',
+          title: '① NA 合成限速酶 · Tyrosine Hydroxylase',
+          effect: '突触 NA ↓（合成受阻）',
+          dir: 'dir-down',
+          drugs: 'α-Methyltyrosine（α-甲基酪氨酸）',
+          mech: '抑制酪氨酸（Tyrosine）转化为 L-DOPA 的限速酶——酪氨酸羟化酶（Tyrosine hydroxylase），从源头切断儿茶酚胺合成链（Tyr → L-DOPA → DA → 囊泡内 DβH → NA）。',
+          use: '实验工具药/特殊情况下减少儿茶酚胺过度合成；提示第 ② 步合成可作药靶。',
+          trap: '⚠️ 考点提示：多巴胺（DA）是在进入囊泡（经 VMAT）之后，才在囊泡内由多巴胺 β-羟化酶（DβH）转化为 NA 的！'
+        },
+        {
+          id: 'na-methyldopa',
+          short: '② 假递质前药',
+          sub: 'Methyldopa → MeNA',
+          title: '② 假递质通路 · Methyldopa → MeNA',
+          effect: '交感张力 ↓ · 降压',
+          dir: 'dir-down',
+          drugs: 'Methyldopa（甲基多巴，前药）',
+          mech: '进入去甲肾上腺素能神经元后经合成酶转为假递质 α-甲基去甲肾上腺素（MeNA），装入囊泡并释放后激动突触前 α₂ 自身受体，负反馈减少 NA 释放。',
+          use: '治疗高血压，尤其是妊娠期高血压（hypertension in pregnancy）。',
+          trap: '⚠️ 考点提示：甲基多巴不是阻断 α₁，而是生成假递质 MeNA 激动中枢突触前 α₂ 受体降压！'
+        },
+        {
+          id: 'na-vmat',
+          short: '③ 囊泡储存 VMAT',
+          sub: 'Reserpine 利血平',
+          title: '③ 囊泡单胺转运体 · VMAT Storage',
+          effect: '囊泡 NA 耗竭 ↓↓',
+          dir: 'dir-down',
+          drugs: 'Reserpine（利血平）',
+          mech: '阻断囊泡膜上的囊泡单胺转运体（VMAT），使多巴胺/NA 无法装入囊泡保护，暴露在胞质中被线粒体 MAO 降解，导致神经末梢 NA 彻底耗竭。',
+          use: '交感递质耗竭工具药（既往抗高血压）；可用来验证间接拟交感胺依赖内源 NA。',
+          trap: '⚠️ 考点提示：用利血平耗竭囊泡 NA 后，苯丙胺、麻黄碱、酪胺等间接拟交感胺会完全失效！'
+        },
+        {
+          id: 'na-mao',
+          short: '④ 胞内降解 MAO',
+          sub: 'MAO inhibitors',
+          title: '④ 胞内酶解 · Monoamine Oxidase (MAO)',
+          effect: '胞内 NA ↑（防奶酪反应）',
+          dir: 'dir-up',
+          drugs: 'MAO inhibitors（单胺氧化酶抑制剂，如苯乙肼、吗氯贝胺）',
+          mech: '抑制神经末梢线粒体上的单胺氧化酶（MAO），减少胞质游离 NA 的降解，使末梢内可供释放的 NA 储备显著增多。',
+          use: '抗抑郁（详见 Ch11）；在 Ch06 重点考与酪胺的相互作用。',
+          trap: '⚠️ 高频急救考点：MAOI 合用含酪胺（tyramine）的发酵奶酪/腌制品 → 大量置换出的胞质 NA 不被降解并经 NET 反向涌出 → 高血压危象（"cheese reaction"）！'
+        },
+        {
+          id: 'na-indirect',
+          short: '⑤ 间接拟交感胺',
+          sub: 'Amphetamine / Ephedrine',
+          title: '⑤ 间接拟交感胺 · Reverse Transport via NET',
+          effect: '突触间隙 NA ↑↑（非胞吐）',
+          dir: 'dir-up',
+          drugs: '℞ Amphetamine（苯丙胺）、℞ Ephedrine（麻黄碱）、Tyramine（酪胺）',
+          mech: '结构像 NA：① 经 NET 进末梢 → ② 经 VMAT 进囊泡把 NA 顶入胞质 → ③ 胞质 NA 经 NET 反向转运流出（不依赖 Ca²⁺ 与胞吐！）→ 间接激动突触后受体。',
+          use: '苯丙胺：强效中枢兴奋剂（脑内亦促 5-HT、DA 释放）；麻黄碱：感冒鼻减充血剂；酪胺：发酵食物中引发奶酪反应。',
+          trap: '⚠️ 考点提示：拟交感胺是「间接」作用（不直接结合受体、不靠 Ca²⁺ 胞吐），与直接 α₁ 激动剂去氧肾上腺素机制不同！'
+        },
+        {
+          id: 'na-a2',
+          short: '⑥ 突触前 α₂ 反馈',
+          sub: 'Clonidine vs Yohimbine',
+          title: '⑥ 突触前 α₂ 自身受体 · Presynaptic Autoreceptor',
+          effect: '激动 → NA ↓ ｜ 拮抗 → NA ↑',
+          dir: 'dir-dual',
+          drugs: '激动剂：Clonidine（可乐定，部分激动）；拮抗剂：Yohimbine（育亨宾）、Idazoxan',
+          mech: 'α₂ 偶联 Gi/Go：激活后 ① 抑 AC（cAMP↓）、② 关 Ca²⁺ 通道、③ 开 K⁺ 通道（超极化）→ Ca²⁺ 内流↓ → 胞吐释放 NA 减少（负反馈刹车）。育亨宾阻断 α₂ 则松开刹车使 NA 释放↑。',
+          use: '可乐定主要作用于中枢降低交感张力，用于治疗高血压（hypertension）。',
+          trap: '⚠️ 超级易错：可乐定是 α₂（部分）激动剂却用来降血压，千万别写成拮抗剂！育亨宾才是 α₂ 拮抗剂。'
+        },
+        {
+          id: 'na-net',
+          short: '⑦ 再摄取 NET (U1)',
+          sub: 'TCAs / Cocaine / Reboxetine',
+          title: '⑦ 神经元再摄取 · NET (Uptake 1)',
+          effect: '突触间隙 NA ↑↑（终止受阻）',
+          dir: 'dir-up',
+          drugs: 'Reboxetine（瑞波西汀）、TCAs（三环类抗抑郁药）、Cocaine（可卡因）',
+          mech: 'NA 正常情况下主要靠突触前膜去甲肾上腺素转运体（NET，uptake 1）回收完整分子以终止信号；NET 抑制剂阻断此再摄取，使突触间隙 NA 持续升高。',
+          use: '瑞波西汀与 TCAs 用于抗抑郁（Ch11）；可卡因兼有局麻与强烈拟交感缩血管效应（Ch10）。',
+          trap: '⚠️ 对比必考：NA 灭活主要靠 NET 再摄取完整 NA，而 ACh 灭活靠突触间隙 AChE 水解！'
+        },
+        {
+          id: 'na-emt',
+          short: '⑧ 非神经元 EMT (U2)',
+          sub: 'Extraneuronal + COMT',
+          title: '⑧ 非神经元摄取 · EMT (Uptake 2) & COMT',
+          effect: '次要清除途径（COMT 降解）',
+          dir: 'dir-down',
+          drugs: '生理清除通路（非神经元细胞膜 EMT + 胞内 COMT 降解）',
+          mech: '除主要神经元再摄取（NET / uptake 1）外，部分 NA 经突触后/周边非神经元细胞膜上的单胺转运体（EMT，uptake 2）摄取，随后由儿茶酚-O-甲基转移酶（COMT）降解。',
+          use: 'L15-16 p.49 总结图考点：区分 uptake 1（NET，突触前神经元）与 uptake 2（EMT，突触后非神经元）。',
+          trap: '⚠️ 课件勘误提醒：L15-16 p.49 原图右下角把指向 EMT 的框也印成了 NET inhibitors，实际 EMT 为 uptake 2！'
+        },
+        {
+          id: 'na-post',
+          short: '⑨ 突触后 α₁ / β₁ / β₂',
+          sub: '直接激动剂与阻滞剂',
+          title: '⑨ 突触后肾上腺素受体 · Postsynaptic α₁ / β₁ / β₂',
+          effect: '直接调控靶器官效应',
+          dir: 'dir-dual',
+          drugs: '℞ Adrenaline (α+β)、℞ Phenylephrine (α₁激动)、℞ Prazosin/Doxazosin (α₁阻)、℞ Salbutamol (β₂激动)、℞ Atenolol (β₁阻)、℞ Propranolol & Timolol (β阻)',
+          mech: 'α₁ 偶联 Gαq（PLC → ↑IP₃/DAG → 血管收缩、散瞳）；β₁/β₂/β₃ 全偶联 Gαs（AC → ↑cAMP → 心肌收缩增强 / 支气管与骨骼肌血管舒张）。效价：α₁ NA>A>>ISO；α₂ A>NA>>ISO；β₁ ISO>NA>A；β₂ ISO>A>NA。',
+          use: '肾上腺素：过敏性休克/心脏骤停/加局麻药；去氧肾上腺素：滴鼻；哌唑嗪：高血压；沙丁胺醇：哮喘；阿替洛尔/普萘洛尔：心绞痛/高血压/心律失常/焦虑甲亢；噻吗洛尔：青光眼。',
+          trap: '⚠️ 副作用推导：α₁ 阻断→体位性低血压+反射性心动过速；β₂ 阻断（普萘洛尔/拉贝洛尔）→支气管痉挛（哮喘禁用）！'
+        }
+      ]
+    },
+    ach: {
+      pill: '胆碱能突触 · 7 个靶点',
+      targets: [
+        {
+          id: 'ach-choline',
+          short: '① 胆碱回收载体',
+          sub: 'Hemicholinium 密胆碱',
+          title: '① 胆碱重摄取载体 · Choline Carrier',
+          effect: 'ACh 合成 ↓（原料断供）',
+          dir: 'dir-down',
+          drugs: 'Hemicholinium（密胆碱，工具药）',
+          mech: '抑制突触前膜胆碱转运体（choline carrier），阻断 AChE 水解产生的胆碱回收进入神经末梢，使 ChAT（胆碱 + 乙酰 CoA → ACh）缺乏底物而合成下降。',
+          use: '药理研究工具药，证明胆碱回收是维持持续胆碱能传递的限速供应环节。',
+          trap: '⚠️ 必考概念：被回收的是水解产物「胆碱（choline）」，而不是完整的 ACh 分子！'
+        },
+        {
+          id: 'ach-vacht',
+          short: '② 囊泡装填 VAChT',
+          sub: 'Vesamicol 维沙密',
+          title: '② 囊泡 ACh 转运体 · VAChT (ACh Carrier)',
+          effect: '囊泡 ACh 储存 ↓',
+          dir: 'dir-down',
+          drugs: 'Vesamicol（维沙密，工具药）',
+          mech: '特异性抑制突触囊泡膜上的囊泡 ACh 转运体（VAChT / ACh carrier），阻止胞质合成的 ACh 装入空囊泡，减少每次胞吐释放的 ACh 量。',
+          use: '药理工具药，地位相当于去甲肾上腺素能突触中的利血平（Reserpine 阻 VMAT）。',
+          trap: '⚠️ 配对记忆：VMAT → Reserpine（NA）；VAChT → Vesamicol（ACh）！'
+        },
+        {
+          id: 'ach-exo',
+          short: '③ 胞吐释放阻断',
+          sub: 'Botulinum toxin 肉毒毒素',
+          title: '③ 囊泡胞吐释放 · Ca²⁺-Dependent Exocytosis',
+          effect: 'ACh 释放 ↓↓（弛缓麻痹）',
+          dir: 'dir-down',
+          drugs: 'Presynaptic toxins，如 Botulinum toxin（肉毒杆菌毒素）',
+          mech: '作用于突触前胆碱能末梢，阻断动作电位 Ca²⁺ 内流触发的突触囊泡胞吐释放（exocytosis），使 ACh 无法进入突触间隙。',
+          use: '极强突触前神经毒素（临床微量局部用于肌张力障碍/去皱，Ch06 重点记其阻断胞吐）。',
+          trap: '⚠️ 定位区分：肉毒杆菌毒素在「突触前」阻断 ACh 释放，而维库溴铵/筒箭毒碱在「突触后」竞争性阻断 nAChR。'
+        },
+        {
+          id: 'ach-pren',
+          short: '④ 突触前 nAChR',
+          sub: '正反馈（+）促进释放',
+          title: '④ 突触前烟碱受体 · Presynaptic nAChR (+)',
+          effect: '正反馈促进 ACh 释放',
+          dir: 'dir-up',
+          drugs: '被非去极化阻滞剂（如 Tubocurarine 筒箭毒碱）一并抑制',
+          mech: 'L17-18 p.17 所示：运动神经末梢上的突触前 nAChR 被释放的 ACh 激活后，对后续囊泡胞吐起正反馈（+）促进作用；非去极化肌松药可同时阻断突触前和突触后 nAChR。',
+          use: '维持高频神经冲动时的 ACh 释放储备（与去甲肾上腺素能突触前 α₂ 负反馈形成鲜明对比）。',
+          trap: '⚠️ 高阶对比：NA 突触前 α₂ = 负反馈（−）；运动终板突触前 nAChR = 正反馈（+）；气道副交感突触前 M₂（Ch07）= 负反馈（−）！'
+        },
+        {
+          id: 'ach-ache',
+          short: '⑤ 降解酶 AChE',
+          sub: '依酚氯铵 / 新斯的明 / 有机磷',
+          title: '⑤ 乙酰胆碱酯酶 · Acetylcholinesterase (AChE)',
+          effect: '突触间隙 ACh ↑↑（延长作用）',
+          dir: 'dir-up',
+          drugs: '短效 ℞ Edrophonium；中效 ℞ Neostigmine；长效 Organophosphates（Dyflos、Parathion、Sarin）',
+          mech: 'AChE 在突触间隙迅速将 ACh 水解为胆碱 + 乙酸以终止信号。短效可逆竞争抑制（依酚氯铵）；中效形成缓慢水解共价中间物（新斯的明）；长效不可逆共价结合（有机磷）。',
+          use: '依酚氯铵：Tensilon 试验诊断重症肌无力（MG）；新斯的明：治疗 MG、逆转非去极化肌松药；有机磷：剧毒杀虫剂/神经毒气（M 中毒用阿托品解救）。',
+          trap: '⚠️ 手术室红线：新斯的明能逆转维库溴铵（非去极化），但会延长并加重琥珀胆碱（去极化）阻滞，绝对不能用来催醒琥珀胆碱！'
+        },
+        {
+          id: 'ach-m',
+          short: '⑥ 突触后 M 受体',
+          sub: '副交感靶器官 & 汗腺',
+          title: '⑥ 突触后毒蕈碱受体 · Postsynaptic mAChR (M₁–M₅)',
+          effect: 'M 激动 = 副交感 ｜ M 阻断 = 全反',
+          dir: 'dir-dual',
+          drugs: '激动：℞ Bethanechol、℞ Pilocarpine；拮抗：℞ Atropine、℞ Hyoscine、℞ Ipratropium、Tiotropium',
+          mech: '全部为 GPCR（秒级）：奇数 M₁/M₃/M₅ 偶联 Gαq（PLC → ↑IP₃/DAG，促腺体分泌与平滑肌收缩、缩瞳降眼压）；偶数 M₂/M₄ 偶联 Gαi（抑 AC → ↓cAMP，心房 M₂ 降心率）。',
+          use: '氨甲酰甲胆碱：膀胱张力低下/尿潴留；毛果芸香碱：青光眼、放疗后口干；阿托品：心梗窦缓/β 阻滞剂过量；东莨菪碱：晕动病；异丙托/噻托溴铵：COPD。',
+          trap: '⚠️ 6 大抗 M 副作用：口干、视物模糊/散瞳（青光眼慎用）、心动过速、便秘、尿潴留、少汗升温（汗腺为交感 ACh→M 支配！）'
+        },
+        {
+          id: 'ach-n',
+          short: '⑦ 突触后 N 受体',
+          sub: 'NMJ 肌松药 / 神经节 / 戒烟',
+          title: '⑦ 突触后烟碱受体 · Postsynaptic nAChR (Na⁺ Channel)',
+          effect: '非去极化竞争阻断 vs 去极化持续失活',
+          dir: 'dir-dual',
+          drugs: '℞ Vecuronium / Atracurium / Tubocurarine（NMJ 拮抗）；℞ Suxamethonium（NMJ 去极化激动）；℞ Varenicline（CNS 戒烟）；Hexamethonium（神经节拮抗，无临床用）',
+          mech: '五聚体配体门控 Na⁺ 通道（毫秒级，需 2 个 ACh）：NMJ 为 α₂βγδ，脑为 α₂β₃。维库溴铵竞争阻断阻止 EPP（−90→−65 mV）；琥珀胆碱持续激动致终板持续去极化、周围电压门控 Na⁺ 通道失活（去极化阻滞）。',
+          use: '维库溴铵/阿曲库铵与琥珀胆碱用于麻醉骨骼肌松弛；伐尼克兰用于戒烟；重症肌无力（抗 NMJ nAChR 自身抗体）对维库溴铵异常敏感（药效学变异）。',
+          trap: '⚠️ 易错提醒：琥珀胆碱是 nAChR 激动剂却产肌松，且由血浆假性胆碱酯酶水解（遗传缺乏 ~1/3000 致长时间麻痹）；详玩两类肌松药动态曲线请回看笔记 §20 互动课件！'
+        }
+      ]
+    }
+  };
+
+  let currentMode = 'na';
+  let currentId = 'na-net';
+
+  function buildNaSvg() {
+    return `
+    <svg viewBox="0 0 880 470" aria-label="去甲肾上腺素能突触交互示意图">
+      <defs>
+        <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="880" height="470" rx="12" fill="#fbfdff"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#1e3a8a">去甲肾上腺素能神经末梢 Noradrenergic Varicosity (Sympathetic)</text>
+
+      <!-- Presynaptic terminal bulb -->
+      <path d="M 160 55 C 120 55 110 130 110 185 C 110 270 190 315 380 315 C 570 315 650 270 650 185 C 650 130 640 55 600 55 Z"
+            fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
+      <text x="380" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">突触前末梢 Presynaptic Terminal</text>
+
+      <!-- Synaptic cleft label -->
+      <text x="72" y="348" font-size="12" font-weight="700" fill="#64748b">突触间隙</text>
+      <text x="72" y="363" font-size="11" fill="#64748b">Synaptic cleft</text>
+
+      <!-- Postsynaptic membrane -->
+      <path d="M 110 410 Q 380 385 650 410 L 650 458 L 110 458 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+      <text x="380" y="446" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">突触后靶细胞 Postsynaptic Cell（血管 / 心脏 / 支气管等）</text>
+
+      <!-- Pathway arrows inside terminal -->
+      <line x1="330" y1="88" x2="330" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+      <line x1="330" y1="154" x2="330" y2="180" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+      <line x1="330" y1="234" x2="330" y2="275" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+      <line x1="330" y1="305" x2="330" y2="345" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+
+      <!-- NA in cleft -->
+      <circle cx="330" cy="360" r="15" fill="#dc2626"/>
+      <text x="330" y="365" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">NA</text>
+
+      <!-- Cleft NA to postsynaptic receptors -->
+      <line x1="316" y1="370" x2="262" y2="394" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+      <line x1="330" y1="375" x2="330" y2="392" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+      <line x1="344" y1="370" x2="400" y2="394" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+      <!-- Cleft NA feedback to alpha2 -->
+      <path d="M 314 358 Q 215 352 195 292" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+      <!-- Cleft NA reuptake via NET -->
+      <path d="M 346 358 Q 525 356 595 274" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+      <path d="M 575 245 Q 485 190 420 185" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+
+      <!-- Cleft NA extraneuronal EMT -->
+      <path d="M 345 365 Q 535 375 602 396" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-dark)"/>
+
+      <!-- NODE 1: Synthesis -->
+      <g class="svg-node" data-id="na-synth">
+        <rect class="hotspot-ring" x="242" y="64" width="176" height="92" rx="14"/>
+        <rect x="250" y="70" width="160" height="22" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <text x="330" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">① 酪氨酸 Tyrosine</text>
+        <rect x="250" y="116" width="160" height="36" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+        <text x="330" y="131" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">TH (限速) → L-DOPA → DA</text>
+        <text x="330" y="145" text-anchor="middle" font-size="10.5" fill="#dc2626">⊖ α-Methyltyrosine</text>
+      </g>
+
+      <!-- NODE 2: Methyldopa -->
+      <g class="svg-node" data-id="na-methyldopa">
+        <rect class="hotspot-ring" x="454" y="66" width="186" height="68" rx="14"/>
+        <rect x="462" y="74" width="170" height="52" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="547" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">② Methyldopa (前药)</text>
+        <text x="547" y="113" text-anchor="middle" font-size="11" fill="#6d28d9">→ 假递质 MeNA → 激动 α₂</text>
+      </g>
+
+      <!-- NODE 3: VMAT Vesicle -->
+      <g class="svg-node" data-id="na-vmat">
+        <rect class="hotspot-ring" x="258" y="176" width="144" height="72" rx="22"/>
+        <circle cx="330" cy="212" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+        <text x="330" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">③ VMAT</text>
+        <text x="330" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">囊泡 DβH→NA</text>
+        <rect x="275" y="236" width="110" height="18" rx="6" fill="#dc2626"/>
+        <text x="330" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">⊖ Reserpine 利血平</text>
+      </g>
+
+      <!-- Exocytosis label -->
+      <rect x="280" y="278" width="100" height="24" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="330" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Ca²⁺ 内流 → 胞吐</text>
+
+      <!-- NODE 4: MAO -->
+      <g class="svg-node" data-id="na-mao">
+        <rect class="hotspot-ring" x="122" y="142" width="124" height="66" rx="14"/>
+        <rect x="130" y="150" width="108" height="50" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="184" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">④ 胞内 MAO</text>
+        <text x="184" y="187" text-anchor="middle" font-size="10.5" fill="#dc2626">⊖ MAO inhibitors</text>
+      </g>
+
+      <!-- NODE 6: Presynaptic alpha2 -->
+      <g class="svg-node" data-id="na-a2">
+        <rect class="hotspot-ring" x="114" y="234" width="142" height="68" rx="14"/>
+        <rect x="122" y="242" width="126" height="52" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.4"/>
+        <text x="185" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">⑥ 突触前 α₂ (Gi)</text>
+        <text x="185" y="279" text-anchor="middle" font-size="10.5" fill="#4c1d95">负反馈: ⊕可乐定 ⊖育亨宾</text>
+      </g>
+
+      <!-- NODE 5: Indirect Sympathomimetics -->
+      <g class="svg-node" data-id="na-indirect">
+        <rect class="hotspot-ring" x="454" y="146" width="186" height="72" rx="14"/>
+        <rect x="462" y="154" width="170" height="56" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+        <text x="547" y="173" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">⑤ 间接拟交感胺</text>
+        <text x="547" y="189" text-anchor="middle" font-size="10.5" fill="#047857">苯丙胺 / 麻黄碱 / 酪胺</text>
+        <text x="547" y="203" text-anchor="middle" font-size="10" fill="#065f46">NET→VMAT 顶出 NA 反向外流</text>
+      </g>
+
+      <!-- NODE 7: NET (Uptake 1) -->
+      <g class="svg-node" data-id="na-net">
+        <rect class="hotspot-ring" x="542" y="234" width="174" height="68" rx="14"/>
+        <rect x="550" y="242" width="158" height="52" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="629" y="261" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">⑦ NET (Uptake 1 主清除)</text>
+        <text x="629" y="279" text-anchor="middle" font-size="10.5" fill="#dc2626">⊖ TCAs / Cocaine / Reboxetine</text>
+      </g>
+
+      <!-- NODE 8: EMT (Uptake 2) -->
+      <g class="svg-node" data-id="na-emt">
+        <rect class="hotspot-ring" x="596" y="366" width="248" height="68" rx="14"/>
+        <rect x="604" y="374" width="232" height="52" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2.2"/>
+        <text x="720" y="394" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">⑧ EMT (Uptake 2 非神经元)</text>
+        <text x="720" y="411" text-anchor="middle" font-size="10.5" fill="#475569">突触后细胞摄取 → COMT 降解</text>
+      </g>
+
+      <!-- NODE 9: Postsynaptic receptors -->
+      <g class="svg-node" data-id="na-post">
+        <rect class="hotspot-ring" x="210" y="384" width="256" height="50" rx="14"/>
+        <rect x="220" y="392" width="68" height="32" rx="9" fill="#2563eb"/>
+        <text x="254" y="412" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">α₁ (Gq)</text>
+        <rect x="302" y="390" width="68" height="32" rx="9" fill="#0d9488"/>
+        <text x="336" y="410" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">β₁ (Gs)</text>
+        <rect x="384" y="392" width="72" height="32" rx="9" fill="#0284c7"/>
+        <text x="420" y="412" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">β₂ (Gs)</text>
+        <text x="158" y="412" font-size="11.5" font-weight="800" fill="#1e3a8a">⑨ 突触后</text>
+      </g>
+
+      <!-- Legend box -->
+      <rect x="676" y="54" width="186" height="142" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="690" y="76" font-size="12" font-weight="800" fill="#1e293b">图例与必背口诀</text>
+      <text x="690" y="98" font-size="11.5" fill="#334155">• α₁-Gq, α₂-Gi, all β-Gs</text>
+      <text x="690" y="118" font-size="11.5" fill="#334155">• 主清除 = NET 再摄取</text>
+      <text x="690" y="138" font-size="11.5" fill="#334155">• 突触前 α₂ = 负反馈刹车</text>
+      <text x="690" y="158" font-size="11.5" fill="#dc2626">• ⊖ 抑制/拮抗  ⊕ 激动</text>
+      <text x="690" y="178" font-size="11" fill="#64748b">点击任意彩色方框看详情</text>
+    </svg>`;
+  }
+
+  function buildAchSvg() {
+    return `
+    <svg viewBox="0 0 880 470" aria-label="胆碱能突触交互示意图">
+      <defs>
+        <marker id="arr2-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arr2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+        </marker>
+        <marker id="arr2-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="880" height="470" rx="12" fill="#fbfdff"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#0f766e">胆碱能神经末梢 Cholinergic Terminal（副交感节后 / 神经节 / NMJ）</text>
+
+      <!-- Presynaptic terminal -->
+      <path d="M 165 55 C 125 55 115 130 115 185 C 115 270 195 315 385 315 C 575 315 655 270 655 185 C 655 130 645 55 605 55 Z"
+            fill="#f0fdfa" stroke="#0d9488" stroke-width="3"/>
+      <text x="385" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">胆碱能突触前末梢 Presynaptic Terminal</text>
+
+      <!-- Cleft label -->
+      <text x="58" y="348" font-size="12" font-weight="700" fill="#64748b">突触间隙</text>
+      <text x="58" y="363" font-size="11" fill="#64748b">Synaptic cleft</text>
+
+      <!-- Postsynaptic membrane -->
+      <path d="M 110 410 Q 385 385 660 410 L 660 458 L 110 458 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+      <text x="385" y="446" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">突触后靶细胞 Postsynaptic Membrane（副交感效应器 / 运动终板 NMJ）</text>
+
+      <!-- Synthesis box (informational) -->
+      <rect x="285" y="68" width="200" height="44" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+      <text x="385" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">Choline + Acetyl-CoA</text>
+      <text x="385" y="103" text-anchor="middle" font-size="11" fill="#0f766e">经 ChAT (CAT) 合成 ACh</text>
+      <line x1="385" y1="112" x2="385" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#arr2-dark)"/>
+
+      <!-- Vesicle to exocytosis to cleft -->
+      <line x1="385" y1="212" x2="385" y2="246" stroke="#334155" stroke-width="2" marker-end="url(#arr2-dark)"/>
+      <line x1="385" y1="298" x2="385" y2="338" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#arr2-teal)"/>
+
+      <!-- ACh in cleft -->
+      <rect x="355" y="342" width="60" height="26" rx="13" fill="#0d9488"/>
+      <text x="385" y="359" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">ACh</text>
+
+      <!-- ACh to postsynaptic M and N -->
+      <line x1="365" y1="368" x2="295" y2="394" stroke="#334155" stroke-width="2.2" marker-end="url(#arr2-dark)"/>
+      <line x1="405" y1="368" x2="475" y2="394" stroke="#334155" stroke-width="2.2" marker-end="url(#arr2-dark)"/>
+
+      <!-- ACh to presynaptic nAChR (+) -->
+      <path d="M 355 355 Q 200 350 190 250" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr2-dark)"/>
+
+      <!-- ACh to AChE hydrolysis to Choline + Acetate -->
+      <line x1="415" y1="355" x2="505" y2="355" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr2-amber)"/>
+      <path d="M 622 332 Q 665 305 636 250" fill="none" stroke="#0d9488" stroke-width="2.3" marker-end="url(#arr2-teal)"/>
+      <path d="M 595 190 Q 545 100 490 90" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr2-teal)"/>
+
+      <!-- NODE 2: VAChT -->
+      <g class="svg-node" data-id="ach-vacht">
+        <rect class="hotspot-ring" x="304" y="142" width="162" height="72" rx="18"/>
+        <rect x="312" y="148" width="146" height="60" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.2"/>
+        <text x="385" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">② VAChT 囊泡装填</text>
+        <text x="385" y="185" text-anchor="middle" font-size="10.5" fill="#0f766e">ACh 装入突触囊泡</text>
+        <text x="385" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">⊖ Vesamicol 维沙密</text>
+      </g>
+
+      <!-- NODE 3: Exocytosis / Botulinum -->
+      <g class="svg-node" data-id="ach-exo">
+        <rect class="hotspot-ring" x="296" y="242" width="178" height="60" rx="14"/>
+        <rect x="304" y="248" width="162" height="48" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="385" y="268" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">③ Ca²⁺ 触发胞吐释放</text>
+        <text x="385" y="285" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">⊖ Botulinum toxin 肉毒毒素</text>
+      </g>
+
+      <!-- NODE 4: Presynaptic nAChR (+) -->
+      <g class="svg-node" data-id="ach-pren">
+        <rect class="hotspot-ring" x="118" y="182" width="150" height="70" rx="14"/>
+        <rect x="126" y="190" width="134" height="54" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="193" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">④ 突触前 nAChR</text>
+        <text x="193" y="227" text-anchor="middle" font-size="10.5" fill="#1d4ed8">正反馈 (+) 促胞吐释放</text>
+      </g>
+
+      <!-- NODE 1: Choline Carrier / Hemicholinium -->
+      <g class="svg-node" data-id="ach-choline">
+        <rect class="hotspot-ring" x="526" y="184" width="182" height="70" rx="14"/>
+        <rect x="534" y="192" width="166" height="54" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.4"/>
+        <text x="617" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">① 胆碱回收载体</text>
+        <text x="617" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">⊖ Hemicholinium 密胆碱</text>
+      </g>
+
+      <!-- NODE 5: AChE -->
+      <g class="svg-node" data-id="ach-ache">
+        <rect class="hotspot-ring" x="504" y="320" width="252" height="68" rx="14"/>
+        <rect x="512" y="328" width="236" height="52" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="630" y="348" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">⑤ AChE 水解 → Choline + Acetate</text>
+        <text x="630" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">⊖ 依酚氯铵 / 新斯的明 / 有机磷</text>
+      </g>
+
+      <!-- NODE 6: Postsynaptic mAChR -->
+      <g class="svg-node" data-id="ach-m">
+        <rect class="hotspot-ring" x="150" y="384" width="206" height="50" rx="14"/>
+        <rect x="158" y="391" width="190" height="36" rx="10" fill="#7c3aed"/>
+        <text x="253" y="407" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">⑥ 突触后 mAChR (M₁–M₃)</text>
+        <text x="253" y="421" text-anchor="middle" font-size="10" fill="#ede9fe">⊕毛果/氨甲酰 ⊖阿托品/异丙托</text>
+      </g>
+
+      <!-- NODE 7: Postsynaptic nAChR -->
+      <g class="svg-node" data-id="ach-n">
+        <rect class="hotspot-ring" x="406" y="384" width="232" height="50" rx="14"/>
+        <rect x="414" y="391" width="216" height="36" rx="10" fill="#2563eb"/>
+        <text x="522" y="407" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">⑦ 突触后 nAChR (Na⁺ 通道)</text>
+        <text x="522" y="421" text-anchor="middle" font-size="10" fill="#dbeafe">⊖维库溴铵(非去极化) ⊕琥珀胆碱(去极化)</text>
+      </g>
+
+      <!-- Legend box -->
+      <rect x="680" y="54" width="182" height="122" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="694" y="76" font-size="12" font-weight="800" fill="#1e293b">图例与核心差异</text>
+      <text x="694" y="98" font-size="11.5" fill="#334155">• 信号终止 = AChE 水解</text>
+      <text x="694" y="118" font-size="11.5" fill="#334155">• 回收的是胆碱非 ACh</text>
+      <text x="694" y="138" font-size="11.5" fill="#334155">• M 奇 Gq / 偶 Gi</text>
+      <text x="694" y="158" font-size="11.5" fill="#dc2626">• N = 2 ACh 开 Na⁺ 通道</text>
+    </svg>`;
+  }
+
+  function renderAll() {
+    const modeData = DATA[currentMode];
+    document.getElementById('mode-pill').textContent = modeData.pill;
+
+    const tabNa = document.getElementById('tab-na');
+    const tabAch = document.getElementById('tab-ach');
+    tabNa.className = 'tab-btn' + (currentMode === 'na' ? ' active-na' : '');
+    tabAch.className = 'tab-btn' + (currentMode === 'ach' ? ' active-ach' : '');
+    tabNa.setAttribute('aria-selected', currentMode === 'na' ? 'true' : 'false');
+    tabAch.setAttribute('aria-selected', currentMode === 'ach' ? 'true' : 'false');
+
+    const grid = document.getElementById('target-grid');
+    grid.innerHTML = '';
+    modeData.targets.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'target-btn' + (t.id === currentId ? ' active' : '');
+      btn.innerHTML = `<span>${t.short}</span><small>${t.sub}</small>`;
+      btn.onclick = () => { currentId = t.id; renderAll(); };
+      grid.appendChild(btn);
+    });
+
+    const host = document.getElementById('svg-host');
+    host.innerHTML = currentMode === 'na' ? buildNaSvg() : buildAchSvg();
+    host.querySelectorAll('.svg-node').forEach((node) => {
+      const nid = node.getAttribute('data-id');
+      if (nid === currentId) node.classList.add('selected');
+      node.addEventListener('click', () => {
+        currentId = nid;
+        renderAll();
+      });
+    });
+
+    const item = modeData.targets.find((t) => t.id === currentId) || modeData.targets[0];
+    const panel = document.getElementById('detail-panel');
+    panel.className = 'detail-panel ' + item.dir;
+    document.getElementById('d-title').textContent = item.title;
+    document.getElementById('d-effect').textContent = item.effect;
+    document.getElementById('d-drugs').textContent = item.drugs;
+    document.getElementById('d-mech').textContent = item.mech;
+    document.getElementById('d-use').textContent = item.use;
+    document.getElementById('d-trap').textContent = item.trap;
+  }
+
+  document.getElementById('tab-na').addEventListener('click', () => {
+    currentMode = 'na';
+    currentId = 'na-net';
+    renderAll();
+  });
+  document.getElementById('tab-ach').addEventListener('click', () => {
+    currentMode = 'ach';
+    currentId = 'ach-ache';
+    renderAll();
+  });
+
+  const QUESTIONS = [
+    {
+      stem: '1. How does primary synaptic signal termination differ between noradrenaline (NA) and acetylcholine (ACh)?（NA 与 ACh 的主要突触信号终止机制有何根本不同？）',
+      options: [
+        'A. Both NA and ACh are terminated solely by extracellular enzymatic hydrolysis in the synaptic cleft',
+        'B. NA is terminated mainly by presynaptic reuptake of intact NA via NET (uptake 1), whereas ACh is terminated by cleft hydrolysis via AChE (with choline recycled)',
+        'C. ACh is terminated by reuptake of intact ACh via VAChT, whereas NA is hydrolysed in the cleft by AChE',
+        'D. Both NA and ACh are terminated exclusively by extraneuronal uptake (EMT)'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch06 §5、§13）：NA 主要靠突触前膜 NET（uptake 1）回收完整分子再由胞内 MAO/COMT 降解；ACh 靠突触间隙乙酰胆碱酯酶（AChE）迅速水解成胆碱+乙酸，被胆碱载体回收的是胆碱而非完整 ACh。'
+    },
+    {
+      stem: '2. Why do amphetamine and ephedrine lose their sympathomimetic effect after chronic reserpine pretreatment, and why does dietary tyramine trigger a hypertensive crisis with MAO inhibitors?（为何利血平耗竭后苯丙胺/麻黄碱失效，而酪胺配 MAOI 会致高血压危象？）',
+      options: [
+        'A. They are direct α₁ agonists that require VMAT to bind postsynaptic receptors',
+        'B. They enter via NET/VMAT to displace stored vesicular NA for NET reverse transport (so reserpine depleting NA abolishes their action, while MAOI prevents breakdown of displaced cytoplasmic NA causing massive efflux)',
+        'C. They inhibit presynaptic α₂ receptors directly and stimulate AChE in arterioles',
+        'D. They block NET reuptake only when extracellular Ca²⁺ is elevated'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch06 §10–11）：间接拟交感胺（苯丙胺、麻黄碱、酪胺）靠 NET/VMAT 进囊泡顶出储存的 NA 并经 NET 反向转运释放（不靠 Ca²⁺/胞吐）；利血平阻 VMAT 耗竭 NA 后无货可顶；MAOI 阻止胞质 NA 降解，酪胺顶出大量 NA 涌入突触引发「奶酪反应」！'
+    },
+    {
+      stem: '3. Which pairing of cholinergic presynaptic/synaptic blockers with their exact targets is 100% CORRECT?（以下哪组胆碱能突触阻断药与靶点配对完全正确？）',
+      options: [
+        'A. Hemicholinium → VAChT; Vesamicol → AChE; Botulinum toxin → postsynaptic nAChR',
+        'B. Hemicholinium → choline carrier (↓ synthesis); Vesamicol → VAChT (↓ vesicular loading); Botulinum toxin → exocytotic ACh release; Neostigmine → AChE',
+        'C. Hemicholinium → AChE; Vesamicol → VMAT; Neostigmine → postsynaptic M₃ antagonist',
+        'D. Botulinum toxin → choline carrier; Edrophonium → irreversible organophosphate AChE bond'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch06 §13、§22）：密胆碱抑胆碱载体→合成↓；维沙密抑 VAChT→囊泡装填↓；肉毒杆菌毒素阻胞吐→释放↓；新斯的明中效抑制 AChE→突触 ACh↑。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderAll();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>11 肠毒素 LT 与霍乱毒素 cAMP 机制 · LT / Cholera Toxin &amp; ST Comparison</title>
+<style>
+  :root {
+    --bg: #f5f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #b91c1c;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 55%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+
+  /* Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-btn.active strong { color: var(--teal-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  /* Toxin Switcher */
+  .toxin-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .row-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .toxin-btn {
+    min-height: 44px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toxin-btn.t-lt.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .toxin-btn.t-ct.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .toxin-btn.t-st.active { border-color: var(--amber); background: var(--amber); color: #fff; }
+
+  /* Step Bar */
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .step-btn {
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .step-btn.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
+  .step-btn.st-mode.active { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-deep); }
+  .nav-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #94a3b8;
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn:hover { background: #e2e8f0; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.24fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.42; }
+  }
+  .pulse { animation: pulseAnim 1.4s ease-in-out infinite; }
+  @keyframes flowUp {
+    0% { transform: translateY(6px); opacity: 0.95; }
+    100% { transform: translateY(-10px); opacity: 0.25; }
+  }
+  .flow-up { animation: flowUp 1.5s ease-in-out infinite; }
+
+  .status-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ban-camp { background: var(--blue-soft); border: 1.5px solid #93c5fd; color: #1e3a8a; }
+  .ban-ct { background: var(--teal-soft); border: 1.5px solid #5eead4; color: #115e59; }
+  .ban-cgmp { background: var(--amber-soft); border: 1.5px solid #fcd34d; color: #78350f; }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 3px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .detail-block h3 { margin: 0 0 5px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 5px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Comparison Table & Exam Cards */
+  .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.4px;
+    min-width: 620px;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.cmp th { background: #f1f5f9; font-weight: 800; color: #1e293b; }
+  .col-lt { background: #eff6ff; }
+  .col-ct { background: #f0fdfa; }
+  .col-st { background: #fffbeb; }
+
+  .exam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 740px) { .exam-grid { grid-template-columns: 1fr; } }
+  .exam-card {
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    padding: 14px;
+    background: #fcfdff;
+  }
+  .exam-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #0f172a; }
+  .exam-card ol { margin: 6px 0 0; padding-left: 20px; font-size: 13.2px; }
+  .exam-card li { margin-bottom: 5px; }
+
+  .summary-strip {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.4px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 11 肠杆菌科与大肠埃希菌 · 互动课件</div>
+    <h1>肠毒素 LT 与霍乱毒素 cAMP 机制（附 ST 对比）</h1>
+    <p class="subtitle">Heat-Labile Enterotoxin (LT) &amp; Cholera Toxin (CT) cAMP Cascade vs. Heat-Stable Enterotoxin (ST) cGMP Pathway</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-mech" onclick="switchMode('mech')" role="tab" aria-selected="true">
+      <strong>① 小肠上皮细胞步进图谱（LT / CT / ST 一键切换）</strong>
+      <small>一步步点播 AB₅ 结合 GM1 → A₁ 锁定 Gsα → AC→cAMP↑ → 分泌性水样泻，或切换 ST→GC→cGMP↑</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-cmp" onclick="switchMode('cmp')" role="tab" aria-selected="false">
+      <strong>② LT / CT / ST 三维对照表与大题背诵卡</strong>
+      <small>热稳定性、抗原交叉、第二信使全对比 · 简答题 14（LT）与简答题 15（CT）通用机制速记</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Interactive Enterocyte Mechanism -->
+  <section class="card mode-panel active" id="panel-mech">
+    <h2 class="section-title">模式一：小肠上皮细胞分子信号逐帧演示 <span class="pill">切换毒素 · 点步骤推进链条</span></h2>
+
+    <div class="toxin-row" aria-label="选择肠毒素类型">
+      <span class="row-label">当前毒素 Toxin：</span>
+      <button type="button" class="toxin-btn t-lt active" data-toxin="lt" onclick="selectToxin('lt')">① ETEC 不耐热肠毒素 LT-I (AB₅ → cAMP)</button>
+      <button type="button" class="toxin-btn t-ct" data-toxin="ct" onclick="selectToxin('ct')">② 霍乱弧菌霍乱毒素 CT (AB₅ → cAMP)</button>
+      <button type="button" class="toxin-btn t-st" data-toxin="st" onclick="selectToxin('st')">③ 对比：ETEC 耐热肠毒素 ST (GC → cGMP)</button>
+    </div>
+
+    <div class="step-bar" aria-label="选择信号步骤">
+      <button type="button" class="step-btn active" data-step="0" onclick="selectStep(0)">Step 1 受体结合</button>
+      <button type="button" class="step-btn" data-step="1" onclick="selectStep(1)">Step 2 激活信号酶</button>
+      <button type="button" class="step-btn" data-step="2" onclick="selectStep(2)">Step 3 第二信使飙升</button>
+      <button type="button" class="step-btn" data-step="3" onclick="selectStep(3)">Step 4 离子与水大量分泌</button>
+      <button type="button" class="step-btn" data-step="4" onclick="selectStep(4)">Step 5 水样腹泻与补液</button>
+      <button type="button" class="nav-btn" onclick="prevStep()">← 上一步</button>
+      <button type="button" class="nav-btn" onclick="nextStep()">下一步 →</button>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <div id="cell-svg-host"></div>
+        <div id="status-banner" class="status-banner ban-camp"></div>
+      </div>
+      <div class="detail-panel" id="step-detail"></div>
+    </div>
+  </section>
+
+  <!-- Mode 2: LT / CT / ST Comparison & Exam Cards -->
+  <section class="card mode-panel" id="panel-cmp">
+    <h2 class="section-title">模式二：LT vs 霍乱毒素 CT vs 耐热肠毒素 ST 对照与大题速记 <span class="pill">高频必背大题 Q14 / Q15</span></h2>
+
+    <div class="table-wrap">
+      <table class="cmp" aria-label="LT、霍乱毒素与 ST 三维对比表">
+        <thead>
+          <tr>
+            <th style="width:18%;">对比项目 Dimension</th>
+            <th style="width:28%;">ETEC 不耐热肠毒素（LT-I）</th>
+            <th style="width:27%;">霍乱弧菌霍乱毒素（CT）</th>
+            <th style="width:27%;">ETEC 耐热肠毒素（ST）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>产生菌与基因载体</strong></td>
+            <td class="col-lt">ETEC（质粒介导；仅 LT-I 致人病，LT-II 不致人病）</td>
+            <td class="col-ct">O1 群、O139 群霍乱弧菌（大染色体 <code>ctxA/ctxB</code>）</td>
+            <td class="col-st">ETEC（质粒介导；分 STa 有毒与 STb 两型）</td>
+          </tr>
+          <tr>
+            <td><strong>热稳定性 Heat Stability</strong></td>
+            <td class="col-lt"><strong>不耐热</strong>：65 ℃ 30 min 灭活</td>
+            <td class="col-ct"><strong>不耐热</strong>（典型蛋白质外毒素）</td>
+            <td class="col-st"><strong>耐热</strong>：<strong>100 ℃ 20 min 不被破坏</strong></td>
+          </tr>
+          <tr>
+            <td><strong>与霍乱毒素抗原关系</strong></td>
+            <td class="col-lt">与 CT 有<strong>交叉抗原性</strong>（氨基酸同源性达 <strong>75%</strong>）</td>
+            <td class="col-ct">本体（免疫保护靠抗 B 亚单位抗毒素 + 抗 O 抗体）</td>
+            <td class="col-st">与霍乱肠毒素<strong>无抗原联系</strong></td>
+          </tr>
+          <tr>
+            <td><strong>亚单位结构 Structure</strong></td>
+            <td class="col-lt"><strong>AB₅ 型</strong>（1 个 A 亚单位 + 5 个 B 亚单位）</td>
+            <td class="col-ct"><strong>AB₅ 型</strong>（1 个 A 亚单位 + 5 个 B 亚单位）</td>
+            <td class="col-st">低分子量耐热多肽（非 AB₅ 结构）</td>
+          </tr>
+          <tr>
+            <td><strong>作用部位 &amp; 靶受体</strong></td>
+            <td class="col-lt"><strong>小肠</strong>上皮刷状缘 <strong>GM1 神经节苷脂</strong></td>
+            <td class="col-ct"><strong>小肠</strong>上皮刷状缘 <strong>GM1 神经节苷脂</strong></td>
+            <td class="col-st">主要作用于<strong>空肠（Jejunum）</strong>膜受体（GC-C）</td>
+          </tr>
+          <tr>
+            <td><strong>核心酶 &amp; 第二信使</strong></td>
+            <td class="col-lt">A₁ ADP-核糖基化锁定 Gsα → <strong>腺苷酸环化酶（AC）</strong>持续激活 → <strong>cAMP ↑↑</strong></td>
+            <td class="col-ct">A₁ ADP-核糖基化锁定 Gsα → <strong>腺苷酸环化酶（AC）</strong>持续激活 → <strong>cAMP ↑↑</strong></td>
+            <td class="col-st">激活<strong>鸟苷酸环化酶（GC）</strong> → <strong>cGMP ↑↑</strong></td>
+          </tr>
+          <tr>
+            <td><strong>肠上皮形态 &amp; 治疗关键</strong></td>
+            <td class="col-lt">肠上皮完整无侵袭破坏 → 剧烈水样泻（旅行者/婴幼儿腹泻）→ <strong>补液纠电解质</strong></td>
+            <td class="col-ct">肠上皮完整无炎症脓细胞 → 米泔水样泻 → <strong>及时补液是救命关键</strong></td>
+            <td class="col-st">非侵袭分泌性水样泻 → <strong>补液纠电解质</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exam-grid">
+      <div class="exam-card" style="border-color:#93c5fd;">
+        <h3>简答题 14（LT）与简答题 15（CT）同源背诵链</h3>
+        <ol>
+          <li><strong>结构 Structure</strong>：5 个 B 亚单位（结合受体）+ 1 个 A 亚单位（毒性酶活性）。</li>
+          <li><strong>Step 1（B 结合 GM1）</strong>：Subunit B binds to the specific receptor — <strong>GM1 ganglioside</strong> on small-intestinal epithelial cells.</li>
+          <li><strong>Step 2（A 裂解入胞）</strong>：Subunit A splits into <strong>A1 and A2</strong>; <strong>A1</strong> enters the target cell as the toxic unit (ADP-ribosyltransferase locking <strong>Gsα</strong> active).</li>
+          <li><strong>Step 3（AC → cAMP↑）</strong>：A1 activates <strong>adenylate cyclase</strong> (ATP → <strong>cAMP ↑</strong>), altering Na⁺ and Cl⁻ transporters and driving fluid into the enteric cavity.</li>
+          <li><strong>Step 4–5（失液与阻断吸收）</strong>：Profuse loss of fluids and electrolytes (<strong>Na⁺, K⁺, HCO₃⁻</strong>), and blockade of <strong>Na⁺ and Cl⁻ uptake</strong> from the small-intestinal lumen.</li>
+        </ol>
+      </div>
+      <div class="exam-card" style="border-color:#fcd34d;">
+        <h3>三大高频考坑防踩提醒</h3>
+        <ol>
+          <li><strong>A vs B 亚单位分工别写反</strong>：激活腺苷酸环化酶的是 <strong>A₁ 亚单位</strong>（不是 B！B 只负责结合 GM1 受体并形成亲水通道）。</li>
+          <li><strong>LT vs ST 第二信使别混</strong>：<strong>LT / CT → 腺苷酸环化酶（AC）→ cAMP↑</strong>；<strong>ST → 鸟苷酸环化酶（GC）→ cGMP↑</strong>。</li>
+          <li><strong>耐热性别混</strong>：<strong>LT 不耐热（65℃ 30 min 灭活）</strong>，<strong>ST 耐热（100℃ 20 min 不破坏）</strong>；另外金葡菌肠毒素也耐热（100℃ 30 min），但金葡菌肠毒素走 5-HT / 迷走神经呕吐中枢，不走 cAMP/cGMP！</li>
+          <li><strong>ETEC 传播特点</strong>：经污染水源与食物传播，<strong>人与人之间不传播</strong>；LT-I 致人病，LT-II 不致人病。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <strong>一句话打通第 11 篇与第 13 篇：</strong>ETEC 不耐热肠毒素 <strong>LT-I</strong> 与霍乱弧菌<strong>霍乱肠毒素（CT）</strong>氨基酸同源性 75%、交叉抗原、同属 <strong>AB₅</strong>、同认小肠 <strong>GM1</strong>、同由 A₁ 锁定 <strong>Gsα → AC → cAMP↑</strong>；背会这一套机制，同时拿下 <strong>ETEC 旅行者腹泻</strong>与<strong>霍乱</strong>两道核心大题！
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">机制自测：3 道高频双语实战题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 11 互动课件 · 单文件离线可用 · 依据第 10 章 ETEC 肠毒素与第 11 章霍乱肠毒素机制制作</footer>
+</div>
+
+<script>
+  const toxinData = {
+    lt: {
+      name: 'ETEC 不耐热肠毒素 LT-I',
+      short: 'LT-I (AB₅ · cAMP)',
+      color: '#2563eb',
+      bannerClass: 'ban-camp',
+      isSt: false,
+      heat: '65℃ 30 min 灭活（不耐热）',
+      site: '小肠上皮刷状缘（Small Intestine）',
+      receptor: 'GM1 神经节苷脂',
+      enzyme: '腺苷酸环化酶（AC）',
+      messenger: 'cAMP',
+      steps: [
+        {
+          badge: 'Step 1 · 受体识别与结合（B₅ → GM1）',
+          title: '5 个 B 亚单位结合小肠上皮 GM1 神经节苷脂',
+          en: 'Subunit B (5B) binds specifically to GM1 ganglioside on the small-intestinal brush border.',
+          status: '阶段 1/5：LT-I 的 5 个 B 亚单位精准锁定小肠刷状缘 GM1 受体，自身无酶活性。',
+          points: [
+            '<strong>结构比例</strong>：LT-I 由 <strong>1 个 A 亚单位（毒性酶活性）+ 5 个 B 亚单位（受体结合）</strong>组成（仅 LT-I 致人胃肠炎，LT-II 不致人病）。',
+            '<strong>高同源性</strong>：LT-I 与霍乱弧菌霍乱毒素（CT）氨基酸同源性高达 <strong>75%</strong>，具交叉抗原性、作用机制完全相同。',
+            '<strong>热不稳定性</strong>：LT 对热不稳定，<strong>65℃ 30 分钟</strong>即被灭活（对比 ST 耐 100℃ 20 min）。'
+          ],
+          quote: '1) Subunit B binds to the specific receptor—GM1 ganglioside on the epithelial cells of the small intestine.'
+        },
+        {
+          badge: 'Step 2 · A 亚单位裂解与锁定 Gsα',
+          title: 'A 裂解为 A₁ + A₂，A₁ 入胞催化 Gsα 的 ADP-核糖基化',
+          en: 'Subunit A splits into A1 and A2; A1 enters the cell and ADP-ribosylates Gsα (locking GTP ON).',
+          status: '阶段 2/5：A₁ 跨膜入胞，作为 ADP-核糖基转移酶把 Gsα 永久锁在「开启（GTP 结合）」状态！',
+          points: [
+            '<strong>毒性亚单位</strong>：A 亚单位裂解为 <strong>A₁</strong> 与 A₂，真正进入靶细胞发挥毒性酶活性的是 <strong>A₁</strong>。',
+            '<strong>分子开关失灵</strong>：正常 G 蛋白 α 亚基（Gsα）具 GTPase 活性，水解 GTP→GDP 自动关闭；A₁ 转移 NAD 的 ADP-核糖基到 Gsα，使其<strong>丧失 GTPase 活性</strong>、被永久锁定在开启状态。',
+            '<strong>必避考坑</strong>：激活胞内信号的是 <strong>A₁ 亚单位</strong>，千万别误选 B 亚单位！'
+          ],
+          quote: '2) Subunit A splits into A1 and A2; A1 enters the target cell to be the toxic unit (ADP-ribosyltransferase).'
+        },
+        {
+          badge: 'Step 3 · 腺苷酸环化酶持续激活 → cAMP 飙升',
+          title: 'AC 持续催化 ATP 转化为 cAMP，第二信使浓度暴涨',
+          en: 'Constitutively active Gsα keeps adenylate cyclase (AC) switched ON, converting ATP into massive cAMP.',
+          status: '阶段 3/5：被锁定的 Gsα 持续激活腺苷酸环化酶（AC），胞内 ATP 大量转化为 cAMP！',
+          points: [
+            '<strong>核心酶</strong>：持续激活的 Gsα 与膜内侧<strong>腺苷酸环化酶（Adenylate cyclase, AC）</strong>结合并使其处于永久活化状态。',
+            '<strong>第二信使</strong>：大量 <strong>ATP → cAMP</strong>，局部细胞内环磷酸腺苷（cAMP）浓度剧增。',
+            '<strong>对比切换提示</strong>：点击上方橙色按钮切换 <strong>ST（耐热肠毒素）</strong>，即可看到 ST 走的是「鸟苷酸环化酶 GC → <strong>cGMP↑</strong>」另一条路径。'
+          ],
+          quote: '3) A1 activates adenylate cyclase, which catalyzes the conversion of ATP into cAMP, markedly increasing intracellular cAMP.'
+        },
+        {
+          badge: 'Step 4 · 离子转运失衡与水液外涌',
+          title: 'Cl⁻/水大量分泌入肠腔 + 阻断 Na⁺/Cl⁻ 吸收',
+          en: 'Elevated cAMP activates apical Cl⁻ secretion (CFTR) and blocks Na⁺/Cl⁻ uptake from the lumen.',
+          status: '阶段 4/5：cAMP 双向失衡——疯狂往肠腔排 Cl⁻、H₂O、K⁺、HCO₃⁻，同时关闭 Na⁺/Cl⁻ 重吸收！',
+          points: [
+            '<strong>疯狂分泌</strong>：高浓度 cAMP 改变钠、氯转运蛋白活性（激活顶膜 CFTR 氯通道），引起 <strong>Cl⁻ 与水分</strong>剧烈而持久地向肠腔过度分泌。',
+            '<strong>阻断吸收</strong>：同时<strong>抑制/阻断小肠肠腔对 Na⁺ 和 Cl⁻ 的重吸收</strong>。',
+            '<strong>电解质丢失</strong>：大量丢失水分与 <strong>Na⁺、K⁺、HCO₃⁻</strong>（碳酸氢根），易引发脱水与酸中毒。'
+          ],
+          quote: '4–5) Increased cAMP alters sodium and chloride transporters, causing profuse loss of fluids and electrolytes (Na⁺, K⁺, HCO₃⁻) and blocking uptake of Na⁺ and Cl⁻ from the lumen.'
+        },
+        {
+          badge: 'Step 5 · 临床结局与救治核心',
+          title: '肠腔积液蠕动亢进 → 霍乱样水样泻（上皮完整！）',
+          en: 'Gut lumen distends with fluid → hypermotility and watery diarrhea; mucosa remains intact → rehydration is key.',
+          status: '阶段 5/5：肠上皮细胞本身完整无破损（无脓血），及时补液纠正水电解质平衡即可救治！',
+          points: [
+            '<strong>临床特征</strong>：肠腔被大量液体撑开、蠕动增强 → 轻度至<strong>严重霍乱样水样腹泻</strong>（无脓血），持续 3–4 天；多见于 <strong>5 岁以下婴幼儿与旅行者</strong>。',
+            '<strong>传播特点</strong>：ETEC 经污染水源与食物传播，<strong>人与人之间不传播</strong>；依靠定植因子菌毛黏附小肠。',
+            '<strong>治疗核心</strong>：因无黏膜侵袭坏死，核心治疗为<strong>及时补充水分与电解质</strong>（口服补液盐或静脉补液）。'
+          ],
+          quote: 'The gut lumen is distended with fluid and hypermotility and watery diarrhea ensue; prompt correction of fluid and electrolyte balance is essential.'
+        }
+      ]
+    },
+    ct: {
+      name: '霍乱弧菌霍乱肠毒素 CT',
+      short: 'CT (AB₅ · cAMP)',
+      color: '#0d9488',
+      bannerClass: 'ban-ct',
+      isSt: false,
+      heat: '蛋白质外毒素（不耐热）',
+      site: '小肠上皮刷状缘（Small Intestine）',
+      receptor: 'GM1 神经节苷脂',
+      enzyme: '腺苷酸环化酶（AC）',
+      messenger: 'cAMP',
+      steps: [
+        {
+          badge: 'Step 1 · O1 / O139 产毒与 B₅ 结合 GM1',
+          title: '5 个 B 亚单位成环结合 GM1 并插入细胞膜形成亲水通道',
+          en: 'Five B subunits form a ring binding GM1 ganglioside on small-intestinal epithelium and insert a hydrophilic pore.',
+          status: '阶段 1/5：仅 O1 群与 O139 群产霍乱肠毒素（CT）；神经氨酸酶暴露更多 GM1 受体放大效应！',
+          points: [
+            '<strong>结构一致</strong>：霍乱毒素（CT）同样为 <strong>1A + 5B（AB₅）</strong>，与 ETEC 的 LT-I 氨基酸同源性 75%，可发生交叉中和。',
+            '<strong>协同增效</strong>：霍乱弧菌还分泌<strong>神经氨酸酶</strong>，切除肠上皮糖脂唾液酸以增加 <strong>GM1 受体</strong>数量，成倍放大 CT 毒性。',
+            '<strong>亲水通道</strong>：5 个 B 亚单位结合 GM1 后嵌入细胞膜形成亲水通道，护送 A 亚单位入胞。'
+          ],
+          quote: 'Cholera toxin is composed of one A subunit and five B subunits; the B subunits bind GM1 ganglioside on small-intestinal epithelial cells.'
+        },
+        {
+          badge: 'Step 2 · A₁ 转移 ADP-核糖基锁死 Gsα',
+          title: 'A 裂解为 A₁ + A₂，A₁ 转移 NAD 的 ADP-核糖基至 Gsα',
+          en: 'A1 acts as an ADP-ribosyltransferase, transferring ADP-ribose from NAD to Gsα and abolishing its GTPase activity.',
+          status: '阶段 2/5：A₁ 利用胞内 NAD 对 Gsα 进行不可逆 ADP-核糖基化，Gsα 彻底丧失 GTPase 开关功能！',
+          points: [
+            '<strong>酶学本质</strong>：A₁ 亚单位是强效 <strong>ADP-核糖基转移酶</strong>，以胞内 <strong>NAD</strong> 为底物，将 ADP-核糖基共价连到 Gsα 蛋白上。',
+            '<strong>不可逆锁定</strong>：Gsα 失去水解 GTP 的能力，无法关闭，导致下游信号持续数日直至肠上皮自然更新脱落。'
+          ],
+          quote: 'Subunit A splits into A1 and A2; A1 enters the target cell as an ADP-ribosyltransferase that locks Gsα permanently active.'
+        },
+        {
+          badge: 'Step 3 · 腺苷酸环化酶持续活化 → cAMP 暴涨百倍',
+          title: 'AC 持续将 ATP 转化为 cAMP，浓度飙升数十至百倍',
+          en: 'Adenylate cyclase stays permanently activated, driving intracellular cAMP up dramatically.',
+          status: '阶段 3/5：腺苷酸环化酶持续高强度运转，cAMP 瀑布式飙升！',
+          points: [
+            '<strong>大题共用</strong>：这一步与 ETEC 的 LT <strong>一字不差</strong>——都是 A₁ 激活腺苷酸环化酶（AC），催化 ATP → cAMP↑。',
+            '<strong>强度差异</strong>：霍乱毒素引起的 cAMP 升高幅度远强于一般 ETEC，临床失液量可达每小时 <strong>1000 mL</strong>！'
+          ],
+          quote: 'A1 activates adenylate cyclase, catalyzing the conversion of ATP into cAMP and markedly raising intracellular cAMP.'
+        },
+        {
+          badge: 'Step 4 · 顶膜 CFTR 氯通道大开 + 绒毛 NaCl 吸收受抑',
+          title: '大量 Cl⁻、HCO₃⁻、K⁺ 与水涌入肠腔，绒毛中性 NaCl 吸收被阻断',
+          en: 'cAMP opens apical CFTR chloride channels and inhibits neutral NaCl absorption on villi.',
+          status: '阶段 4/5：隐窝细胞顶膜 CFTR 氯通道持续打开，水分顺渗透压倾泻入肠腔！',
+          points: [
+            '<strong>双管齐下</strong>：高 cAMP 打开隐窝上皮顶膜 <strong>CFTR 氯离子通道</strong>（Cl⁻ 及水、HCO₃⁻、K⁺ 大量分泌），同时抑制绒毛上皮中性 <strong>NaCl 重吸收</strong>。',
+            '<strong>致死原因</strong>：失水失钠致<strong>低血容量性休克</strong>，丢失大量 HCO₃⁻ 致<strong>代谢性酸中毒</strong>。'
+          ],
+          quote: 'Increased cAMP alters sodium and chloride transporters (opening CFTR and inhibiting NaCl uptake), driving massive fluid transport into the enteric cavity.'
+        },
+        {
+          badge: 'Step 5 · 米泔水样泻与「补液即救命」原理',
+          title: '肠上皮无破坏、无脓细胞、无痛无里急后重 → 及时补液病死率 <1%',
+          en: 'Intestinal epithelium remains intact (no invasion, no pus cells) — aggressive rehydration alone cuts mortality from 25–60% to <1%.',
+          status: '阶段 5/5：霍乱弧菌不侵入上皮细胞，无溃疡无脓血，补液即可将病死率从 25–60% 降至 <1%！',
+          points: [
+            '<strong>米泔水样便</strong>：突发性剧烈无痛水样腹泻继以呕吐，无里急后重、无脓细胞，重症高达 1000 mL/h。',
+            '<strong>为什么单靠补液就能救命</strong>：因为 CT 只劫持信号通路，<strong>不损伤肠上皮细胞结构</strong>（且葡萄糖耦联 Na⁺ 吸收通道 SGLT1 仍完整，故口服补液盐 ORS 有效！）。'
+          ],
+          quote: 'Crucially, the intestinal epithelium is not damaged by cholera toxin, which is why prompt fluid and electrolyte replacement is the cornerstone of saving the patient.'
+        }
+      ]
+    },
+    st: {
+      name: 'ETEC 耐热肠毒素 ST（对比组）',
+      short: 'ST (耐热 · cGMP)',
+      color: '#d97706',
+      bannerClass: 'ban-cgmp',
+      isSt: true,
+      heat: '100℃ 20 min 不破坏（高度耐热）',
+      site: '空肠黏膜上皮（Jejunum）',
+      receptor: '膜型鸟苷酸环化酶（GC-C）',
+      enzyme: '鸟苷酸环化酶（GC）',
+      messenger: 'cGMP',
+      steps: [
+        {
+          badge: 'Step 1 · 耐热小肽直接结合空肠膜受体',
+          title: 'ST（STa）耐 100℃ 20 min，直接结合空肠上皮膜受体',
+          en: 'Heat-stable enterotoxin (STa) withstands 100 °C for 20 min and binds membrane guanylate cyclase in the jejunum.',
+          status: '对比阶段 1/5：ST 不是 AB₅ 毒素，不结合 GM1，与霍乱毒素无任何抗原交叉！',
+          points: [
+            '<strong>高度耐热</strong>：ST 可耐受 <strong>100℃ 20 分钟</strong>而不失活（与 LT 的 65℃ 30 min 灭活形成鲜明对比）。',
+            '<strong>无交叉抗原</strong>：ST 分子量小、免疫原性弱，与霍乱肠毒素（CT）<strong>无抗原联系</strong>。',
+            '<strong>分型与部位</strong>：分 <strong>STa（有毒性）</strong>与 STb 两型，主要作用于<strong>空肠（Jejunum）</strong>。'
+          ],
+          quote: 'Heat-stable enterotoxin (ST) withstands 100 °C for 20 minutes, has no antigenic relationship with cholera toxin, and acts on the jejunum.'
+        },
+        {
+          badge: 'Step 2 · 直接激活鸟苷酸环化酶（GC），无需 Gsα',
+          title: '跳过 Gsα 与腺苷酸环化酶，直接激活鸟苷酸环化酶（GC）',
+          en: 'Unlike LT/CT, ST bypasses Gsα and adenylate cyclase, directly activating membrane guanylate cyclase (GC).',
+          status: '对比阶段 2/5：注意分水岭！ST 不碰 Gsα 也不碰 AC，而是直接激活鸟苷酸环化酶（GC）！',
+          points: [
+            '<strong>通路分叉口</strong>：LT/CT 走 <strong>Gsα → 腺苷酸环化酶（AC）</strong>；ST 走 <strong>鸟苷酸环化酶（Guanylate cyclase, GC）</strong>。',
+            '<strong>起效更快</strong>：无需 A₁ 跨膜裂解与 ADP-核糖基化步骤，结合膜受体后迅速激活胞内 GC 结构域。'
+          ],
+          quote: 'ST directly activates guanylate cyclase in jejunal enterocytes rather than adenylate cyclase.'
+        },
+        {
+          badge: 'Step 3 · GTP → cGMP 升高（不是 cAMP！）',
+          title: '胞内环磷酸鸟苷（cGMP）浓度显著升高',
+          en: 'Activated guanylate cyclase converts GTP into cyclic GMP (cGMP), elevating intracellular cGMP.',
+          status: '对比阶段 3/5：核心考题口诀——「LT → cAMP，ST → cGMP」，绝对不能混！',
+          points: [
+            '<strong>第二信使不同</strong>：GC 催化 GTP 转化为 <strong>cGMP（环磷酸鸟苷）</strong>，使其在胞内迅速积聚。',
+            '<strong>高频选择题坑</strong>：题干若问「耐热肠毒素 ST 的作用机制」，唯一正确答案必含 <strong>鸟苷酸环化酶（guanylate cyclase）与 cGMP 升高</strong>。'
+          ],
+          quote: 'Activation of guanylate cyclase markedly elevates intracellular cyclic guanosine monophosphate (cGMP).'
+        },
+        {
+          badge: 'Step 4 · 离子转运紊乱与分泌性失水',
+          title: '高 cGMP 同样促 Cl⁻ 分泌并抑制 Na⁺/Cl⁻ 吸收',
+          en: 'Elevated cGMP stimulates chloride/fluid secretion and inhibits intestinal sodium-chloride absorption.',
+          status: '对比阶段 4/5：殊途同归——虽然第二信使是 cGMP，下游仍导致 Cl⁻/水分分泌与 Na⁺ 吸收受阻！',
+          points: [
+            '<strong>下游汇合</strong>：高浓度 cGMP 激活 cGMP 依赖蛋白激酶，最终同样打开顶膜氯离子分泌通道并抑制 Na⁺/Cl⁻ 重吸收。',
+            '<strong>协同致病</strong>：临床 ETEC 菌株常由质粒<strong>单独或同时编码 LT 和 ST</strong>，共同放大水样腹泻。'
+          ],
+          quote: 'Increased intracellular cGMP disrupts ion transport in the jejunum, driving net fluid secretion into the intestinal lumen.'
+        },
+        {
+          badge: 'Step 5 · 水样腹泻与补液处理（同为非侵袭型）',
+          title: '空肠分泌性水样泻，无血无脓，核心仍为补液纠电解质',
+          en: 'Produces non-bloody watery diarrhea (traveler’s / infant diarrhea) with intact mucosa; treat with fluid and electrolyte replacement.',
+          status: '对比阶段 5/5：LT 与 ST 均不破坏肠黏膜上皮，临床均为水样便，补液是共同基石！',
+          points: [
+            '<strong>临床同归</strong>：ETEC 无论产 LT、ST 或两者兼产，均引起<strong>水样便、恶心、呕吐、腹痛、低热</strong>（旅行者腹泻与 <5 岁婴幼儿腹泻）。',
+            '<strong>记忆锚点</strong>：不耐热 LT（65℃ 30m）= AC → <strong>cAMP</strong>；耐热 ST（100℃ 20m）= GC → <strong>cGMP</strong>。'
+          ],
+          quote: 'Both LT and ST are plasmid-mediated ETEC enterotoxins that cause watery secretory diarrhea managed primarily by fluid and electrolyte replacement.'
+        }
+      ]
+    }
+  };
+
+  let activeToxin = 'lt';
+  let activeStep = 0;
+
+  function buildCellSVG(toxinId, step) {
+    const td = toxinData[toxinId];
+    const isSt = td.isSt;
+    const isCt = toxinId === 'ct';
+    const mainCol = td.color;
+    const softBg = isSt ? '#fffbeb' : (isCt ? '#f0fdfa' : '#eff6ff');
+    const borderCol = isSt ? '#fcd34d' : (isCt ? '#99f6e4' : '#bfdbfe');
+
+    const s1 = step >= 0;
+    const s2 = step >= 1;
+    const s3 = step >= 2;
+    const s4 = step >= 3;
+    const s5 = step >= 4;
+
+    return `
+      <svg viewBox="0 0 580 390" role="img" aria-label="小肠上皮细胞肠毒素作用机制示意图">
+        <defs>
+          <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${mainCol}"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+          </marker>
+        </defs>
+
+        <!-- Outer Frame -->
+        <rect x="6" y="6" width="568" height="378" rx="14" fill="${softBg}" stroke="${borderCol}" stroke-width="2"/>
+
+        <!-- Gut Lumen Zone -->
+        <rect x="16" y="16" width="548" height="114" rx="10" fill="${s5 ? '#dbeafe' : '#ffffff'}" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="28" y="36" font-size="12.5" font-weight="800" fill="#0f172a">肠腔 Gut Lumen（${isSt ? '空肠 Jejunum' : '小肠 Small Intestine'}）</text>
+        <text x="552" y="36" font-size="11.5" font-weight="700" fill="${mainCol}" text-anchor="end">${td.heat}</text>
+
+        <!-- Brush border / Apical Membrane -->
+        <path d="M 16 130 Q 34 114 52 130 Q 70 114 88 130 Q 106 114 124 130 Q 142 114 160 130 Q 178 114 196 130 Q 214 114 232 130 Q 250 114 268 130 Q 286 114 304 130 Q 322 114 340 130 Q 358 114 376 130 Q 394 114 412 130 Q 430 114 448 130 Q 466 114 484 130 Q 502 114 520 130 Q 538 114 564 130 L 564 366 Q 564 374 556 374 L 24 374 Q 16 374 16 366 Z" fill="#fffdf7" stroke="#f59e0b" stroke-width="2.6"/>
+        <text x="28" y="156" font-size="12" font-weight="800" fill="#92400e">小肠上皮细胞 Enterocyte（刷状缘微绒毛完整无破损！）</text>
+
+        <!-- Receptor on Apical Membrane -->
+        <rect x="92" y="114" width="76" height="24" rx="6" fill="${s1 ? mainCol : '#94a3b8'}" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="130" y="130" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${isSt ? 'GC-C 受体' : 'GM1 受体'}</text>
+
+        <!-- Toxin Complex -->
+        ${!isSt ? `
+          <!-- AB5 Toxin -->
+          <g class="${step === 0 ? 'pulse' : ''}">
+            <circle cx="96" cy="98" r="10" fill="${mainCol}" stroke="#fff" stroke-width="1.5"/><text x="96" y="102" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <circle cx="113" cy="102" r="10" fill="${mainCol}" stroke="#fff" stroke-width="1.5"/><text x="113" y="106" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <circle cx="130" cy="104" r="10" fill="${mainCol}" stroke="#fff" stroke-width="1.5"/><text x="130" y="108" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <circle cx="147" cy="102" r="10" fill="${mainCol}" stroke="#fff" stroke-width="1.5"/><text x="147" y="106" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <circle cx="164" cy="98" r="10" fill="${mainCol}" stroke="#fff" stroke-width="1.5"/><text x="164" y="102" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <ellipse cx="130" cy="72" rx="22" ry="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+            <text x="130" y="76" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">${s2 ? 'A₂ 留外' : 'A (A₁+A₂)'}</text>
+          </g>
+          <text x="182" y="76" font-size="11.5" font-weight="800" fill="${mainCol}">${isCt ? '霍乱毒素 CT (AB₅)' : 'LT-I 肠毒素 (AB₅)'}</text>
+          <text x="182" y="92" font-size="10.5" fill="#475569">5B 结合 GM1 · 1A 为毒性单位</text>
+        ` : `
+          <!-- ST Peptide -->
+          <g class="${step === 0 ? 'pulse' : ''}">
+            <rect x="96" y="76" width="68" height="28" rx="14" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <text x="130" y="94" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">ST (STa)</text>
+          </g>
+          <text x="176" y="88" font-size="11.5" font-weight="800" fill="#b45309">耐热小肽（非 AB₅）</text>
+          <text x="176" y="104" font-size="10.5" fill="#78350f">100℃ 20 min 不破坏 · 与 CT 无交叉</text>
+        `}
+
+        <!-- Intracellular Pathway -->
+        ${!isSt ? `
+          <!-- A1 entry arrow -->
+          <path d="M 130 140 L 130 184" stroke="${s2 ? '#dc2626' : '#cbd5e1'}" stroke-width="3" marker-end="${s2 ? 'url(#arr-red)' : ''}" stroke-dasharray="${s2 ? '0' : '4 4'}"/>
+
+          <!-- A1 inside cell -->
+          <rect x="44" y="188" width="168" height="62" rx="10" fill="${s2 ? '#fef2f2' : '#f1f5f9'}" stroke="${s2 ? '#dc2626' : '#cbd5e1'}" stroke-width="2" class="${step === 1 ? 'pulse' : ''}"/>
+          <text x="128" y="209" font-size="12" font-weight="800" fill="${s2 ? '#b91c1c' : '#64748b'}" text-anchor="middle">A₁ 亚单位入胞（ADP-核糖基转移酶）</text>
+          <text x="128" y="227" font-size="11" font-weight="700" fill="${s2 ? '#7f1d1d' : '#94a3b8'}" text-anchor="middle">ADP-核糖基化锁定 Gsα·GTP</text>
+          <text x="128" y="242" font-size="10" fill="${s2 ? '#991b1b' : '#94a3b8'}" text-anchor="middle">（丧失 GTPase 活性 → 永久开启！）</text>
+
+          <!-- Arrow A1 -> AC -->
+          <path d="M 214 219 L 254 219" stroke="${s3 ? mainCol : '#cbd5e1'}" stroke-width="3" marker-end="${s3 ? 'url(#arr-main)' : ''}"/>
+
+          <!-- Adenylate Cyclase (AC) -->
+          <rect x="258" y="182" width="136" height="74" rx="12" fill="${s3 ? softBg : '#f1f5f9'}" stroke="${s3 ? mainCol : '#cbd5e1'}" stroke-width="2.2" class="${step === 2 ? 'pulse' : ''}"/>
+          <text x="326" y="204" font-size="12.5" font-weight="800" fill="${s3 ? mainCol : '#64748b'}" text-anchor="middle">腺苷酸环化酶 (AC)</text>
+          <text x="326" y="222" font-size="11.5" font-weight="700" fill="${s3 ? '#0f172a' : '#94a3b8'}" text-anchor="middle">持续激活 ON</text>
+          <text x="326" y="242" font-size="11" font-weight="800" fill="${s3 ? '#dc2626' : '#94a3b8'}" text-anchor="middle">ATP ━━▶ cAMP ↑↑↑</text>
+        ` : `
+          <!-- Direct GC activation arrow -->
+          <path d="M 130 140 L 130 198 L 222 198" fill="none" stroke="${s2 ? '#d97706' : '#cbd5e1'}" stroke-width="3" marker-end="${s2 ? 'url(#arr-main)' : ''}" stroke-dasharray="${s2 ? '0' : '4 4'}"/>
+
+          <!-- Bypass note -->
+          <rect x="34" y="216" width="174" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="121" y="234" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">✕ 不经 Gsα · 不经 AC</text>
+          <text x="121" y="250" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">✕ 不升高 cAMP</text>
+
+          <!-- Guanylate Cyclase (GC) -->
+          <rect x="228" y="176" width="166" height="82" rx="12" fill="${s2 ? '#fffbeb' : '#f1f5f9'}" stroke="${s2 ? '#d97706' : '#cbd5e1'}" stroke-width="2.4" class="${step === 1 || step === 2 ? 'pulse' : ''}"/>
+          <text x="311" y="199" font-size="12.5" font-weight="800" fill="${s2 ? '#b45309' : '#64748b'}" text-anchor="middle">鸟苷酸环化酶 (GC)</text>
+          <text x="311" y="218" font-size="11.5" font-weight="700" fill="${s2 ? '#78350f' : '#94a3b8'}" text-anchor="middle">直接激活 ON</text>
+          <text x="311" y="242" font-size="12" font-weight="800" fill="${s3 ? '#dc2626' : '#94a3b8'}" text-anchor="middle">GTP ━━▶ cGMP ↑↑↑</text>
+        `}
+
+        <!-- Second Messenger Burst Box -->
+        <rect x="256" y="276" width="140" height="44" rx="22" fill="${s3 ? '#dc2626' : '#e2e8f0'}" class="${step === 2 ? 'pulse' : ''}"/>
+        <text x="326" y="303" font-size="14" font-weight="800" fill="${s3 ? '#fff' : '#64748b'}" text-anchor="middle">${isSt ? 'cGMP ↑↑↑' : 'cAMP ↑↑↑'}</text>
+
+        <!-- Arrow to CFTR / Ion Transporters -->
+        <path d="M 398 298 L 468 298 L 468 148" fill="none" stroke="${s4 ? '#0284c7' : '#cbd5e1'}" stroke-width="3" marker-end="${s4 ? 'url(#arr-cyan)' : ''}"/>
+
+        <!-- Apical CFTR Cl- Channel -->
+        <rect x="434" y="114" width="68" height="28" rx="7" fill="${s4 ? '#0284c7' : '#94a3b8'}" stroke="#0f172a" stroke-width="1.6"/>
+        <text x="468" y="132" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Cl⁻ 通道</text>
+
+        <!-- Blocked Na+/Cl- Uptake Channel -->
+        <rect x="336" y="114" width="76" height="28" rx="7" fill="${s4 ? '#fee2e2' : '#f1f5f9'}" stroke="${s4 ? '#dc2626' : '#94a3b8'}" stroke-width="1.6"/>
+        <text x="374" y="132" font-size="10" font-weight="800" fill="${s4 ? '#b91c1c' : '#64748b'}" text-anchor="middle">${s4 ? '✕ Na⁺/Cl⁻吸收' : 'Na⁺/Cl⁻吸收'}</text>
+
+        <!-- Fluid / Ion Efflux Animation into Lumen -->
+        ${s4 ? `
+          <g class="flow-up">
+            <text x="468" y="96" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">Cl⁻ · H₂O ↑↑</text>
+            <text x="468" y="76" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">Na⁺ · K⁺ · HCO₃⁻ ↑↑</text>
+          </g>
+        ` : ''}
+
+        <!-- Clinical Outcome Banner inside Lumen at Step 5 -->
+        ${s5 ? `
+          <rect x="292" y="44" width="260" height="44" rx="10" fill="#0f172a" opacity="0.92"/>
+          <text x="422" y="63" font-size="12" font-weight="800" fill="#38bdf8" text-anchor="middle">${isCt ? '剧烈米泔水样腹泻（可达 1000 mL/h）' : '剧烈水样腹泻（无脓血 · 肠腔膨胀蠕动↑）'}</text>
+          <text x="422" y="80" font-size="11" font-weight="700" fill="#fde68a" text-anchor="middle">肠上皮完整 → 及时补液纠电解质是关键！</text>
+        ` : ''}
+
+        <!-- Footer Legend inside Cell -->
+        <text x="290" y="356" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">
+          ${isSt ? '速记：ST 耐热（100℃ 20 min）→ 空肠 → 鸟苷酸环化酶 GC → cGMP↑（无交叉抗原）' : '速记：LT / CT 不耐热（AB₅）→ 小肠 GM1 → A₁ 锁 Gsα → 腺苷酸环化酶 AC → cAMP↑'}
+        </text>
+      </svg>
+    `;
+  }
+
+  function renderMech() {
+    document.querySelectorAll('.toxin-btn').forEach(b => b.classList.toggle('active', b.dataset.toxin === activeToxin));
+    const td = toxinData[activeToxin];
+    const st = td.steps[activeStep];
+
+    document.querySelectorAll('.step-btn').forEach(b => {
+      const idx = Number(b.dataset.step);
+      b.classList.toggle('active', idx === activeStep);
+      b.classList.toggle('st-mode', td.isSt);
+    });
+
+    document.getElementById('cell-svg-host').innerHTML = buildCellSVG(activeToxin, activeStep);
+
+    const ban = document.getElementById('status-banner');
+    ban.className = 'status-banner ' + td.bannerClass;
+    ban.innerHTML = `<span>${td.short}</span><span style="font-weight:500;">${st.status}</span>`;
+
+    const panel = document.getElementById('step-detail');
+    panel.style.borderColor = td.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${td.color}">${st.badge}</span>
+      <h3 class="detail-title">${st.title}</h3>
+      <p class="detail-en">${st.en}</p>
+      <div class="detail-block">
+        <h3>核心分子机制与考场易错点</h3>
+        <ul>${st.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>English Key Line（大题采分句）：</strong>${st.quote}</div>
+    `;
+  }
+
+  function selectToxin(id) {
+    activeToxin = id;
+    renderMech();
+  }
+  function selectStep(idx) {
+    activeStep = idx;
+    renderMech();
+  }
+  function prevStep() {
+    activeStep = (activeStep + 4) % 5;
+    renderMech();
+  }
+  function nextStep() {
+    activeStep = (activeStep + 1) % 5;
+    renderMech();
+  }
+
+  function switchMode(mode) {
+    const isMech = mode === 'mech';
+    document.getElementById('tab-mech').classList.toggle('active', isMech);
+    document.getElementById('tab-mech').setAttribute('aria-selected', String(isMech));
+    document.getElementById('tab-cmp').classList.toggle('active', !isMech);
+    document.getElementById('tab-cmp').setAttribute('aria-selected', String(!isMech));
+    document.getElementById('panel-mech').classList.toggle('active', isMech);
+    document.getElementById('panel-cmp').classList.toggle('active', !isMech);
+  }
+
+  const questions = [
+    {
+      stem: '1. 关于 ETEC 不耐热肠毒素（LT-I）与霍乱肠毒素（CT）的作用机制，下列哪项表述完全正确？（Which statement accurately describes the mechanism of LT-I and cholera toxin?）',
+      options: [
+        'A. B 亚单位进入胞内激活腺苷酸环化酶，A 亚单位负责结合小肠上皮 GM1 受体',
+        'B. 5 个 B 亚单位结合小肠上皮 GM1 神经节苷脂；A 裂解后 A₁ 入胞 ADP-核糖基化锁定 Gsα，持续激活腺苷酸环化酶使 cAMP 升高，促 Cl⁻/水大量分泌并阻断 Na⁺/Cl⁻ 吸收',
+        'C. 两者均耐 100℃ 20 分钟高温，通过激活鸟苷酸环化酶升高 cGMP 致腹泻',
+        'D. A₁ 亚单位裂解 60S 核糖体的 28S rRNA，导致结肠黏膜坏死溃疡与大量血便'
+      ],
+      ans: 1,
+      exp: '正确选 B：LT-I 与霍乱毒素同为 1A+5B 结构，5B 结合小肠 GM1 受体，A 裂解为 A₁+A₂ 后 A₁ 入胞催化 Gsα 的 ADP-核糖基化、持续激活腺苷酸环化酶→cAMP↑→水与 Cl⁻/K⁺/HCO₃⁻ 大量分泌且阻断 Na⁺/Cl⁻ 重吸收。A 把 A/B 分工写反；C 是 ST 的特点；D 是志贺毒素 Stx 的机制。'
+    },
+    {
+      stem: '2. 一名旅行者食用污染食物后发生剧烈水样腹泻，分离出产耐热肠毒素（ST）的 ETEC 菌株。与 LT 相比，ST 最关键的理化与信号差异是？（How does ETEC heat-stable enterotoxin ST differ from LT?）',
+      options: [
+        'A. ST 在 65℃ 30 min 即灭活，且与霍乱肠毒素有 75% 氨基酸同源性',
+        'B. ST 可耐受 100℃ 20 min，与霍乱毒素无抗原联系，作用于空肠并激活鸟苷酸环化酶使胞内 cGMP 升高',
+        'C. ST 刺激肠嗜铬细胞释放 5-HT，经迷走神经上传延髓呕吐中枢致呕吐',
+        'D. ST 经溶原性噬菌体编码，选择性破坏肾小球内皮细胞诱发 HUS'
+      ],
+      ans: 1,
+      exp: '正确选 B：ST 耐热（100℃ 20 min 不破坏）、与霍乱毒素无抗原联系、主要作用于空肠（STa 有毒）、激活鸟苷酸环化酶（GC）使胞内 cGMP 升高。C 为葡萄球菌肠毒素机制；D 为 EHEC 的 Stx-2 机制。'
+    },
+    {
+      stem: '3. 为什么 ETEC（产 LT/ST）和霍乱弧菌（产 CT）引起的剧烈水样腹泻，在临床救治中均将「及时补液与纠正电解质平衡」放在首位？（Why is fluid and electrolyte replacement the primary lifesaving measure in LT/CT-mediated diarrhea?）',
+      options: [
+        'A. 因为两种毒素都不破坏肠上皮细胞结构，只是通过升高 cAMP/cGMP 造成大量水与电解质（Na⁺、K⁺、HCO₃⁻）丢失',
+        'B. 因为细菌已广泛侵入骨髓和肝脾引起两次菌血症，抗生素无法穿透骨髓',
+        'C. 因为肠壁广泛坏死穿孔，只有静脉补液能阻止腹膜炎',
+        'D. 因为两种细菌均属于耐甲氧西林革兰阳性球菌，无任何有效抗菌药'
+      ],
+      ans: 0,
+      exp: '正确选 A：LT、ST 与 CT 均属于非侵袭性分泌性肠毒素，不引起肠黏膜上皮细胞破坏或溃疡，主要致死风险在于剧烈失水与电解质（Na⁺、K⁺、HCO₃⁻）丢失导致的低血容量休克和代谢性酸中毒，故及时补液是核心救治措施。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderMech();
+  renderQuiz();
+</script>
+</body>
+</html>
