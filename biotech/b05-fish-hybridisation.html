@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B05 荧光原位杂交（FISH）探针与染色体判读 · FISH Probes &amp; Chromosomal Diagnostics</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .case-btn {
+    min-height: 56px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .case-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .case-btn.active { border-color: #4f46e5; background: #eef2ff; color: #312e81; }
+  .case-btn.active small { color: #4338ca; }
+
+  /* Filter Channel Toggles */
+  .channel-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ch-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ch-btn.on-dapi { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
+  .ch-btn.on-red { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+  .ch-btn.on-green { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    background: #050a18;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #eef2ff;
+    border-left: 4px solid #4f46e5;
+    font-size: 14px;
+  }
+  .explain-box strong { color: #312e81; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #312e81; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B05 原位杂交与 FISH · 互动课件</div>
+    <h1>荧光原位杂交（FISH）：探针策略与临床染色体荧光判读</h1>
+    <p class="subtitle">Interactive Fluorescence Microscope Simulator: Normal vs HER2 Amplification vs Chr17 Polysomy vs ALK Break-Apart (&gt;15%) vs BCR-ABL Dual-Fusion</p>
+  </header>
+
+  <!-- Step 1: Case Selector & Filter Channels -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换 5 种临床 FISH 核型视野与荧光滤片通道 <span class="pill">点击切换病例</span></h2>
+
+    <div class="case-grid" role="group" aria-label="FISH 临床病例选择">
+      <button type="button" class="case-btn active" id="fc-normal" onclick="setCase('normal')">
+        <span>① 正常二倍体细胞</span>
+        <small>2 红 HER2 · 2 绿 CEN17（比值 1.0）</small>
+      </button>
+      <button type="button" class="case-btn" id="fc-her2" onclick="setCase('her2')">
+        <span>② HER2 基因扩增</span>
+        <small>红点成簇 · HER2/CEN17 ≥ 2.0</small>
+      </button>
+      <button type="button" class="case-btn" id="fc-poly" onclick="setCase('poly')">
+        <span>③ Chr17 多体（易错！）</span>
+        <small>4 红 + 4 绿 → 比值 = 1.0（非扩增）</small>
+      </button>
+      <button type="button" class="case-btn" id="fc-alk" onclick="setCase('alk')">
+        <span>④ ALK 断裂分离重排</span>
+        <small>黄融合 → 红绿分离（&gt;15% 细胞阳性）</small>
+      </button>
+      <button type="button" class="case-btn" id="fc-bcr" onclick="setCase('bcr')">
+        <span>⑤ BCR-ABL 双融合易位</span>
+        <small>t(9;22) 费城染色体 · 1R 1G 2 黄融合</small>
+      </button>
+    </div>
+
+    <div class="channel-bar" role="group" aria-label="荧光显微镜通道滤片开关">
+      <span style="font-size:13px; font-weight:700; color:var(--muted);">荧光滤片通道切换：</span>
+      <button type="button" class="ch-btn on-dapi" id="ch-dapi" onclick="toggleCh('dapi')">● DAPI 蓝核（DNA）</button>
+      <button type="button" class="ch-btn on-red" id="ch-red" onclick="toggleCh('red')">● 红色荧光探针</button>
+      <button type="button" class="ch-btn on-green" id="ch-green" onclick="toggleCh('green')">● 绿色荧光探针</button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="fish-svg" viewBox="0 0 840 350" role="img" aria-label="荧光显微镜下 DAPI 蓝色细胞核与红绿荧光探针杂交判读模拟器"></svg>
+    </div>
+
+    <div class="summary-grid" id="fish-stats"></div>
+    <div class="explain-box" id="fish-explain"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>ISH · CISH · FISH · IHC 四兄弟辨析（必背）</b>
+        • <strong>ISH / CISH / FISH</strong> 均检测<strong>核酸（DNA / RNA）</strong>，靠碱基互补杂交、保留组织/细胞原位位置（<strong>不测蛋白！</strong>）。<br>
+        • <strong>CISH</strong> 用酶显色 + <strong>普通明场显微镜</strong>（苏木精复染）；<strong>FISH</strong> 用荧光探针 + <strong>荧光显微镜</strong>（可多色多重）。<br>
+        • 组织切片看<strong>蛋白</strong> → 免疫组化（IHC）或免疫荧光（IF）。
+      </div>
+      <div class="term-card">
+        <b>为什么癌症诊断常选 FISH 而不选传统核型分析？</b>
+        FISH 对特定遗传异常（<strong>小缺失、HER2 扩增、ALK 易位</strong>）<strong>更灵敏、更特异</strong>（核型分析分辨率低易漏检），且<strong>更快、更有针对性</strong>，可多色同时分析间期细胞核！
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第二步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B05 FISH 原位杂交互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let activeCase = 'normal';
+  const ch = { dapi: true, red: true, green: true };
+
+  function setCase(c) {
+    activeCase = c;
+    ['normal', 'her2', 'poly', 'alk', 'bcr'].forEach(k => {
+      document.getElementById('fc-' + k).classList.toggle('active', k === c);
+    });
+    renderFISH();
+  }
+
+  function toggleCh(k) {
+    ch[k] = !ch[k];
+    document.getElementById('ch-dapi').className = 'ch-btn' + (ch.dapi ? ' on-dapi' : '');
+    document.getElementById('ch-red').className = 'ch-btn' + (ch.red ? ' on-red' : '');
+    document.getElementById('ch-green').className = 'ch-btn' + (ch.green ? ' on-green' : '');
+    renderFISH();
+  }
+
+  const caseInfo = {
+    normal: {
+      probeTitle: '探针组合：红 = HER2（17q12） · 绿 = CEN17（17 号着丝粒内对照）',
+      scheme: '正常二倍体：2 条 17 号染色体各带 1 个 HER2 + 1 个 CEN17',
+      stats: [
+        { k: '平均信号计数（每核）', v: '2 红 (HER2) / 2 绿 (CEN17)', cls: 'good' },
+        { k: 'HER2 / CEN17 比值', v: '1.0（正常 < 2.0）', cls: 'good' },
+        { k: '临床判读', v: 'HER2 无扩增（阴性）', cls: 'good' }
+      ],
+      exp: '<strong>正常二倍体细胞：</strong>每个 DAPI 染色的蓝色间期细胞核内可见 <strong>2 个红点（HER2 基因）</strong>和 <strong>2 个绿点（17 号染色体着丝粒内对照）</strong>，比值 = 1.0，无基因扩增。',
+      nuclei: [
+        { cx: 145, cy: 175, rx: 76, ry: 66, r: [[118,155],[170,196]], g: [[132,164],[158,186]], y: [] },
+        { cx: 345, cy: 175, rx: 76, ry: 66, r: [[315,188],[372,154]], g: [[329,180],[359,163]], y: [] }
+      ]
+    },
+    her2: {
+      probeTitle: '探针组合：红 = HER2 癌基因 · 绿 = CEN17 着丝粒内对照',
+      scheme: 'HER2 基因扩增：17 号染色体仍为 2 条（2 绿），但 HER2 局部扩增成簇（≥10 红）！',
+      stats: [
+        { k: '平均信号计数（每核）', v: '12 红 (成簇) / 2 绿 (CEN17)', cls: 'bad' },
+        { k: 'HER2 / CEN17 比值', v: '6.0（≥ 2.0 阳性标准！）', cls: 'bad' },
+        { k: '靶向治疗指导', v: '✓ 适用曲妥珠单抗（Herceptin）', cls: 'warn' }
+      ],
+      exp: '<strong>HER2 基因扩增（乳腺癌 / 胃癌经典诊断）：</strong>红色 HER2 探针信号成簇出现、数量远超绿色 17 号染色体着丝粒内对照（<strong>HER2/CEN17 ≥ 2.0</strong>），确诊为真正的 <em>HER2</em> 基因扩增，患者适合接受抗 HER2 单抗靶向药 <strong>Herceptin（trastuzumab / 曲妥珠单抗）</strong>治疗！',
+      nuclei: [
+        { cx: 145, cy: 175, rx: 76, ry: 66,
+          r: [[112,150],[121,143],[128,154],[116,162],[134,146],[125,165],[162,190],[173,184],[169,198],[181,193],[158,202],[176,174]],
+          g: [[105,182],[184,158]], y: [] },
+        { cx: 345, cy: 175, rx: 76, ry: 66,
+          r: [[312,158],[322,150],[330,162],[318,169],[336,154],[360,188],[370,182],[376,193],[366,200],[382,184],[354,196],[344,178]],
+          g: [[310,198],[384,154]], y: [] }
+      ]
+    },
+    poly: {
+      probeTitle: '探针组合：红 = HER2 · 绿 = CEN17（内对照的关键价值！）',
+      scheme: '17 号染色体多体（Polysomy 17）：整条 17 号复制成 4 条 → 4 红配 4 绿！',
+      stats: [
+        { k: '平均信号计数（每核）', v: '4 红 (HER2) / 4 绿 (CEN17)', cls: 'warn' },
+        { k: 'HER2 / CEN17 比值', v: '4 / 4 = 1.0（< 2.0，非扩增！）', cls: 'good' },
+        { k: '易错陷阱警示', v: '若无 CEN17 绿对照会被误判成扩增！', cls: 'warn' }
+      ],
+      exp: '<strong>17 号染色体多体（Polysomy 17 — 为什么必须加绿色 CEN17 着丝粒内对照？）：</strong>核内确实多了红点（变成 4 个），但绿色着丝粒也同步变成 4 个，<strong>HER2/CEN17 比值依然是 1.0</strong>！这说明只是整条 17 号染色体多了拷贝（非整倍体），并非 HER2 基因本身的特异性局部扩增！',
+      nuclei: [
+        { cx: 145, cy: 175, rx: 76, ry: 66,
+          r: [[108,148],[172,146],[114,202],[176,200]],
+          g: [[121,156],[160,156],[126,193],[163,191]], y: [] },
+        { cx: 345, cy: 175, rx: 76, ry: 66,
+          r: [[306,152],[375,148],[312,198],[378,196]],
+          g: [[319,160],[363,157],[324,189],[366,188]], y: [] }
+      ]
+    },
+    alk: {
+      probeTitle: '探针策略：ALK 断裂分离探针（Break-Apart FISH · 2 号染色体）',
+      scheme: '正常融合 = 紧邻黄点（红+绿重叠）；发生重排断裂 = 红点与绿点明显分离！',
+      stats: [
+        { k: '左侧正常核 vs 右侧重排核', v: '左：2 融合黄 · 右：1 融合黄 + 1 红 1 绿分离', cls: 'bad' },
+        { k: '临床阳性判定阈值', v: '超过 > 15% 的肿瘤细胞出现分离即阳性！', cls: 'bad' },
+        { k: '临床应用', v: '非小细胞肺癌（NSCLC）EML4-ALK 靶向治疗', cls: 'warn' }
+      ],
+      exp: '<strong>ALK 断裂分离 FISH（Break-Apart / Split-Apart FISH）：</strong>双色探针分别结合 Chr 2 上 <em>ALK</em> 断点两侧（5′ 侧与 3′ 侧翼区）。野生型等位基因两色紧贴合并呈<strong>黄色融合信号</strong>（左核）；一旦发生倒位/易位重排（如 <em>EML4–ALK</em>），红、绿信号被拉开形成<strong>明显分离的独立红点与绿点</strong>（右核）。<strong>阳性标准：&gt;15% 的细胞</strong>出现信号分离（注意不是 15% 的信号！）。',
+      nuclei: [
+        // Left: Wild type cell (2 fused yellow)
+        { cx: 145, cy: 175, rx: 76, ry: 66, label: '正常细胞（未重排：2F）', r: [], g: [], y: [[118,162],[174,190]] },
+        // Right: ALK rearranged cell (1 fused yellow + 1 split Red + 1 split Green!)
+        { cx: 345, cy: 175, rx: 76, ry: 66, label: '重排细胞（断裂分离：1F 1R 1G）', r: [[386,152]], g: [[308,200]], y: [[332,154]] }
+      ]
+    },
+    bcr: {
+      probeTitle: '探针策略：BCR-ABL 双融合探针（Dual-Fusion FISH · t(9;22) CML）',
+      scheme: '红 = ABL1 (Chr 9) · 绿 = BCR (Chr 22) → 易位后形成 2 个黄融合点（费城染色体）！',
+      stats: [
+        { k: '正常细胞 vs CML 易位细胞', v: '正常：2R 2G · 费城染色体：1R 1G + 2 黄融合', cls: 'bad' },
+        { k: '驱动融合基因', v: 't(9;22) BCR-ABL 持续激活酪氨酸激酶', cls: 'bad' },
+        { k: '靶向治疗指导', v: '✓ 确诊 CML，适用伊马替尼（Imatinib）', cls: 'warn' }
+      ],
+      exp: '<strong>BCR-ABL 双融合 FISH（慢性粒细胞白血病 CML）：</strong>与 ALK 断裂分离探针逻辑正好相反！这里把红探针标在 9 号染色体的 <em>ABL1</em>、绿探针标在 22 号染色体的 <em>BCR</em>：正常细胞红绿各在各家（<strong>2R 2G</strong>，左核）；发生 t(9;22) 交互易位形成费城染色体后，红绿凑到一起产生<strong>2 个黄色双融合信号（1R 1G 2F</strong>，右核），确诊后可用靶向药 <strong>Imatinib（伊马替尼）</strong>！',
+      nuclei: [
+        { cx: 145, cy: 175, rx: 76, ry: 66, label: '正常细胞（2R 2G 无融合）', r: [[110,152],[176,196]], g: [[174,150],[114,200]], y: [] },
+        { cx: 345, cy: 175, rx: 76, ry: 66, label: 't(9;22) 阳性（1R 1G 2F）', r: [[304,152]], g: [[384,198]], y: [[336,192],[364,154]] }
+      ]
+    }
+  };
+
+  function renderFISH() {
+    const info = caseInfo[activeCase];
+    const svg = document.getElementById('fish-svg');
+
+    let html = `
+      <defs>
+        <radialGradient id="nucGrad" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.92"/>
+          <stop offset="75%" stop-color="#1e3a8a" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#172554" stop-opacity="0.95"/>
+        </radialGradient>
+        <radialGradient id="glowRed">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="35%" stop-color="#ef4444"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowGreen">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="35%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowYellow">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="40%" stop-color="#facc15"/>
+          <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Darkfield Microscope Viewport (Left x: 10..480) -->
+      <rect x="10" y="10" width="470" height="330" rx="14" fill="#030712" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="26" y="34" font-size="13" font-weight="800" fill="#e2e8f0">荧光显微镜暗场视野（Interphase FISH · ×1000 油镜）</text>
+      <text x="26" y="54" font-size="11" fill="#93c5fd">${info.probeTitle}</text>
+    `;
+
+    // Draw nuclei & fluorescence signals
+    info.nuclei.forEach(n => {
+      if (ch.dapi) {
+        html += `<ellipse cx="${n.cx}" cy="${n.cy}" rx="${n.rx}" ry="${n.ry}" fill="url(#nucGrad)" stroke="#3b82f6" stroke-width="1.8" opacity="0.92"/>`;
+      } else {
+        html += `<ellipse cx="${n.cx}" cy="${n.cy}" rx="${n.rx}" ry="${n.ry}" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      }
+
+      if (ch.red) {
+        n.r.forEach(([x, y]) => {
+          html += `<circle cx="${x}" cy="${y}" r="11" fill="url(#glowRed)"/><circle cx="${x}" cy="${y}" r="4.2" fill="#ff4d4f"/>`;
+        });
+      }
+      if (ch.green) {
+        n.g.forEach(([x, y]) => {
+          html += `<circle cx="${x}" cy="${y}" r="11" fill="url(#glowGreen)"/><circle cx="${x}" cy="${y}" r="4.2" fill="#4ade80"/>`;
+        });
+      }
+      // Yellow fused signals depend on BOTH red & green channels being ON!
+      n.y.forEach(([x, y]) => {
+        if (ch.red && ch.green) {
+          html += `<circle cx="${x}" cy="${y}" r="13" fill="url(#glowYellow)"/><circle cx="${x}" cy="${y}" r="5" fill="#fde047"/>`;
+        } else if (ch.red) {
+          html += `<circle cx="${x}" cy="${y}" r="11" fill="url(#glowRed)"/><circle cx="${x}" cy="${y}" r="4.2" fill="#ff4d4f"/>`;
+        } else if (ch.green) {
+          html += `<circle cx="${x}" cy="${y}" r="11" fill="url(#glowGreen)"/><circle cx="${x}" cy="${y}" r="4.2" fill="#4ade80"/>`;
+        }
+      });
+
+      if (n.label) {
+        html += `<text x="${n.cx}" y="266" font-size="11.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">${n.label}</text>`;
+      }
+    });
+
+    // Bottom scale bar & filter note
+    html += `
+      <line x1="26" y1="316" x2="86" y2="316" stroke="#e2e8f0" stroke-width="2.5"/>
+      <text x="56" y="309" font-size="10" fill="#cbd5e1" text-anchor="middle">10 µm</text>
+      <text x="466" y="319" font-size="10.5" fill="#94a3b8" text-anchor="end">提示：关掉红/绿滤片可观察单色探针独立成像</text>
+
+      <!-- Right Panel (x: 494..830): Chromosome Probe Mechanism Schematic -->
+      <rect x="494" y="10" width="336" height="330" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="510" y="34" font-size="13" font-weight="800" fill="#f8fafc">染色体探针设计图解（Probe Design）</text>
+    `;
+
+    // Draw probe schematic tailored to active case
+    if (activeCase === 'normal' || activeCase === 'her2' || activeCase === 'poly') {
+      html += `
+        <text x="510" y="64" font-size="11.5" font-weight="700" fill="#93c5fd">17 号染色体（Chr 17）双色计数探针：</text>
+        <!-- Chr 17 schematic -->
+        <rect x="530" y="88" width="260" height="24" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+        <!-- Centromere pinch -->
+        <circle cx="606" cy="100" r="10" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+        <text x="606" y="132" font-size="10.5" font-weight="800" fill="#4ade80" text-anchor="middle">CEN17 绿探针</text>
+        <text x="606" y="146" font-size="9.5" fill="#94a3b8" text-anchor="middle">（数 17 号染色体数）</text>
+
+        <!-- HER2 locus -->
+        ${activeCase === 'her2' ? `
+          <rect x="678" y="84" width="84" height="32" rx="8" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+          <text x="720" y="104" font-size="10.5" font-weight="900" fill="#fff" text-anchor="middle">HER2 ×6 扩增!</text>
+        ` : `
+          <circle cx="716" cy="100" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+        `}
+        <text x="720" y="132" font-size="10.5" font-weight="800" fill="#f87171" text-anchor="middle">HER2 红探针</text>
+        <text x="720" y="146" font-size="9.5" fill="#94a3b8" text-anchor="middle">（17q12 癌基因）</text>
+
+        <!-- Formula Card -->
+        <rect x="514" y="172" width="296" height="148" rx="10" fill="#1e293b" stroke="#475569"/>
+        <text x="530" y="196" font-size="12" font-weight="800" fill="#facc15">判读口诀（必考区分！）</text>
+        <text x="530" y="220" font-size="11.5" fill="#e2e8f0">• 正常二倍体：2 红 / 2 绿 → 比值 = 1.0</text>
+        <text x="530" y="244" font-size="11.5" fill="#f87171" font-weight="700">• HER2 扩增：红远多于绿 → 比值 ≥ 2.0 ✓ 阳性</text>
+        <text x="530" y="268" font-size="11.5" fill="#38bdf8" font-weight="700">• Chr17 多体：4 红 / 4 绿 → 比值 = 1.0 ✕ 非扩增</text>
+        <text x="530" y="298" font-size="10.5" fill="#94a3b8">结论：没有绿对照就分不清扩增与多体！</text>
+      `;
+    } else if (activeCase === 'alk') {
+      html += `
+        <text x="510" y="64" font-size="11.5" font-weight="700" fill="#93c5fd">2 号染色体 ALK 断裂分离探针（Break-Apart）：</text>
+        <!-- Intact ALK -->
+        <text x="514" y="92" font-size="11" font-weight="700" fill="#facc15">① 正常野生型（Wild-type）：两探针紧贴 → 合成黄色</text>
+        <rect x="524" y="102" width="276" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa"/>
+        <rect x="606" y="100" width="48" height="26" rx="5" fill="#22c55e"/>
+        <rect x="656" y="100" width="48" height="26" rx="5" fill="#ef4444"/>
+        <text x="655" y="117" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">断点</text>
+        <circle cx="655" cy="144" r="7" fill="#fde047"/>
+        <text x="670" y="148" font-size="10.5" font-weight="700" fill="#fde047">融合黄点 (F)</text>
+
+        <!-- Rearranged ALK -->
+        <text x="514" y="180" font-size="11" font-weight="700" fill="#f87171">② 染色体重排断裂（Rearranged）：红绿分家！</text>
+        <rect x="524" y="192" width="110" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa"/>
+        <rect x="576" y="190" width="48" height="26" rx="5" fill="#22c55e"/>
+        <text x="662" y="208" font-size="14" font-weight="900" fill="#f87171" text-anchor="middle">✂ 分开</text>
+        <rect x="692" y="192" width="108" height="22" rx="11" fill="#312e81" stroke="#a78bfa"/>
+        <rect x="702" y="190" width="48" height="26" rx="5" fill="#ef4444"/>
+
+        <rect x="514" y="236" width="296" height="84" rx="10" fill="#1e293b" stroke="#475569"/>
+        <text x="530" y="260" font-size="12" font-weight="800" fill="#facc15">ALK FISH 阳性金标准（必背数字！）</text>
+        <text x="530" y="284" font-size="11.5" fill="#f87171" font-weight="800">• 超过 &gt; 15% 的肿瘤细胞出现红绿分离 = 阳性</text>
+        <text x="530" y="305" font-size="10.5" fill="#cbd5e1">（注意：是 &gt;15% 的「细胞」，不是 15% 的信号！）</text>
+      `;
+    } else {
+      html += `
+        <text x="510" y="64" font-size="11.5" font-weight="700" fill="#93c5fd">t(9;22) BCR-ABL 双融合探针（Dual-Fusion）：</text>
+        <!-- Normal Chr9 and Chr22 -->
+        <text x="514" y="92" font-size="11" font-weight="700" fill="#cbd5e1">① 正常细胞：Chr 9 (红 ABL1) 与 Chr 22 (绿 BCR) 分开</text>
+        <rect x="524" y="102" width="125" height="20" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>
+        <circle cx="622" cy="112" r="8" fill="#ef4444"/>
+        <text x="562" y="116" font-size="9.5" font-weight="700" fill="#fff">Chr 9</text>
+
+        <rect x="672" y="102" width="125" height="20" rx="10" fill="#0f766e" stroke="#5eead4"/>
+        <circle cx="770" cy="112" r="8" fill="#22c55e"/>
+        <text x="710" y="116" font-size="9.5" font-weight="700" fill="#fff">Chr 22</text>
+
+        <!-- Translocation -->
+        <text x="514" y="162" font-size="11" font-weight="700" fill="#fde047">② 交互易位 t(9;22) → 产生 2 个黄色融合信号！</text>
+        <rect x="524" y="174" width="125" height="20" rx="10" fill="#1e3a8a" stroke="#facc15"/>
+        <circle cx="614" cy="184" r="9" fill="#fde047"/>
+        <text x="564" y="188" font-size="9.5" font-weight="700" fill="#fff">der(9)</text>
+
+        <rect x="672" y="174" width="125" height="20" rx="10" fill="#0f766e" stroke="#facc15"/>
+        <circle cx="762" cy="184" r="9" fill="#fde047"/>
+        <text x="716" y="188" font-size="9.5" font-weight="700" fill="#fff">Ph Chr 22</text>
+
+        <rect x="514" y="218" width="296" height="102" rx="10" fill="#1e293b" stroke="#475569"/>
+        <text x="530" y="242" font-size="12" font-weight="800" fill="#facc15">ALK（分离）vs BCR-ABL（融合）别混！</text>
+        <text x="530" y="266" font-size="11.5" fill="#e2e8f0">• ALK 断裂探针：异常 = 黄变「红+绿分开」</text>
+        <text x="530" y="288" font-size="11.5" fill="#fde047" font-weight="700">• BCR-ABL 双融合：异常 = 红绿「合体变黄」</text>
+        <text x="530" y="308" font-size="10.5" fill="#94a3b8">CML 确诊后指导靶向药伊马替尼（Imatinib）</text>
+      `;
+    }
+
+    svg.innerHTML = html;
+
+    document.getElementById('fish-stats').innerHTML = info.stats
+      .map(s => `<div class="stat-box ${s.cls}"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('');
+    document.getElementById('fish-explain').innerHTML = info.exp;
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 在乳腺癌 HER2 FISH 检测中，某肿瘤细胞核内平均出现 4 个红色 HER2 信号和 4 个绿色 17 号染色体着丝粒（CEN17）信号。最准确的判读是？',
+      options: [
+        'A. HER2 基因高度扩增，因为红点数量超过 2 个',
+        'B. 17 号染色体多体（Chr17 polysomy），HER2/CEN17 比值为 1.0（< 2.0），并非真正的 HER2 基因扩增',
+        'C. ALK 基因断裂重排阳性',
+        'D. 样本未用 DAPI 复染导致假阳性'
+      ],
+      ans: 1,
+      exp: '正确选 B：CEN17 绿色探针作为内对照，用来区分「真正的 HER2 局部基因扩增（红点成簇远多于绿点，HER2/CEN17 ≥ 2.0）」与「整条 17 号染色体多体（4 红 / 4 绿，比值 = 1.0）」。'
+    },
+    {
+      stem: '2. 关于原位杂交（ISH / CISH / FISH）的应用与原理，下列哪一项是【错误】的？',
+      options: [
+        'A. ISH 基于核酸碱基互补配对，可以在保留细胞/组织空间位置的前提下检测特定 DNA 或 RNA',
+        'B. FISH 使用多色荧光标记探针，可在荧光显微镜下同时区分不同染色体或同时检测多条序列',
+        'C. 在非小细胞肺癌 ALK 断裂分离 FISH 中，超过 15% 的细胞出现红绿信号分离即判为阳性',
+        'D. 原位杂交（ISH / FISH）可用于直接在组织切片中检测特定蛋白质的表达与定位'
+      ],
+      ans: 3,
+      exp: '正确选 D（PE2 MCQ 6 原题）：ISH / CISH / FISH 使用的是核酸探针，只能检测 DNA 或 RNA，绝对不能检测蛋白质！在组织切片中原位检测蛋白质应使用免疫组化（IHC）或免疫荧光（IF）。'
+    },
+    {
+      stem: '3. 为什么在许多癌症遗传异常（如小缺失、HER2 扩增、ALK 易位）的临床检测中，FISH 比传统核型分析（karyotyping）更具优势？',
+      options: [
+        'A. FISH 不需要荧光显微镜，普通肉眼即可判读',
+        'B. FISH 对特定微小缺失、基因扩增和易位更灵敏、更特异，且更快、更有针对性（核型分析分辨率有限容易漏检）',
+        'C. FISH 可以像 Southern 那样先把 DNA 切成碎片跑琼脂糖胶',
+        'D. FISH 是比色法（colourimetric），可完全替代 PCR'
+      ],
+      ans: 1,
+      exp: '正确选 B（Challenge Question 8 原题）：FISH is more sensitive and specific for specific genetic abnormalities (small deletions, amplifications, translocations) that may be missed in karyotyping, and is faster and more targeted. 注意：CISH 才是明场显色法，FISH 是荧光法！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderFISH();
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>03 消毒与灭菌方法选择及效果判读 · Sterilisation &amp; Disinfection Method Selector</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --red: #dc2626; --red-soft: #fef2f2;
+    --blue: #2563eb; --blue-soft: #eff6ff;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: #1d4ed8;
+  }
+  .pill-red { background: var(--red-soft); color: #b91c1c; }
+
+  /* Material Selector Grid */
+  .mat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mat-btn {
+    min-height: 70px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.16s ease;
+  }
+  .mat-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    width: fit-content;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .mat-btn strong { font-size: 13.8px; line-height: 1.3; }
+  .mat-btn small { font-size: 11px; color: var(--muted); }
+  .mat-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+  .mat-btn.active .tag { background: var(--blue); color: #fff; }
+
+  /* Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.05fr 1.2fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 840px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .detail-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .spore-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .spore-yes { background: var(--green-soft); color: #15803d; border: 1px solid #86efac; }
+  .spore-no { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .param-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0c4a6e;
+    margin-bottom: 10px;
+  }
+  .detail-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .trap-box {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    font-size: 13.4px;
+    color: #7f1d1d;
+  }
+  .en-quote {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Ethanol Trap Lab */
+  .eth-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .eth-bar { grid-template-columns: 1fr; } }
+  .eth-btn {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .eth-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .eth-btn.active-50 { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .eth-btn.active-75 { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .eth-btn.active-95 { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+  .eth-stage {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (max-width: 780px) { .eth-stage { grid-template-columns: 1fr; } }
+
+  /* Susceptibility Spectrum & 5 Terms */
+  .spectrum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 50%, #fee2e2 100%);
+    border: 1px solid var(--line);
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .spec-item {
+    background: rgba(255,255,255,0.92);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+  }
+  .spec-item.hardest { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .term-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 12.8px;
+  }
+  .term-card strong { display: block; font-size: 13.8px; color: #0f172a; margin-bottom: 2px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: #1d4ed8;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 03 消毒灭菌 · 互动课件</div>
+    <h1>临床物品消毒与灭菌方法选择及效果判读</h1>
+    <p class="subtitle">Sterilisation &amp; Disinfection Decision Selector · 70–75% vs. 95% Ethanol Trap Lab — 选对物品配对方法，一眼识破高频考题陷阱</p>
+  </header>
+
+  <!-- Step 1: Clinical Material Selector -->
+  <section class="card">
+    <h2 class="section-title">第一步：点选待处理的临床/实验室物品，匹配唯一最佳方法 <span class="pill">灭菌必杀芽胞</span> <span class="pill pill-red">避开错配坑</span></h2>
+
+    <div class="mat-grid" role="tablist" aria-label="临床物品选择">
+      <button type="button" class="mat-btn active" data-m="auto" onclick="selectMat('auto')">
+        <span class="tag">高危 · 耐热耐湿</span>
+        <strong>手术器械 / 基础培养基</strong>
+        <small>生理盐水 · 手术敷料</small>
+      </button>
+      <button type="button" class="mat-btn" data-m="filt" onclick="selectMat('filt')">
+        <span class="tag">不耐热液体</span>
+        <strong>血清 / 抗菌药溶液</strong>
+        <small>含血清培养基 · 疫苗</small>
+      </button>
+      <button type="button" class="mat-btn" data-m="past" onclick="selectMat('past')">
+        <span class="tag">饮品 · 低温消毒</span>
+        <strong>牛乳与酒类</strong>
+        <small>保留风味 · 杀病原菌</small>
+      </button>
+      <button type="button" class="mat-btn" data-m="uv" onclick="selectMat('uv')">
+        <span class="tag">空气 / 表面</span>
+        <strong>手术室 / 病房空气</strong>
+        <small>不耐热物体表面</small>
+      </button>
+      <button type="button" class="mat-btn" data-m="dry" onclick="selectMat('dry')">
+        <span class="tag">耐高温干燥物</span>
+        <strong>玻璃吸管 / 瓷器</strong>
+        <small>玻璃注射器 · 金属</small>
+      </button>
+      <button type="button" class="mat-btn" data-m="bsc" onclick="selectMat('bsc')">
+        <span class="tag">洁净气流控制</span>
+        <strong>生物安全柜</strong>
+        <small>空气净化 + 台面消毒</small>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box" id="mat-svg-box">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="detail-panel" id="mat-detail">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: 70-75% vs 95% Ethanol Trap + Concepts & Susceptibility -->
+  <section class="card">
+    <h2 class="section-title">第二步：经典考坑实验室 —— 为什么 70–75% 乙醇比 95% 杀菌更强？ <span class="pill">乙醇属中效消毒剂</span></h2>
+
+    <div class="eth-bar" role="tablist" aria-label="乙醇浓度对比">
+      <button type="button" class="eth-btn" id="eb-50" onclick="selectEth(50)">
+        50% 乙醇（偏稀）
+        <small>变性能力不足，杀菌弱</small>
+      </button>
+      <button type="button" class="eth-btn active-75" id="eb-75" onclick="selectEth(75)">
+        70–75% 乙醇（最佳 ★）
+        <small>缓凝透入胞内，彻底变性</small>
+      </button>
+      <button type="button" class="eth-btn" id="eb-95" onclick="selectEth(95)">
+        95–100% 乙醇（陷阱 ✕）
+        <small>表层蛋白速凝成保护壳！</small>
+      </button>
+    </div>
+
+    <div class="eth-stage">
+      <div class="svg-box" id="eth-svg-box">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="detail-panel" id="eth-detail" style="border-color:#16a34a;">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <strong style="font-size:14px;">微生物对消毒灭菌的敏感性排序（左最易杀 → 右最难杀 · 必背两头）：</strong>
+      <div class="spectrum">
+        <span class="spec-item">① 真菌（最易杀）</span><span>→</span>
+        <span class="spec-item">② 细菌繁殖体</span><span>→</span>
+        <span class="spec-item">③ 有包膜病毒</span><span>→</span>
+        <span class="spec-item">④ 无包膜病毒</span><span>→</span>
+        <span class="spec-item">⑤ 分枝杆菌（结核）</span><span>→</span>
+        <span class="spec-item hardest">⑥ 细菌芽胞（最难杀 · 灭菌指标）</span>
+      </div>
+    </div>
+
+    <div class="term-grid">
+      <div class="term-card"><strong>灭菌 Sterilization</strong>杀灭<strong>所有</strong>微生物（含<strong>芽胞</strong>与病毒）；高危器械（进无菌组织）必须灭菌。</div>
+      <div class="term-card"><strong>消毒 Disinfection</strong>杀死<strong>病原微生物</strong>，<strong>不一定杀灭芽胞</strong>；中危器械（接触黏膜）消毒即可。</div>
+      <div class="term-card"><strong>抑菌 Bacteriostasis</strong>抑制<strong>体内或体外</strong>细菌生长繁殖（菌未死），如抗生素。</div>
+      <div class="term-card"><strong>防腐 Antisepsis</strong>防止或抑制<strong>体外</strong>（或活体表）细菌生长繁殖，细菌一般不死。</div>
+      <div class="term-card"><strong>D 值 &amp; 有机物干扰</strong><strong>D 值</strong> = 灭活 <strong>90%</strong> 菌群所需时间；痰、脓、血清等有机物消耗并阻隔消毒剂，须<strong>先清洁再消毒</strong>。</div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 03 互动课件 · 单文件离线可用 · 依据第 3 章消毒灭菌知识点整理</footer>
+</div>
+
+<script>
+  const materials = {
+    auto: {
+      badge: '湿热灭菌 · 最有效方法 ★',
+      color: '#dc2626',
+      spore: true,
+      sporeText: '✓ 可彻底杀灭细菌芽胞（灭菌金标准）',
+      title: '高压蒸汽灭菌法（Autoclaving）',
+      en: 'Most effective sterilization method for surgical instruments, standard media & dressings',
+      params: '核心参数：121.3℃ · 103.4 kPa（1.05 kg/cm² / 15 磅）· 15–20 分钟',
+      mech: '<strong>湿热效力大于干热的 3 个原因：</strong>① 湿热中菌体蛋白更易凝固；② 湿热穿透力比干热大；③ 湿热蒸汽冷凝释放大量<strong>潜热</strong>。预真空压力蒸汽灭菌器先抽去 98% 空气，仅需 3–4 分钟。',
+      trap: '<strong>避坑提醒：</strong>① <strong>含血清培养基不能用高压蒸汽灭菌</strong>（血清受热变性，必须改用滤过除菌）；② <strong>热原质（G⁻ 菌 LPS）</strong>耐高温，121℃ 20 分钟高压蒸汽灭菌<strong>不能灭活热原质</strong>！',
+      quote: 'Autoclaving (103.4 kPa, 121.3℃ for 15–20 minutes) is the most effective sterilization method and reliably destroys bacterial endospores.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="高压蒸汽灭菌锅示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">高压蒸汽灭菌器（Autoclave）</text>
+          <!-- Chamber -->
+          <rect x="115" y="64" width="230" height="162" rx="20" fill="#ffffff" stroke="#b91c1c" stroke-width="4"/>
+          <!-- Pressure gauge -->
+          <circle cx="230" cy="64" r="22" fill="#fee2e2" stroke="#991b1b" stroke-width="2.5"/>
+          <line x1="230" y1="64" x2="242" y2="52" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+          <text x="230" y="76" font-size="8.5" font-weight="800" fill="#991b1b" text-anchor="middle">103.4 kPa</text>
+          <!-- Steam waves -->
+          <path d="M 145 190 Q 155 168 145 148 Q 135 128 145 108" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M 230 190 Q 240 168 230 148 Q 220 128 230 108" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M 315 190 Q 325 168 315 148 Q 305 128 315 108" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <!-- Items inside -->
+          <rect x="158" y="128" width="144" height="58" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+          <text x="230" y="150" font-size="12" font-weight="800" fill="#881337" text-anchor="middle">手术器械 · 基础培养基</text>
+          <text x="230" y="170" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">121.3℃ · 15–20 min</text>
+          <!-- Badge bottom -->
+          <rect x="78" y="240" width="304" height="32" rx="16" fill="#16a34a"/>
+          <text x="230" y="261" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">✓ 杀灭所有繁殖体 + 细菌芽胞（含潜热）</text>
+        </svg>`
+    },
+    filt: {
+      badge: '物理阻留 · 不耐热溶液专选',
+      color: '#2563eb',
+      spore: false,
+      sporeText: '✓ 截留绝大多数细菌与芽胞 · ✕ 对支原体/衣原体/病毒无效',
+      title: '滤过除菌法（0.22 µm Membrane Filtration）',
+      en: 'Physical retention for heat-labile sera, antibiotics, vaccines & enzyme solutions',
+      params: '核心参数：微孔滤膜孔径 0.22 µm（阻留常规细菌），常温物理过滤',
+      mech: '利用机械筛分与物理吸附阻留液体或空气中的细菌，<strong>不加热、不加化学剂</strong>，完整保留不耐热生物活性成分（血清蛋白、抗生素、毒素、氨基酸、维生素）。',
+      trap: '<strong>必考漏洞：</strong>普通细菌滤器<strong>对支原体（Mycoplasma）、衣原体、病毒（含噬菌体）无效</strong>！它们体积过小能穿过滤膜（期末高频题：哪种细菌能通过细菌滤器？→ <strong>支原体</strong>）。',
+      quote: 'Filtration is a physical retention method used for heat-sensitive solutions such as animal sera and antibiotics, but it is ineffective against mycoplasma, chlamydia and viruses.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="0.22微米滤过除菌示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">微孔滤膜除菌（0.22 µm Filtration）</text>
+          <!-- Upper funnel -->
+          <path d="M 140 62 L 320 62 L 290 144 L 170 144 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="230" y="88" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">待除菌：血清 / 抗菌药溶液</text>
+          <!-- Trapped bacteria -->
+          <circle cx="194" cy="126" r="10" fill="#7c3aed"/>
+          <circle cx="228" cy="124" r="11" fill="#7c3aed"/>
+          <circle cx="264" cy="126" r="10" fill="#7c3aed"/>
+          <text x="230" y="110" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">细菌被阻留在膜上</text>
+          <!-- Filter membrane -->
+          <rect x="150" y="144" width="160" height="16" rx="4" fill="#1d4ed8"/>
+          <text x="230" y="156" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">0.22 µm 微孔滤膜</text>
+          <!-- Lower sterile flask -->
+          <rect x="165" y="166" width="130" height="62" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="230" y="192" font-size="11.5" font-weight="800" fill="#15803d" text-anchor="middle">无细菌滤液（蛋白未变性）</text>
+          <!-- Tiny mycoplasma/virus passing -->
+          <circle cx="195" cy="212" r="3" fill="#dc2626"/>
+          <circle cx="215" cy="214" r="3" fill="#dc2626"/>
+          <text x="258" y="216" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">⚠️ 支原体/病毒可穿过</text>
+          <rect x="74" y="242" width="312" height="30" rx="15" fill="#d97706"/>
+          <text x="230" y="261" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">不耐热液体专选 · 不能除去支原体/衣原体/病毒</text>
+        </svg>`
+    },
+    past: {
+      badge: '低温湿热 · 仅消毒非灭菌',
+      color: '#d97706',
+      spore: false,
+      sporeText: '✕ 不能杀灭芽胞（仅杀病原菌，属消毒）',
+      title: '巴氏消毒法（Pasteurisation）',
+      en: 'Low-temperature disinfection for milk, beer & wine — kills pathogens only',
+      params: '两种标准条件：① 61.1–62.8℃（记 62℃）30 min；② 71.7℃ 15–30 s',
+      mech: '法国巴斯德创用，用较低温度在<strong>不破坏营养与风味</strong>的前提下，杀死牛乳、啤酒、葡萄酒中的<strong>病原微生物</strong>（如布鲁氏菌、结核分枝杆菌、沙门菌）。',
+      trap: '<strong>经典课堂错项：</strong>把牛奶加热 62℃ 30 分钟的目的<strong>不是</strong>「杀灭所有微生物」，也<strong>不是</strong>「使蛋白变性易吸收」，而是<strong>「杀死牛奶中的病原菌」</strong>！牛奶里仍有耐热非病原菌与芽胞存活。',
+      quote: 'Pasteurization (61.1–62.8℃ for 30 min or 71.7℃ for 15–30 s) is used for disinfection of milk and wine to kill pathogenic bacteria, not bacterial spores.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="巴氏消毒法示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">巴氏消毒法（Pasteurisation · 低温消毒）</text>
+          <!-- Milk bottle -->
+          <path d="M 185 72 L 275 72 L 275 96 L 298 132 L 298 218 Q 298 228 286 228 L 174 228 Q 162 228 162 218 L 162 132 L 185 96 Z" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+          <text x="230" y="146" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">牛乳 / 酒类</text>
+          <text x="230" y="168" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">61.1–62.8℃ · 30 min</text>
+          <text x="230" y="186" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">或 71.7℃ · 15–30 s</text>
+          <text x="230" y="210" font-size="10.5" fill="#15803d" font-weight="700" text-anchor="middle">✓ 病原菌灭活 · 营养保留</text>
+          <rect x="78" y="242" width="304" height="30" rx="15" fill="#b45309"/>
+          <text x="230" y="261" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">注意：属于「消毒」而非灭菌 · 杀不死芽胞</text>
+        </svg>`
+    },
+    uv: {
+      badge: '辐射消毒 · 空气与物体表面',
+      color: '#7c3aed',
+      spore: false,
+      sporeText: '✕ 穿透力极弱 · 常规用于空气与表面消毒',
+      title: '紫外线照射消毒法（UV Irradiation）',
+      en: '260–266 nm (peak 265–266 nm) forms thymine dimers in bacterial DNA',
+      params: '杀菌波长：240–300 nm，最强 265–266 nm（260–266 nm）；室内空气 1.5 W/m³ × 1 h',
+      mech: '紫外线被 DNA 强烈吸收，使同一条 DNA 链上<strong>相邻的两个胸腺嘧啶（T）共价结合形成胸腺嘧啶二聚体（Thymine dimer）</strong>，改变 DNA 构型，<strong>干扰 DNA 复制与转录</strong>，导致细菌死亡或变异。',
+      trap: '<strong>双重大坑：</strong>① 紫外线<strong>穿透力极弱</strong>（一张纸或普通玻璃即可挡住），故只能消毒空气与物体表面；② <strong>穿透力弱 ≠ 对人体无害！</strong>紫外线会灼伤人体皮肤与眼角膜/结膜，照射时人员必须离开！',
+      quote: 'UV light (265–266 nm strongest) causes two adjacent thymines on one DNA strand to form a thymine dimer, interfering with DNA replication and transcription. It has weak penetration yet harms human skin and eyes.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="紫外线形成胸腺嘧啶二聚体示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#5b21b6" text-anchor="middle">紫外线空气消毒（265–266 nm 最强）</text>
+          <!-- UV Lamp -->
+          <rect x="130" y="56" width="200" height="22" rx="11" fill="#7c3aed"/>
+          <text x="230" y="71" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">UV 灯管（260–266 nm）</text>
+          <!-- Rays -->
+          <g stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="5 4">
+            <line x1="170" y1="78" x2="150" y2="144"/>
+            <line x1="230" y1="78" x2="230" y2="144"/>
+            <line x1="290" y1="78" x2="310" y2="144"/>
+          </g>
+          <!-- DNA strand with T=T dimer -->
+          <rect x="74" y="146" width="312" height="78" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="94" y1="184" x2="366" y2="184" stroke="#475569" stroke-width="3"/>
+          <rect x="112" y="166" width="28" height="32" rx="6" fill="#cbd5e1"/><text x="126" y="187" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">A</text>
+          <rect x="150" y="166" width="28" height="32" rx="6" fill="#cbd5e1"/><text x="164" y="187" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">C</text>
+          <!-- Linked T-T dimer -->
+          <rect x="190" y="162" width="36" height="36" rx="7" fill="#dc2626"/><text x="208" y="185" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">T</text>
+          <rect x="234" y="162" width="36" height="36" rx="7" fill="#dc2626"/><text x="252" y="185" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">T</text>
+          <line x1="224" y1="174" x2="236" y2="174" stroke="#fbbf24" stroke-width="4"/>
+          <line x1="224" y1="186" x2="236" y2="186" stroke="#fbbf24" stroke-width="4"/>
+          <rect x="282" y="166" width="28" height="32" rx="6" fill="#cbd5e1"/><text x="296" y="187" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">G</text>
+          <rect x="320" y="166" width="28" height="32" rx="6" fill="#cbd5e1"/><text x="334" y="187" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">A</text>
+          <text x="230" y="216" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">同链相邻胸腺嘧啶形成二聚体 → 阻断 DNA 复制与转录</text>
+          <rect x="64" y="242" width="332" height="30" rx="15" fill="#dc2626"/>
+          <text x="230" y="261" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">⚠️ 穿透力弱 ≠ 无害！损伤皮肤和眼睛，照射时人须回避</text>
+        </svg>`
+    },
+    dry: {
+      badge: '干热灭菌 · 耐高温干燥器皿',
+      color: '#ea580c',
+      spore: true,
+      sporeText: '✓ 可杀灭细菌芽胞（需更高温度与更长时间）',
+      title: '干热灭菌 — 干烤法（Dry Heat Oven）',
+      en: 'Hot-air oven sterilization for glassware, glass pipettes, porcelain & dry metal',
+      params: '核心参数：160–170℃ · 1–2 小时（高频考点：160℃ 2 小时）；接种环用火焰烧灼',
+      mech: '通过<strong>脱水干燥</strong>和大分子氧化变性杀死微生物；由于干热穿透力弱且无蒸汽潜热，达到同样灭菌效果所需温度（160℃）与时间（2 h）远高于高压蒸汽（121.3℃ 15–20 min）。',
+      trap: '<strong>扩展高分点：</strong>① 适用于高温下不变质、不损坏、不蒸发的<strong>玻璃器皿、玻璃吸管、瓷器</strong>；② 去除玻璃器皿上的耐热<strong>热原质（LPS）</strong>需 <strong>250℃ 高温干烤</strong>！',
+      quote: 'Dry heat sterilization employs very high dry temperatures (160℃ for 2 hours) causing dehydration and denaturation of macromolecules, used for glassware and metal instruments.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="干烤灭菌箱示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#9a3412" text-anchor="middle">干热灭菌箱（Dry Heat Oven · 干烤法）</text>
+          <rect x="100" y="62" width="260" height="162" rx="14" fill="#ffffff" stroke="#ea580c" stroke-width="3.5"/>
+          <rect x="116" y="76" width="228" height="32" rx="8" fill="#ffedd5"/>
+          <text x="230" y="97" font-size="13" font-weight="800" fill="#c2410c" text-anchor="middle">160–170℃ · 持续 2 小时</text>
+          <!-- Glass pipettes & flasks -->
+          <line x1="140" y1="136" x2="320" y2="136" stroke="#64748b" stroke-width="2"/>
+          <line x1="150" y1="126" x2="290" y2="126" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+          <text x="230" y="156" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">玻璃吸管 · 培养皿 · 玻璃注射器 · 瓷器</text>
+          <text x="230" y="182" font-size="11" fill="#9a3412" font-weight="700" text-anchor="middle">原理：脱水干燥 + 蛋白氧化变性</text>
+          <text x="230" y="204" font-size="10.5" fill="#64748b" text-anchor="middle">注：接种环与试管口用「烧灼法」直接火焰灭菌</text>
+          <rect x="84" y="242" width="292" height="30" rx="15" fill="#16a34a"/>
+          <text x="230" y="261" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">✓ 可杀灭芽胞 · 250℃ 干烤可破坏热原质</text>
+        </svg>`
+    },
+    bsc: {
+      badge: '生物安全防护 · 组合屏障',
+      color: '#0d9488',
+      spore: false,
+      sporeText: '✓ HEPA 滤除气溶胶与细菌 + UV 照射工作台面',
+      title: '生物安全柜（HEPA 高效空气滤过 + 紫外线）',
+      en: 'HEPA filtration (<0.2–0.22 µm) removes airborne microbes + UV surface disinfection',
+      params: '核心参数：高效滤网（HEPA，孔径 <0.2 µm）循环滤过空气 + 无人时紫外线照射工作台面',
+      mech: '生物安全柜通过定向层流与 <strong>HEPA 高效滤过除菌</strong>截留气溶胶中的微生物，保护操作者、样本与环境；操作前后配合 <strong>75% 乙醇擦拭台面</strong>及无人状态下的<strong>紫外线照射</strong>。',
+      trap: '<strong>实验室安全要点：</strong>紫外线只能在<strong>无操作人员且拉下前窗</strong>时开启，切勿在操作过程中开紫外灯；生物安全柜是病原微生物实验室（BSL-2/3）最关键的一级屏障设备。',
+      quote: 'Indoor air in biological safety cabinets is purified by high-efficiency filtration (<0.2 µm) combined with UV surface disinfection and 75% ethanol wiping.',
+      svg: `
+        <svg viewBox="0 0 460 300" role="img" aria-label="生物安全柜高效空气滤过与紫外消毒示意图">
+          <rect x="14" y="14" width="432" height="272" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+          <text x="230" y="40" font-size="14" font-weight="800" fill="#115e59" text-anchor="middle">生物安全柜（HEPA 空气滤过 + UV 表面）</text>
+          <!-- Cabinet outer -->
+          <rect x="108" y="58" width="244" height="168" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+          <!-- Top HEPA filter -->
+          <rect x="122" y="68" width="216" height="26" rx="6" fill="#0f766e"/>
+          <text x="230" y="85" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">HEPA 高效滤过装置（&lt;0.2 µm）</text>
+          <!-- Downward laminar airflow -->
+          <g stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="4 3">
+            <line x1="162" y1="98" x2="162" y2="178"/>
+            <line x1="230" y1="98" x2="230" y2="178"/>
+            <line x1="298" y1="98" x2="298" y2="178"/>
+          </g>
+          <rect x="146" y="122" width="168" height="36" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+          <text x="230" y="144" font-size="11.5" font-weight="800" fill="#115e59" text-anchor="middle">洁净垂直层流（阻留气溶胶）</text>
+          <!-- Work bench + UV -->
+          <rect x="122" y="186" width="216" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="230" y="204" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">台面：75% 乙醇擦拭 + 无人时 UV 照射</text>
+          <rect x="74" y="242" width="312" height="30" rx="15" fill="#0f766e"/>
+          <text x="230" y="261" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">空气物理滤过除菌 + 表面化学/紫外联合防护</text>
+        </svg>`
+    }
+  };
+
+  function selectMat(id) {
+    document.querySelectorAll('.mat-btn').forEach(b => b.classList.toggle('active', b.dataset.m === id));
+    const m = materials[id];
+    document.getElementById('mat-svg-box').innerHTML = m.svg;
+    const panel = document.getElementById('mat-detail');
+    panel.style.borderColor = m.color;
+    panel.innerHTML = `
+      <div class="badge-row">
+        <span class="detail-badge" style="background:${m.color}">${m.badge}</span>
+        <span class="spore-badge ${m.spore ? 'spore-yes' : 'spore-no'}">${m.sporeText}</span>
+      </div>
+      <h3 class="detail-title">${m.title}</h3>
+      <p class="detail-en">${m.en}</p>
+      <div class="param-box">${m.params}</div>
+      <div class="detail-block">${m.mech}</div>
+      <div class="trap-box">${m.trap}</div>
+      <div class="en-quote"><strong>英文原句：</strong>${m.quote}</div>
+    `;
+  }
+
+  /* Ethanol Concentration Lab */
+  const ethData = {
+    50: {
+      border: '#d97706',
+      title: '50% 乙醇：浓度偏低，蛋白变性力不足',
+      text: '含水量过高，乙醇分子浓度不够，难以迅速破坏细菌脂质膜和使胞内蛋白质彻底变性凝固，杀菌效果明显弱于 70–75%。',
+      svg: `
+        <svg viewBox="0 0 420 210" role="img" aria-label="50%乙醇作用细菌示意图">
+          <rect x="10" y="10" width="400" height="190" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+          <ellipse cx="210" cy="112" rx="95" ry="52" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+          <text x="210" y="106" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">细菌存活（部分抑制）</text>
+          <text x="210" y="126" font-size="11" fill="#b45309" text-anchor="middle">酒精过稀，蛋白变性不彻底</text>
+          <text x="210" y="36" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">50% 乙醇 → 渗透可行，但杀菌效力弱</text>
+        </svg>`
+    },
+    75: {
+      border: '#16a34a',
+      title: '70–75% 乙醇：临床消毒黄金浓度（中效消毒剂）★',
+      text: '<strong>为什么 75% 最强？</strong>适量水分减缓菌体表面蛋白凝固速度，使乙醇顺利<strong>渗透进入细菌内部</strong>，使胞内全部蛋白质与酶彻底变性失活！常用于<strong>手与皮肤、体温计</strong>消毒（杀细菌繁殖体、结核分枝杆菌、真菌和多数病毒，但<strong>不杀芽胞</strong>）。',
+      svg: `
+        <svg viewBox="0 0 420 210" role="img" aria-label="75%乙醇深入菌体彻底杀菌示意图">
+          <rect x="10" y="10" width="400" height="190" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <ellipse cx="210" cy="114" rx="96" ry="52" fill="#dcfce7" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 4"/>
+          <!-- Deep penetration arrows -->
+          <path d="M 74 114 L 146 114" stroke="#15803d" stroke-width="4"/>
+          <path d="M 346 114 L 274 114" stroke="#15803d" stroke-width="4"/>
+          <text x="210" y="108" font-size="13" font-weight="800" fill="#14532d" text-anchor="middle">✓ 彻底渗入 · 胞内蛋白全变性</text>
+          <text x="210" y="128" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">繁殖体 &amp; 结核菌死亡（芽胞除外）</text>
+          <text x="210" y="36" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">70–75% 乙醇 → 渗透 + 变性最佳平衡！</text>
+        </svg>`
+    },
+    95: {
+      border: '#dc2626',
+      title: '95–100% 乙醇：越浓反而杀不死！（高频考坑 ✕）',
+      text: '<strong>经典机制陷阱：</strong>高浓度（95% 或无水）乙醇脱水力过猛，瞬间使细菌<strong>表面蛋白质迅速凝固形成一层致密保护膜</strong>，反而<strong>挡住乙醇继续渗入菌体内部</strong>，里面的细菌依然存活！（注：95% 乙醇用于革兰染色脱色，不用于皮肤消毒。）',
+      svg: `
+        <svg viewBox="0 0 420 210" role="img" aria-label="95%乙醇表面蛋白凝固挡住渗入示意图">
+          <rect x="10" y="10" width="400" height="190" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+          <!-- Thick coagulated shell -->
+          <ellipse cx="210" cy="114" rx="102" ry="56" fill="#fecaca" stroke="#991b1b" stroke-width="11"/>
+          <ellipse cx="210" cy="114" rx="82" ry="40" fill="#ffffff"/>
+          <!-- Bouncing arrows -->
+          <path d="M 52 114 L 96 114" stroke="#dc2626" stroke-width="4"/>
+          <text x="98" y="100" font-size="14" font-weight="800" fill="#dc2626">✕ 挡住</text>
+          <text x="210" y="108" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">外层速凝成硬壳！</text>
+          <text x="210" y="128" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">内部细菌未被杀死</text>
+          <text x="210" y="36" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">95–100% 乙醇 → 表面蛋白速凝，反而阻断渗入</text>
+        </svg>`
+    }
+  };
+
+  function selectEth(conc) {
+    ['50', '75', '95'].forEach(c => {
+      const btn = document.getElementById('eb-' + c);
+      btn.classList.remove('active-50', 'active-75', 'active-95');
+      if (Number(c) === conc) btn.classList.add('active-' + c);
+    });
+    const d = ethData[conc];
+    document.getElementById('eth-svg-box').innerHTML = d.svg;
+    const panel = document.getElementById('eth-detail');
+    panel.style.borderColor = d.border;
+    panel.innerHTML = `
+      <h3 class="detail-title" style="font-size:16.5px; color:${d.border};">${d.title}</h3>
+      <p style="margin:8px 0 0; font-size:13.8px;">${d.text}</p>
+    `;
+  }
+
+  /* 3 Self-Test MCQs */
+  const questions = [
+    {
+      stem: '1. 下列关于临床物品消毒灭菌方法的配对，哪一项是错误的？',
+      options: [
+        'A. 手术室空气消毒 — 紫外线照射（265–266 nm）',
+        'B. 手术器械与基础培养基灭菌 — 高压蒸汽灭菌（121.3℃，103.4 kPa，15–20 min）',
+        'C. 含血清培养基与不耐热抗菌药除菌 — 高压蒸汽灭菌',
+        'D. 玻璃吸管与玻璃器皿灭菌 — 干烤法（160℃ 2 h）'
+      ],
+      ans: 2,
+      exp: '正确选 C：血清与多种抗菌药物不耐高温，高压蒸汽会使血清蛋白变性凝固失效，必须采用 0.22 µm 微孔滤膜「滤过除菌法」（但需牢记滤过对支原体、衣原体和病毒无效）。'
+    },
+    {
+      stem: '2. 关于紫外线消毒与巴氏消毒法，下列哪项叙述是正确的？',
+      options: [
+        'A. 紫外线穿透力很弱，因此对人体皮肤和眼睛完全无害',
+        'B. 巴氏消毒法（62℃ 30 min）的目的是杀灭牛乳中所有微生物包括芽胞',
+        'C. 紫外线（265–266 nm 最强）通过诱发同链相邻胸腺嘧啶二聚体干扰 DNA 复制与转录',
+        'D. 95% 乙醇比 75% 乙醇杀菌力更强，常用于皮肤与体温计常规消毒'
+      ],
+      ans: 2,
+      exp: '正确选 C：紫外线 265–266 nm 杀菌最强，使同链相邻 T 形成胸腺嘧啶二聚体；A 错在穿透力弱但仍严重损伤人眼和皮肤；B 错在巴氏消毒只杀病原菌、不杀芽胞；D 错在 70–75% 乙醇杀菌最强，95% 会使表层蛋白速凝阻挡渗入。'
+    },
+    {
+      stem: '3. 下列微生物中，对消毒灭菌抵抗力最强（常作为灭菌效果指标）以及能通过普通细菌滤器（0.22 µm）的分别是？',
+      options: [
+        'A. 细菌芽胞；支原体',
+        'B. 结核分枝杆菌；金黄色葡萄球菌',
+        'C. 真菌；伤寒沙门菌',
+        'D. 有包膜病毒；白色念珠菌'
+      ],
+      ans: 0,
+      exp: '正确选 A：抵抗力由弱到强为「真菌 → 细菌繁殖体 → 有包膜病毒 → 无包膜病毒 → 分枝杆菌 → 细菌芽胞」，芽胞最难杀，故以能否杀灭芽胞作为灭菌指标；支原体无细胞壁、体积最小，能通过常规细菌滤器。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  selectMat('auto');
+  selectEth(75);
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>02 细菌群体生长曲线四期与抗菌药敏感窗口 · Bacterial Growth Curve &amp; Generation Time</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --p1: #0284c7; --p1-soft: #f0f9ff;
+    --p2: #16a34a; --p2-soft: #f0fdf4;
+    --p3: #d97706; --p3-soft: #fffbeb;
+    --p4: #dc2626; --p4-soft: #fef2f2;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #0284c7 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--p2-soft);
+    color: #15803d;
+  }
+  .pill-amber { background: var(--p3-soft); color: #b45309; }
+
+  /* Phase Selector */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .phase-grid { grid-template-columns: 1fr 1fr; } }
+  .phase-btn {
+    min-height: 66px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.16s ease;
+  }
+  .phase-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .phase-btn strong { font-size: 14.5px; }
+  .phase-btn small { font-size: 11.5px; color: var(--muted); }
+  .phase-btn[data-p="lag"] .tag { background: var(--p1-soft); color: var(--p1); }
+  .phase-btn[data-p="log"] .tag { background: var(--p2-soft); color: var(--p2); }
+  .phase-btn[data-p="stat"] .tag { background: var(--p3-soft); color: var(--p3); }
+  .phase-btn[data-p="dec"] .tag { background: var(--p4-soft); color: var(--p4); }
+
+  .phase-btn.active[data-p="lag"] { border-color: var(--p1); background: var(--p1-soft); }
+  .phase-btn.active[data-p="log"] { border-color: var(--p2); background: var(--p2-soft); }
+  .phase-btn.active[data-p="stat"] { border-color: var(--p3); background: var(--p3-soft); }
+  .phase-btn.active[data-p="dec"] { border-color: var(--p4); background: var(--p4-soft); }
+
+  /* Stage Layout */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 840px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .zone { cursor: pointer; transition: opacity 0.2s ease; }
+  .zone-dim { opacity: 0.22; }
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .toggle-chip {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .toggle-chip.on { border-color: var(--p2); background: var(--p2-soft); color: #166534; }
+  .toggle-chip.on-total { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+
+  /* Detail Panel */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (max-width: 500px) { .kv-grid { grid-template-columns: 1fr; } }
+  .kv-box {
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+  }
+  .kv-box b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.5px;
+  }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+
+  /* Doubling Time Calculator */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .preset-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
+  .ctrl-group {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ctrl-label span.val { color: var(--teal); font-weight: 800; }
+  input[type="range"] { width: 100%; height: 28px; accent-color: #0d9488; cursor: pointer; }
+
+  .result-panel {
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border: 2px solid #99f6e4;
+  }
+  .formula-pill {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 500px) { .stat-row { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-card small { display: block; font-size: 11.5px; color: var(--muted); }
+  .stat-card strong { font-size: 18px; color: #0f172a; }
+  .clinical-note {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff;
+    border-left: 4px solid var(--teal);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: #0f766e;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--p2); background: var(--p2-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--p4); background: var(--p4-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--p2-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--p4-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 02 细菌怎样维持生长 · 互动课件</div>
+    <h1>细菌群体生长曲线四期与抗菌药敏感窗口</h1>
+    <p class="subtitle">Bacterial Growth Curve (Lag · Log · Stationary · Decline) &amp; Binary Fission Doubling-Time Calculator — 点击四期曲线定位高频考点</p>
+  </header>
+
+  <!-- Section 1: Interactive Growth Curve -->
+  <section class="card">
+    <h2 class="section-title">第一步：点击四期卡片或曲线区间，对比各期性状与考点 <span class="pill">对数期 = 药敏/形态最典型</span> <span class="pill pill-amber">稳定期 = 芽胞/外毒素/抗生素</span></h2>
+
+    <div class="phase-grid" role="tablist" aria-label="细菌生长曲线四期">
+      <button type="button" class="phase-btn" data-p="lag" onclick="selectPhase('lag')" role="tab" aria-selected="false">
+        <span class="tag">① 1–4 h</span>
+        <strong>迟缓期 Lag Phase</strong>
+        <small>体积增大 · 数量不增</small>
+      </button>
+      <button type="button" class="phase-btn active" data-p="log" onclick="selectPhase('log')" role="tab" aria-selected="true">
+        <span class="tag">② 8–18 h ★</span>
+        <strong>对数期 Log Phase</strong>
+        <small>几何级数 · 药敏最佳窗</small>
+      </button>
+      <button type="button" class="phase-btn" data-p="stat" onclick="selectPhase('stat')" role="tab" aria-selected="false">
+        <span class="tag">③ 平台期 ★</span>
+        <strong>稳定期 Stationary</strong>
+        <small>芽胞 · 外毒素 · 抗生素</small>
+      </button>
+      <button type="button" class="phase-btn" data-p="dec" onclick="selectPhase('dec')" role="tab" aria-selected="false">
+        <span class="tag">④ 晚期</span>
+        <strong>衰亡期 Decline Phase</strong>
+        <small>死菌＞活菌 · 形态不典型</small>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 580 370" role="img" aria-label="细菌群体生长曲线四期对数坐标示意图">
+          <!-- Shaded Phase Regions -->
+          <g id="zone-lag" class="zone" onclick="selectPhase('lag')">
+            <rect x="66" y="42" width="102" height="264" fill="#e0f2fe" fill-opacity="0.7"/>
+            <text x="117" y="64" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">① 迟缓期</text>
+            <text x="117" y="80" font-size="10.5" fill="#0284c7" text-anchor="middle">Lag (1–4 h)</text>
+          </g>
+          <g id="zone-log" class="zone" onclick="selectPhase('log')">
+            <rect x="168" y="42" width="132" height="264" fill="#dcfce7" fill-opacity="0.75"/>
+            <text x="234" y="64" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">② 对数期 ★</text>
+            <text x="234" y="80" font-size="10.5" fill="#16a34a" text-anchor="middle">Log (8–18 h)</text>
+          </g>
+          <g id="zone-stat" class="zone" onclick="selectPhase('stat')">
+            <rect x="300" y="42" width="130" height="264" fill="#fef3c7" fill-opacity="0.72"/>
+            <text x="365" y="64" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle">③ 稳定期 ★</text>
+            <text x="365" y="80" font-size="10.5" fill="#d97706" text-anchor="middle">Stationary</text>
+          </g>
+          <g id="zone-dec" class="zone" onclick="selectPhase('dec')">
+            <rect x="430" y="42" width="124" height="264" fill="#fee2e2" fill-opacity="0.72"/>
+            <text x="492" y="64" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">④ 衰亡期</text>
+            <text x="492" y="80" font-size="10.5" fill="#dc2626" text-anchor="middle">Decline</text>
+          </g>
+
+          <!-- Antibiotic Sensitivity Window Banner (toggleable) -->
+          <g id="abx-window">
+            <rect x="174" y="92" width="120" height="36" rx="8" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+            <text x="234" y="108" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">💊 抗菌药最敏感窗口</text>
+            <text x="234" y="122" font-size="9.5" fill="#dcfce7" text-anchor="middle">药敏试验 / 观察形态必选</text>
+          </g>
+
+          <!-- Stationary Secondary Metabolites Callout -->
+          <g>
+            <rect x="306" y="150" width="118" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+            <text x="365" y="167" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">★ 稳定期三大产物</text>
+            <text x="365" y="183" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">芽胞 · 外毒素 · 抗生素</text>
+          </g>
+
+          <!-- Axes -->
+          <line x1="66" y1="306" x2="560" y2="306" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="66" y1="306" x2="66" y2="32" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- Gridlines -->
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="66" y1="250" x2="554" y2="250"/>
+            <line x1="66" y1="195" x2="554" y2="195"/>
+            <line x1="66" y1="140" x2="554" y2="140"/>
+            <line x1="66" y1="90" x2="554" y2="90"/>
+          </g>
+          <!-- Y-axis ticks -->
+          <text x="58" y="254" font-size="10.5" fill="#475569" text-anchor="end">10²</text>
+          <text x="58" y="199" font-size="10.5" fill="#475569" text-anchor="end">10⁵</text>
+          <text x="58" y="144" font-size="10.5" fill="#475569" text-anchor="end">10⁸</text>
+          <text x="58" y="94" font-size="10.5" fill="#475569" text-anchor="end">10¹⁰</text>
+          <text x="20" y="176" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 20 176)" text-anchor="middle">菌数对数 log₁₀(活菌数)</text>
+
+          <!-- X-axis ticks -->
+          <text x="66" y="324" font-size="10.5" fill="#475569" text-anchor="middle">0 h</text>
+          <text x="168" y="324" font-size="10.5" fill="#475569" text-anchor="middle">4 h</text>
+          <text x="300" y="324" font-size="10.5" fill="#475569" text-anchor="middle">18 h</text>
+          <text x="430" y="324" font-size="10.5" fill="#475569" text-anchor="middle">30 h</text>
+          <text x="546" y="324" font-size="10.5" fill="#475569" text-anchor="middle">48 h+</text>
+          <text x="315" y="348" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">液体培养基培养时间（小时）</text>
+
+          <!-- Total cell count curve (dashed purple, toggleable) -->
+          <path id="total-curve" d="M 68 268 L 154 268 C 176 268, 196 226, 234 172 C 266 126, 286 112, 310 112 L 430 102 L 548 96"
+                fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5"/>
+          <text id="total-label" x="488" y="90" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">总菌数（含死菌 · 缓升）</text>
+
+          <!-- Viable cell count curve (solid dark navy) -->
+          <path d="M 68 268 L 154 268 C 176 268, 196 226, 234 172 C 266 126, 286 112, 310 112 L 424 112 C 446 112, 468 148, 496 206 L 548 278"
+                fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="510" y="294" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">活菌数曲线</text>
+
+          <!-- Interactive Nodes -->
+          <g style="cursor:pointer;" onclick="selectPhase('lag')">
+            <circle cx="117" cy="268" r="8" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
+          </g>
+          <g style="cursor:pointer;" onclick="selectPhase('log')">
+            <circle cx="234" cy="172" r="9" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+          </g>
+          <g style="cursor:pointer;" onclick="selectPhase('stat')">
+            <circle cx="365" cy="112" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+          </g>
+          <g style="cursor:pointer;" onclick="selectPhase('dec')">
+            <circle cx="496" cy="206" r="8" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+          </g>
+        </svg>
+
+        <div class="toggle-row">
+          <button type="button" class="toggle-chip on" id="btn-abx" onclick="toggleAbx()">💊 显示抗菌药敏感窗口</button>
+          <button type="button" class="toggle-chip on-total" id="btn-total" onclick="toggleTotal()">📈 显示总菌数对比虚线</button>
+        </div>
+      </div>
+
+      <div class="detail-panel" id="phase-detail">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Binary Fission Doubling-Time Calculator -->
+  <section class="card">
+    <h2 class="section-title">第二步：细菌二分裂（Binary Fission）代时计算器 <span class="pill">无性繁殖 · N = N₀ × 2^(t/G)</span></h2>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="pre-cp" onclick="applyPreset('cp')">⚡ 产气荚膜梭菌（8 min · 最快）</button>
+      <button type="button" class="preset-btn active" id="pre-ec" onclick="applyPreset('ec')">🧪 一般细菌 / 大肠埃希菌（20 min）</button>
+      <button type="button" class="preset-btn" id="pre-tb" onclick="applyPreset('tb')">🐢 结核分枝杆菌（18 h · 最慢）</button>
+    </div>
+
+    <div class="calc-grid">
+      <div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>初始接种菌数 N₀</span><span class="val" id="val-n0">1 个</span></div>
+          <input type="range" id="rng-n0" min="0" max="4" step="1" value="0" oninput="updateCalc()">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+            <span>1</span><span>10</span><span>100</span><span>1,000</span><span>10,000</span>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>代时 G（倍增时间）</span><span class="val" id="val-g">20 分钟</span></div>
+          <input type="range" id="rng-g" min="8" max="1200" step="2" value="20" oninput="clearPreset(); updateCalc()">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+            <span>8 min（产气荚膜）</span><span>30 min</span><span>18–20 h（结核）</span>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>培养时间 t</span><span class="val" id="val-t">4 小时（240 分钟）</span></div>
+          <input type="range" id="rng-t" min="1" max="48" step="1" value="4" oninput="updateCalc()">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+            <span>1 h</span><span>12 h</span><span>24 h</span><span>48 h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-panel">
+        <div class="formula-pill" id="calc-formula">N = 1 × 2^(240 / 20) = 1 × 2^12</div>
+        <div class="stat-row">
+          <div class="stat-card">
+            <small>分裂代数 n = t / G</small>
+            <strong id="out-gen">12.0 代</strong>
+          </div>
+          <div class="stat-card">
+            <small>最终理论菌数 N</small>
+            <strong id="out-n">4.10 × 10³</strong>
+          </div>
+          <div class="stat-card">
+            <small>对数值 log₁₀(N)</small>
+            <strong id="out-log">3.61</strong>
+          </div>
+        </div>
+        <div class="clinical-note" id="calc-note">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 02 互动课件 · 单文件离线可用 · 依据第 2 章细菌的生理知识点整理</footer>
+</div>
+
+<script>
+  const phases = {
+    lag: {
+      badge: '① 迟缓期 · 适应准备',
+      color: '#0284c7',
+      title: '迟缓期（Lag Phase）',
+      en: 'Adaptation stage before exponential multiplication (~1–4 hours)',
+      morph: '<strong>菌体体积增大</strong>，合成大量 RNA、核糖体和酶',
+      rate: '<strong>数量不增加</strong>（分裂极少，曲线水平）',
+      prod: '尚无芽胞、外毒素等次级代谢产物',
+      abx: '尚未进入快速分裂，并非最佳药敏试验窗口',
+      key: '细菌刚进入新培养基，需要调整酶系适应新环境，为随后的高速分裂积蓄原料。一般持续 <strong>1–4 小时</strong>。',
+      quote: 'Lag phase characteristics: the volume of bacteria increases, but the number does not increase.'
+    },
+    log: {
+      badge: '② 对数期 · 黄金窗口 ★',
+      color: '#16a34a',
+      title: '对数期 / 指数期（Logarithmic / Exponential Phase）',
+      en: 'Rapid geometric growth (~8–18 hours) — Optimal window for study & AST',
+      morph: '<strong>形态、染色性、生理活性均最典型</strong>',
+      rate: '<strong>几何级数高速增殖</strong>（代时恒定，呈斜直线上升）',
+      prod: '初级代谢最旺盛（合成壁、DNA、蛋白质），次级产物尚未达峰',
+      abx: '<strong>抗菌药最敏感窗口！</strong>作用于细胞壁（如青霉素）与合成代谢的药物杀伤力最强，<strong>药敏试验（AST）必选此期</strong>',
+      key: '研究细菌的<strong>大小形态、革兰染色、生化反应、药物敏感试验</strong>，全部选用<strong>对数期</strong>（培养后 8–18 小时）的细菌！',
+      quote: 'The logarithmic phase is the best period to observe the characteristics of bacteria, such as morphology, staining, biochemical reactions and drug sensitivity tests.'
+    },
+    stat: {
+      badge: '③ 稳定期 · 产物爆发 ★',
+      color: '#d97706',
+      title: '稳定期（Maximum Stationary Phase）',
+      en: 'Viable count constant while total count slowly rises — Spores, exotoxins & antibiotics!',
+      morph: '形态渐趋不典型，部分 G⁺ 菌开始在胞内形成<strong>芽胞</strong>',
+      rate: '<strong>新生菌数 ≈ 死菌数</strong>（活菌数恒定，总菌数缓升）',
+      prod: '<strong>🔴 核心必考：芽胞、外毒素、抗生素等代谢产物均在此期产生！</strong>',
+      abx: '生长放缓、营养耗竭、有害代谢物积聚、pH 下降，对繁殖期杀菌药敏感性下降',
+      key: '原因：<strong>营养物质消耗、有害代谢产物积聚、pH 下降</strong>（需氧菌还受通气不良限制）。<strong>记住：外毒素、芽胞、抗生素 = 稳定期！</strong>',
+      quote: 'The exhaustion of nutrients or the accumulation of toxic products causes growth to cease. Spores, exotoxins and antibiotics are produced in the stationary phase.'
+    },
+    dec: {
+      badge: '④ 衰亡期 · 自溶衰退',
+      color: '#dc2626',
+      title: '衰亡期（Decline / Death Phase）',
+      en: 'Death rate exceeds division — Diverse & atypical morphology',
+      morph: '<strong>形态多样、不典型</strong>（出现衰退型/自溶菌体，G⁺ 可假性革兰阴性）',
+      rate: '<strong>死菌数超过新生菌数</strong>（活菌数急剧下降，总菌数不变或因自溶略降）',
+      prod: '生理活性显著减退，菌体裂解可释放 G⁻ 内毒素（LPS）',
+      abx: '菌体多处于死亡/低代谢状态，不适合做药敏或形态染色鉴定',
+      key: '营养枯竭且毒性产物高度蓄积，细菌大量死亡并发生自溶，形态多形而不典型，不能用于形态或生化鉴定。',
+      quote: 'The morphology of bacteria in the decline phase is diverse and atypical, with viable cell numbers declining sharply.'
+    }
+  };
+
+  let showAbx = true;
+  let showTotal = true;
+
+  function selectPhase(id) {
+    document.querySelectorAll('.phase-btn').forEach(b => {
+      const act = b.dataset.p === id;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    ['lag', 'log', 'stat', 'dec'].forEach(k => {
+      document.getElementById('zone-' + k).classList.toggle('zone-dim', k !== id);
+    });
+    const p = phases[id];
+    const panel = document.getElementById('phase-detail');
+    panel.style.borderColor = p.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${p.color}">${p.badge}</span>
+      <h3 class="detail-title">${p.title}</h3>
+      <p class="detail-en">${p.en}</p>
+      <div class="kv-grid">
+        <div class="kv-box"><b>细胞形态与染色</b>${p.morph}</div>
+        <div class="kv-box"><b>分裂与菌数变化</b>${p.rate}</div>
+        <div class="kv-box"><b>芽胞 / 外毒素 / 抗生素</b>${p.prod}</div>
+        <div class="kv-box"><b>抗菌药敏感窗口</b>${p.abx}</div>
+      </div>
+      <div class="detail-block"><strong>考点速记：</strong>${p.key}</div>
+      <div class="en-quote"><strong>英文原句：</strong>${p.quote}</div>
+    `;
+  }
+
+  function toggleAbx() {
+    showAbx = !showAbx;
+    document.getElementById('abx-window').style.display = showAbx ? 'block' : 'none';
+    document.getElementById('btn-abx').classList.toggle('on', showAbx);
+  }
+  function toggleTotal() {
+    showTotal = !showTotal;
+    document.getElementById('total-curve').style.display = showTotal ? 'block' : 'none';
+    document.getElementById('total-label').style.display = showTotal ? 'block' : 'none';
+    document.getElementById('btn-total').classList.toggle('on-total', showTotal);
+  }
+
+  /* Doubling Time Calculator */
+  const n0Values = [1, 10, 100, 1000, 10000];
+  let currentPreset = 'ec';
+
+  function clearPreset() {
+    currentPreset = 'custom';
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function applyPreset(key) {
+    currentPreset = key;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('pre-' + key).classList.add('active');
+    if (key === 'cp') {
+      document.getElementById('rng-g').value = 8;
+      document.getElementById('rng-t').value = 3;
+    } else if (key === 'ec') {
+      document.getElementById('rng-g').value = 20;
+      document.getElementById('rng-t').value = 6;
+    } else if (key === 'tb') {
+      document.getElementById('rng-g').value = 1080; // 18 hours
+      document.getElementById('rng-t').value = 36;
+    }
+    updateCalc();
+  }
+
+  function formatSci(log10Val) {
+    if (log10Val < 6) {
+      return Math.round(Math.pow(10, log10Val)).toLocaleString('en-US');
+    }
+    const exp = Math.floor(log10Val);
+    const mant = Math.pow(10, log10Val - exp);
+    return `${mant.toFixed(2)} × 10^${exp}`;
+  }
+
+  function updateCalc() {
+    const n0 = n0Values[Number(document.getElementById('rng-n0').value)];
+    const gMin = Number(document.getElementById('rng-g').value);
+    const tHr = Number(document.getElementById('rng-t').value);
+    const tMin = tHr * 60;
+    const gens = tMin / gMin;
+    const log10N = Math.log10(n0) + gens * Math.log10(2);
+
+    document.getElementById('val-n0').textContent = n0.toLocaleString('en-US') + ' 个';
+    document.getElementById('val-g').textContent = gMin >= 120
+      ? `${(gMin / 60).toFixed(1)} 小时（${gMin} 分钟）`
+      : `${gMin} 分钟`;
+    document.getElementById('val-t').textContent = `${tHr} 小时（${tMin} 分钟）`;
+
+    document.getElementById('calc-formula').textContent = `N = ${n0} × 2^(${tMin} / ${gMin}) = ${n0} × 2^${gens.toFixed(1)}`;
+    document.getElementById('out-gen').textContent = `${gens.toFixed(1)} 代`;
+    document.getElementById('out-n').textContent = formatSci(log10N);
+    document.getElementById('out-log').textContent = log10N.toFixed(2);
+
+    let note = '';
+    if (gMin <= 12) {
+      note = '<strong>⚡ 极速繁殖提示（如产气荚膜梭菌 8 min / 42℃）：</strong>几小时内菌数即可呈天文数字暴增（理想无限营养下），这正解释了<strong>气性坏疽</strong>起病急、数小时内即可危及生命的临床特点！';
+    } else if (gMin <= 45) {
+      note = '<strong>🧪 一般细菌规律（20–30 min）：</strong>常规固体平板培养 <strong>18–24 小时</strong>即可由单个细菌长成肉眼可见的<strong>菌落（Colony）</strong>；液体培养 <strong>8–18 小时</strong>处于最典型的<strong>对数期</strong>。';
+    } else if (gMin >= 900) {
+      note = '<strong>🐢 缓慢生长提示（如结核分枝杆菌 18–20 小时）：</strong>36 小时仅分裂约 2 代！因此临床罗氏培养基分离结核菌常需 <strong>3–4 周</strong>才能长出肉眼可见菌落，且病程多呈慢性迁延。';
+    } else {
+      note = '<strong>📌 代时公式意义：</strong>细菌通过<strong>二分裂（无性繁殖）</strong>扩增；实际培养中因营养耗竭与代谢废物堆积，对数增长最终会转入<strong>稳定期</strong>。';
+    }
+    document.getElementById('calc-note').innerHTML = note;
+  }
+
+  /* 3 Self-Test MCQs */
+  const questions = [
+    {
+      stem: '1. 研究细菌的典型形态、革兰染色性、生化反应以及进行药物敏感试验（AST）时，应选用生长曲线哪一期的细菌？',
+      options: [
+        'A. 迟缓期（Lag phase）',
+        'B. 对数期 / 指数期（Logarithmic phase）',
+        'C. 稳定期（Stationary phase）',
+        'D. 衰亡期（Decline phase）'
+      ],
+      ans: 1,
+      exp: '正确选 B：对数期（一般培养 8–18 小时）细菌呈几何级数旺盛分裂，形态、染色性与生理活性最典型，对抗菌药物最敏感，是形态观察、生化鉴定和药敏试验的最佳窗口。'
+    },
+    {
+      stem: '2. 细菌的芽胞、外毒素和抗生素等重要次级代谢产物主要在生长曲线的哪一期产生？',
+      options: [
+        'A. 迟缓期（Lag phase）',
+        'B. 对数期（Logarithmic phase）',
+        'C. 稳定期（Stationary phase）',
+        'D. 衰亡期（Decline phase）'
+      ],
+      ans: 2,
+      exp: '正确选 C（高频纠错题！）：稳定期营养耗竭、有害代谢产物积聚，新生菌数与死菌数大致相等，细菌的芽胞、外毒素和抗生素均在稳定期产生，切勿错选对数期。'
+    },
+    {
+      stem: '3. 关于细菌繁殖方式与代时（Generation time），下列哪项表述是错误的？',
+      options: [
+        'A. 细菌以二分裂法进行无性繁殖，一般细菌代时约 20–30 分钟',
+        'B. 产气荚膜梭菌代时仅约 8 分钟（42℃），繁殖最快，与气性坏疽进展极快相符',
+        'C. 结核分枝杆菌代时约 18 分钟，因此在固体培养基上 24 小时内即可长出明显菌落',
+        'D. 迟缓期细菌体积增大，但细菌数量不增加'
+      ],
+      ans: 2,
+      exp: '正确选 C：结核分枝杆菌代时是 18–20「小时」（不是 18 分钟！），因此培养极慢，通常需要 3–4 周才可见菌落。A、B、D 均完全正确。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  selectPhase('log');
+  applyPreset('ec');
+  renderQuiz();
+</script>
+</body>
+</html>

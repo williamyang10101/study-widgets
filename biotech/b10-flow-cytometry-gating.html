@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B10 流式细胞术散点图圈门与荧光补偿 · Flow Cytometry Gating &amp; Compensation</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip-btn {
+    min-height: 44px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .chip-btn.active-teal { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .chip-btn.active-red { border-color: var(--red); background: var(--red); color: #fff; }
+  .chip-btn.active-purple { border-color: var(--purple); background: var(--purple); color: #fff; }
+
+  .ctrl-panel {
+    padding: 13px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    margin-bottom: 14px;
+  }
+  .slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 13.5px; }
+  .val-badge { font-size: 13px; font-weight: 800; padding: 3px 11px; border-radius: 999px; background: var(--blue); color: #fff; }
+  input[type="range"] { width: 100%; height: 36px; accent-color: var(--blue); cursor: pointer; }
+
+  .svg-box { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fcfdff; padding: 8px; }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat-box { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .stat-box .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+
+  .explain-box { margin-top: 12px; padding: 13px 16px; border-radius: 12px; background: var(--blue-soft); border-left: 4px solid var(--blue); font-size: 13.8px; }
+  .explain-box.bad { background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d; }
+  .explain-box.good { background: var(--green-soft); border-left-color: #16a34a; color: #14532d; }
+  .explain-box.warn { background: var(--amber-soft); border-left-color: var(--amber); color: #78350f; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; transition: all 0.15s ease; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B10 流式细胞术 · 互动课件</div>
+    <h1>流式细胞术散点图圈门（FSC/SSC）、荧光补偿与 FACS 分选</h1>
+    <p class="subtitle">FSC (Cell Size) vs SSC (90° Granularity) Leukocyte Gating · Doublet Exclusion (FSC-A vs FSC-H) · CD4/CD8 Compensation Slider · FMO/Isotype Controls &amp; FACS Electrostatic Sorting</p>
+  </header>
+
+  <!-- PART 1: FSC vs SSC + DOUBLET EXCLUSION -->
+  <section class="card">
+    <h2 class="section-title">第一部分：外周血白细胞 FSC vs SSC 圈门 &amp; 双粘体排除 <span class="pill">无需染色 · 点击细胞团设门</span></h2>
+    <div class="chip-row">
+      <button type="button" class="chip-btn active" id="gt-lymph" onclick="setGate('lymph')">圈选：淋巴细胞 Lymphocytes（小 · 低颗粒度）</button>
+      <button type="button" class="chip-btn" id="gt-mono" onclick="setGate('mono')">圈选：单核细胞 Monocytes（中大 · 中颗粒度）</button>
+      <button type="button" class="chip-btn" id="gt-gran" onclick="setGate('gran')">圈选：粒细胞 Granulocytes（大 · 高颗粒度）</button>
+      <button type="button" class="chip-btn" id="gt-all" onclick="setGate('all')">取消设门（查看全部事件 + 碎片）</button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="scatter-svg" viewBox="0 0 880 370" aria-label="外周血白细胞 FSC vs SSC 散点图与双粘体排除图"></svg>
+    </div>
+
+    <div class="summary-grid" id="scatter-stats"></div>
+    <div class="explain-box" id="scatter-explain"></div>
+  </section>
+
+  <!-- PART 2: 4-QUADRANT CD4/CD8 + COMPENSATION SLIDER + CLINICAL PRESETS -->
+  <section class="card">
+    <h2 class="section-title">第二部分：四象限荧光散点图（CD4 vs CD8）与荧光补偿滑块 <span class="pill">光谱溢出修正 + 临床案例</span></h2>
+
+    <div class="chip-row">
+      <button type="button" class="chip-btn active" id="cl-normal" onclick="setClin('normal')">健康对照：CD4 (FITC) vs CD8 (PE)</button>
+      <button type="button" class="chip-btn" id="cl-hiv" onclick="setClin('hiv')">HIV 进展期（AIDS）：CD4⁺ T 细胞骤降！</button>
+      <button type="button" class="chip-btn" id="cl-xla" onclick="setClin('xla')">XLA 原发免疫缺陷：CD20⁺ B 细胞缺失 (0.4%)</button>
+    </div>
+
+    <div class="ctrl-panel" id="comp-panel">
+      <div class="slider-head">
+        <strong>FITC → PE 荧光补偿滑块（Compensation % · 试着从 0% 拉到 28% 再拉到 55%！）</strong>
+        <span class="val-badge" id="lbl-comp">0%（未补偿 · 光谱溢出！）</span>
+      </div>
+      <input type="range" id="sl-comp" min="0" max="55" step="1" value="0" oninput="renderFluor()">
+      <div class="chip-row" style="margin-top:8px;margin-bottom:0">
+        <button type="button" class="chip-btn" onclick="setCompVal(0)">设为 0%（未补偿溢出）</button>
+        <button type="button" class="chip-btn active-teal" onclick="setCompVal(28)">设为 28%（最佳补偿 ✓）</button>
+        <button type="button" class="chip-btn" onclick="setCompVal(52)">设为 52%（过度补偿 ✕）</button>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="fluor-svg" viewBox="0 0 880 380" aria-label="CD4 vs CD8 四象限散点图与荧光补偿模拟图"></svg>
+    </div>
+
+    <div class="summary-grid" id="fluor-stats"></div>
+    <div class="explain-box" id="fluor-explain"></div>
+  </section>
+
+  <!-- PART 3: CONTROLS & FACS ELECTROSTATIC SORTING -->
+  <section class="card">
+    <h2 class="section-title">第三部分：流式关键对照（FMO / 同型 / 活力）与 FACS 静电液滴分选 <span class="pill">点选切换对照与分选机制</span></h2>
+
+    <div class="chip-row">
+      <button type="button" class="chip-btn active-purple" id="ct-fmo" onclick="setCtrlTab('fmo')">FMO 对照 (Fluorescence Minus One)</button>
+      <button type="button" class="chip-btn" id="ct-iso" onclick="setCtrlTab('iso')">同型对照 (Isotype Control)</button>
+      <button type="button" class="chip-btn" id="ct-viab" onclick="setCtrlTab('viab')">活力染料 (PI / 排除死细胞)</button>
+      <button type="button" class="chip-btn" id="ct-unst" onclick="setCtrlTab('unst')">未染色对照 (Unstained)</button>
+    </div>
+    <div class="explain-box" id="ctrl-explain" style="margin-top:0;margin-bottom:14px;"></div>
+
+    <div class="svg-box">
+      <svg id="facs-svg" viewBox="0 0 880 280" aria-label="FACS 荧光激活细胞分选静电液滴偏转原理图">
+        <rect x="0" y="0" width="880" height="280" fill="#fcfdff"/>
+        <text x="440" y="26" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">FACS（荧光激活细胞分选）：流体动力学聚焦 → 激光检测 → 静电液滴分选（获得活的纯细胞群）</text>
+
+        <!-- Step 1: Hydrodynamic Focusing Nozzle -->
+        <polygon points="48,60 175,60 142,145 81,145" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="111" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">① 鞘液聚焦</text>
+        <text x="111" y="102" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Hydrodynamic</text>
+        <text x="111" y="116" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Focusing</text>
+        <text x="111" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">排成单行过激光</text>
+
+        <!-- Laser beam -->
+        <line x1="205" y1="102" x2="310" y2="102" stroke="#eab308" stroke-width="4" stroke-dasharray="6 3"/>
+        <rect x="195" y="64" width="128" height="28" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+        <text x="259" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">② 激光测 FSC/SSC/荧光</text>
+        <circle cx="259" cy="102" r="8" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+        <text x="259" y="128" text-anchor="middle" font-size="10.5" fill="#334155">PMT 光→电脉冲</text>
+
+        <!-- Arrow -->
+        <line x1="322" y1="102" x2="365" y2="102" stroke="#64748b" stroke-width="2.5"/>
+
+        <!-- Step 3: Droplet Breakup & Charging -->
+        <rect x="372" y="54" width="166" height="96" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="455" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">③ 液流断成单细胞液滴</text>
+        <text x="455" y="95" text-anchor="middle" font-size="11" fill="#6d28d9">按荧光给液滴精准充电：</text>
+        <circle cx="406" cy="124" r="13" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="406" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">+</text>
+        <circle cx="455" cy="124" r="13" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <text x="455" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">0</text>
+        <circle cx="504" cy="124" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="504" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">−</text>
+
+        <!-- Arrow -->
+        <line x1="544" y1="102" x2="582" y2="102" stroke="#64748b" stroke-width="2.5"/>
+
+        <!-- Step 4: Electrostatic Deflector Plates & 3 Tubes -->
+        <rect x="595" y="58" width="12" height="92" rx="3" fill="#dc2626"/>
+        <text x="601" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">−板</text>
+        <rect x="815" y="58" width="12" height="92" rx="3" fill="#2563eb"/>
+        <text x="821" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">+板</text>
+        <text x="711" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">④ 静电场偏转入收集管</text>
+
+        <!-- Deflected paths -->
+        <path d="M711 66 Q680 120 650 185" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <path d="M711 66 L711 185" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+        <path d="M711 66 Q742 120 772 185" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3"/>
+
+        <!-- Collection Tubes -->
+        <rect x="622" y="190" width="56" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="650" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">CD4⁺ 管</text>
+        <text x="650" y="233" text-anchor="middle" font-size="9.5" fill="#15803d">带+向−板</text>
+
+        <rect x="686" y="190" width="50" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <text x="711" y="218" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">未选/废液</text>
+        <text x="711" y="233" text-anchor="middle" font-size="9.5" fill="#64748b">不带电直落</text>
+
+        <rect x="744" y="190" width="56" height="58" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="772" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">CD8⁺ 管</text>
+        <text x="772" y="233" text-anchor="middle" font-size="9.5" fill="#b91c1c">带−向+板</text>
+
+        <text x="440" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">普通流式只做高速分析计数；FACS 结合「荧光检测 + 静电液滴分选」，可活体分离出高纯度目标细胞群！</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0">考前自测（3 道高频真题风格 MCQ）<span class="pill">即时判卷与解析</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 Biotechnology Interactive Study Widget · B10 Flow Cytometry Gating, Compensation &amp; FACS · Offline Standalone HTML</footer>
+</div>
+
+<script>
+  let currentGate = 'lymph';
+  let clinMode = 'normal';
+  let compPct = 0;
+  let ctrlTab = 'fmo';
+
+  // Seeded PRNG for crisp reproducible cell scatter clouds
+  function makeRng(seed) {
+    let s = seed % 2147483647;
+    return () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+  function randn(rng) {
+    const u = Math.max(1e-6, rng()), v = rng();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  // Generate FSC/SSC populations once
+  const rng1 = makeRng(20510);
+  function genCloud(n, cx, cy, sx, sy, color, group) {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      const x = Math.min(96, Math.max(4, cx + randn(rng1) * sx));
+      const y = Math.min(96, Math.max(4, cy + randn(rng1) * sy));
+      arr.push({ x, y, color, group });
+    }
+    return arr;
+  }
+  const fscData = [
+    ...genCloud(35, 14, 12, 5, 5, '#94a3b8', 'debris'),
+    ...genCloud(95, 36, 22, 6, 5.5, '#2563eb', 'lymph'),
+    ...genCloud(42, 61, 44, 6.5, 6.5, '#0d9488', 'mono'),
+    ...genCloud(130, 68, 76, 9, 8.5, '#dc2626', 'gran')
+  ];
+
+  // Generate Doublet Exclusion FSC-A vs FSC-H
+  const rng2 = makeRng(9921);
+  const singletPts = [];
+  for (let i = 0; i < 120; i++) {
+    const h = 15 + rng2() * 72;
+    const a = Math.min(96, Math.max(8, h + randn(rng2) * 3.0));
+    singletPts.push({ a, h, isDoublet: false });
+  }
+  for (let i = 0; i < 24; i++) {
+    const h = 25 + rng2() * 45;
+    const a = Math.min(96, h + 18 + rng2() * 14); // Larger Area for same Height!
+    singletPts.push({ a, h, isDoublet: true });
+  }
+
+  // Generate CD4 (x, FITC) vs CD8 (y, PE) base unspilled populations (0..100 log space)
+  const rng3 = makeRng(4812);
+  function genFluorPop(n, cx, cy, sx, sy, tag) {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      arr.push({
+        x: Math.min(96, Math.max(4, cx + randn(rng3) * sx)),
+        y0: Math.min(96, Math.max(4, cy + randn(rng3) * sy)),
+        tag
+      });
+    }
+    return arr;
+  }
+  const popNormal = [
+    ...genFluorPop(95, 76, 18, 6.5, 5.5, 'cd4'), // CD4+CD8- Helper T (~48%)
+    ...genFluorPop(48, 18, 76, 5.5, 6.5, 'cd8'), // CD4-CD8+ Cytotoxic T (~24%)
+    ...genFluorPop(52, 18, 18, 5.5, 5.5, 'dn'),  // CD4-CD8- B/NK (~26%)
+    ...genFluorPop(4,  74, 74, 5,   5,   'dp')   // Double positive (~2%)
+  ];
+  const popHiv = [
+    ...genFluorPop(14, 76, 18, 6,   5.5, 'cd4'), // CD4 severely depleted! (~7%)
+    ...genFluorPop(92, 18, 76, 6,   6.5, 'cd8'), // CD8 expanded (~47%)
+    ...genFluorPop(88, 18, 18, 6,   5.5, 'dn'),
+    ...genFluorPop(2,  74, 74, 4,   4,   'dp')
+  ];
+  const popXla = [
+    ...genFluorPop(150, 18, 76, 6,  6.5, 't'),   // CD3+ T cells intact (~76%)
+    ...genFluorPop(1,   78, 18, 4,  4,   'b'),   // CD20+ B cells almost absent (0.4%!)
+    ...genFluorPop(46,  18, 18, 6,  5.5, 'nk')   // NK / double neg (~23%)
+  ];
+
+  function setGate(g) {
+    currentGate = g;
+    ['lymph', 'mono', 'gran', 'all'].forEach(k => {
+      document.getElementById('gt-' + k).className = 'chip-btn' + (k === g ? (k === 'gran' ? ' active-red' : (k === 'mono' ? ' active-teal' : ' active')) : '');
+    });
+    renderScatter();
+  }
+
+  function setClin(c) {
+    clinMode = c;
+    ['normal', 'hiv', 'xla'].forEach(k => {
+      document.getElementById('cl-' + k).className = 'chip-btn' + (k === c ? (k === 'normal' ? ' active' : ' active-red') : '');
+    });
+    document.getElementById('comp-panel').style.display = (c === 'xla') ? 'none' : 'block';
+    renderFluor();
+  }
+
+  function setCompVal(v) {
+    document.getElementById('sl-comp').value = String(v);
+    renderFluor();
+  }
+
+  function setCtrlTab(k) {
+    ctrlTab = k;
+    ['fmo', 'iso', 'viab', 'unst'].forEach(t => {
+      document.getElementById('ct-' + t).className = 'chip-btn' + (t === k ? ' active-purple' : '');
+    });
+    const texts = {
+      fmo: '<strong>FMO 对照（Fluorescence Minus One，荧光减一对照）：</strong>多色流式设阴/阳性门的金标准！把全部荧光抗体都加上，唯独<b>少加某一个通道的抗体</b>（如不加 CD8-PE，其余照加），从而精确看到其他通道光谱溢出后在该通道造成的真实背景上限，据此划线划分阳性门最准！',
+      iso: '<strong>同型对照（Isotype Control）：</strong>与目标一抗同宿主、同亚类（如小鼠 IgG1）、偶联相同荧光团，但针对样本里<b>根本不存在的抗原</b>的抗体。用于评估抗体通过 Fc 受体或粘附引起的<b>非特异性结合</b>背景。',
+      viab: '<strong>活力染料（Viability Stain，如碘化丙啶 PI）：</strong>PI 无法穿过完整的活细胞膜，只能进入膜破裂的<b>死细胞</b>并结合 DNA 发红光。死细胞极易非特异吸附抗体变成假阳性，因此分析前必须先圈除 PI⁺ 死细胞！',
+      unst: '<strong>未染色对照（Unstained Control）：</strong>不加任何染料和抗体的同批细胞，用于测定细胞本身的<b>自发荧光（Autofluorescence）</b>基线并调节 PMT 电压。'
+    };
+    document.getElementById('ctrl-explain').innerHTML = texts[k];
+  }
+
+  function renderScatter() {
+    const svg = document.getElementById('scatter-svg');
+    const stats = document.getElementById('scatter-stats');
+    const exp = document.getElementById('scatter-explain');
+
+    // Left plot: FSC vs SSC (x: 68..418, y: 52..302 -> 350x250)
+    const lx0 = 68, ly0 = 302, lw = 350, lh = 250;
+    let dotsSvg = '';
+    fscData.forEach(p => {
+      const px = lx0 + (p.x / 100) * lw;
+      const py = ly0 - (p.y / 100) * lh;
+      const active = (currentGate === 'all' || currentGate === p.group);
+      dotsSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${p.color}" opacity="${active ? 0.85 : 0.16}"/>`;
+    });
+
+    // Clickable gate ellipses
+    const gates = [
+      { id: 'lymph', cx: lx0 + 0.36*lw, cy: ly0 - 0.22*lh, rx: 48, ry: 34, color: '#2563eb', label: '淋巴细胞 (28%)' },
+      { id: 'mono',  cx: lx0 + 0.61*lw, cy: ly0 - 0.44*lh, rx: 46, ry: 30, color: '#0d9488', label: '单核细胞 (12%)' },
+      { id: 'gran',  cx: lx0 + 0.68*lw, cy: ly0 - 0.76*lh, rx: 66, ry: 44, color: '#dc2626', label: '粒细胞 (52%)' }
+    ];
+    let gateSvg = '';
+    gates.forEach(g => {
+      const sel = currentGate === g.id;
+      gateSvg += `<ellipse cx="${g.cx}" cy="${g.cy}" rx="${g.rx}" ry="${g.ry}" fill="${sel ? g.color : 'none'}" fill-opacity="${sel ? 0.12 : 0}" stroke="${g.color}" stroke-width="${sel ? 3 : 1.6}" stroke-dasharray="${sel ? '' : '5 3'}" style="cursor:pointer" onclick="setGate('${g.id}')"/>
+        <text x="${g.cx}" y="${g.cy - g.ry - 5}" text-anchor="middle" font-size="11" font-weight="800" fill="${g.color}" style="cursor:pointer" onclick="setGate('${g.id}')">${g.label}</text>`;
+    });
+
+    // Right plot: Doublet Exclusion FSC-A vs FSC-H (x: 505..845, y: 52..302 -> 340x250)
+    const rx0 = 505, ry0 = 302, rw = 340, rh = 250;
+    let dblSvg = '';
+    singletPts.forEach(p => {
+      const px = rx0 + (p.a / 100) * rw;
+      const py = ry0 - (p.h / 100) * rh;
+      dblSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.1" fill="${p.isDoublet ? '#dc2626' : '#0d9488'}" opacity="0.82"/>`;
+    });
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="370" fill="#fcfdff"/>
+      <!-- Left Plot -->
+      <text x="${lx0 + lw/2}" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">① 外周血白细胞 FSC vs SSC 散点图（点击椭圆设门）</text>
+      <rect x="${lx0}" y="${ly0 - lh}" width="${lw}" height="${lh}" fill="#fff" stroke="#dbe3ef" stroke-width="1.4"/>
+      ${dotsSvg}
+      ${gateSvg}
+      <text x="${lx0 + 48}" y="${ly0 - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">碎片/死细胞</text>
+      <line x1="${lx0}" y1="${ly0}" x2="${lx0 + lw}" y2="${ly0}" stroke="#334155" stroke-width="2"/>
+      <line x1="${lx0}" y1="${ly0 - lh}" x2="${lx0}" y2="${ly0}" stroke="#334155" stroke-width="2"/>
+      <text x="${lx0 + lw/2}" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">前向散射 FSC（相对细胞大小 Size）→</text>
+      <text x="34" y="${ly0 - lh/2}" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" transform="rotate(-90 34 ${ly0 - lh/2})">侧向散射 SSC（90° 颗粒度/复杂度）→</text>
+
+      <!-- Right Plot: Doublet Exclusion -->
+      <text x="${rx0 + rw/2}" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">② 单细胞设门：双粘体排除（FSC-A vs FSC-H）</text>
+      <rect x="${rx0}" y="${ry0 - rh}" width="${rw}" height="${rh}" fill="#fff" stroke="#dbe3ef" stroke-width="1.4"/>
+      <!-- Singlet diagonal polygon gate -->
+      <polygon points="${rx0+26},${ry0-36} ${rx0+290},${ry0-238} ${rx0+314},${ry0-204} ${rx0+58},${ry0-14}" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 3"/>
+      ${dblSvg}
+      <text x="${rx0 + 135}" y="${ry0 - 175}" font-size="11.5" font-weight="800" fill="#0f766e">Singlets 单细胞门</text>
+      <text x="${rx0 + 252}" y="${ry0 - 60}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">Doublets 双粘体（剔除!）</text>
+      <text x="${rx0 + 252}" y="${ry0 - 44}" text-anchor="middle" font-size="10" fill="#b91c1c">脉冲面积↑ 但高度不变</text>
+      <line x1="${rx0}" y1="${ry0}" x2="${rx0 + rw}" y2="${ry0}" stroke="#334155" stroke-width="2"/>
+      <line x1="${rx0}" y1="${ry0 - rh}" x2="${rx0}" y2="${ry0}" stroke="#334155" stroke-width="2"/>
+      <text x="${rx0 + rw/2}" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">FSC-Area（脉冲面积 · 过激光总时间积分）→</text>
+      <text x="476" y="${ry0 - rh/2}" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" transform="rotate(-90 476 ${ry0 - rh/2})">FSC-Height（脉冲峰值高度）→</text>
+      <text x="440" y="356" text-anchor="middle" font-size="11.5" fill="#52607a">一个点 = 一个细胞事件（Event）；先圈白细胞群 + 剔除双粘体与死细胞，再送入下级荧光象限分析！</text>
+    `;
+
+    const gateInfo = {
+      lymph: { name: '淋巴细胞 Lymphocytes', feat: '体积小（低 FSC）、胞质少无颗粒（低 SSC）', next: 'T 细胞与 B 细胞大小几乎相同，需靠下级荧光抗体（CD3/CD4/CD8/CD20）进一步区分！' },
+      mono:  { name: '单核细胞 Monocytes', feat: '体积较大（中高 FSC）、肾形核中等复杂度（中 SSC）', next: '位于淋巴细胞与粒细胞之间（经典血象三群分布）。' },
+      gran:  { name: '粒细胞 Granulocytes（中性粒等）', feat: '体积大（高 FSC）、胞质富含嗜天青/特异性颗粒与分叶核（极高 SSC！）', next: '90° 侧向散射光极强，一眼与淋巴细胞分开。' },
+      all:   { name: '全部未设门事件（含碎片）', feat: '左下角低 FSC 低 SSC 为细胞碎片/死细胞', next: '未设门直接统计会被大量碎片稀释百分比，标准流程必先圈门！' }
+    }[currentGate];
+
+    stats.innerHTML = `
+      <div class="stat-box info"><div class="k">当前选中细胞门</div><div class="v">${gateInfo.name}</div><div class="s">${gateInfo.feat}</div></div>
+      <div class="stat-box good"><div class="k">FSC vs SSC 考场铁律</div><div class="v">FSC = 大小 · SSC = 颗粒度</div><div class="s">SSC 与激光成 90°，绝对不测细胞大小！</div></div>
+      <div class="stat-box warn"><div class="k">为什么要做双粘体排除？</div><div class="v">防「假双阳性」假象</div><div class="s">1 个 CD4⁺ + 1 个 CD8⁺ 粘在一起会被误读成 CD4⁺CD8⁺！</div></div>
+    `;
+    exp.innerHTML = `<strong>圈门与光路易错点：</strong>${gateInfo.next} 另牢记课件高频题：前向散射由光束正前方的 <b>FS detector</b> 收集，90° 侧向散射与各色荧光则经滤光片/二向色镜分光后由各自的 <b>光电倍增管（PMT）</b> 将光子转为成正比的电脉冲！`;
+  }
+
+  function renderFluor() {
+    compPct = parseInt(document.getElementById('sl-comp').value, 10);
+    const lbl = document.getElementById('lbl-comp');
+    if (compPct < 10) lbl.textContent = `${compPct}%（欠补偿 · 严重光谱溢出！）`;
+    else if (compPct <= 34 && compPct >= 22) lbl.textContent = `${compPct}%（最佳补偿 ✓ 象限垂直分离！）`;
+    else if (compPct > 34) lbl.textContent = `${compPct}%（过度补偿 · 信号被压扁！）`;
+    else lbl.textContent = `${compPct}%（补偿不足 · 仍有倾斜）`;
+
+    const svg = document.getElementById('fluor-svg');
+    const stats = document.getElementById('fluor-stats');
+    const exp = document.getElementById('fluor-explain');
+
+    // Quadrant plot (left: x 76..436, y 52..312 -> 360x260)
+    const x0 = 76, y0 = 312, w = 360, h = 260;
+    const midX = x0 + w * 0.48;
+    const midY = y0 - h * 0.48;
+
+    const trueSpill = 0.28; // 28% of FITC spills into PE channel!
+    const netSpill = (clinMode === 'xla') ? 0 : (trueSpill - compPct / 100);
+
+    const data = clinMode === 'normal' ? popNormal : (clinMode === 'hiv' ? popHiv : popXla);
+    let q1 = 0, q2 = 0, q3 = 0, q4 = 0; // Q1 UL, Q2 UR, Q3 LL, Q4 LR
+    let ptsSvg = '';
+
+    data.forEach(p => {
+      // Spillover adds netSpill * (x - 15) * 1.9 to y!
+      const rawY = p.y0 + netSpill * Math.max(0, p.x - 15) * 2.15;
+      const y = Math.min(97, Math.max(2, rawY));
+      const x = p.x;
+      if (x < 48 && y >= 48) q1++;
+      else if (x >= 48 && y >= 48) q2++;
+      else if (x < 48 && y < 48) q3++;
+      else q4++;
+
+      const px = x0 + (x / 100) * w;
+      const py = y0 - (y / 100) * h;
+      let col = '#64748b';
+      if (x >= 48 && y < 48) col = '#16a34a';
+      else if (x < 48 && y >= 48) col = '#dc2626';
+      else if (x >= 48 && y >= 48) col = '#d97706';
+      ptsSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.4" fill="${col}" opacity="0.82"/>`;
+    });
+
+    const tot = data.length;
+    const p1 = ((q1 / tot) * 100).toFixed(1);
+    const p2 = ((q2 / tot) * 100).toFixed(1);
+    const p3 = ((q3 / tot) * 100).toFixed(1);
+    const p4 = ((q4 / tot) * 100).toFixed(1);
+
+    const xLabel = clinMode === 'xla' ? 'CD20-FITC（B 细胞标志 · 对数刻度）→' : 'CD4-FITC（辅助 T 细胞 · 对数刻度 10⁰–10⁴）→';
+    const yLabel = clinMode === 'xla' ? 'CD3-PE（T 细胞标志 · 对数刻度）→' : 'CD8-PE（杀伤 T 细胞 · 对数刻度 10⁰–10⁴）→';
+
+    // Right explanatory spectral spillover schematic (x 495..845)
+    let rightSvg = '';
+    if (clinMode === 'xla') {
+      rightSvg = `
+        <rect x="492" y="52" width="356" height="260" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+        <text x="670" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">2026 新增考点：原发免疫缺陷 (XLA)</text>
+        <text x="670" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">X 连锁无丙种球蛋白血症 (XLA)</text>
+        <text x="514" y="146" font-size="12" fill="#334155">• 正常人 CD20⁺ B 细胞（右下 Q4）：<tspan font-weight="800" fill="#15803d">约 15.8%</tspan></text>
+        <text x="514" y="174" font-size="12" fill="#334155">• XLA 患儿 CD20⁺ B 细胞（右下 Q4）：<tspan font-weight="800" fill="#dc2626">仅 ${p4}% (≈0.4%)!</tspan></text>
+        <text x="514" y="202" font-size="12" fill="#334155">• CD3⁺ T 细胞（左上 Q1）仍保留正常</text>
+        <text x="514" y="232" font-size="12" fill="#334155">• 流式测的是<tspan font-weight="800" fill="#1d4ed8">细胞表面标志（CD3/CD20）</tspan>，不是测基因突变！</text>
+        <text x="514" y="262" font-size="12" fill="#334155">• 干细胞移植后，用流式监测<tspan font-weight="800" fill="#0f766e">免疫重建（T/B/NK 恢复）</tspan>。</text>
+      `;
+    } else {
+      // Spillover diagram showing FITC emission tail leaking into PE bandpass window
+      const compBarH = Math.max(8, Math.round(Math.max(0, netSpill) * 260));
+      rightSvg = `
+        <rect x="492" y="52" width="356" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+        <text x="670" y="78" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">为何需要荧光补偿？（FITC → PE 溢出示意）</text>
+        <!-- PE filter window -->
+        <rect x="675" y="102" width="90" height="122" fill="#fee2e2" opacity="0.55" stroke="#dc2626" stroke-dasharray="4 3"/>
+        <text x="720" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">PE 检测窗</text>
+        <!-- FITC emission curve with long red tail -->
+        <path d="M518 224 Q585 95 628 150 Q670 202 748 224" fill="rgba(22,163,74,0.22)" stroke="#16a34a" stroke-width="3"/>
+        <text x="580" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">FITC (CD4)</text>
+        <!-- PE emission curve -->
+        <path d="M645 224 Q720 112 795 224" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <line x1="514" y1="224" x2="824" y2="224" stroke="#334155" stroke-width="1.8"/>
+        <text x="670" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="${Math.abs(netSpill) < 0.06 ? '#15803d' : '#dc2626'}">${netSpill > 0.06 ? '⚠ FITC 宽尾漏进 PE 窗 → CD4⁺ 被误抬成假 CD4⁺CD8⁺！' : (netSpill < -0.06 ? '⚠ 扣减过头（过补偿）→ 细胞群被压至基线下方失真！' : '✓ 已用单染对照精准扣除 28% 溢出 → 四象限横平竖直！')}</text>
+        <text x="670" y="276" text-anchor="middle" font-size="11" fill="#475569">补偿公式：PE_校正 = PE_实测 − (${compPct}% × FITC)</text>
+        <text x="670" y="296" text-anchor="middle" font-size="11" fill="#475569">必须使用单染对照（Single-stained controls）计算溢出矩阵</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="380" fill="#fcfdff"/>
+      <text x="${x0 + w/2}" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">${clinMode === 'xla' ? 'XLA 患儿淋巴细胞门：CD3 vs CD20 散点图' : (clinMode === 'hiv' ? 'HIV 进展期淋巴细胞门：CD4 vs CD8 散点图' : '健康对照淋巴细胞门：CD4 vs CD8 散点图')}</text>
+      <rect x="${x0}" y="${y0 - h}" width="${w}" height="${h}" fill="#fff" stroke="#dbe3ef" stroke-width="1.5"/>
+      <!-- Quadrant crosshair -->
+      <line x1="${midX}" y1="${y0 - h}" x2="${midX}" y2="${y0}" stroke="#ec4899" stroke-width="2" stroke-dasharray="5 3"/>
+      <line x1="${x0}" y1="${midY}" x2="${x0 + w}" y2="${midY}" stroke="#ec4899" stroke-width="2" stroke-dasharray="5 3"/>
+      ${ptsSvg}
+      <!-- Quadrant labels -->
+      <text x="${x0 + 10}" y="${y0 - h + 18}" font-size="11.5" font-weight="800" fill="#b91c1c">Q1 ${clinMode === 'xla' ? 'CD3⁺ T' : 'CD8⁺'}: ${p1}%</text>
+      <text x="${x0 + w - 10}" y="${y0 - h + 18}" text-anchor="end" font-size="11.5" font-weight="800" fill="#b45309">Q2 双阳: ${p2}%</text>
+      <text x="${x0 + 10}" y="${y0 - 8}" font-size="11.5" font-weight="800" fill="#475569">Q3 双阴: ${p3}%</text>
+      <text x="${x0 + w - 10}" y="${y0 - 8}" text-anchor="end" font-size="11.5" font-weight="800" fill="#15803d">Q4 ${clinMode === 'xla' ? 'CD20⁺ B' : 'CD4⁺'}: ${p4}%</text>
+
+      <line x1="${x0}" y1="${y0}" x2="${x0 + w}" y2="${y0}" stroke="#334155" stroke-width="2"/>
+      <line x1="${x0}" y1="${y0 - h}" x2="${x0}" y2="${y0}" stroke="#334155" stroke-width="2"/>
+      <text x="${x0 + w/2}" y="340" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${xLabel}</text>
+      <text x="36" y="${y0 - h/2}" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" transform="rotate(-90 36 ${y0 - h/2})">${yLabel}</text>
+      ${rightSvg}
+      <text x="440" y="366" text-anchor="middle" font-size="11.5" fill="#52607a">读图铁律：团的位置 = 细胞表型（Phenotype），团内点数占比 = 亚群频率（Frequency）；荧光轴常取对数刻度！</text>
+    `;
+
+    const compOk = (clinMode === 'xla') || (compPct >= 22 && compPct <= 34);
+    stats.innerHTML = `
+      <div class="stat-box ${clinMode === 'normal' ? 'good' : 'bad'}"><div class="k">${clinMode === 'xla' ? 'Q4 (CD20⁺ B 细胞)' : 'Q4 (CD4⁺ 辅助 T 细胞)'}</div><div class="v">${p4}%</div><div class="s">${clinMode === 'hiv' ? 'HIV 经 CD4 受体破坏 T 细胞 → 绝对数骤降！' : (clinMode === 'xla' ? 'XLA 严重缺乏 B 细胞（易发严重细菌感染）' : '正常优势亚群')}</div></div>
+      <div class="stat-box ${parseFloat(p2) > 8 ? 'bad' : 'good'}"><div class="k">Q2 双阳性区域</div><div class="v">${p2}%</div><div class="s">${parseFloat(p2) > 8 ? '⚠ 未补偿导致假双阳性飙升！' : '正常成熟外周 T 细胞不共表达 CD4/CD8'}</div></div>
+      <div class="stat-box info"><div class="k">${clinMode === 'xla' ? 'Q1 (CD3⁺ T 细胞)' : 'Q1 (CD8⁺ 杀伤 T 细胞)'}</div><div class="v">${p1}%</div><div class="s">对数坐标轴（10⁰–10⁴）显示 4 个数量级强度</div></div>
+    `;
+
+    if (clinMode === 'hiv') {
+      exp.className = 'explain-box warn';
+      exp.innerHTML = `<strong>HIV 临床监测考题（流式 vs qRT-PCR 互补）：</strong>HIV 通过 <b>CD4 受体</b>感染并破坏 T 淋巴细胞。流式细胞术用于测定<b>绝对 CD4⁺ T 细胞计数</b>（诊断分期与疗效评估，&lt;200 cells/mm³ 为 AIDS）；而定量血浆病毒 RNA 载量（Viral Load）则用 <b>RT-qPCR</b>，大批量人群筛查用 <b>ELISA</b>，三者分工明确！`;
+    } else if (clinMode === 'xla') {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>2026 新增临床重点：原发免疫缺陷（PIDD）与白血病分型/MRD：</strong>XLA 患儿因 B 细胞发育受阻，CD20⁺ 细胞几乎清零（0.4% vs 正常 15.8%），无法产抗体。此外流式通过检测 CD10/CD34/CD45 等表面标志，还可快速完成<b>白血病免疫分型</b>（如 CD20⁺ 指导利妥昔单抗治疗）与治疗后<b>微小残留病（MRD）</b>追踪。`;
+    } else {
+      exp.className = 'explain-box ' + (compOk ? 'good' : 'bad');
+      exp.innerHTML = compOk
+        ? `<strong>荧光补偿正确（${compPct}%）：</strong>原本向右上倾斜的 CD4⁺ T 细胞团已回落至 Q4 水平位置，假双阳性（Q2）降至 ~${p2}%！此时四象限百分比真实反映外周血淋巴细胞表型分布。`
+        : `<strong>未正确补偿后果（当前 ${compPct}%）：</strong>${compPct < 22 ? 'FITC 发射光谱宽尾漏进了 PE 检测器，导致单纯的 CD4⁺ T 细胞在 PE 轴上被假性拉高，大批冲进 Q2（双阳性）造成严重误判！请把滑块拉至 28% 对比观察。' : '过度扣除（>35%）使本应落在基线水平的细胞被减成负值并紧贴横轴压扁，同样失真！'}`;
+    }
+  }
+
+  // ===== Quiz =====
+  const questions = [
+    {
+      stem: '1. 关于流式细胞术的前向散射（FSC）与侧向散射（SSC），下列哪项说法完全正确？',
+      options: [
+        'A. SSC 测量的是细胞的相对大小（直径和体积），FSC 测量的是荧光抗体结合量',
+        'B. FSC 沿激光前进方向测量细胞相对大小；SSC 在与激光成 90° 方向测量细胞内部复杂度与颗粒度，两者均不需要荧光染色',
+        'C. 只靠 FSC 和 SSC 就能把 T 细胞和 B 细胞彻底分成两个不重叠的细胞团',
+        'D. 细胞必须先固定杀死并切片，才能进行流式细胞术分析'
+      ],
+      ans: 1,
+      exp: '正确选 B：FSC（前向散射）反映相对大小，SSC（90° 侧向散射）反映内部颗粒度/复杂度，均属细胞自身物理性质无需染色。粒细胞颗粒多（高 SSC），淋巴细胞小而无颗粒（低 FSC、低 SSC）；但 T 与 B 细胞大小相近，必须用 CD3/CD20 等荧光抗体才能分开。'
+    },
+    {
+      stem: '2. 做双色流式（CD4-FITC + CD8-PE）时，若未进行荧光补偿（Compensation）且未做 FSC-A vs FSC-H 双粘体排除，散点图上最可能出现什么假象？',
+      options: [
+        'A. 所有细胞都会消失，事件数变为 0',
+        'B. FITC 宽发射尾溢出至 PE 通道，外加 CD4⁺ 与 CD8⁺ 细胞粘连，导致右上象限出现大量假「CD4⁺CD8⁺ 双阳性」事件',
+        'C. 粒细胞会变成比淋巴细胞更小的点',
+        'D. 荧光强度坐标轴会自动从对数刻度变成线性刻度'
+      ],
+      ans: 1,
+      exp: '正确选 B：光谱溢出（spillover）未补偿会让 CD4-FITC 阳性团斜向上翘入 PE 阳性区；同时 1 个 CD4⁺ 细胞与 1 个 CD8⁺ 细胞粘成双粘体（doublet）一起过激光也会被记作双阳性。需用单染对照做补偿、FMO 设阳性门，并用 FSC-A vs FSC-H 剔除双粘体。'
+    },
+    {
+      stem: '3. 关于流式细胞术的临床应用与 FACS（荧光激活细胞分选），哪项表述正确？',
+      options: [
+        'A. 疑似原发性免疫缺陷（如 XLA）患者做流式细胞术，主要检测的是细胞内的 DNA 点突变序列',
+        'B. HIV 患者用流式细胞术直接定量血浆中的病毒 RNA 拷贝数',
+        'C. FACS 将荧光检测与静电液滴分选结合：液流断成单细胞液滴后按荧光充电，经静电场偏转入不同收集管，从而分离出活的纯细胞群',
+        'D. 同型对照（Isotype control）用于检测样品中的死细胞比例'
+      ],
+      ans: 2,
+      exp: '正确选 C：FACS 靠「荧光检测 + 静电液滴偏转」把目标细胞活着物理分选出来供后续培养/测序。PIDD/XLA 流式测的是表面标志（CD3、CD20），HIV 流式数的是绝对 CD4⁺ T 细胞计数（测病毒 RNA 用 RT-qPCR）；排死细胞用活力染料（如 PI），同型对照查非特异结合。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderScatter();
+  renderFluor();
+  setCtrlTab('fmo');
+  renderQuiz();
+</script>
+</body>
+</html>

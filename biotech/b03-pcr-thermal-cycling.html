@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B03 PCR 三步热循环与引物设计 · PCR Thermal Cycling &amp; Primer Design</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Controls */
+  .step-btns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-btn {
+    min-height: 56px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .step-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .step-btn.active-denat { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .step-btn.active-denat small { color: #b91c1c; }
+  .step-btn.active-anneal { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .step-btn.active-anneal small { color: #1d4ed8; }
+  .step-btn.active-extend { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .step-btn.active-extend small { color: #0f766e; }
+
+  .slider-panel {
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    margin-bottom: 14px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .slider-head strong { font-size: 14.5px; }
+  .cycle-badge {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  input[type="range"] {
+    flex: 1;
+    height: 36px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .play-btn {
+    min-height: 44px;
+    min-width: 112px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .play-btn.playing { background: var(--blue); color: #fff; }
+  .quick-cycles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .qcyc-btn {
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .qcyc-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+
+  /* SVG Diagram */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 560px; }
+  .pulse-line {
+    stroke-dasharray: 8 5;
+    animation: dashFlow 1.2s linear infinite;
+  }
+  @keyframes dashFlow { to { stroke-dashoffset: -26; } }
+
+  /* Stats & Explain */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 16px; font-weight: 800; margin-top: 2px; word-break: break-word; }
+  .stat-box .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.good .k, .stat-box.good .s { color: #15803d; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.warn .k, .stat-box.warn .s { color: #b45309; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.bad .k, .stat-box.bad .s { color: #b91c1c; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  /* Primer Checker */
+  .primer-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .preset-chip {
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .preset-chip small { font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  .preset-chip.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .primer-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .input-box label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .input-box input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .input-box input:focus { outline: none; border-color: var(--blue); background: #f8fbff; }
+  .check-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .check-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .check-item.pass { background: var(--green-soft); border-color: #bbf7d0; color: #14532d; }
+  .check-item.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .check-item.fail { background: var(--red-soft); border-color: #fecaca; color: #7f1d1d; }
+  .check-item b { display: block; font-size: 13px; margin-bottom: 2px; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B03 PCR 原理 · 互动课件</div>
+    <h1>PCR 三步热循环与引物设计：1 条模板如何变成 10 亿条？</h1>
+    <p class="subtitle">PCR Thermal Cycling (Denaturation → Annealing → Extension), Exact Target Amplicon Math (2ⁿ vs 2ⁿ − 2n) &amp; Primer Design Checker</p>
+  </header>
+
+  <!-- Step 1: Thermal Cycling & Cycle Slider -->
+  <section class="card">
+    <h2 class="section-title">第一步：操控 PCR 三步热循环与循环数 <span class="pill">点击步骤或拖动滑块</span></h2>
+
+    <div class="step-btns" role="group" aria-label="PCR 三步热循环选择">
+      <button type="button" class="step-btn active-denat" id="btn-denat" onclick="setStep('denat')">
+        <span>① 变性 Denaturation（95 °C）</span>
+        <small>高温拆开氢键，无需解旋酶（no helicase）</small>
+      </button>
+      <button type="button" class="step-btn" id="btn-anneal" onclick="setStep('anneal')">
+        <span>② 退火 Annealing（55–65 °C）</span>
+        <small>正/反向引物互补配对，提供游离 3′-OH</small>
+      </button>
+      <button type="button" class="step-btn" id="btn-extend" onclick="setStep('extend')">
+        <span>③ 延伸 Extension（72 °C）</span>
+        <small>耐热 Taq 沿 5′→3′ 掺入 dNTP 合成新链</small>
+      </button>
+    </div>
+
+    <div class="slider-panel">
+      <div class="slider-head">
+        <strong>循环数滑块（Cycle Number, n = 1–35）</strong>
+        <span class="cycle-badge" id="cycle-badge">第 3 循环 · Cycle 3</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="cycle-slider" min="1" max="35" value="3" oninput="setCycle(Number(this.value))" aria-label="PCR 循环数">
+        <button type="button" class="play-btn" id="play-btn" onclick="toggleAutoPlay()">▶ 自动播放三步</button>
+      </div>
+      <div class="quick-cycles">
+        <button type="button" class="qcyc-btn" id="qc-1" onclick="setCycle(1)">第 1 轮（全为长链）</button>
+        <button type="button" class="qcyc-btn" id="qc-2" onclick="setCycle(2)">第 2 轮（仍无双链目标）</button>
+        <button type="button" class="qcyc-btn active" id="qc-3" onclick="setCycle(3)">第 3 轮（首现等长目标！）</button>
+        <button type="button" class="qcyc-btn" id="qc-10" onclick="setCycle(10)">第 10 轮</button>
+        <button type="button" class="qcyc-btn" id="qc-30" onclick="setCycle(30)">第 30 轮（~10 亿条）</button>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 840 370" role="img" aria-label="PCR 热循环温度曲线与 DNA 链扩增动态示意图">
+        <defs>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+          </marker>
+        </defs>
+
+        <!-- Left panel: Temperature Profile -->
+        <rect x="10" y="10" width="250" height="350" rx="12" fill="#f8fafc" stroke="#dbe3ef"/>
+        <text x="24" y="34" font-size="13.5" font-weight="700" fill="#172033">热循环温度曲线（°C）</text>
+
+        <!-- Temp Grid -->
+        <line x1="48" y1="68" x2="244" y2="68" stroke="#fecaca" stroke-dasharray="4 4"/>
+        <text x="42" y="72" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">95°</text>
+
+        <line x1="48" y1="138" x2="244" y2="138" stroke="#99f6e4" stroke-dasharray="4 4"/>
+        <text x="42" y="142" font-size="11" font-weight="700" fill="#0d9488" text-anchor="end">72°</text>
+
+        <line x1="48" y1="205" x2="244" y2="205" stroke="#bfdbfe" stroke-dasharray="4 4"/>
+        <text x="42" y="209" font-size="11" font-weight="700" fill="#2563eb" text-anchor="end">58°</text>
+
+        <line x1="48" y1="54" x2="48" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="48" y1="236" x2="246" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+
+        <!-- Thermal curve polyline -->
+        <polyline points="52,68 106,68 124,205 174,205 190,138 242,138" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round"/>
+        <line id="seg-denat" x1="52" y1="68" x2="106" y2="68" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line id="seg-anneal" x1="124" y1="205" x2="174" y2="205" stroke="#2563eb" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <line id="seg-extend" x1="190" y1="138" x2="242" y2="138" stroke="#0d9488" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+
+        <text x="79" y="56" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">① 变性</text>
+        <text x="149" y="224" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">② 退火</text>
+        <text x="216" y="126" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">③ 延伸</text>
+
+        <!-- Current temp box -->
+        <rect id="temp-pill-bg" x="24" y="256" width="222" height="88" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+        <text id="temp-big" x="135" y="286" font-size="22" font-weight="800" fill="#b91c1c" text-anchor="middle">95 °C · 变性</text>
+        <text id="temp-sub1" x="135" y="308" font-size="11.5" fill="#7f1d1d" text-anchor="middle">双链 DNA 氢键断裂成两条单链</text>
+        <text id="temp-sub2" x="135" y="327" font-size="11" fill="#991b1b" text-anchor="middle">Taq 耐高温不失活（嗜热菌来源）</text>
+
+        <!-- Right panel: DNA Strand Animation -->
+        <rect x="272" y="10" width="558" height="350" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+        <text x="288" y="34" font-size="14" font-weight="700" fill="#172033">分子视图：模板 DNA、正/反向引物与 Taq 延伸</text>
+        <text id="svg-cycle-tag" x="814" y="34" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="end">Cycle 3</text>
+
+        <!-- Target zone highlight -->
+        <rect x="420" y="48" width="262" height="176" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-dasharray="5 4"/>
+        <text x="551" y="65" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">目标扩增区（Target Sequence，由两条引物界定）</text>
+
+        <!-- Top template strand (Sense 5' -> 3') -->
+        <g id="strand-top" transform="translate(0,0)">
+          <line x1="312" y1="100" x2="790" y2="100" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+          <text x="296" y="104" font-size="12" font-weight="800" fill="#334155">5′</text>
+          <text x="796" y="104" font-size="12" font-weight="800" fill="#334155">3′</text>
+          <text x="348" y="88" font-size="11" font-weight="600" fill="#475569">有义链（Sense）</text>
+        </g>
+
+        <!-- Hydrogen bonds (visible when paired or broken) -->
+        <g id="hbonds" opacity="0.25">
+          <line x1="350" y1="105" x2="350" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="400" y1="105" x2="400" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="450" y1="105" x2="450" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="500" y1="105" x2="500" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="550" y1="105" x2="550" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="600" y1="105" x2="600" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="650" y1="105" x2="650" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="700" y1="105" x2="700" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="750" y1="105" x2="750" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        </g>
+
+        <!-- Bottom template strand (Antisense 3' -> 5') -->
+        <g id="strand-bot" transform="translate(0,0)">
+          <line x1="312" y1="176" x2="790" y2="176" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+          <text x="296" y="180" font-size="12" font-weight="800" fill="#475569">3′</text>
+          <text x="796" y="180" font-size="12" font-weight="800" fill="#475569">5′</text>
+          <text x="348" y="198" font-size="11" font-weight="600" fill="#475569">反义链（Antisense）</text>
+        </g>
+
+        <!-- Reverse primer binding to Sense (top) strand, extends leftward 5'->3' -->
+        <g id="primer-rev" opacity="0">
+          <line x1="680" y1="114" x2="626" y2="114" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+          <text x="684" y="118" font-size="10.5" font-weight="800" fill="#dc2626">5′</text>
+          <text x="606" y="118" font-size="10.5" font-weight="800" fill="#dc2626">3′OH</text>
+          <text x="742" y="118" font-size="10.5" font-weight="700" fill="#b91c1c">反向引物 Reverse</text>
+        </g>
+
+        <!-- Forward primer binding to Antisense (bottom) strand, extends rightward 5'->3' -->
+        <g id="primer-fwd" opacity="0">
+          <line x1="422" y1="162" x2="476" y2="162" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+          <text x="404" y="166" font-size="10.5" font-weight="800" fill="#2563eb">5′</text>
+          <text x="480" y="166" font-size="10.5" font-weight="800" fill="#2563eb">3′OH</text>
+          <text x="312" y="166" font-size="10.5" font-weight="700" fill="#1d4ed8">正向引物 Forward</text>
+        </g>
+
+        <!-- Newly synthesized DNA (Extension) -->
+        <g id="ext-group" opacity="0">
+          <!-- Top new strand synthesized leftward -->
+          <line x1="624" y1="114" x2="422" y2="114" stroke="#0d9488" stroke-width="5" class="pulse-line" marker-end="url(#arr-teal)"/>
+          <circle cx="422" cy="114" r="11" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+          <text x="422" y="117.5" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">Taq</text>
+
+          <!-- Bottom new strand synthesized rightward -->
+          <line x1="478" y1="162" x2="680" y2="162" stroke="#0d9488" stroke-width="5" class="pulse-line" marker-end="url(#arr-teal)"/>
+          <circle cx="680" cy="162" r="11" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+          <text x="680" y="165.5" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">Taq</text>
+
+          <rect x="498" y="127" width="108" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="552" y="142" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">+ dNTP · Mg²⁺</text>
+        </g>
+
+        <!-- Bottom visual: Exact Target vs Longer Products Composition Bar -->
+        <rect x="288" y="238" width="526" height="108" rx="10" fill="#f8fafc" stroke="#dbe3ef"/>
+        <text x="302" y="258" font-size="12.5" font-weight="700" fill="#172033">产物组成对比（Exact Target = 2ⁿ − 2n vs 长产物/原始模板 = 2n）</text>
+
+        <rect x="302" y="270" width="498" height="24" rx="12" fill="#e2e8f0"/>
+        <rect id="bar-exact" x="302" y="270" width="124" height="24" rx="12" fill="#0d9488"/>
+        <text id="bar-exact-lbl" x="551" y="286" font-size="11.5" font-weight="800" fill="#172033" text-anchor="middle">精确等长双链占比：25.0%</text>
+
+        <text id="cycle-story-1" x="302" y="315" font-size="12" font-weight="700" fill="#0f766e">第 3 循环里程碑：首次出现两端均被正/反向引物卡死的「精确目标长度双链」！</text>
+        <text id="cycle-story-2" x="302" y="334" font-size="11.5" fill="#475569">提示：引物序列会并入最终扩增产物两端；第 1–2 轮产物长短不一，第 3 轮后精确产物呈指数碾压。</text>
+      </svg>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat-box">
+        <div class="k">总双链 DNA 拷贝数（2ⁿ）</div>
+        <div class="v" id="stat-total">8</div>
+        <div class="s">由 1 条初始 dsDNA 模板出发</div>
+      </div>
+      <div class="stat-box good" id="box-exact">
+        <div class="k">精确目标长度双链（2ⁿ − 2n）</div>
+        <div class="v" id="stat-exact">2</div>
+        <div class="s" id="stat-pct">占总产物 25.0%</div>
+      </div>
+      <div class="stat-box warn">
+        <div class="k">超长/过渡产物（2n）</div>
+        <div class="v" id="stat-long">6</div>
+        <div class="s">仅线性增长（每轮 +2）</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="step-explain">
+      <strong>① 变性（Denaturation，&gt;90 °C，通常 94–95 °C）：</strong>高温破坏碱基间氢键，双链模板 DNA 分离为两条单链。PCR <strong>不需要解旋酶（no helicase）</strong>，全靠加热变性；正因每轮都经历 &gt;90 °C，才必须使用来自嗜热菌 <em>Thermus aquaticus</em> 的耐热 <strong>Taq DNA 聚合酶</strong>。
+    </div>
+  </section>
+
+  <!-- Step 2: Primer Design Checker -->
+  <section class="card">
+    <h2 class="section-title">第二步：实时引物设计质检仪 <span class="pill">选预设案例或自己改碱基</span></h2>
+
+    <div class="primer-presets" role="group" aria-label="引物预设案例">
+      <button type="button" class="preset-chip active" id="pp-good" onclick="loadPrimerPreset('good')">
+        <span>✓ 理想引物对（Optimal）</span>
+        <small>20 bp · GC 50% · ΔTm 0°C</small>
+      </button>
+      <button type="button" class="preset-chip" id="pp-dimer" onclick="loadPrimerPreset('dimer')">
+        <span>✕ 3′ 引物二聚体（Dimer）</span>
+        <small>两条引物 3′ 端互补配对</small>
+      </button>
+      <button type="button" class="preset-chip" id="pp-hairpin" onclick="loadPrimerPreset('hairpin')">
+        <span>✕ 分子内发夹环（Hairpin）</span>
+        <small>单条引物自身折回互补</small>
+      </button>
+      <button type="button" class="preset-chip" id="pp-tm" onclick="loadPrimerPreset('tm')">
+        <span>⚠ Tm 差过大 / 过短</span>
+        <small>ΔTm &gt; 2 °C，同温难退火</small>
+      </button>
+    </div>
+
+    <div class="primer-inputs">
+      <div class="input-box">
+        <label for="fwd-seq">正向引物 Forward / Sense Primer（5′ → 3′，结合反义链）</label>
+        <input id="fwd-seq" type="text" value="GCTAGCTTAGCAGTACCTAG" oninput="checkPrimers()" maxlength="35">
+      </div>
+      <div class="input-box">
+        <label for="rev-seq">反向引物 Reverse / Antisense Primer（5′ → 3′，结合有义链）</label>
+        <input id="rev-seq" type="text" value="CGTACATGCTTAGCGATCAG" oninput="checkPrimers()" maxlength="35">
+      </div>
+    </div>
+
+    <div class="check-list" id="primer-checks"></div>
+
+    <!-- Visual Contrast: Primer Dimer vs Hairpin Loop -->
+    <div class="svg-box" style="margin-top:12px;">
+      <svg viewBox="0 0 820 155" role="img" aria-label="引物二聚体与发夹环结构对比图">
+        <rect x="10" y="10" width="390" height="135" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="26" y="34" font-size="13.5" font-weight="700" fill="#991b1b">引物二聚体 Primer Dimer（分子间 Inter-molecular）</text>
+        <line x1="40" y1="68" x2="230" y2="68" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        <text x="24" y="72" font-size="11" font-weight="700" fill="#2563eb">5′</text>
+        <text x="236" y="72" font-size="11" font-weight="700" fill="#2563eb">3′ (CGAT)</text>
+        <line x1="186" y1="74" x2="186" y2="96" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="202" y1="74" x2="202" y2="96" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="218" y1="74" x2="218" y2="96" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="176" y1="102" x2="366" y2="102" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        <text x="112" y="106" font-size="11" font-weight="700" fill="#dc2626">(GCTA) 3′</text>
+        <text x="372" y="106" font-size="11" font-weight="700" fill="#dc2626">5′</text>
+        <text x="26" y="132" font-size="11.5" fill="#7f1d1d">后果：引物互抢不结合模板，且被扩增出短假产物（SYBR 会假阳）</text>
+
+        <rect x="420" y="10" width="390" height="135" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+        <text x="436" y="34" font-size="13.5" font-weight="700" fill="#92400e">发夹环 Hairpin Loop（分子内 Intra-molecular）</text>
+        <path d="M 466 64 L 610 64 C 662 64 662 106 610 106 L 520 106" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <text x="448" y="68" font-size="11" font-weight="700" fill="#92400e">5′</text>
+        <text x="498" y="110" font-size="11" font-weight="700" fill="#92400e">3′</text>
+        <line x1="540" y1="70" x2="540" y2="100" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="560" y1="70" x2="560" y2="100" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="580" y1="70" x2="580" y2="100" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="600" y1="70" x2="600" y2="100" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="662" y="89" font-size="11.5" font-weight="700" fill="#b45309">同一条引物</text>
+        <text x="662" y="105" font-size="11.5" fill="#92400e">自身配对折回</text>
+        <text x="436" y="132" font-size="11.5" fill="#78350f">后果：3′ 端被锁在发夹里，无法有效退火结合模板 DNA</text>
+      </svg>
+    </div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>PCR 反应 5 大必需成分（必背）</b>
+        ① 耐热 <strong>Taq DNA polymerase</strong>；② 两条寡核苷酸<strong>引物</strong>（提供 3′-OH，界定靶区）；③ 4 种 <strong>dNTPs</strong>（dATP/dGTP/dCTP/dTTP）；④ <strong>模板 DNA</strong>；⑤ 含 <strong>Mg²⁺</strong> 的缓冲液。
+      </div>
+      <div class="term-card">
+        <b>Taq 的两个外切酶考点（高频陷阱）</b>
+        • <strong>缺乏 3′→5′ 外切酶活性</strong> → 无校对（proofreading），易出错（长片段改用高保真酶）。<br>
+        • <strong>具有 5′→3′ 外切酶活性</strong> → 用于 qPCR 切割 TaqMan 探针！
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B03 互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let currentStep = 'denat';
+  let currentCycle = 3;
+  let timer = null;
+  const stepOrder = ['denat', 'anneal', 'extend'];
+
+  const stepMeta = {
+    denat: {
+      temp: '95 °C · 变性',
+      sub1: '双链 DNA 氢键断裂成两条单链',
+      sub2: 'Taq 耐高温不失活（嗜热菌来源）',
+      bg: '#fef2f2', stroke: '#fca5a5', color: '#b91c1c',
+      explain: '<strong>① 变性（Denaturation，&gt;90 °C，通常 94–95 °C）：</strong>高温破坏碱基间氢键，双链模板 DNA 分离为两条单链。PCR <strong>不需要解旋酶（no helicase）</strong>，全靠加热变性；正因每轮都经历 &gt;90 °C，才必须使用耐热的 <strong>Taq DNA 聚合酶</strong>。'
+    },
+    anneal: {
+      temp: '58 °C · 退火',
+      sub1: '短引物按碱基互补配对结合模板',
+      sub2: '正向引物贴反义链 · 反向引物贴有义链',
+      bg: '#eff6ff', stroke: '#93c5fd', color: '#1d4ed8',
+      explain: '<strong>② 退火（Annealing，50–65 °C）：</strong>降温使两条合成 DNA 引物特异性结合到目标区两端的互补单链模板上，为聚合酶提供游离 <strong>3′-OH</strong>。两条引物 T<sub>m</sub> 应 &gt;50 °C 且相差 ≤1–2 °C，保证在同一退火温度下同时稳定结合。'
+    },
+    extend: {
+      temp: '72 °C · 延伸',
+      sub1: 'Taq 沿 5′→3′ 方向依次加 dNTP',
+      sub2: '引物序列被并入扩增产物两端',
+      bg: '#f0fdfa', stroke: '#5eead4', color: '#0f766e',
+      explain: '<strong>③ 延伸（Extension / DNA synthesis，72 °C）：</strong>72 °C 是 Taq 聚合酶最适温度。Taq 在 Mg²⁺ 辅助下，从引物 3′-OH 出发严格按 <strong>5′→3′</strong> 方向合成互补新链。引物本身会<strong>并入产物（incorporated into products）</strong>。'
+    }
+  };
+
+  function setStep(step) {
+    currentStep = step;
+    renderCycleView();
+  }
+
+  function setCycle(n) {
+    currentCycle = Math.max(1, Math.min(35, n));
+    document.getElementById('cycle-slider').value = currentCycle;
+    renderCycleView();
+  }
+
+  function toggleAutoPlay() {
+    const btn = document.getElementById('play-btn');
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btn.textContent = '▶ 自动播放三步';
+      btn.classList.remove('playing');
+      return;
+    }
+    btn.textContent = '⏸ 暂停播放';
+    btn.classList.add('playing');
+    timer = setInterval(() => {
+      const idx = stepOrder.indexOf(currentStep);
+      const nextIdx = (idx + 1) % stepOrder.length;
+      if (nextIdx === 0) {
+        currentCycle = currentCycle >= 35 ? 1 : currentCycle + 1;
+        document.getElementById('cycle-slider').value = currentCycle;
+      }
+      currentStep = stepOrder[nextIdx];
+      renderCycleView();
+    }, 1500);
+  }
+
+  function fmtInt(n) {
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + ' × 10⁹ (' + n.toLocaleString('en-US') + ')';
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + ' × 10⁶ (' + n.toLocaleString('en-US') + ')';
+    return n.toLocaleString('en-US');
+  }
+
+  function renderCycleView() {
+    // Buttons
+    document.getElementById('btn-denat').className = 'step-btn' + (currentStep === 'denat' ? ' active-denat' : '');
+    document.getElementById('btn-anneal').className = 'step-btn' + (currentStep === 'anneal' ? ' active-anneal' : '');
+    document.getElementById('btn-extend').className = 'step-btn' + (currentStep === 'extend' ? ' active-extend' : '');
+
+    [1, 2, 3, 10, 30].forEach(c => {
+      const el = document.getElementById('qc-' + c);
+      if (el) el.classList.toggle('active', currentCycle === c);
+    });
+
+    document.getElementById('cycle-badge').textContent = `第 ${currentCycle} 循环 · Cycle ${currentCycle}`;
+    document.getElementById('svg-cycle-tag').textContent = `Cycle ${currentCycle}`;
+
+    // Temperature panel
+    const m = stepMeta[currentStep];
+    document.getElementById('seg-denat').setAttribute('opacity', currentStep === 'denat' ? '1' : '0.25');
+    document.getElementById('seg-anneal').setAttribute('opacity', currentStep === 'anneal' ? '1' : '0.25');
+    document.getElementById('seg-extend').setAttribute('opacity', currentStep === 'extend' ? '1' : '0.25');
+
+    const pillBg = document.getElementById('temp-pill-bg');
+    pillBg.setAttribute('fill', m.bg);
+    pillBg.setAttribute('stroke', m.stroke);
+    const tBig = document.getElementById('temp-big');
+    tBig.textContent = m.temp;
+    tBig.setAttribute('fill', m.color);
+    document.getElementById('temp-sub1').textContent = m.sub1;
+    document.getElementById('temp-sub2').textContent = m.sub2;
+    document.getElementById('step-explain').innerHTML = m.explain;
+
+    // Strand positions
+    const sTop = document.getElementById('strand-top');
+    const sBot = document.getElementById('strand-bot');
+    const hb = document.getElementById('hbonds');
+    const pFwd = document.getElementById('primer-fwd');
+    const pRev = document.getElementById('primer-rev');
+    const ext = document.getElementById('ext-group');
+
+    if (currentStep === 'denat') {
+      sTop.setAttribute('transform', 'translate(0,-14)');
+      sBot.setAttribute('transform', 'translate(0,14)');
+      hb.setAttribute('opacity', '0.12');
+      pFwd.setAttribute('opacity', '0');
+      pRev.setAttribute('opacity', '0');
+      ext.setAttribute('opacity', '0');
+    } else if (currentStep === 'anneal') {
+      sTop.setAttribute('transform', 'translate(0,0)');
+      sBot.setAttribute('transform', 'translate(0,0)');
+      hb.setAttribute('opacity', '0');
+      pFwd.setAttribute('opacity', '1');
+      pRev.setAttribute('opacity', '1');
+      ext.setAttribute('opacity', '0');
+    } else {
+      sTop.setAttribute('transform', 'translate(0,0)');
+      sBot.setAttribute('transform', 'translate(0,0)');
+      hb.setAttribute('opacity', '0');
+      pFwd.setAttribute('opacity', '1');
+      pRev.setAttribute('opacity', '1');
+      ext.setAttribute('opacity', '1');
+    }
+
+    // Math: 2^n vs 2^n - 2n
+    const total = Math.pow(2, currentCycle);
+    const exact = Math.max(0, total - 2 * currentCycle);
+    const longer = total - exact;
+    const pct = (exact / total) * 100;
+
+    document.getElementById('stat-total').textContent = fmtInt(total);
+    document.getElementById('stat-exact').textContent = fmtInt(exact);
+    document.getElementById('stat-long').textContent = fmtInt(longer);
+    document.getElementById('stat-pct').textContent = exact === 0
+      ? '尚未产生双链精确等长产物（0%）'
+      : `占总产物 ${pct >= 99.99 ? pct.toFixed(5) : pct.toFixed(1)}%`;
+
+    const boxExact = document.getElementById('box-exact');
+    boxExact.className = 'stat-box ' + (exact === 0 ? 'bad' : 'good');
+
+    const barW = Math.max(exact > 0 ? 12 : 0, Math.round(498 * (pct / 100)));
+    document.getElementById('bar-exact').setAttribute('width', String(barW));
+    document.getElementById('bar-exact-lbl').textContent = exact === 0
+      ? '精确等长双链占比：0%（全部为长产物/过渡链）'
+      : `精确等长双链占比：${pct >= 99.99 ? pct.toFixed(5) : pct.toFixed(1)}%`;
+
+    const st1 = document.getElementById('cycle-story-1');
+    if (currentCycle === 1) {
+      st1.textContent = '第 1 轮：以原始长模板复制，新链没有另一端引物限位 → 2 条均比目标长！';
+      st1.setAttribute('fill', '#b91c1c');
+    } else if (currentCycle === 2) {
+      st1.textContent = '第 2 轮：共 4 条双链，仍是长短不一的混合产物（exact dsDNA = 0）！';
+      st1.setAttribute('fill', '#b45309');
+    } else if (currentCycle === 3) {
+      st1.textContent = '第 3 轮里程碑：首次出现 2 条两端被引物卡死的「精确目标长度双链」（2³ − 6 = 2）！';
+      st1.setAttribute('fill', '#0f766e');
+    } else if (currentCycle >= 30) {
+      st1.textContent = `第 ${currentCycle} 轮：精确产物已达天文数字，而超长产物仅 ${longer} 条（几乎 100% 纯度）！`;
+      st1.setAttribute('fill', '#0f766e');
+    } else {
+      st1.textContent = `第 ${currentCycle} 轮：精确产物已按指数增长至 ${exact.toLocaleString('en-US')} 条，远超 ${longer} 条长产物。`;
+      st1.setAttribute('fill', '#0f766e');
+    }
+  }
+
+  // Primer Checker Logic
+  const primerPresets = {
+    good:    { f: 'GCTAGCTTAGCAGTACCTAG', r: 'CGTACATGCTTAGCGATCAG' },
+    dimer:   { f: 'ATGCTAGCAATGCTAGCGAT', r: 'GGACTCTTAGCTGAATCGCT' },
+    hairpin: { f: 'GCGTACGAATTCGTACGCAA', r: 'CGTACATGCTTAGCGATCAG' },
+    tm:      { f: 'ATATATAATTAA',         r: 'GCGCGCGCGCCGGCCGGCCG' }
+  };
+
+  function loadPrimerPreset(key) {
+    ['good', 'dimer', 'hairpin', 'tm'].forEach(k => {
+      document.getElementById('pp-' + k).classList.toggle('active', k === key);
+    });
+    document.getElementById('fwd-seq').value = primerPresets[key].f;
+    document.getElementById('rev-seq').value = primerPresets[key].r;
+    checkPrimers();
+  }
+
+  function cleanDNA(s) {
+    return (s || '').toUpperCase().replace(/[^ATCG]/g, '');
+  }
+  function revComp(s) {
+    const map = { A: 'T', T: 'A', C: 'G', G: 'C' };
+    return s.split('').reverse().map(c => map[c] || '').join('');
+  }
+  function calcStats(seq) {
+    const len = seq.length;
+    if (!len) return { len: 0, gc: 0, tm: 0, clamp: false };
+    let g = 0, c = 0, a = 0, t = 0;
+    for (const ch of seq) {
+      if (ch === 'G') g++; else if (ch === 'C') c++; else if (ch === 'A') a++; else if (ch === 'T') t++;
+    }
+    const gc = ((g + c) / len) * 100;
+    // Wallace rule for teaching clarity (matches SNU205 ~50% GC 20bp => 60C)
+    const tm = len <= 25 ? (2 * (a + t) + 4 * (g + c)) : (64.9 + 41 * ((g + c - 16.4) / len));
+    const last = seq[len - 1];
+    const last5GC = seq.slice(-5).split('').filter(x => x === 'G' || x === 'C').length;
+    const clamp = (last === 'G' || last === 'C') && last5GC <= 3;
+    return { len, gc, tm, clamp };
+  }
+  function has3PrimeDimer(f, r) {
+    if (f.length < 4 || r.length < 4) return false;
+    const fEnd4 = f.slice(-4);
+    const rRC = revComp(r);
+    const rEnd4 = r.slice(-4);
+    const fRC = revComp(f);
+    return rRC.includes(fEnd4) && (rRC.indexOf(fEnd4) <= 6) || (fRC.includes(rEnd4) && fRC.indexOf(rEnd4) <= 6);
+  }
+  function hasHairpin(seq) {
+    if (seq.length < 10) return false;
+    for (let i = 0; i <= seq.length - 10; i++) {
+      const sub = seq.slice(i, i + 5);
+      const rc = revComp(sub);
+      if (seq.indexOf(rc, i + 5) !== -1) return true;
+    }
+    return false;
+  }
+
+  function checkPrimers() {
+    const f = cleanDNA(document.getElementById('fwd-seq').value);
+    const r = cleanDNA(document.getElementById('rev-seq').value);
+    const sf = calcStats(f);
+    const sr = calcStats(r);
+    const dTm = Math.abs(sf.tm - sr.tm);
+    const dimer = has3PrimeDimer(f, r);
+    const hpF = hasHairpin(f);
+    const hpR = hasHairpin(r);
+
+    const items = [];
+    // 1. Length
+    const lenOk = sf.len >= 15 && sf.len <= 30 && sr.len >= 15 && sr.len <= 30;
+    items.push({
+      cls: lenOk ? 'pass' : 'fail',
+      title: `长度 Length（目标 15–30 bp）`,
+      desc: `F: ${sf.len} bp · R: ${sr.len} bp — ${lenOk ? '✓ 长度适中，兼顾特异性与结合力' : '✕ 长度超标（太短不特异、太长易形成二级结构）'}`
+    });
+    // 2. GC%
+    const gcOk = sf.gc >= 40 && sf.gc <= 60 && sr.gc >= 40 && sr.gc <= 60;
+    items.push({
+      cls: gcOk ? 'pass' : 'warn',
+      title: `GC 含量（目标约 50%，40–60%）`,
+      desc: `F: ${sf.gc.toFixed(0)}% · R: ${sr.gc.toFixed(0)}% — ${gcOk ? '✓ 氢键比例均衡' : '⚠ GC 偏高易错配/高 Tm，偏低则结合不稳'}`
+    });
+    // 3. Tm & ΔTm
+    const tmOk = sf.tm >= 50 && sr.tm >= 50 && dTm <= 2.5;
+    items.push({
+      cls: tmOk ? 'pass' : 'fail',
+      title: `退火温度 Tm（>50 °C，ΔTm ≤ 2 °C）`,
+      desc: `F: ${sf.tm.toFixed(1)} °C · R: ${sr.tm.toFixed(1)} °C · ΔTm = ${dTm.toFixed(1)} °C — ${tmOk ? '✓ 双引物可在同一退火温度稳定结合' : '✕ Tm 过低或两条差距过大'}`
+    });
+    // 4. 3' GC Clamp
+    const clampOk = sf.clamp && sr.clamp;
+    items.push({
+      cls: clampOk ? 'pass' : 'warn',
+      title: `3′ 端 GC 夹（3′-GC Clamp）`,
+      desc: `F 末位: ${f.slice(-1) || '-'} · R 末位: ${r.slice(-1) || '-'} — ${clampOk ? '✓ 3′ 末位 G/C 增强 Taq 起始稳定度' : '⚠ 建议 3′ 末位为 1 个 G 或 C（勿超过 3 个）'}`
+    });
+    // 5. Primer Dimer
+    items.push({
+      cls: dimer ? 'fail' : 'pass',
+      title: `引物二聚体（Primer Dimer, Inter-molecular）`,
+      desc: dimer ? '✕ 检测到 3′ 端互补！两条引物将互配并被 Taq 扩增出短假产物' : '✓ 未发现明显 3′ 端分子间互补'
+    });
+    // 6. Hairpin
+    items.push({
+      cls: (hpF || hpR) ? 'fail' : 'pass',
+      title: `发夹环（Hairpin Loop, Intra-molecular）`,
+      desc: (hpF || hpR) ? `✕ ${hpF ? '正向引物' : ''}${hpF && hpR ? '与' : ''}${hpR ? '反向引物' : ''}含 ≥5 bp 反向重复序列，易折回形成发夹阻碍退火` : '✓ 未检测到明显分子内反向重复发夹'
+    });
+
+    const box = document.getElementById('primer-checks');
+    box.innerHTML = items.map(it => `<div class="check-item ${it.cls}"><b>${it.title}</b>${it.desc}</div>`).join('');
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 从 1 个双链模板 DNA 出发，经过 PCR 第 3 个循环后，首次出现的「两端长度恰好等于目标序列」的双链产物有几条？（通用公式为 2ⁿ − 2n）',
+      options: [
+        'A. 第 1 轮结束就全是精确目标长度产物',
+        'B. 第 2 轮结束出现 4 条精确目标长度双链',
+        'C. 第 3 轮结束首次出现 2 条精确目标长度双链（另 6 条仍为超长/过渡产物）',
+        'D. 直到第 30 轮平台期才会出现精确长度产物'
+      ],
+      ans: 2,
+      exp: '正确选 C（Cycle 3: 2³ − 2×3 = 2）。前两轮（Cycles 1–2）产物为不同长度的混合物（mixture of different sizes）；第 3 轮起出现精确等长双链并呈指数扩增，到第 30 轮时精确产物超过 10 亿条，超长产物仅 60 条。'
+    },
+    {
+      stem: '2. 关于 PCR 中的 DNA 变性温度 Tₘ 与 Taq DNA 聚合酶，下列哪一项表述完全正确？',
+      options: [
+        'A. Tₘ 是 100% 双链 DNA 彻底解开成单链的温度；PCR 需要加 DNA 解旋酶（helicase）辅助',
+        'B. Tₘ 是 50% 双链 DNA 变为单链的温度；Taq 耐高温但缺乏 3′→5′ 外切酶校对活性，因而容易引入碱基错误',
+        'C. 引物在延伸结束后会被切除，不会并入最终 PCR 产物',
+        'D. 若要给 PCR 产物加上限制性酶切位点用于克隆，应把酶切位点加在引物的 3′ 端'
+      ],
+      ans: 1,
+      exp: '正确选 B：Tₘ 定义为 50% DNA 分子呈单链时的温度（GC 越高、盐越高、链越长则 Tₘ 越高）；PCR 靠高温变性而非解旋酶；Taq 缺 3′→5′ 校对活性（有 5′→3′ 外切酶活性）；引物会并入产物，且额外酶切位点必须加在 5′ 端以免破坏 3′-OH 延伸。'
+    },
+    {
+      stem: '3. 关于引物二聚体（primer dimer）与发夹环（hairpin loop）以及引物方向，下列哪项正确？',
+      options: [
+        'A. 引物二聚体是单条引物分子内（intra-molecular）配对，发夹环是两条引物分子间（inter-molecular）配对',
+        'B. 正向引物（forward/sense primer）退火结合在模板的有义链（sense strand）上',
+        'C. 引物二聚体是两条互补引物之间的分子间（inter-molecular）配对；正向引物结合在反义链（antisense strand）上并提供 3′-OH',
+        'D. 只要两条引物的 Tₘ 都高于 50 °C，它们之间相差 8 °C 也不影响 PCR 特异性'
+      ],
+      ans: 2,
+      exp: '正确选 C：Primer dimer = inter-molecular（两条引物间），Hairpin loop = intra-molecular（一条引物内）。正向引物（sense primer）序列同有义链，因此互补结合在反义链（antisense strand）上；两条引物 Tₘ 差需控制在 1–2 °C 内。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderCycleView();
+  checkPrimers();
+  renderQuiz();
+</script>
+</body>
+</html>

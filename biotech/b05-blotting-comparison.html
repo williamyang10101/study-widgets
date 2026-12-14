@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B05 Southern · Northern · Western 三大印迹对比 · Blotting Comparison &amp; Fragile X</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  /* SNOW DROP Memory Helper */
+  .snow-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+  }
+  .snow-col {
+    border-radius: 10px;
+    padding: 9px 6px;
+    text-align: center;
+    border: 2px solid transparent;
+    background: #fff;
+    cursor: pointer;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.16s ease;
+  }
+  .snow-col.dim { cursor: default; opacity: 0.55; background: #f1f5f9; }
+  .snow-top { font-size: 20px; font-weight: 900; line-height: 1.1; }
+  .snow-mid { font-size: 11px; font-weight: 700; color: var(--muted); margin: 2px 0; }
+  .snow-bot { font-size: 16px; font-weight: 900; }
+  .snow-col.act-s { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .snow-col.act-n { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .snow-col.act-w { border-color: var(--purple); background: var(--purple-soft); color: #4c1d95; }
+
+  .blot-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tab-btn small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .tab-btn.active-s { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .tab-btn.active-n { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .tab-btn.active-w { border-color: var(--purple); background: var(--purple-soft); color: #4c1d95; }
+
+  .step-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .wf-btn {
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wf-btn.active { background: #1e293b; border-color: #1e293b; color: #fff; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  /* Fragile X case buttons */
+  .fx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .fx-btn {
+    min-height: 52px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fx-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .fx-btn.active { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B05 印迹技术 · 互动课件</div>
+    <h1>Southern · Northern · Western 三大印迹对比 &amp; 脆性 X 临床案例</h1>
+    <p class="subtitle">SNOW DROP Mnemonic, Step-by-Step Workflow (Gel → Transfer → Blocking → Probe/Antibody) &amp; Fragile X FMR1 EcoRI/EagI Southern Blot</p>
+  </header>
+
+  <!-- Part 1: SNOW DROP + 3-Way Blotting Workflow -->
+  <section class="card">
+    <h2 class="section-title">第一步：SNOW DROP 速记口诀与三大印迹全流程对比 <span class="pill">点击印迹或任意步骤</span></h2>
+
+    <div class="snow-box" aria-label="SNOW DROP 记忆口诀">
+      <button type="button" class="snow-col act-s" id="sd-s" onclick="setBlot('southern')">
+        <span class="snow-top">S</span>
+        <span class="snow-mid">Southern ↓</span>
+        <span class="snow-bot">D (DNA)</span>
+      </button>
+      <button type="button" class="snow-col" id="sd-n" onclick="setBlot('northern')">
+        <span class="snow-top">N</span>
+        <span class="snow-mid">Northern ↓</span>
+        <span class="snow-bot">R (RNA)</span>
+      </button>
+      <div class="snow-col dim" aria-hidden="true">
+        <span class="snow-top">O</span>
+        <span class="snow-mid">占位 · 跳过</span>
+        <span class="snow-bot">O (—)</span>
+      </div>
+      <button type="button" class="snow-col" id="sd-w" onclick="setBlot('western')">
+        <span class="snow-top">W</span>
+        <span class="snow-mid">Western ↓</span>
+        <span class="snow-bot">P (Protein)</span>
+      </button>
+    </div>
+
+    <div class="blot-tabs" role="group" aria-label="选择印迹类型">
+      <button type="button" class="tab-btn active-s" id="tab-s" onclick="setBlot('southern')">
+        <span>Southern Blot（测 DNA）</span>
+        <small>杂交探针 · 毛细管转膜 · Edwin Southern 发明</small>
+      </button>
+      <button type="button" class="tab-btn" id="tab-n" onclick="setBlot('northern')">
+        <span>Northern Blot（测 RNA）</span>
+        <small>杂交探针 · 毛细管转膜 · 无需限制酶切</small>
+      </button>
+      <button type="button" class="tab-btn" id="tab-w" onclick="setBlot('western')">
+        <span>Western Blot（测蛋白）</span>
+        <small>抗原-抗体结合 · 电转 · SDS-PAGE</small>
+      </button>
+    </div>
+
+    <div class="step-strip" role="group" aria-label="选择印迹步骤">
+      <button type="button" class="wf-btn active" id="wf-0" onclick="setWfStep(0)">① 提取与预处理</button>
+      <button type="button" class="wf-btn" id="wf-1" onclick="setWfStep(1)">② 凝胶电泳</button>
+      <button type="button" class="wf-btn" id="wf-2" onclick="setWfStep(2)">③ 转膜 Transfer</button>
+      <button type="button" class="wf-btn" id="wf-3" onclick="setWfStep(3)">④ 封闭 Blocking</button>
+      <button type="button" class="wf-btn" id="wf-4" onclick="setWfStep(4)">⑤ 探针/抗体结合</button>
+      <button type="button" class="wf-btn" id="wf-5" onclick="setWfStep(5)">⑥ 洗膜与显影</button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="blot-svg" viewBox="0 0 840 275" role="img" aria-label="Southern、Northern、Western 印迹流程与转膜机制图"></svg>
+    </div>
+
+    <div class="summary-grid" id="blot-stats"></div>
+    <div class="explain-box" id="blot-explain"></div>
+  </section>
+
+  <!-- Part 2: Fragile X EcoRI / EagI Southern Blot Clinical Case -->
+  <section class="card">
+    <h2 class="section-title">第二步：临床病例——脆性 X 综合征（Fragile X）EcoRI + EagI 甲基化敏感 Southern 判读 <span class="pill">2026 新增必看</span></h2>
+
+    <div class="fx-grid" role="group" aria-label="脆性 X 患者基因型选择">
+      <button type="button" class="fx-btn active" id="fx-nm" onclick="setFX('nm')">
+        <span>① 正常男性 Normal Male</span>
+        <small>&lt;55 CGG · 未甲基化 → 仅 2.8 kb</small>
+      </button>
+      <button type="button" class="fx-btn" id="fx-nf" onclick="setFX('nf')">
+        <span>② 正常女性 Normal Female</span>
+        <small>1 条 X 随机失活甲基化 → 2.8 + 5.2 kb！</small>
+      </button>
+      <button type="button" class="fx-btn" id="fx-pm" onclick="setFX('pm')">
+        <span>③ 前突变男性 Premutation</span>
+        <small>55–200 CGG · 未甲基化 → ~3.1 kb</small>
+      </button>
+      <button type="button" class="fx-btn" id="fx-fm" onclick="setFX('fm')">
+        <span>④ 全突变男性 Full Mutation</span>
+        <small>&gt;200 CGG · 高度甲基化 → &gt;5.2 kb 拖尾</small>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="fx-svg" viewBox="0 0 840 305" role="img" aria-label="脆性 X FMR1 基因 EcoRI 与 EagI 甲基化敏感酶切及 Southern 印迹条带图"></svg>
+    </div>
+
+    <div class="explain-box" id="fx-explain" style="background:var(--amber-soft); border-left-color:var(--amber);"></div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B05 三大印迹互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let blotType = 'southern';
+  let wfStep = 0;
+  let fxCase = 'nm';
+
+  const blotData = {
+    southern: {
+      name: 'Southern Blot', color: '#2563eb', soft: '#eff6ff',
+      target: '特定 DNA 序列', gel: '琼脂糖胶（Agarose）+ 转膜前碱液变性成单链',
+      transfer: '毛细管转移（Capillary transfer，不用电，缓冲液向上流）',
+      blocking: '非特异 DNA 片段（占满膜空位，防探针乱粘）',
+      probe: '标记的单链 DNA 探针（碱基互补杂交）',
+      detect: '放射自显影（³²P）或荧光显影',
+      steps: [
+        '① <strong>限制酶切预处理</strong>：基因组 DNA 极长，必须先用限制性内切酶切成可跑胶的片段。',
+        '② <strong>琼脂糖电泳 + 碱变性</strong>：按长度分离后，必须把胶泡在<strong>碱液（NaOH）</strong>里将双链 DNA 变性成单链，探针才能杂交！',
+        '③ <strong>毛细管转膜（Capillary Transfer）</strong>：无需通电！顶上干吸水纸（压重物）将底部缓冲液<strong>向上</strong>吸过凝胶，把带负电的 DNA 转移并吸附到<strong>带正电的尼龙膜</strong>上。',
+        '④ <strong>封闭（Blocking）</strong>：用无关的<strong>非特异 DNA 片段</strong>占满膜上未被占用的正电结合位点，防止标记探针非特异粘附（降背景、提特异性）。',
+        '⑤ <strong>标记单链探针杂交</strong>：加入带放射性（³²P）或荧光标记的单链 DNA 探针，在适宜温度和离子强度下与互补靶序列配对。',
+        '⑥ <strong>洗膜与显影</strong>：洗去未结合或错配的探针，放射自显影或荧光成像，得到目标片段大小与拷贝数条带。'
+      ]
+    },
+    northern: {
+      name: 'Northern Blot', color: '#0d9488', soft: '#f0fdfa',
+      target: '特定 RNA / mRNA（细胞提取物）', gel: '琼脂糖胶（Agarose，RNA 本身较短、无需限制酶切）',
+      transfer: '毛细管转移（Capillary transfer，同 Southern）',
+      blocking: '非特异 DNA 片段（降背景、防探针非特异粘附）',
+      probe: '标记的单链 DNA / RNA 探针（碱基互补杂交）',
+      detect: '放射自显影或荧光（现大多被 RT-qPCR / RNA-seq 取代）',
+      steps: [
+        '① <strong>提取总 RNA（无需酶切！）</strong>：与 Southern 最大区别之一——RNA 分子本来较短且单链，跑胶前<strong>绝对不需要</strong>限制酶消化。',
+        '② <strong>琼脂糖电泳</strong>：按转录本长度分离不同 RNA 分子（可确认特定 mRNA 的大小及不同剪接异构体）。',
+        '③ <strong>毛细管转膜（Capillary Transfer）</strong>：与 Southern 相同，靠滤纸桥与上方干吸水纸的毛细扩散作用，把 RNA 向上转移到带电膜上。',
+        '④ <strong>封闭（Blocking）</strong>：杂交前必须封闭膜上空余结合位点，减少探针与膜或其他非靶分子的非特异结合。',
+        '⑤ <strong>标记单链核酸探针杂交</strong>：单链 DNA 或 RNA 探针通过碱基互补配对识别目标 RNA（课堂题：Southern 和 Northern 均可用标记 DNA 探针！）。',
+        '⑥ <strong>洗膜、显影与验证</strong>：曾用于比较样本间 mRNA 相对表达量；如今已被更灵敏的 <strong>RT-qPCR、微阵列或 RNA-seq</strong> 取代并互相验证。'
+      ]
+    },
+    western: {
+      name: 'Western Blot', color: '#7c3aed', soft: '#f5f3ff',
+      target: '特定蛋白质（Protein）', gel: 'SDS-PAGE（聚丙烯酰胺凝胶，孔小分辨率高）',
+      transfer: '电转（Electroblotting：湿转 tank / 半干转 semi-dry）',
+      blocking: '非特异蛋白（BSA 或脱脂牛奶 non-fat milk）',
+      probe: '特异性一抗 + 酶/荧光标记二抗（抗原-抗体结合）',
+      detect: '化学发光（ECL）、荧光或比色显影',
+      steps: [
+        '① <strong>蛋白提取与 SDS 变性</strong>：裂解细胞提取蛋白，加 SDS 与还原剂加热使蛋白变性展开并均匀带上负电荷。',
+        '② <strong>SDS-PAGE 聚丙烯酰胺凝胶电泳</strong>：蛋白必须用孔径更细密的<strong>聚丙烯酰胺胶</strong>（不用琼脂糖），按分子量大小（kDa）分离。',
+        '③ <strong>电转（Electroblotting）</strong>：靠<strong>电场</strong>将带负电的蛋白从胶里拉到硝酸纤维素或 PVDF 膜上（分湿转 wet tank 与半干转 semi-dry）。',
+        '④ <strong>蛋白封闭（Blocking）</strong>：用 <strong>BSA 或脱脂奶</strong>等非特异蛋白填满膜空位，防止后续抗体乱粘整张膜导致黑背景。',
+        '⑤ <strong>一抗 + 标记二抗孵育</strong>：依靠<strong>抗原-抗体特异性结合</strong>（不是核酸碱基配对！），标记二抗放大信号。',
+        '⑥ <strong>洗膜与显影</strong>：洗掉未结合抗体后，通过化学发光、荧光或显色反应显现特定蛋白条带。'
+      ]
+    }
+  };
+
+  function setBlot(t) {
+    blotType = t;
+    renderBlot();
+  }
+  function setWfStep(idx) {
+    wfStep = idx;
+    renderBlot();
+  }
+
+  function renderBlot() {
+    const d = blotData[blotType];
+    document.getElementById('sd-s').className = 'snow-col' + (blotType === 'southern' ? ' act-s' : '');
+    document.getElementById('sd-n').className = 'snow-col' + (blotType === 'northern' ? ' act-n' : '');
+    document.getElementById('sd-w').className = 'snow-col' + (blotType === 'western' ? ' act-w' : '');
+    document.getElementById('tab-s').className = 'tab-btn' + (blotType === 'southern' ? ' active-s' : '');
+    document.getElementById('tab-n').className = 'tab-btn' + (blotType === 'northern' ? ' active-n' : '');
+    document.getElementById('tab-w').className = 'tab-btn' + (blotType === 'western' ? ' active-w' : '');
+    for (let i = 0; i < 6; i++) {
+      document.getElementById('wf-' + i).classList.toggle('active', wfStep === i);
+    }
+
+    const svg = document.getElementById('blot-svg');
+    const stepLabels = [
+      { t: '① 提取预处理', sub: blotType === 'southern' ? '限制酶切 DNA' : (blotType === 'northern' ? '提 RNA (不酶切)' : 'SDS 变性蛋白') },
+      { t: '② 凝胶电泳', sub: blotType === 'western' ? 'SDS-PAGE' : (blotType === 'southern' ? '琼脂糖+碱变性' : '琼脂糖胶') },
+      { t: '③ 转膜', sub: blotType === 'western' ? '电转 (电场)' : '毛细管向上转' },
+      { t: '④ 封闭', sub: blotType === 'western' ? 'BSA / 脱脂奶' : '非特异 DNA' },
+      { t: '⑤ 探针/抗体', sub: blotType === 'western' ? '一抗 + 二抗' : '标记 ssDNA 探针' },
+      { t: '⑥ 洗膜显影', sub: blotType === 'western' ? '化学发光/荧光' : '放射/荧光显带' }
+    ];
+
+    // Top workflow ribbon (6 clickable SVG cards)
+    let html = `<rect x="8" y="8" width="824" height="259" rx="12" fill="#ffffff" stroke="#dbe3ef"/>`;
+    stepLabels.forEach((s, i) => {
+      const x = 22 + i * 134;
+      const act = i === wfStep;
+      html += `
+        <g onclick="setWfStep(${i})" style="cursor:pointer;">
+          <rect x="${x}" y="20" width="122" height="52" rx="10" fill="${act ? d.color : '#f8fafc'}" stroke="${act ? d.color : '#cbd5e1'}" stroke-width="${act ? 2 : 1.2}"/>
+          <text x="${x + 61}" y="42" font-size="11.5" font-weight="800" fill="${act ? '#ffffff' : '#1e293b'}" text-anchor="middle">${s.t}</text>
+          <text x="${x + 61}" y="60" font-size="10" font-weight="600" fill="${act ? '#e0f2fe' : '#64748b'}" text-anchor="middle">${s.sub}</text>
+        </g>
+        ${i < 5 ? `<text x="${x + 128}" y="50" font-size="13" font-weight="800" fill="#94a3b8" text-anchor="middle">→</text>` : ''}
+      `;
+    });
+
+    // Bottom visual detail box: Transfer apparatus contrast (Capillary vs Electroblotting) + Hybridisation/Antibody binding diagram
+    const isNA = blotType !== 'western';
+    html += `
+      <!-- Left bottom: Transfer apparatus schematic -->
+      <rect x="22" y="88" width="404" height="166" rx="10" fill="${wfStep === 2 ? d.soft : '#f8fafc'}" stroke="${wfStep === 2 ? d.color : '#dbe3ef'}" stroke-width="${wfStep === 2 ? 2 : 1}"/>
+      <text x="36" y="108" font-size="12.5" font-weight="800" fill="${d.color}">${isNA ? '转膜机制：毛细管转移（Capillary Transfer · 不用电）' : '转膜机制：电转（Electroblotting · 靠电场）'}</text>
+    `;
+
+    if (isNA) {
+      // Capillary stack drawing
+      html += `
+        <!-- Buffer tray -->
+        <rect x="42" y="218" width="210" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+        <text x="147" y="234" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">转移缓冲液槽 Transfer Buffer</text>
+        <!-- Wick + support -->
+        <rect x="74" y="196" width="146" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+        <text x="147" y="210" font-size="9.5" fill="#334155" text-anchor="middle">支架 + 浸润滤纸桥</text>
+        <!-- Gel -->
+        <rect x="86" y="176" width="122" height="18" rx="3" fill="#93c5fd" stroke="#2563eb"/>
+        <text x="147" y="188" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">琼脂糖凝胶（含${blotType==='southern'?'ssDNA':'RNA'}）</text>
+        <!-- Membrane -->
+        <rect x="86" y="160" width="122" height="14" rx="2" fill="#fde68a" stroke="#d97706"/>
+        <text x="147" y="170" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">带正电尼龙膜（截留核酸）</text>
+        <!-- Paper towels + weight -->
+        <rect x="86" y="132" width="122" height="26" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="147" y="148" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">干吸水纸堆（向上吸液）</text>
+        <rect x="108" y="114" width="78" height="16" rx="4" fill="#475569"/>
+        <text x="147" y="125" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">重物压紧</text>
+
+        <!-- Upward flow arrows -->
+        <text x="272" y="152" font-size="12" font-weight="800" fill="#2563eb">↑ 缓冲液向上扩散</text>
+        <text x="272" y="172" font-size="10.5" fill="#334155">把带负电的核酸带出胶</text>
+        <text x="272" y="189" font-size="10.5" fill="#334155">原位吸附到带正电膜上</text>
+        <text x="272" y="212" font-size="10" font-weight="700" fill="#0f766e">无需电源 · 位置与胶一致</text>
+      `;
+    } else {
+      // Electroblotting sandwich
+      html += `
+        <rect x="46" y="124" width="38" height="114" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="65" y="185" font-size="18" font-weight="900" fill="#dc2626" text-anchor="middle">⊖</text>
+        <rect x="102" y="132" width="38" height="98" rx="4" fill="#ddd6fe" stroke="#7c3aed"/>
+        <text x="121" y="184" font-size="10" font-weight="700" fill="#4c1d95" text-anchor="middle">胶</text>
+        <rect x="158" y="132" width="30" height="98" rx="4" fill="#fde68a" stroke="#d97706"/>
+        <text x="173" y="184" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">膜</text>
+        <rect x="206" y="124" width="38" height="114" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+        <text x="225" y="185" font-size="18" font-weight="900" fill="#16a34a" text-anchor="middle">⊕</text>
+
+        <text x="148" y="126" font-size="13" font-weight="900" fill="#7c3aed" text-anchor="middle">━━▶</text>
+        <text x="262" y="152" font-size="12" font-weight="800" fill="#5b21b6">电场驱动蛋白迁移 →</text>
+        <text x="262" y="172" font-size="10.5" fill="#334155">带负电 SDS-蛋白从负极</text>
+        <text x="262" y="189" font-size="10.5" fill="#334155">移向正极，被膜（NC/PVDF）</text>
+        <text x="262" y="206" font-size="10.5" fill="#334155">截留（湿转或半干转）</text>
+      `;
+    }
+
+    // Right bottom: Membrane Blocking + Probe/Antibody detection
+    html += `
+      <rect x="440" y="88" width="378" height="166" rx="10" fill="${wfStep >= 3 ? d.soft : '#f8fafc'}" stroke="${wfStep >= 3 ? d.color : '#dbe3ef'}" stroke-width="${wfStep >= 3 ? 2 : 1}"/>
+      <text x="454" y="108" font-size="12.5" font-weight="800" fill="${d.color}">膜上识别：封闭 + ${isNA ? '单链探针碱基配对杂交' : '抗原–抗体特异性结合'}</text>
+
+      <!-- Membrane surface -->
+      <rect x="458" y="204" width="342" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <text x="629" y="219" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">${isNA ? '带正电尼龙膜（已用非特异 DNA 封闭空位）' : '硝酸纤维素/PVDF 膜（已用 BSA/脱脂奶封闭）'}</text>
+
+      <!-- Blocking blobs on left & right -->
+      <rect x="472" y="190" width="54" height="14" rx="5" fill="#cbd5e1" stroke="#64748b"/>
+      <text x="499" y="200" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">封闭剂</text>
+      <rect x="730" y="190" width="54" height="14" rx="5" fill="#cbd5e1" stroke="#64748b"/>
+      <text x="757" y="200" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">封闭剂</text>
+    `;
+
+    if (isNA) {
+      html += `
+        <!-- Target ssDNA/RNA on membrane -->
+        <line x1="556" y1="196" x2="704" y2="196" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+        <text x="630" y="189" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">靶 ${blotType==='southern'?'ssDNA':'RNA'}（不标记）</text>
+        <!-- Base pairing dashes -->
+        ${[574, 594, 614, 634, 654, 674, 690].map(x => `<line x1="${x}" y1="168" x2="${x}" y2="191" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="2 2"/>`).join('')}
+        <!-- Labelled probe -->
+        <line x1="556" y1="163" x2="704" y2="163" stroke="${d.color}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="708" cy="156" r="12" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+        <text x="708" y="160" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">★</text>
+        <text x="622" y="144" font-size="10.5" font-weight="800" fill="${d.color}" text-anchor="middle">标记的单链探针（³²P / 荧光）</text>
+        <text x="629" y="244" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">切记：印迹与 ISH 中「被标记的是探针」，靶不标记！</text>
+      `;
+    } else {
+      html += `
+        <!-- Target protein blob -->
+        <ellipse cx="629" cy="192" rx="34" ry="12" fill="#7c3aed"/>
+        <text x="629" y="196" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">靶蛋白</text>
+        <!-- Primary antibody Y shape -->
+        <path d="M 629 180 L 629 156 M 629 156 L 614 142 M 629 156 L 644 142" stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="568" y="162" font-size="10" font-weight="700" fill="#1d4ed8">一抗 1° Ab</text>
+        <!-- Secondary antibody with enzyme/star -->
+        <path d="M 644 142 L 664 128 M 664 128 L 680 120" stroke="#0d9488" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="692" cy="120" r="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        <text x="692" y="124" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">★</text>
+        <text x="738" y="138" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">标记二抗</text>
+        <text x="629" y="244" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Western 依靠抗原-抗体结合，不涉及核酸碱基配对！</text>
+      `;
+    }
+
+    svg.innerHTML = html;
+
+    // Stats grid
+    document.getElementById('blot-stats').innerHTML = [
+      { k: '检测靶标 Target', v: d.target },
+      { k: '凝胶体系 Gel', v: d.gel },
+      { k: '转膜方式 Transfer', v: d.transfer },
+      { k: '识别探针 Probe', v: d.probe }
+    ].map(it => `<div class="stat-box"><div class="k">${it.k}</div><div class="v">${it.v}</div></div>`).join('');
+
+    const exp = document.getElementById('blot-explain');
+    exp.style.background = d.soft;
+    exp.style.borderLeftColor = d.color;
+    exp.innerHTML = `<strong>${d.name} · 当前步骤详解：</strong>${d.steps[wfStep]}`;
+  }
+
+  // Part 2: Fragile X Southern Blot
+  const fxProfiles = {
+    nm: {
+      title: '正常男性（Normal Male · XY）',
+      cgg: '< 55 CGG（如 30 次）',
+      meth: '未甲基化（Unmethylated）',
+      eagCut: true,
+      bands: [{ y: 205, kb: '2.8 kb', col: '#16a34a', thick: 6 }],
+      exp: '<strong>正常男性（1 条有活性 X 染色体）：</strong>FMR1 启动子<strong>未甲基化</strong>，甲基化敏感酶 <strong>EagI 顺利切开</strong>，产生约 <strong>2.8 kb</strong> 的短片段（正常产生 FMRP 蛋白）。两步诊断策略：先用快而便宜的 PCR 筛查，疑难/缺等位基因再用 Southern 确认！'
+    },
+    nf: {
+      title: '正常女性（Normal Female · XX · 高频考点！）',
+      cgg: '< 55 CGG（两条均正常）',
+      meth: '1 条未甲基化 + 1 条 X 随机失活高度甲基化',
+      eagCut: 'both',
+      bands: [
+        { y: 122, kb: '5.2 kb (失活 X)', col: '#2563eb', thick: 6 },
+        { y: 205, kb: '2.8 kb (活性 X)', col: '#16a34a', thick: 6 }
+      ],
+      exp: '<strong>为什么正常女性也有一条 5.2 kb 大带？（L08 老师课堂追问原题！）：</strong>女性有两条 X 染色体，其中一条因 <strong>X 染色体随机失活（X inactivation）</strong>发生高度甲基化 → EagI 切不动那条失活 X → 留下 <strong>5.2 kb</strong> 带；另一条活性 X 未甲基化被 EagI 切出 <strong>2.8 kb</strong> 带！所以正常女性固定出现「5.2 kb + 2.8 kb」双带！'
+    },
+    pm: {
+      title: '前突变男性（Premutation Male · 携带者）',
+      cgg: '55–200 CGG（轻度扩增）',
+      meth: '未甲基化（Unmethylated）',
+      eagCut: true,
+      bands: [{ y: 190, kb: '~3.1 kb（略大于 2.8）', col: '#d97706', thick: 6 }],
+      exp: '<strong>前突变男性（55–200 CGG 携带者）：</strong>CGG 重复片段变长了一点，但启动子<strong>仍未甲基化</strong>，因此 <strong>EagI 依然能切开</strong>！结果只在略高于 2.8 kb 的位置（约 3.0–3.3 kb）出现一条清晰带，仍能产生 FMRP（但有脆性 X 相关疾病风险，传代易扩增为全突变）。'
+    },
+    fm: {
+      title: '全突变男性（Full Mutation Male · 脆性 X 综合征）',
+      cgg: '> 200 CGG（巨大扩增）',
+      meth: '启动子高度甲基化（Hypermethylated → FMR1 沉默）',
+      eagCut: false,
+      bands: [{ y: 92, kb: '> 5.2 kb 拖尾（无 2.8 kb 带！）', col: '#dc2626', thick: 22, smear: true }],
+      exp: '<strong>全突变男性（>200 CGG · 为什么必须用 Southern 确认？）：</strong>① 超长高 GC 的 >200 CGG 重复让 PCR 打滑扩增不出来，且 PCR 读不出甲基化状态；② 全突变启动子高度甲基化使 FMR1 基因沉默、<strong>无 FMRP 蛋白</strong>（表型取决于蛋白而非 DNA 长度！）；③ 甲基化彻底阻断 <strong>EagI 酶切</strong>，Southern 只在 <strong>> 5.2 kb</strong> 处出现一片长条带/拖尾，2.8 kb 带完全消失！'
+    }
+  };
+
+  function setFX(k) {
+    fxCase = k;
+    ['nm', 'nf', 'pm', 'fm'].forEach(id => {
+      document.getElementById('fx-' + id).classList.toggle('active', k === id);
+    });
+    renderFX();
+  }
+
+  function renderFX() {
+    const p = fxProfiles[fxCase];
+    const svg = document.getElementById('fx-svg');
+
+    // Left (x: 10..505): FMR1 locus EcoRI - EagI - (CGG)n - EcoRI restriction map
+    // Right (x: 520..830): Autoradiography Southern Blot Lanes (All 4 lanes shown, active highlighted!)
+    const cutBlocked = p.eagCut === false;
+    const isFemale = p.eagCut === 'both';
+
+    let html = `
+      <!-- Left: FMR1 EcoRI + EagI Map -->
+      <rect x="10" y="10" width="495" height="285" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="26" y="34" font-size="13.5" font-weight="800" fill="#172033">FMR1 基因位点：EcoRI + EagI 甲基化敏感酶切原理</text>
+      <text x="26" y="54" font-size="12" font-weight="700" fill="#b45309">当前样本：${p.title}</text>
+
+      <!-- DNA Backbone -->
+      <line x1="34" y1="126" x2="480" y2="126" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- EcoRI left & right cut sites -->
+      <line x1="68" y1="98" x2="68" y2="152" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="68" y="90" font-size="11" font-weight="800" fill="#2563eb" text-anchor="middle">✂ EcoRI</text>
+      <line x1="448" y1="98" x2="448" y2="152" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="448" y="90" font-size="11" font-weight="800" fill="#2563eb" text-anchor="middle">✂ EcoRI</text>
+
+      <!-- Promoter & EagI site -->
+      <rect x="204" y="114" width="66" height="24" rx="5" fill="${cutBlocked ? '#fecaca' : (isFemale ? '#dbeafe' : '#dcfce7')}" stroke="${cutBlocked ? '#dc2626' : '#16a34a'}"/>
+      <text x="237" y="130" font-size="10.5" font-weight="800" fill="#172033" text-anchor="middle">EagI 位点</text>
+
+      ${cutBlocked ? `
+        <circle cx="237" cy="96" r="13" fill="#dc2626"/>
+        <text x="237" y="100" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">CH₃</text>
+        <text x="237" y="76" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">⛔ 高度甲基化阻断 EagI 切割！</text>
+      ` : (isFemale ? `
+        <text x="237" y="88" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">活性 X 切开 / 失活 X(CH₃) 切不开</text>
+      ` : `
+        <line x1="237" y1="98" x2="237" y2="152" stroke="#16a34a" stroke-width="2.8" stroke-dasharray="4 3"/>
+        <text x="237" y="88" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">✂ EagI 成功切开（未甲基化）</text>
+      `)}
+
+      <!-- CGG repeat box -->
+      <rect x="284" y="112" width="${fxCase === 'fm' ? 96 : (fxCase === 'pm' ? 68 : 44)}" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="${284 + (fxCase === 'fm' ? 48 : (fxCase === 'pm' ? 34 : 22))}" y="130" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">(CGG)ₙ</text>
+
+      <!-- Southern probe binding bar (between EagI and right EcoRI) -->
+      <rect x="386" y="142" width="54" height="12" rx="4" fill="#7c3aed"/>
+      <text x="413" y="168" font-size="10" font-weight="800" fill="#5b21b6" text-anchor="middle">★ FMR1 探针</text>
+
+      <!-- Resulting fragment bracket -->
+      ${cutBlocked ? `
+        <path d="M 68 186 L 68 196 L 448 196 L 448 186" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="258" y="216" font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="middle">探针检出整段未切开片段：&gt; 5.2 kb（全突变 + 高度甲基化）</text>
+      ` : (isFemale ? `
+        <path d="M 237 182 L 237 190 L 448 190 L 448 182" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="342" y="206" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">活性 X → 2.8 kb</text>
+        <path d="M 68 214 L 68 222 L 448 222 L 448 214" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="258" y="238" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">失活 X（甲基化）→ 5.2 kb</text>
+      ` : `
+        <path d="M 237 186 L 237 196 L 448 196 L 448 186" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="342" y="216" font-size="12.5" font-weight="800" fill="#16a34a" text-anchor="middle">探针检出短片段：${fxCase==='pm' ? '~3.1 kb（CGG 略加长）' : '2.8 kb（正常未甲基化）'}</text>
+      `)}
+
+      <rect x="26" y="252" width="464" height="30" rx="8" fill="#f8fafc" stroke="#dbe3ef"/>
+      <text x="258" y="271" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">两步诊断口诀：PCR 筛查（快而便宜）→ 缺等位基因或可疑 → Southern 确认甲基化！</text>
+
+      <!-- Right: Autoradiography Film -->
+      <rect x="520" y="10" width="310" height="285" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+      <text x="536" y="34" font-size="13" font-weight="800" fill="#1e293b">Southern 放射自显影胶片</text>
+      <text x="540" y="126" font-size="10" font-weight="800" fill="#475569">5.2 kb</text>
+      <line x1="576" y1="122" x2="818" y2="122" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+      <text x="540" y="209" font-size="10" font-weight="800" fill="#475569">2.8 kb</text>
+      <line x1="576" y1="205" x2="818" y2="205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+    `;
+
+    const laneKeys = ['nm', 'nf', 'pm', 'fm'];
+    const laneLbls = ['正常男', '正常女', '前突变男', '全突变男'];
+    laneKeys.forEach((lk, i) => {
+      const cx = 602 + i * 58;
+      const act = lk === fxCase;
+      html += `
+        <rect x="${cx - 24}" y="48" width="48" height="232" rx="6" fill="${act ? '#fffbeb' : '#ffffff'}" stroke="${act ? '#f59e0b' : '#e2e8f0'}" stroke-width="${act ? 2 : 1}"/>
+        <text x="${cx}" y="64" font-size="10" font-weight="800" fill="${act ? '#92400e' : '#64748b'}" text-anchor="middle">${laneLbls[i]}</text>
+      `;
+      fxProfiles[lk].bands.forEach(b => {
+        if (b.smear) {
+          html += `<rect x="${cx - 16}" y="${b.y - 10}" width="32" height="32" rx="5" fill="${b.col}" opacity="${act ? 0.85 : 0.4}"/>`;
+        } else {
+          html += `<rect x="${cx - 16}" y="${b.y - 3}" width="32" height="${b.thick}" rx="2" fill="${b.col}" opacity="${act ? 1 : 0.45}"/>`;
+        }
+      });
+    });
+
+    svg.innerHTML = html;
+    document.getElementById('fx-explain').innerHTML = p.exp;
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 下列关于 Southern、Northern 与 Western 三种印迹技术的比较，哪一项完全正确？',
+      options: [
+        'A. 只有 Southern 使用标记 DNA 探针，Northern 必须使用抗体',
+        'B. Southern 与 Northern 均靠毛细管转移（capillary transfer）将核酸转到膜上，且均可用标记单链 DNA 探针杂交；Western 靠电转（electroblotting）转移蛋白并用抗体检测',
+        'C. Northern 在电泳前必须用限制性内切酶把 RNA 切碎',
+        'D. Capillary transfer 和 Semi-dry blotting 是检测 RNA 的两种印迹类型'
+      ],
+      ans: 1,
+      exp: '正确选 B（PE1 Q5A、PE2 Q4D、clicker p46 综合必考）：核酸印迹（Southern/Northern）= 琼脂糖胶 + 毛细管转移 + 标记单链核酸探针杂交（Northern 无需酶切）；蛋白印迹（Western）= SDS-PAGE + 电转（湿转/半干转）+ 抗体。'
+    },
+    {
+      stem: '2. 在 Southern、Northern 和 Western 印迹中，杂交或加抗体前都必须进行「封闭（blocking）」，其核心目的是？',
+      options: [
+        'A. 将双链 DNA 变性为单链以便探针结合',
+        'B. 占据膜上非特异性结合位点，防止标记探针或抗体非特异粘附到膜或其他分子上，从而降低背景、提高特异性',
+        'C. 加快缓冲液在毛细管转膜中的流动速度',
+        'D. 防止 RNA 在提取阶段被 RNase 降解'
+      ],
+      ans: 1,
+      exp: '正确选 B（Daily SAQ L7&8 Q2 原题）：Blocking buffer reduces non-specific binding of the probe/antibody to the membrane and other transferred analytes, increasing specificity without interfering with specific binding.'
+    },
+    {
+      stem: '3. 在脆性 X 综合征（Fragile X）的 EcoRI + EagI Southern 印迹确认中，全突变男性（>200 CGG 重复）为何只留下 >5.2 kb 的长片段而没有 2.8 kb 短带？',
+      options: [
+        'A. 因为全突变男性没有 X 染色体',
+        'B. 因为 EcoRI 在男性体内无法工作',
+        'C. 因为全突变导致 FMR1 启动子高度甲基化（hypermethylated），阻断了甲基化敏感酶 EagI 的切割（同时基因沉默、无 FMRP 蛋白）',
+        'D. 因为 Northern 探针只能结合 >5.2 kb 的片段'
+      ],
+      ans: 2,
+      exp: '正确选 C（2026 新增临床病例 L07L08 p48–51）：EagI 是甲基化敏感限制酶——未甲基化切出 ~2.8 kb 短带，全突变高度甲基化阻断 EagI 切割，留下 >5.2 kb 长片段拖尾。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderBlot();
+  renderFX();
+  renderQuiz();
+</script>
+</body>
+</html>

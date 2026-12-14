@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B03 核酸琼脂糖凝胶电泳与条带判读 · Agarose Gel Electrophoresis Simulator</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #3730a3 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  /* Controls */
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .val-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: var(--purple);
+    cursor: pointer;
+  }
+  .slider-note { font-size: 12px; color: var(--muted); }
+
+  .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sample-btn {
+    min-height: 52px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .sample-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .sample-btn.active { border-color: var(--purple); background: var(--purple-soft); color: #4c1d95; }
+  .sample-btn.active small { color: #6d28d9; }
+
+  .view-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mode-btn.active { border-color: #3730a3; background: #312e81; color: #fff; }
+
+  /* SVG Box */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    border-left: 4px solid var(--purple);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #4c1d95; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #3730a3; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B03 核酸凝胶电泳 · 互动课件</div>
+    <h1>核酸琼脂糖凝胶电泳：浓度分子筛、条带判读与 log(bp) 迁移曲线</h1>
+    <p class="subtitle">Agarose Gel Concentration (0.8%–2.5%), Sample Diagnostics (PCR / gDNA / Primer Dimers / 28S:18S RNA / Plasmid Topology) &amp; Log-bp Calibration Curve</p>
+  </header>
+
+  <!-- Step 1: Controls -->
+  <section class="card">
+    <h2 class="section-title">第一步：调节琼脂糖浓度与切换待测样品 <span class="pill">拖动滑块 · 点选泳道样品</span></h2>
+
+    <div class="slider-grid">
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>琼脂糖浓度 Agarose Concentration</span>
+          <span class="val-pill" id="conc-val">1.5%</span>
+        </div>
+        <input type="range" id="conc-slider" min="0.8" max="2.5" step="0.1" value="1.5" oninput="setConc(Number(this.value))" aria-label="琼脂糖凝胶浓度">
+        <div class="slider-note" id="conc-note">1.5% 凝胶：适中孔径，兼顾 200–3,000 bp 常规 PCR 产物</div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>电泳视图模式 Viewing Mode</span>
+          <span class="val-pill" id="mode-val">UV 紫外荧光（SafeView）</span>
+        </div>
+        <div class="view-bar" style="margin:6px 0 0;">
+          <button type="button" class="mode-btn active" id="view-uv" onclick="setView('uv')">UV 透照（看 DNA 条带）</button>
+          <button type="button" class="mode-btn" id="view-vis" onclick="setView('vis')">自然光（只见示踪染料）</button>
+        </div>
+        <div class="slider-note" style="margin-top:6px;">示踪染料（溴酚蓝 / 二甲苯青 FF）不结合 DNA，只看进度！</div>
+      </div>
+    </div>
+
+    <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">点选第 2 泳道要重点判读的样品（同时对照右侧所有典型泳道）：</div>
+    <div class="sample-grid" role="group" aria-label="电泳典型样品选择">
+      <button type="button" class="sample-btn active" id="smp-clean" onclick="setSample('clean')">
+        <span>① 干净 PCR 产物</span>
+        <small>单一清晰亮带（500 bp）</small>
+      </button>
+      <button type="button" class="sample-btn" id="smp-gdna" onclick="setSample('gdna')">
+        <span>② 基因组 DNA 污染</span>
+        <small>加样孔附近高高分子量亮带</small>
+      </button>
+      <button type="button" class="sample-btn" id="smp-dimer" onclick="setSample('dimer')">
+        <span>③ 引物二聚体</span>
+        <small>&lt; 50 bp 胶底模糊云雾带</small>
+      </button>
+      <button type="button" class="sample-btn" id="smp-rna-ok" onclick="setSample('rna_ok')">
+        <span>④ 完整总 RNA</span>
+        <small>28S : 18S ≈ 2 : 1 双清带</small>
+      </button>
+      <button type="button" class="sample-btn" id="smp-rna-deg" onclick="setSample('rna_deg')">
+        <span>⑤ 降解 RNA（RNase）</span>
+        <small>低分子量拖尾 Smear</small>
+      </button>
+      <button type="button" class="sample-btn" id="smp-plasmid" onclick="setSample('plasmid')">
+        <span>⑥ 质粒三种拓扑构象</span>
+        <small>超螺旋 &gt; 线性 &gt; 开环缺刻</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- Step 2: Live SVG Gel + Log-bp Migration Curve -->
+  <section class="card">
+    <h2 class="section-title">第二步：实时电泳凝胶 + log₁₀(bp) 迁移标准曲线</h2>
+    <div class="svg-box">
+      <svg id="gel-svg" viewBox="0 0 850 385" role="img" aria-label="琼脂糖凝胶电泳模拟与对数片段大小迁移标准曲线"></svg>
+    </div>
+
+    <div class="summary-grid" id="gel-stats"></div>
+    <div class="explain-box" id="gel-explain"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>读胶 4 步铁律（先尺子、再对照、最后样本）</b>
+        ① <strong>Ladder</strong>（分子量标准清晰分开）→ ② <strong>阳性对照</strong>（没带 = 反应失败，整胶作废）→ ③ <strong>阴性对照 NTC</strong>（有带 = 污染，整胶作废）→ ④ <strong>样本泳道</strong>（看大小和亮度）。
+      </div>
+      <div class="term-card">
+        <b>上样缓冲液 vs DNA 染料（必考对比）</b>
+        • <strong>上样液 Loading buffer</strong> = 甘油（沉孔）+ 示踪染料（溴酚蓝、二甲苯青 FF，不结合 DNA），<strong>绝对不含 SDS</strong>！<br>
+        • <strong>DNA 染料（SafeView）</strong> = 嵌入核酸，在 UV 下发荧光让条带显形。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B03 核酸电泳互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let gelConc = 1.5;
+  let viewMode = 'uv'; // 'uv' or 'vis'
+  let activeSample = 'clean';
+
+  const ladderSizes = [5000, 3000, 1500, 1000, 500, 300, 100];
+
+  function setConc(c) {
+    gelConc = c;
+    document.getElementById('conc-val').textContent = c.toFixed(1) + '%';
+    let note = '';
+    if (c <= 1.0) note = `${c.toFixed(1)}% 低浓度胶：孔径大，适合分离大片段 DNA（1–10 kb）及总 RNA 质量检查（实验 1 用 0.8%）`;
+    else if (c <= 1.7) note = `${c.toFixed(1)}% 中等浓度胶：孔径适中，适合常规 200–3,000 bp PCR 产物`;
+    else note = `${c.toFixed(1)}% 高浓度胶：孔径细密，高分辨分离 70–500 bp 短 PCR 产物（实验 1 的 ZEB1 76 bp / ACTB 105 bp 用 2.0%）`;
+    document.getElementById('conc-note').textContent = note;
+    renderGel();
+  }
+
+  function setView(m) {
+    viewMode = m;
+    document.getElementById('view-uv').classList.toggle('active', m === 'uv');
+    document.getElementById('view-vis').classList.toggle('active', m === 'vis');
+    document.getElementById('mode-val').textContent = m === 'uv' ? 'UV 紫外荧光（SafeView）' : '自然光（只见示踪染料）';
+    renderGel();
+  }
+
+  function setSample(s) {
+    activeSample = s;
+    ['clean', 'gdna', 'dimer', 'rna_ok', 'rna_deg', 'plasmid'].forEach(k => {
+      const id = k === 'rna_ok' ? 'smp-rna-ok' : (k === 'rna_deg' ? 'smp-rna-deg' : 'smp-' + k);
+      document.getElementById(id).classList.toggle('active', s === k);
+    });
+    renderGel();
+  }
+
+  // Migration model: returns migration distance in mm (0 to 72 mm) as a function of bp and gel concentration
+  function calcMigrationMm(bp, conc) {
+    // Realistic Ferguson-like log-linear behavior: higher conc retards larger fragments more strongly
+    const logSize = Math.log10(Math.max(30, bp));
+    const slope = 18.5 + (conc - 0.8) * 6.5; // steeper slowdown with higher %
+    const intercept = 84 - (conc - 0.8) * 4.5;
+    const dist = intercept - slope * (logSize - 1.3);
+    return Math.max(3, Math.min(72, dist));
+  }
+
+  function mmToGelY(mm) {
+    return 86 + (mm / 75) * 244;
+  }
+
+  const sampleMeta = {
+    clean: {
+      title: '干净 PCR 产物（Clean PCR, 500 bp）',
+      highlightBp: 500,
+      stats: [
+        { k: '观察条带 Band', v: '500 bp 单一清晰亮带', cls: 'good' },
+        { k: '迁移距离（当前浓度）', v: '', cls: 'good' },
+        { k: '判读结论', v: '特异性良好，无非特异扩增', cls: 'good' }
+      ],
+      exp: '<strong>干净 PCR 产物：</strong>在预期 <strong>500 bp</strong> 处出现唯一清晰亮带（与 DNA ladder 500 bp 平齐），一条带代表一群相同长度的 DNA 分子。DNA 因磷酸骨架带负电，从<strong>负极（−）移向正极（+）</strong>，无需变性即可按长度分离。'
+    },
+    gdna: {
+      title: '基因组 DNA 污染（gDNA Contamination）',
+      highlightBp: 5000,
+      stats: [
+        { k: '观察条带 Band', v: '极高分子量（>10 kb）卡在孔口 + 500 bp', cls: 'bad' },
+        { k: '迁移距离（当前浓度）', v: '', cls: 'warn' },
+        { k: '处理建议', v: '高浓度胶几乎跑不动；RT-PCR 需加 DNase', cls: 'bad' }
+      ],
+      exp: '<strong>基因组 DNA 污染：</strong>完整的基因组 DNA 体积庞大（数十 kb），被琼脂糖网孔严重阻挡，几乎停留在<strong>加样孔（well）附近</strong>形成极亮高带或轻微拖尾。若出现在 RNA 提取物中，须用 DNase 消化后再做 RT-PCR。'
+    },
+    dimer: {
+      title: '引物二聚体（Primer Dimers, ~40 bp）',
+      highlightBp: 40,
+      stats: [
+        { k: '观察条带 Band', v: '< 50 bp 胶底模糊小带（快过 100 bp）', cls: 'warn' },
+        { k: '迁移距离（当前浓度）', v: '', cls: 'warn' },
+        { k: '风险提醒', v: '消耗引物；在 SYBR qPCR 中造成假阳性！', cls: 'bad' }
+      ],
+      exp: '<strong>引物二聚体（Primer Dimers）：</strong>由两条引物 3′ 端互补配对并被 Taq 扩增出的超短双链（通常 30–50 bp），跑到比 100 bp ladder 还靠下的位置，呈<strong>模糊云雾状</strong>。优化退火温度、减少引物用量或重新设计引物可消除。'
+    },
+    rna_ok: {
+      title: '完整总 RNA（Intact Total RNA · 28S & 18S）',
+      highlightBp: 2200,
+      stats: [
+        { k: '核糖体 rRNA 条带', v: '28S 与 18S 两条清晰分离亮带', cls: 'good' },
+        { k: '亮度比值 28S : 18S', v: '约 2 : 1（28S 更亮更粗）', cls: 'good' },
+        { k: '质量结论', v: '✓ RNA 完整无 RNase 降解，可做 RT-PCR', cls: 'good' }
+      ],
+      exp: '<strong>完整总 RNA 质量检查（实验 1 用 0.8% 胶 + 5 kb ladder）：</strong>细胞里最丰富的是 rRNA（不是 mRNA！）。完整 RNA 必须看到 <strong>28S rRNA</strong>（上）和 <strong>18S rRNA</strong>（下）两条锐利条带，且 28S 亮度约为 18S 的 <strong>2 倍</strong>（非变性胶上表观迁移位置约在 ~2.2 kb 与 ~1.1 kb 附近）。'
+    },
+    rna_deg: {
+      title: '降解 RNA（Degraded RNA by RNase）',
+      highlightBp: 200,
+      stats: [
+        { k: '电泳图样 Pattern', v: '28S / 18S 消失，下方一片拖尾（Smear）', cls: 'bad' },
+        { k: '常见元凶', v: '环境中耐高温的 RNase 污染', cls: 'bad' },
+        { k: '实验决策', v: '✕ 不可用于 RT-PCR / RNA-seq，须重提', cls: 'bad' }
+      ],
+      exp: '<strong>降解 RNA 拖尾（Degraded RNA Smear）：</strong>RNA 极易被环境中极稳定的 <strong>RNase</strong> 切成大小不一的碎片，电泳失去 28S/18S 清晰条带，在低分子量区呈弥散拖尾。提取须用 TRIzol 灭活 RNase，并在冰上加 RNase 抑制剂操作。'
+    },
+    plasmid: {
+      title: '质粒三种构象（Supercoiled / Linear / Nicked, 同为 3000 bp）',
+      highlightBp: 3000,
+      stats: [
+        { k: '跑得最快（最靠下）', v: '超螺旋 Supercoiled（结构最紧凑）', cls: 'good' },
+        { k: '居中（真实大小）', v: '线性 Linearized（3000 bp，与 ladder 齐平）', cls: 'good' },
+        { k: '跑得最慢（最靠上）', v: '开环缺刻 Nicked / Open-circular（阻力最大）', cls: 'warn' }
+      ],
+      exp: '<strong>质粒拓扑构象对比（分子量完全相同，均为 3,000 bp！）：</strong>超螺旋（supercoiled）高度紧密，穿网孔阻力最小 → <strong>跑得最快</strong>（表观偏小）；单酶切后的线性（linear）真实对齐 3,000 bp ladder；一条链断裂的开环缺刻（nicked）松散庞大 → <strong>跑得最慢</strong>！'
+    }
+  };
+
+  function renderGel() {
+    const svg = document.getElementById('gel-svg');
+    const isUV = viewMode === 'uv';
+
+    // Pore visualization spacing inversely related to conc
+    const poreGap = Math.round(22 - (gelConc - 0.8) * 6.5);
+
+    // Tracking dye positions (approx equivalent bp: Xylene Cyanol ~4000 bp at 1%, Bromophenol Blue ~300 bp at 1%)
+    const xcBp = Math.round(4200 / (gelConc * 0.95));
+    const bpbBp = Math.round(350 / (gelConc * 0.95));
+    const xcY = mmToGelY(calcMigrationMm(xcBp, gelConc));
+    const bpbY = mmToGelY(calcMigrationMm(bpbBp, gelConc));
+
+    // Gel slab background (left x: 10..455)
+    const gelBg = isUV ? '#0b1220' : '#e2e8f0';
+    const wellFill = isUV ? '#1e293b' : '#cbd5e1';
+    const textCol = isUV ? '#e2e8f0' : '#1e293b';
+
+    let html = `
+      <!-- Left: Agarose Gel Viewport -->
+      <rect x="10" y="10" width="445" height="365" rx="12" fill="${gelBg}" stroke="${isUV ? '#334155' : '#94a3b8'}" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" fill="${textCol}">${isUV ? 'UV 紫外透照视图（SafeView 荧光显带）' : '自然光视图（DNA 不可见，仅见示踪染料线）'}</text>
+      <text x="442" y="34" font-size="11.5" font-weight="700" fill="${isUV ? '#38bdf8' : '#334155'}" text-anchor="end">${gelConc.toFixed(1)}% 胶</text>
+
+      <!-- Electrode markers -->
+      <rect x="22" y="44" width="420" height="18" rx="4" fill="${isUV ? '#1e293b' : '#cbd5e1'}"/>
+      <text x="232" y="57" font-size="10.5" font-weight="800" fill="${isUV ? '#f87171' : '#b91c1c'}" text-anchor="middle">⊖ 负极 Cathode（加样孔 · 核酸带负电从此处出发）</text>
+      <rect x="22" y="348" width="420" height="18" rx="4" fill="${isUV ? '#1e293b' : '#cbd5e1'}"/>
+      <text x="232" y="361" font-size="10.5" font-weight="800" fill="${isUV ? '#4ade80' : '#15803d'}" text-anchor="middle">⊕ 正极 Anode（小片段跑得更快、更远）</text>
+    `;
+
+    // Lanes: L1=Ladder, L2=Selected Focus, L3=Clean PCR, L4=Intact RNA, L5=Plasmid
+    const laneXs = [58, 148, 232, 316, 400];
+    const laneNames = ['Ladder', '当前样品', '对照PCR', '完整RNA', '质粒对照'];
+
+    laneXs.forEach((cx, i) => {
+      const highlight = i === 1;
+      html += `
+        <rect x="${cx - 26}" y="68" width="52" height="12" rx="2" fill="${wellFill}" stroke="${highlight ? '#a78bfa' : '#64748b'}" stroke-width="${highlight ? 2 : 1}"/>
+        <text x="${cx}" y="66" font-size="9.5" font-weight="700" fill="${highlight ? (isUV ? '#c4b5fd' : '#5b21b6') : (isUV ? '#94a3b8' : '#475569')}" text-anchor="middle">${laneNames[i]}</text>
+      `;
+      if (highlight) {
+        html += `<rect x="${cx - 32}" y="82" width="64" height="260" rx="6" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>`;
+      }
+      // Tracking dyes visible in BOTH modes (stronger in visible light)
+      const dyeOp = isUV ? 0.35 : 0.9;
+      html += `
+        <rect x="${cx - 22}" y="${xcY}" width="44" height="4" rx="2" fill="#06b6d4" opacity="${dyeOp}"/>
+        <rect x="${cx - 22}" y="${bpbY}" width="44" height="4" rx="2" fill="#2563eb" opacity="${dyeOp}"/>
+      `;
+    });
+
+    // Tracking dye labels in visible mode
+    if (!isUV) {
+      html += `
+        <rect x="128" y="${xcY - 18}" width="186" height="16" rx="4" fill="#ecfeff" stroke="#06b6d4"/>
+        <text x="221" y="${xcY - 6}" font-size="10" font-weight="700" fill="#0e7490" text-anchor="middle">二甲苯青 FF（Xylene Cyanol，慢）</text>
+        <rect x="136" y="${bpbY + 6}" width="170" height="16" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="221" y="${bpbY + 18}" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">溴酚蓝（Bromophenol Blue，快）</text>
+        <rect x="82" y="182" width="290" height="44" rx="8" fill="#ffffff" stroke="#94a3b8" opacity="0.94"/>
+        <text x="227" y="201" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">肉眼自然光下 DNA 条带完全不可见！</text>
+        <text x="227" y="218" font-size="11" fill="#475569" text-anchor="middle">请切回「UV 透照」激发 SafeView 染料显影</text>
+      `;
+    } else {
+      // Draw DNA Ladder in Lane 1
+      ladderSizes.forEach(bp => {
+        const y = mmToGelY(calcMigrationMm(bp, gelConc));
+        const thick = (bp === 1000 || bp === 500) ? 4.5 : 3;
+        html += `
+          <rect x="38" y="${y}" width="40" height="${thick}" rx="1.5" fill="#e2e8f0"/>
+          <text x="84" y="${y + 4}" font-size="9" font-weight="700" fill="#94a3b8">${bp >= 1000 ? (bp/1000)+'k' : bp}</text>
+        `;
+      });
+
+      // Helper to draw glowing band
+      function band(cx, bp, color, h, label, alpha) {
+        const y = mmToGelY(calcMigrationMm(bp, gelConc));
+        const op = alpha || 1;
+        return `
+          <rect x="${cx - 24}" y="${y - 2}" width="48" height="${h + 4}" rx="3" fill="${color}" opacity="${0.28 * op}"/>
+          <rect x="${cx - 21}" y="${y}" width="42" height="${h}" rx="2" fill="${color}" opacity="${op}"/>
+          ${label ? `<text x="${cx}" y="${y - 4}" font-size="9" font-weight="700" fill="${color}" text-anchor="middle">${label}</text>` : ''}
+        `;
+      }
+
+      // Helper to render any sample type in a given lane
+      function drawSampleLane(cx, type, showLabels) {
+        let out = '';
+        if (type === 'clean') {
+          out += band(cx, 500, '#4ade80', 4.5, showLabels ? '500 bp' : '', 1);
+        } else if (type === 'gdna') {
+          out += band(cx, 18000, '#f87171', 6, showLabels ? 'gDNA (>10kb)' : '', 1);
+          out += `<rect x="${cx - 19}" y="90" width="38" height="32" rx="4" fill="#f87171" opacity="0.22"/>`;
+          out += band(cx, 500, '#4ade80', 4, showLabels ? '500 bp' : '', 0.9);
+        } else if (type === 'dimer') {
+          const yDim = mmToGelY(calcMigrationMm(40, gelConc));
+          out += `<ellipse cx="${cx}" cy="${yDim + 2}" rx="22" ry="8" fill="#fbbf24" opacity="0.45"/>`;
+          out += `<ellipse cx="${cx}" cy="${yDim + 2}" rx="16" ry="4" fill="#fde047" opacity="0.85"/>`;
+          if (showLabels) out += `<text x="${cx}" y="${yDim - 8}" font-size="9" font-weight="700" fill="#fde047" text-anchor="middle">~40 bp 二聚体</text>`;
+        } else if (type === 'rna_ok') {
+          out += band(cx, 2200, '#38bdf8', 5.5, showLabels ? '28S (2×)' : '', 1);
+          out += band(cx, 1100, '#38bdf8', 3.5, showLabels ? '18S (1×)' : '', 0.85);
+        } else if (type === 'rna_deg') {
+          const yTop = mmToGelY(calcMigrationMm(800, gelConc));
+          const yBot = mmToGelY(calcMigrationMm(45, gelConc));
+          out += `<defs><linearGradient id="smearGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171" stop-opacity="0.1"/><stop offset="65%" stop-color="#f87171" stop-opacity="0.55"/><stop offset="100%" stop-color="#f87171" stop-opacity="0.8"/></linearGradient></defs>`;
+          out += `<rect x="${cx - 20}" y="${yTop}" width="40" height="${Math.max(25, yBot - yTop)}" rx="6" fill="url(#smearGrad)"/>`;
+          if (showLabels) out += `<text x="${cx}" y="${yTop + 20}" font-size="9" font-weight="700" fill="#fecaca" text-anchor="middle">降解拖尾</text>`;
+        } else if (type === 'plasmid') {
+          // Same 3000 bp plasmid: Nicked ~4800 app, Linear = 3000, Supercoiled ~1900 app
+          out += band(cx, 4800, '#f472b6', 3.5, showLabels ? '开环 Nicked' : '', 0.85);
+          out += band(cx, 3000, '#fbbf24', 4, showLabels ? '线性 3kb' : '', 0.95);
+          out += band(cx, 1900, '#4ade80', 5, showLabels ? '超螺旋 SC' : '', 1);
+        }
+        return out;
+      }
+
+      // Draw Lane 2 (active) and Lanes 3-5 (references)
+      html += drawSampleLane(laneXs[1], activeSample, true);
+      html += drawSampleLane(laneXs[2], 'clean', false);
+      html += drawSampleLane(laneXs[3], 'rna_ok', false);
+      html += drawSampleLane(laneXs[4], 'plasmid', false);
+    }
+
+    // Right side (x: 468..840): Top = Molecular Sieve Mini-Box, Bottom = Log10(bp) vs Migration Curve
+    html += `
+      <!-- Top Right: Agarose Pore Mesh Visualizer -->
+      <rect x="468" y="10" width="372" height="102" rx="12" fill="#f8fafc" stroke="#dbe3ef"/>
+      <text x="482" y="32" font-size="12.5" font-weight="700" fill="#172033">琼脂糖分子筛孔径示意（${gelConc.toFixed(1)}% Agarose）</text>
+      <rect x="482" y="42" width="142" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    `;
+    for (let gx = 490; gx < 620; gx += poreGap) {
+      html += `<line x1="${gx}" y1="44" x2="${gx}" y2="98" stroke="#94a3b8" stroke-width="1.2"/>`;
+    }
+    for (let gy = 48; gy < 98; gy += Math.max(8, Math.round(poreGap * 0.75))) {
+      html += `<line x1="484" y1="${gy}" x2="622" y2="${gy}" stroke="#94a3b8" stroke-width="1.2"/>`;
+    }
+    html += `
+      <text x="636" y="59" font-size="11.5" font-weight="700" fill="#4c1d95">浓度越高 → 网孔越小</text>
+      <text x="636" y="77" font-size="11" fill="#475569">大分子被明显减速，短片段</text>
+      <text x="636" y="93" font-size="11" fill="#475569">之间的分辨间距拉大！</text>
+
+      <!-- Bottom Right: Log10(bp) vs Migration Distance Curve -->
+      <rect x="468" y="122" width="372" height="253" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="482" y="144" font-size="12.5" font-weight="700" fill="#172033">精确算大小：log₁₀(片段 bp) vs 迁移距离（mm）</text>
+    `;
+
+    // Plot area: x 518..818 (0..75 mm), y 162..334 (log10(50)=1.7 .. log10(10000)=4.0)
+    const px0 = 518, px1 = 818, py0 = 164, py1 = 330;
+    const xMap = mm => px0 + (mm / 75) * (px1 - px0);
+    const yMap = bp => {
+      const lg = Math.log10(Math.max(30, Math.min(10000, bp)));
+      return py1 - ((lg - 1.5) / (4.0 - 1.5)) * (py1 - py0);
+    };
+
+    // Axes & grid
+    html += `
+      <line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="${px0}" y1="${py1}" x2="${px1}" y2="${py1}" stroke="#64748b" stroke-width="1.5"/>
+      <text x="${(px0+px1)/2}" y="362" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">迁移距离 Migration Distance (mm)</text>
+      <text x="482" y="250" font-size="10.5" font-weight="700" fill="#475569" transform="rotate(-90 482 250)" text-anchor="middle">log₁₀(bp)</text>
+    `;
+    [100, 300, 1000, 3000, 5000].forEach(bp => {
+      const yy = yMap(bp);
+      html += `
+        <line x1="${px0}" y1="${yy}" x2="${px1}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <text x="${px0 - 6}" y="${yy + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">${bp}</text>
+      `;
+    });
+    [0, 20, 40, 60].forEach(mm => {
+      const xx = xMap(mm);
+      html += `<text x="${xx}" y="${py1 + 14}" font-size="9.5" fill="#64748b" text-anchor="middle">${mm}</text>`;
+    });
+
+    // Draw curve through ladder points
+    const pts = ladderSizes.map(bp => `${xMap(calcMigrationMm(bp, gelConc)).toFixed(1)},${yMap(bp).toFixed(1)}`).join(' ');
+    html += `<polyline points="${pts}" fill="none" stroke="#2563eb" stroke-width="2.5"/>`;
+    ladderSizes.forEach(bp => {
+      const cx = xMap(calcMigrationMm(bp, gelConc));
+      const cy = yMap(bp);
+      html += `<circle cx="${cx}" cy="${cy}" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>`;
+    });
+
+    // Highlight active sample point on standard curve
+    const m = sampleMeta[activeSample];
+    const hBp = m.highlightBp;
+    const hMm = calcMigrationMm(hBp, gelConc);
+    const hx = xMap(hMm);
+    const hy = yMap(hBp);
+    html += `
+      <line x1="${hx}" y1="${py1}" x2="${hx}" y2="${hy}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <line x1="${px0}" y1="${hy}" x2="${hx}" y2="${hy}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="${hx}" cy="${hy}" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+      <rect x="${Math.min(725, Math.max(524, hx - 44))}" y="${Math.max(166, hy - 26)}" width="110" height="20" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="${Math.min(780, Math.max(579, hx + 11))}" y="${Math.max(180, hy - 12)}" font-size="10" font-weight="800" fill="#991b1b" text-anchor="middle">${hMm.toFixed(1)} mm → ${hBp} bp</text>
+    `;
+
+    svg.innerHTML = html;
+
+    // Update stats & explanation
+    const statsCopy = m.stats.map((st, idx) => {
+      if (idx === 1 && !st.v) {
+        return { ...st, v: `${hMm.toFixed(1)} mm（${gelConc.toFixed(1)}% 胶）` };
+      }
+      return st;
+    });
+    document.getElementById('gel-stats').innerHTML = statsCopy
+      .map(s => `<div class="stat-box ${s.cls}"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('');
+    document.getElementById('gel-explain').innerHTML = m.exp;
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 下列哪一项不属于琼脂糖凝胶电泳上样缓冲液（loading buffer）的成分或作用？',
+      options: [
+        'A. 甘油（glycerol）增加密度，使 DNA 样品沉入加样孔底部',
+        'B. 溴酚蓝和二甲苯青 FF 作为肉眼可见的示踪染料，帮助上样和监控电泳进度',
+        'C. 示踪染料本身不结合也不染色 DNA；看 DNA 条带需靠紫外下的荧光 DNA 染料（如 SafeView）',
+        'D. 含 SDS（十二烷基硫酸钠）使双链 DNA 彻底变性并带负电'
+      ],
+      ans: 3,
+      exp: '正确选 D（课堂题 L07L08 p34 原题）：SDS 用于蛋白质 SDS-PAGE，不用于核酸琼脂糖电泳！DNA 磷酸骨架天然带负电且不需要变性条件即可在琼脂糖胶上按长度分离。'
+    },
+    {
+      stem: '2. 做 RT-PCR 前用 0.8% 琼脂糖胶检测总 RNA 质量时，以下哪一种图样表明 RNA 完整、未发生 RNase 降解？',
+      options: [
+        'A. 出现 28S 与 18S 两条清晰分离的 rRNA 条带，且 28S 亮度约为 18S 的 2 倍',
+        'B. 整条泳道呈现均匀明亮的低分子量拖尾（smear），无清晰条带',
+        'C. 在加样孔上方看到唯一一条清晰 mRNA 条带',
+        'D. 仅在 40 bp 附近看到一团模糊云雾带'
+      ],
+      ans: 0,
+      exp: '正确选 A（PE1 Q2H 必考）：评估总 RNA 完整性看的是含量最丰富的核糖体 RNA（28S 和 18S rRNA）是否呈两条清晰条带（28S:18S ≈ 2:1）；若出现低分子量拖尾（smear）则代表已被 RNase 降解。'
+    },
+    {
+      stem: '3. 同一份 3,000 bp 环状质粒 DNA 样品未经酶切直接跑琼脂糖胶，常出现 3 条位置不同的带。从最靠近正极（跑得最快）到最靠近加样孔（跑得最慢）的正确排序是？',
+      options: [
+        'A. 开环缺刻（Nicked）→ 线性（Linear）→ 超螺旋（Supercoiled）',
+        'B. 超螺旋（Supercoiled）→ 线性（Linear）→ 开环缺刻（Nicked）',
+        'C. 线性（Linear）→ 超螺旋（Supercoiled）→ 开环缺刻（Nicked）',
+        'D. 三者长度相同，必然重叠在同一位置形成单一条带'
+      ],
+      ans: 1,
+      exp: '正确选 B：尽管碱基数完全相同，超螺旋（supercoiled）构象最紧凑、分子筛阻力最小，跑得最快；线性（linear）居中并对应真实 3,000 bp ladder 位置；单链断裂的开环缺刻（nicked）松散庞大，跑得最慢。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderGel();
+  renderQuiz();
+</script>
+</body>
+</html>

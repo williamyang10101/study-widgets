@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>04 细菌基因转移四种方式（转化·接合·转导·溶原转换） · Horizontal Gene Transfer</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --t1: #2563eb; --t1-soft: #eff6ff;
+    --t2: #d97706; --t2-soft: #fffbeb;
+    --t3: #7c3aed; --t3-soft: #f5f3ff;
+    --t4: #dc2626; --t4-soft: #fef2f2;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #7c3aed 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--t3-soft);
+    color: var(--t3);
+  }
+
+  /* 4-Tab Bar */
+  .tab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) { .tab-grid { grid-template-columns: 1fr 1fr; } }
+  .tab-btn {
+    min-height: 68px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.16s ease;
+  }
+  .tab-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .tab-btn strong { font-size: 14.5px; }
+  .tab-btn small { font-size: 11px; color: var(--muted); }
+  .tab-btn[data-t="trans"] .tag { background: var(--t1-soft); color: var(--t1); }
+  .tab-btn[data-t="conj"]  .tag { background: var(--t2-soft); color: var(--t2); }
+  .tab-btn[data-t="tdx"]   .tag { background: var(--t3-soft); color: var(--t3); }
+  .tab-btn[data-t="lyso"]  .tag { background: var(--t4-soft); color: var(--t4); }
+
+  .tab-btn.active[data-t="trans"] { border-color: var(--t1); background: var(--t1-soft); }
+  .tab-btn.active[data-t="conj"]  { border-color: var(--t2); background: var(--t2-soft); }
+  .tab-btn.active[data-t="tdx"]   { border-color: var(--t3); background: var(--t3-soft); }
+  .tab-btn.active[data-t="lyso"]  { border-color: var(--t4); background: var(--t4-soft); }
+
+  /* Sub-toggle inside tabs (e.g., Conjugation subtypes / Transduction subtypes) */
+  .sub-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sub-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sub-btn.active { background: #1e293b; border-color: #1e293b; color: #fff; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 840px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .flow-anim {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.4s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+  .pulse { animation: pulseAnim 1.6s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .flag-chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .flag-yes { background: var(--red-soft); color: #991b1b; border-color: #fca5a5; }
+  .flag-no { background: var(--green-soft); color: #166534; border-color: #86efac; }
+  .detail-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--t1-soft);
+    border-left: 4px solid var(--t1);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Interactive Diagnostic Decision Tree */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) { .diag-grid { grid-template-columns: 1fr; } }
+  .switch-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    margin-bottom: 10px;
+  }
+  .switch-card strong { display: block; font-size: 14px; margin-bottom: 8px; }
+  .yn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .yn-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    min-width: 110px;
+  }
+  .yn-btn.active { background: #1e293b; border-color: #1e293b; color: #fff; }
+  .verdict-box {
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .verdict-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .verdict-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .preset-exp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .exp-chip {
+    min-height: 40px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  /* Summary Matrix */
+  .cmp-wrap { overflow-x: auto; margin-top: 14px; }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.2px;
+    min-width: 620px;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.cmp th { background: #f1f5f9; font-weight: 700; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--t3-soft);
+    color: var(--t3);
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--t4); background: var(--t4-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--t4-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 04 噬菌体与遗传变异 · 互动课件</div>
+    <h1>细菌基因转移四种方式（转化 · 接合 · 转导 · 溶原性转换）</h1>
+    <p class="subtitle">Horizontal Gene Transfer (Transformation · Conjugation · Transduction · Lysogenic Conversion) &amp; Experimental Diagnostic Tree</p>
+  </header>
+
+  <!-- Step 1: 4-Tab Animated SVG Comparison -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换 4 种基因水平转移方式，看动态机制与双语考点 <span class="pill">转移=给DNA · 重组=整合DNA</span></h2>
+
+    <div class="tab-grid" role="tablist" aria-label="基因转移四种方式">
+      <button type="button" class="tab-btn active" data-t="trans" onclick="selectTab('trans')" role="tab" aria-selected="true">
+        <span class="tag">① 裸露 DNA</span>
+        <strong>转化 Transformation</strong>
+        <small>感受态直接摄取 · 怕 DNase</small>
+      </button>
+      <button type="button" class="tab-btn" data-t="conj" onclick="selectTab('conj')" role="tab" aria-selected="false">
+        <span class="tag">② 性菌毛接触</span>
+        <strong>接合 Conjugation</strong>
+        <small>F⁺ / Hfr / R 质粒 · 滤膜阻断</small>
+      </button>
+      <button type="button" class="tab-btn" data-t="tdx" onclick="selectTab('tdx')" role="tab" aria-selected="false">
+        <span class="tag">③ 噬菌体搬运</span>
+        <strong>转导 Transduction</strong>
+        <small>普遍性 vs 局限性 · 搬供体DNA</small>
+      </button>
+      <button type="button" class="tab-btn" data-t="lyso" onclick="selectTab('lyso')" role="tab" aria-selected="false">
+        <span class="tag">④ 前噬菌体基因</span>
+        <strong>溶原性转换</strong>
+        <small>白喉/红疹/肉毒毒素 · 噬菌体自带</small>
+      </button>
+    </div>
+
+    <div id="sub-bar-container"></div>
+
+    <div class="stage">
+      <div class="svg-box" id="hgt-svg-box">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="detail-panel" id="hgt-detail">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>转移方式</th>
+            <th>DNA 来源与载体</th>
+            <th>DNase 阻断？</th>
+            <th>细菌滤膜阻断？</th>
+            <th>需要噬菌体？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 转化 Transformation</strong></td>
+            <td>裂解供体释放的<strong>游离裸露同源 DNA</strong>（无载体）</td>
+            <td><strong style="color:#dc2626;">是（敏感）</strong></td>
+            <td>否（DNA 可过滤膜）</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><strong>② 接合 Conjugation</strong></td>
+            <td><strong>质粒（F/R）或染色体</strong>，经<strong>性菌毛</strong>直接接触传递</td>
+            <td>否（耐受）</td>
+            <td><strong style="color:#dc2626;">是（必须直接接触）</strong></td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><strong>③ 转导 Transduction</strong></td>
+            <td><strong>供体菌 DNA</strong>（普遍性：任何片段；局限性：前噬菌体旁特定基因）</td>
+            <td>否（衣壳保护）</td>
+            <td>否（噬菌体可过滤膜）</td>
+            <td><strong style="color:#7c3aed;">是（作载体）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>④ 溶原性转换 Lysogenic conversion</strong></td>
+            <td><strong>温和噬菌体自身携带的特定基因</strong>（以<strong>前噬菌体</strong>整合表达）</td>
+            <td>否（衣壳保护）</td>
+            <td>否（噬菌体可过滤膜）</td>
+            <td><strong style="color:#dc2626;">是（温和噬菌体自身基因）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Step 2: Interactive Diagnostic Decision Tree -->
+  <section class="card">
+    <h2 class="section-title">第二步：实验鉴别决策台（DNase 阻断？滤膜阻断？需要噬菌体？） <span class="pill">一秒破实验题</span></h2>
+
+    <div class="diag-grid">
+      <div>
+        <div class="switch-card">
+          <strong>实验 1：加入脱氧核糖核酸酶（DNase）后，基因转移是否被阻断？</strong>
+          <div class="yn-row">
+            <button type="button" class="yn-btn" id="d-yes" onclick="setDiag('dnase', true)">是（被 DNase 降解阻断）</button>
+            <button type="button" class="yn-btn active" id="d-no" onclick="setDiag('dnase', false)">否（耐受 DNase）</button>
+          </div>
+        </div>
+
+        <div class="switch-card">
+          <strong>实验 2：用细菌滤膜（U 型管）隔开供体与受体菌后，转移是否被阻断？</strong>
+          <div class="yn-row">
+            <button type="button" class="yn-btn active" id="f-yes" onclick="setDiag('filter', true)">是（需直接细胞接触）</button>
+            <button type="button" class="yn-btn" id="f-no" onclick="setDiag('filter', false)">否（可通过细菌滤膜）</button>
+          </div>
+        </div>
+
+        <div class="switch-card">
+          <strong>实验 3：是否需要噬菌体参与？如需要，转移的 DNA 是谁的？</strong>
+          <div class="yn-row">
+            <button type="button" class="yn-btn active" id="p-none" onclick="setDiag('phage', 'none')">不需要噬菌体</button>
+            <button type="button" class="yn-btn" id="p-donor" onclick="setDiag('phage', 'donor')">噬菌体搬运供体菌 DNA</button>
+            <button type="button" class="yn-btn" id="p-own" onclick="setDiag('phage', 'own')">前噬菌体自身基因表达</button>
+          </div>
+        </div>
+
+        <div class="preset-exp">
+          <span style="font-size:12px; font-weight:700; color:var(--muted); align-self:center;">经典情景一键载入：</span>
+          <button type="button" class="exp-chip" onclick="loadExp('griffith')">肺炎链球菌转化实验</button>
+          <button type="button" class="exp-chip" onclick="loadExp('utube')">U 型管滤膜阻断试验</button>
+          <button type="button" class="exp-chip" onclick="loadExp('tdx')">噬菌体裂解液传供体基因</button>
+          <button type="button" class="exp-chip" onclick="loadExp('diph')">β-噬菌体致白喉产毒</button>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="verdict-box">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 04 互动课件 · 单文件离线可用 · 依据第 4、5 章噬菌体与细菌遗传变异知识点整理</footer>
+</div>
+
+<script>
+  let curTab = 'trans';
+  let curConjSub = 'fplus';
+  let curTdxSub = 'gen';
+
+  function selectTab(t) {
+    curTab = t;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const act = b.dataset.t === t;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    renderTab();
+  }
+
+  function setConjSub(s) { curConjSub = s; renderTab(); }
+  function setTdxSub(s) { curTdxSub = s; renderTab(); }
+
+  function renderTab() {
+    const subWrap = document.getElementById('sub-bar-container');
+    if (curTab === 'conj') {
+      subWrap.innerHTML = `
+        <div class="sub-bar">
+          <button type="button" class="sub-btn ${curConjSub === 'fplus' ? 'active' : ''}" onclick="setConjSub('fplus')">F⁺ × F⁻ 接合</button>
+          <button type="button" class="sub-btn ${curConjSub === 'hfr' ? 'active' : ''}" onclick="setConjSub('hfr')">Hfr × F⁻ 高频重组</button>
+          <button type="button" class="sub-btn ${curConjSub === 'rplasmid' ? 'active' : ''}" onclick="setConjSub('rplasmid')">R 质粒（RTF + r 决定因子）</button>
+        </div>`;
+    } else if (curTab === 'tdx') {
+      subWrap.innerHTML = `
+        <div class="sub-bar">
+          <button type="button" class="sub-btn ${curTdxSub === 'gen' ? 'active' : ''}" onclick="setTdxSub('gen')">普遍性转导（Generalized）</button>
+          <button type="button" class="sub-btn ${curTdxSub === 'spec' ? 'active' : ''}" onclick="setTdxSub('spec')">局限性转导（Specialized / Restricted）</button>
+        </div>`;
+    } else {
+      subWrap.innerHTML = '';
+    }
+
+    const data = getTabContent();
+    document.getElementById('hgt-svg-box').innerHTML = data.svg;
+    const panel = document.getElementById('hgt-detail');
+    panel.style.borderColor = data.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${data.color}">${data.badge}</span>
+      <h3 class="detail-title">${data.title}</h3>
+      <p class="detail-en">${data.en}</p>
+      <div class="chip-row">${data.chips}</div>
+      <div class="detail-block"><ul>${data.points.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="en-quote"><strong>英文原句：</strong>${data.quote}</div>
+    `;
+  }
+
+  function getTabContent() {
+    if (curTab === 'trans') {
+      return {
+        badge: '① 转化 · 游离裸露 DNA',
+        color: '#2563eb',
+        title: '转化（Transformation）',
+        en: 'Competent recipient directly ingests free naked DNA fragments from lysed donor',
+        chips: '<span class="flag-chip flag-yes">DNase 敏感（会被阻断）</span><span class="flag-chip flag-no">无需细胞接触</span><span class="flag-chip flag-no">无需噬菌体</span>',
+        points: [
+          '<strong>经典实验：</strong>Griffith 肺炎链球菌活体转化与 Avery 体外证实「转化因子 = DNA」（加 DNase 后转化彻底消失）。',
+          '<strong>DNA 条件：</strong>游离同源 DNA 片段分子量 <strong>&lt;1×10⁷</strong>（不超过 10–20 个基因），因暴露在外故<strong>对核酸酶（DNase）高度敏感</strong>。',
+          '<strong>感受态（Competence）：</strong>受体菌必须处于感受态；天然具感受态的菌属有<strong>芽胞杆菌、嗜血杆菌、奈瑟菌、链球菌</strong>；环境 <strong>Ca²⁺、Mg²⁺、cAMP</strong> 促进转化。'
+        ],
+        quote: 'Transformation: bacteria (competent) directly ingests free DNA fragments of the donor bacteria, obtaining new genetic traits via homologous recombination.',
+        svg: `
+          <svg viewBox="0 0 520 290" role="img" aria-label="细菌转化机制动画示意图">
+            <rect x="10" y="10" width="500" height="270" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+            <text x="260" y="36" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">转化（Transformation）：裸露 DNA 直接被感受态受体摄取</text>
+            <!-- Lysed donor -->
+            <ellipse cx="106" cy="148" rx="64" ry="42" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="106" y="138" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">裂解的供体菌</text>
+            <text x="106" y="156" font-size="10.5" fill="#b91c1c" text-anchor="middle">释放游离 DNA</text>
+            <!-- Naked DNA moving across -->
+            <path d="M 174 148 L 306 148" stroke="#2563eb" stroke-width="4" class="flow-anim"/>
+            <rect x="200" y="114" width="84" height="24" rx="12" fill="#2563eb"/>
+            <text x="242" y="130" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">裸露 DNA 片段</text>
+            <text x="242" y="172" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">✂️ 加 DNase 即降解阻断！</text>
+            <!-- Competent recipient -->
+            <rect x="314" y="100" width="174" height="96" rx="48" fill="#ffffff" stroke="#1d4ed8" stroke-width="3.5"/>
+            <ellipse cx="401" cy="148" rx="46" ry="24" fill="none" stroke="#64748b" stroke-width="3"/>
+            <!-- Integrated blue segment -->
+            <path d="M 372 130 A 46 24 0 0 1 430 130" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" class="pulse"/>
+            <text x="401" y="152" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">同源重组整合</text>
+            <text x="401" y="216" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">感受态受体菌（Competent）</text>
+            <text x="260" y="256" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">促进因子：Ca²⁺ · Mg²⁺ · cAMP ｜ 天然感受态：芽胞/嗜血/奈瑟/链球菌</text>
+          </svg>`
+      };
+    }
+
+    if (curTab === 'conj') {
+      if (curConjSub === 'fplus') {
+        return {
+          badge: '② 接合 · F⁺ × F⁻ 质粒传递',
+          color: '#d97706',
+          title: '接合（Conjugation）：F⁺ × F⁻ 经性菌毛转移',
+          en: 'Direct physical contact via sex pilus + rolling circle replication',
+          chips: '<span class="flag-chip flag-no">DNase 耐受</span><span class="flag-chip flag-yes">细菌滤膜阻断（须直接接触）</span><span class="flag-chip flag-no">无需噬菌体</span>',
+          points: [
+            '<strong>直接接触：</strong>供体菌（F⁺）含 F 因子并编码<strong>性菌毛（sex pilus）</strong>，连接无 F 因子的受体菌（F⁻）。',
+            '<strong>滚环复制（Rolling circle replication）：</strong>F 质粒一条单链经接合桥进入 F⁻，另一条留于 F⁺，各自合成互补链。',
+            '<strong>结局：</strong>受体 F⁻ 获得完整 F 质粒变为 <strong>F⁺</strong>，供体仍为 F⁺。'
+          ],
+          quote: 'Conjugation is gene transfer from a donor to a recipient by direct physical contact through sex pili. One plasmid strand enters the recipient and each strand synthesizes a complement by rolling circle replication.',
+          svg: `
+            <svg viewBox="0 0 520 290" role="img" aria-label="F+与F-细菌接合传递示意图">
+              <rect x="10" y="10" width="500" height="270" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+              <text x="260" y="36" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">F⁺ × F⁻ 接合：性菌毛直接接触 + 滚环复制</text>
+              <!-- F+ Donor -->
+              <rect x="34" y="96" width="166" height="104" rx="52" fill="#ffffff" stroke="#d97706" stroke-width="3.5"/>
+              <ellipse cx="92" cy="148" rx="34" ry="22" fill="none" stroke="#64748b" stroke-width="2.5"/>
+              <circle cx="152" cy="148" r="18" fill="#fef3c7" stroke="#dc2626" stroke-width="3.5"/>
+              <text x="152" y="152" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">F 质粒</text>
+              <text x="117" y="220" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">供体菌 F⁺（有性菌毛）</text>
+              <!-- Sex Pilus Bridge -->
+              <rect x="198" y="138" width="124" height="20" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+              <line x1="170" y1="148" x2="366" y2="148" stroke="#dc2626" stroke-width="3.5" class="flow-anim"/>
+              <text x="260" y="128" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">性菌毛 Sex Pilus</text>
+              <text x="260" y="176" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">单链移入 → 滚环复制</text>
+              <!-- F- Recipient -->
+              <rect x="320" y="96" width="166" height="104" rx="52" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+              <ellipse cx="426" cy="148" rx="34" ry="22" fill="none" stroke="#64748b" stroke-width="2.5"/>
+              <circle cx="366" cy="148" r="16" fill="#fef3c7" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3" class="pulse"/>
+              <text x="403" y="220" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">受体菌 F⁻ → 变为 F⁺</text>
+              <text x="260" y="256" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle">注意：用 U 型管细菌滤膜隔开两菌，接合完全被阻断！</text>
+            </svg>`
+        };
+      } else if (curConjSub === 'hfr') {
+        return {
+          badge: '② 接合 · Hfr × F⁻ 高频重组',
+          color: '#b45309',
+          title: 'Hfr × F⁻ 接合（High-Frequency Recombination）',
+          en: 'F factor integrated into chromosome — high donor chromosomal gene transfer',
+          chips: '<span class="flag-chip flag-no">DNase 耐受</span><span class="flag-chip flag-yes">滤膜阻断</span><span class="flag-chip flag-yes">高频转移染色体基因</span>',
+          points: [
+            '<strong>Hfr 定义：</strong>F 因子<strong>整合进供体细菌染色体</strong>内形成高频重组株（Hfr）。',
+            '<strong>高频必考结论（原句）：</strong>① <strong>供体某些染色体基因的转移率极高</strong>（带头进入 F⁻ 并同源重组）；② 因接合桥易在整条染色体传完前断裂，<strong>F⁻ 很少变成 Hfr，而 Hfr 仍然是 Hfr</strong>！'
+          ],
+          quote: 'In Hfr × F⁻ mating: high transfer of certain donor chromosomal genes occurs, and F⁻ rarely becomes Hfr while Hfr remains Hfr.',
+          svg: `
+            <svg viewBox="0 0 520 290" role="img" aria-label="Hfr与F-高频重组示意图">
+              <rect x="10" y="10" width="500" height="270" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+              <text x="260" y="36" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">Hfr × F⁻：F 因子整合入染色体，优先转移供体染色体基因</text>
+              <rect x="34" y="96" width="166" height="104" rx="52" fill="#ffffff" stroke="#b45309" stroke-width="3.5"/>
+              <ellipse cx="117" cy="148" rx="46" ry="28" fill="none" stroke="#334155" stroke-width="3.5"/>
+              <path d="M 148 128 A 46 28 0 0 1 148 168" fill="none" stroke="#dc2626" stroke-width="6"/>
+              <text x="117" y="152" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">染色体 + 整合 F</text>
+              <text x="117" y="220" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">Hfr 供体（仍为 Hfr）</text>
+              <!-- Bridge with chromosomal segment -->
+              <rect x="198" y="138" width="124" height="20" fill="#fed7aa" stroke="#b45309" stroke-width="2"/>
+              <line x1="162" y1="148" x2="366" y2="148" stroke="#1d4ed8" stroke-width="4" class="flow-anim"/>
+              <text x="260" y="128" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">供体染色体片段先进入</text>
+              <text x="260" y="178" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">接合桥易中断，F 尾部常未传完</text>
+              <rect x="320" y="96" width="166" height="104" rx="52" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+              <ellipse cx="403" cy="148" rx="46" ry="28" fill="none" stroke="#64748b" stroke-width="3"/>
+              <path d="M 358 140 A 46 28 0 0 1 384 122" fill="none" stroke="#1d4ed8" stroke-width="6" class="pulse"/>
+              <text x="403" y="152" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">获得供体基因</text>
+              <text x="403" y="220" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">受体 F⁻（极少变成 Hfr！）</text>
+              <text x="260" y="256" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle">必背结局：F⁻ rarely becomes Hfr while Hfr remains Hfr</text>
+            </svg>`
+        };
+      } else {
+        return {
+          badge: '② 接合 · R 质粒与多重耐药 MDR',
+          color: '#dc2626',
+          title: 'R 质粒（耐药质粒）接合传递：RTF + r 决定因子',
+          en: 'Conjugative drug-resistance plasmid (common in G⁻ bacteria) causing MDR',
+          chips: '<span class="flag-chip flag-no">DNase 耐受</span><span class="flag-chip flag-yes">滤膜阻断</span><span class="flag-chip flag-yes">导致多重耐药 MDR</span>',
+          points: [
+            '<strong>两部分分工（必考！）：</strong>',
+            '① <strong>耐药传递因子（RTF）</strong>：功能类似 F 质粒，负责<strong>编码性菌毛与接合转移</strong>。',
+            '② <strong>耐药决定因子（r 决定因子）</strong>：负责<strong>编码对抗菌药物的耐药性</strong>；其上<strong>多个转座子（Tn）相邻连接</strong>，导致细菌一次性获得<strong>多重耐药（MDR）</strong>！',
+            '<strong>对比：</strong>非接合性耐药质粒称 <strong>r 质粒</strong>，靠转导/转化传播；接合性 <strong>R 质粒</strong>多见于 G⁻ 菌。'
+          ],
+          quote: 'The R-plasmid has resistance determinants (often multiple adjacent transposons conferring MDR) and a resistance transfer factor (RTF) coding for sex pilus formation and conjugative transfer.',
+          svg: `
+            <svg viewBox="0 0 520 290" role="img" aria-label="R质粒RTF与r决定因子结构与接合传递示意图">
+              <rect x="10" y="10" width="500" height="270" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+              <text x="260" y="36" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">R 质粒（耐药质粒）= RTF（管传递）+ r 决定因子（管多重耐药）</text>
+              <!-- Giant R-plasmid zoom on left -->
+              <circle cx="155" cy="148" r="68" fill="#ffffff" stroke="#d97706" stroke-width="12"/>
+              <!-- r-determinant arc with multiple Tn -->
+              <path d="M 155 80 A 68 68 0 0 1 223 148 A 68 68 0 0 1 155 216" fill="none" stroke="#dc2626" stroke-width="14"/>
+              <text x="104" y="146" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">RTF</text>
+              <text x="104" y="162" font-size="9.5" fill="#92400e" text-anchor="middle">编码性菌毛</text>
+              <text x="195" y="142" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">r 决定因子</text>
+              <text x="195" y="158" font-size="9.5" fill="#991b1b" text-anchor="middle">多 Tn → MDR</text>
+              <!-- Arrow to recipient -->
+              <path d="M 244 148 L 322 148" stroke="#dc2626" stroke-width="4" class="flow-anim"/>
+              <text x="283" y="134" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">经性菌毛</text>
+              <text x="283" y="168" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">扩散耐药</text>
+              <!-- Sensitive G- becomes MDR -->
+              <rect x="332" y="100" width="156" height="96" rx="48" fill="#ffffff" stroke="#dc2626" stroke-width="3.5"/>
+              <text x="410" y="142" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">敏感 G⁻ 菌</text>
+              <text x="410" y="162" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">→ 多重耐药菌 MDR</text>
+              <text x="260" y="256" font-size="11" font-weight="700" fill="#7f1d1d" text-anchor="middle">口诀：RTF 管「送货（性菌毛）」，r 决定因子管「抗药（多 Tn 串联）」</text>
+            </svg>`
+        };
+      }
+    }
+
+    if (curTab === 'tdx') {
+      if (curTdxSub === 'gen') {
+        return {
+          badge: '③ 转导 · 普遍性转导（裂解期）',
+          color: '#7c3aed',
+          title: '普遍性转导（Generalized Transduction）',
+          en: 'Virulent OR temperate phage in lytic cycle packages ANY donor bacterial DNA fragment',
+          chips: '<span class="flag-chip flag-no">DNase 耐受（衣壳保护）</span><span class="flag-chip flag-no">可通过滤膜</span><span class="flag-chip flag-yes">毒性或温和噬菌体</span>',
+          points: [
+            '<strong>载体：</strong><strong>毒性噬菌体和温和噬菌体均可</strong>作为载体。',
+            '<strong>发生时期：</strong><strong>裂解期（lytic cycle）</strong>装配子代噬菌体时，发生「错装」——将碎裂的供体菌染色体 DNA 或质粒误装入噬菌体衣壳。',
+            '<strong>转移内容：</strong>供体菌染色体的<strong>任何片段</strong>或质粒 DNA，随转导噬菌体注入受体菌发生重组。'
+          ],
+          quote: 'Generalized transduction: virulent or temperate phages in the lytic cycle accidentally package and deliver any DNA fragment from the donor bacterium to the recipient.',
+          svg: `
+            <svg viewBox="0 0 520 290" role="img" aria-label="普遍性转导机制示意图">
+              <rect x="10" y="10" width="500" height="270" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+              <text x="260" y="36" font-size="14" font-weight="800" fill="#5b21b6" text-anchor="middle">普遍性转导：裂解期「随机错装」供体菌任何 DNA 片段</text>
+              <!-- Lysed donor with fragments -->
+              <rect x="28" y="96" width="136" height="96" rx="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <line x1="60" y1="132" x2="88" y2="122" stroke="#1d4ed8" stroke-width="4"/>
+              <line x1="94" y1="158" x2="126" y2="146" stroke="#1d4ed8" stroke-width="4"/>
+              <line x1="64" y1="166" x2="96" y2="170" stroke="#7c3aed" stroke-width="4"/>
+              <text x="96" y="214" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">裂解期供体菌</text>
+              <text x="96" y="230" font-size="10" fill="#64748b" text-anchor="middle">毒性或温和噬菌体均可</text>
+              <!-- Transducing phage carrying blue donor DNA -->
+              <g transform="translate(216,102)">
+                <polygon points="34,0 64,18 64,52 34,70 4,52 4,18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+                <path d="M 18 36 Q 34 22 50 36" fill="none" stroke="#1d4ed8" stroke-width="4.5"/>
+                <line x1="34" y1="70" x2="34" y2="96" stroke="#7c3aed" stroke-width="4"/>
+                <path d="M 34 96 L 14 112 M 34 96 L 54 112" stroke="#7c3aed" stroke-width="2.5"/>
+                <text x="34" y="128" font-size="10.5" font-weight="800" fill="#5b21b6" text-anchor="middle">转导噬菌体（衣壳护DNA）</text>
+              </g>
+              <path d="M 168 144 L 210 144" stroke="#7c3aed" stroke-width="3.5" class="flow-anim"/>
+              <path d="M 290 144 L 336 144" stroke="#7c3aed" stroke-width="3.5" class="flow-anim"/>
+              <!-- Recipient -->
+              <rect x="342" y="96" width="152" height="96" rx="48" fill="#ffffff" stroke="#7c3aed" stroke-width="3.5"/>
+              <ellipse cx="418" cy="144" rx="42" ry="22" fill="none" stroke="#64748b" stroke-width="3"/>
+              <path d="M 390 126 A 42 22 0 0 1 446 126" fill="none" stroke="#1d4ed8" stroke-width="6" class="pulse"/>
+              <text x="418" y="148" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">任意供体基因</text>
+              <text x="418" y="214" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">受体菌重组获得新性状</text>
+              <text x="260" y="260" font-size="11" font-weight="700" fill="#4c1d95" text-anchor="middle">关键：衣壳保护 DNA 不被 DNase 降解；搬运的是「供体菌 DNA」</text>
+            </svg>`
+        };
+      } else {
+        return {
+          badge: '③ 转导 · 局限性转导（溶原期）',
+          color: '#6d28d9',
+          title: '局限性转导 / 特异性转导（Specialized / Restricted Transduction）',
+          en: 'Temperate phage ONLY — imprecise prophage excision carries flanking donor genes',
+          chips: '<span class="flag-chip flag-no">DNase 耐受</span><span class="flag-chip flag-no">可通过滤膜</span><span class="flag-chip flag-yes">只能是温和噬菌体</span>',
+          points: [
+            '<strong>载体：</strong><strong>只能是温和噬菌体（temperate phage）</strong>，毒性噬菌体不能进行局限性转导！',
+            '<strong>发生时期：</strong><strong>溶原期（lysogenic cycle）</strong>前噬菌体受诱导（如紫外线）从细菌染色体上<strong>切出（excision）时发生偏差</strong>。',
+            '<strong>转移内容：</strong>仅携带<strong>前噬菌体整合位点两侧的特定供体菌基因</strong>（因此称「局限性 / 特异性」转导）。'
+          ],
+          quote: 'Specialized (restricted) transduction is mediated exclusively by temperate phages via imprecise excision of a prophage, transferring only specific donor genes flanking the integration site.',
+          svg: `
+            <svg viewBox="0 0 520 290" role="img" aria-label="局限性转导机制示意图">
+              <rect x="10" y="10" width="500" height="270" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+              <text x="260" y="36" font-size="14" font-weight="800" fill="#5b21b6" text-anchor="middle">局限性转导：温和噬菌体前噬菌体「偏切」，只带整合位点两旁基因</text>
+              <!-- Lysogenic donor chromosome with prophage + flanking genes -->
+              <rect x="26" y="88" width="160" height="110" rx="46" fill="#ffffff" stroke="#6d28d9" stroke-width="3"/>
+              <ellipse cx="106" cy="142" rx="52" ry="26" fill="none" stroke="#64748b" stroke-width="3"/>
+              <!-- Prophage red + adjacent blue gene -->
+              <path d="M 76 119 A 52 26 0 0 1 130 119" fill="none" stroke="#dc2626" stroke-width="6"/>
+              <path d="M 130 119 A 52 26 0 0 1 154 134" fill="none" stroke="#2563eb" stroke-width="6"/>
+              <text x="106" y="148" font-size="10" font-weight="800" fill="#991b1b" text-anchor="middle">前噬菌体 + 邻近特定基因</text>
+              <text x="106" y="218" font-size="11" font-weight="800" fill="#5b21b6" text-anchor="middle">溶原期异常切出（Excision）</text>
+              <!-- Phage with chimeric red+blue DNA -->
+              <g transform="translate(226,102)">
+                <polygon points="30,0 56,16 56,48 30,64 4,48 4,16" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+                <path d="M 14 32 L 30 32" stroke="#dc2626" stroke-width="5"/>
+                <path d="M 30 32 L 46 32" stroke="#2563eb" stroke-width="5"/>
+                <line x1="30" y1="64" x2="30" y2="90" stroke="#6d28d9" stroke-width="4"/>
+                <path d="M 30 90 L 14 106 M 30 90 L 46 106" stroke="#6d28d9" stroke-width="2.5"/>
+                <text x="30" y="124" font-size="10" font-weight="800" fill="#5b21b6" text-anchor="middle">温和噬菌体携带特定基因</text>
+              </g>
+              <path d="M 188 142 L 222 142" stroke="#6d28d9" stroke-width="3.5" class="flow-anim"/>
+              <path d="M 290 142 L 336 142" stroke="#6d28d9" stroke-width="3.5" class="flow-anim"/>
+              <!-- Recipient -->
+              <rect x="342" y="92" width="152" height="102" rx="48" fill="#ffffff" stroke="#6d28d9" stroke-width="3.5"/>
+              <ellipse cx="418" cy="142" rx="44" ry="22" fill="none" stroke="#64748b" stroke-width="3"/>
+              <path d="M 392 122 A 44 22 0 0 1 444 122" fill="none" stroke="#2563eb" stroke-width="6" class="pulse"/>
+              <text x="418" y="146" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">仅得特定位点基因</text>
+              <text x="418" y="218" font-size="11" font-weight="800" fill="#5b21b6" text-anchor="middle">受体菌获得特定性状</text>
+              <text x="260" y="260" font-size="11" font-weight="700" fill="#4c1d95" text-anchor="middle">口诀：「局」限性 = 仅「温和噬菌体」+「溶原期」+「整合位点两侧特定基因」</text>
+            </svg>`
+        };
+      }
+    }
+
+    // Lysogenic conversion
+    return {
+      badge: '④ 溶原性转换 · 噬菌体自身基因',
+      color: '#dc2626',
+      title: '溶原性转换（Lysogenic Conversion）',
+      en: 'Prophage genes directly express in host bacterium — NO donor bacterium needed!',
+      chips: '<span class="flag-chip flag-no">DNase 耐受</span><span class="flag-chip flag-no">可通过滤膜</span><span class="flag-chip flag-yes">前噬菌体自身基因</span>',
+      points: [
+        '<strong>与转导的本质区别：</strong>转导是噬菌体帮「别的供体细菌」搬 DNA；<strong>溶原性转换是温和噬菌体把「自己的基因」整合进宿主染色体（前噬菌体 prophage）并直接表达</strong>，使宿主菌不裂解且获得新性状！',
+        '<strong>四大经典毒素实例（必背）：</strong>① <strong>白喉毒素</strong>（白喉棒状杆菌 + β-棒状噬菌体）；② <strong>致热外毒素 / 红疹毒素</strong>（A 群链球菌）；③ <strong>肉毒毒素</strong>（肉毒梭菌）；④ <strong>α 毒素</strong>。',
+        '<strong>溶原性细菌 4 特性：</strong>正常分裂、对同种噬菌体产生免疫、性状可改变、溶原状态可被紫外线等终止。'
+      ],
+      quote: 'When a bacterial cell becomes lysogenized, genes carried by the prophage get expressed in the bacterial cell and change its properties. This process is called lysogenic conversion (e.g., diphtheria toxin).',
+      svg: `
+        <svg viewBox="0 0 520 290" role="img" aria-label="溶原性转换前噬菌体整合表达毒素示意图">
+          <rect x="10" y="10" width="500" height="270" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+          <text x="260" y="36" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">溶原性转换：温和噬菌体整合为前噬菌体 → 直接编码外毒素！</text>
+          <!-- Temperate phage -->
+          <g transform="translate(52,92)">
+            <polygon points="34,0 64,18 64,52 34,70 4,52 4,18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+            <path d="M 18 36 Q 34 20 50 36" fill="none" stroke="#dc2626" stroke-width="4.5"/>
+            <line x1="34" y1="70" x2="34" y2="98" stroke="#dc2626" stroke-width="4"/>
+            <path d="M 34 98 L 14 114 M 34 98 L 54 114" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="34" y="132" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">温和噬菌体（如 β-噬菌体）</text>
+          </g>
+          <path d="M 126 144 L 194 144" stroke="#dc2626" stroke-width="4" class="flow-anim"/>
+          <text x="160" y="130" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">注入自身基因</text>
+          <text x="160" y="164" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">不裂解宿主菌</text>
+          <!-- Lysogenic bacterium -->
+          <rect x="200" y="84" width="292" height="122" rx="58" fill="#ffffff" stroke="#dc2626" stroke-width="3.5"/>
+          <ellipse cx="308" cy="145" rx="64" ry="30" fill="none" stroke="#475569" stroke-width="3"/>
+          <!-- Integrated prophage tox gene -->
+          <path d="M 272 118 A 64 30 0 0 1 344 118" fill="none" stroke="#dc2626" stroke-width="7" class="pulse"/>
+          <text x="308" y="142" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">前噬菌体（Prophage）</text>
+          <text x="308" y="159" font-size="10" fill="#475569" text-anchor="middle">整合进染色体 · 随分裂遗传</text>
+          <!-- Expressed toxins -->
+          <rect x="386" y="114" width="90" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="431" y="133" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">表达毒力蛋白</text>
+          <text x="431" y="150" font-size="10" font-weight="700" fill="#7f1d1d" text-anchor="middle">白喉 / 红疹</text>
+          <text x="431" y="166" font-size="10" font-weight="700" fill="#7f1d1d" text-anchor="middle">肉毒 / α 毒素</text>
+          <text x="260" y="254" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">必记区别：溶原性转换表达的是「噬菌体自身基因」，不需要第二株供体细菌！</text>
+        </svg>`
+    };
+  }
+
+  /* Interactive Diagnostic Decision Tree */
+  const diag = { dnase: false, filter: true, phage: 'none' };
+
+  function setDiag(key, val) {
+    diag[key] = val;
+    updateDiagUI();
+  }
+
+  function loadExp(key) {
+    if (key === 'griffith') { diag.dnase = true; diag.filter = false; diag.phage = 'none'; }
+    if (key === 'utube')    { diag.dnase = false; diag.filter = true; diag.phage = 'none'; }
+    if (key === 'tdx')      { diag.dnase = false; diag.filter = false; diag.phage = 'donor'; }
+    if (key === 'diph')     { diag.dnase = false; diag.filter = false; diag.phage = 'own'; }
+    updateDiagUI();
+  }
+
+  function updateDiagUI() {
+    document.getElementById('d-yes').classList.toggle('active', diag.dnase === true);
+    document.getElementById('d-no').classList.toggle('active', diag.dnase === false);
+    document.getElementById('f-yes').classList.toggle('active', diag.filter === true);
+    document.getElementById('f-no').classList.toggle('active', diag.filter === false);
+    document.getElementById('p-none').classList.toggle('active', diag.phage === 'none');
+    document.getElementById('p-donor').classList.toggle('active', diag.phage === 'donor');
+    document.getElementById('p-own').classList.toggle('active', diag.phage === 'own');
+
+    const box = document.getElementById('verdict-box');
+    let tag = '', color = '#475569', title = '', desc = '';
+
+    if (diag.dnase && !diag.filter && diag.phage === 'none') {
+      tag = '✓ 唯一匹配 · 转化';
+      color = '#2563eb';
+      title = '转化（Transformation）';
+      desc = '<strong>判读依据：</strong>只有<strong>转化</strong>的 DNA 裸露在细胞外，因此<strong>会被 DNase 降解阻断</strong>；游离 DNA 分子极小，能自由通过细菌滤膜，不需要细胞接触，也不需要噬菌体（Griffith/Avery 实验）。';
+    } else if (!diag.dnase && diag.filter && diag.phage === 'none') {
+      tag = '✓ 唯一匹配 · 接合';
+      color = '#d97706';
+      title = '接合（Conjugation）';
+      desc = '<strong>判读依据：</strong>供体与受体必须通过<strong>性菌毛直接物理接触</strong>，因此会被 U 型管<strong>细菌滤膜完全阻断</strong>；DNA 在接合通道内部传递，不受外界 DNase 影响（适用于 F⁺/Hfr/R 质粒）。';
+    } else if (!diag.dnase && !diag.filter && diag.phage === 'donor') {
+      tag = '✓ 唯一匹配 · 转导';
+      color = '#7c3aed';
+      title = '转导（Transduction）';
+      desc = '<strong>判读依据：</strong>噬菌体体积微小能<strong>穿过细菌滤膜</strong>（无需两菌接触），蛋白质衣壳严密保护内部供体菌 DNA 故<strong>耐受 DNase</strong>；关键是噬菌体仅充当搬运工，转移的是<strong>供体菌 DNA</strong>（分普遍性与局限性）。';
+    } else if (!diag.dnase && !diag.filter && diag.phage === 'own') {
+      tag = '✓ 唯一匹配 · 溶原性转换';
+      color = '#dc2626';
+      title = '溶原性转换（Lysogenic Conversion）';
+      desc = '<strong>判读依据：</strong>温和噬菌体可穿过滤膜且耐受 DNase，感染宿主菌后不裂解，将其<strong>自身基因</strong>作为<strong>前噬菌体</strong>整合进宿主染色体直接表达新毒力（白喉毒素、红疹毒素、肉毒毒素、α 毒素）。';
+    } else {
+      tag = '⚠️ 组合提示 · 核对条件';
+      color = '#64748b';
+      title = '当前开关组合无单一经典方式对应';
+      desc = '排查提示：① 若 <strong>DNase 阻断</strong>，说明 DNA 裸露游离 → 必然不需滤膜接触、也不靠噬菌体（转化）；② 若 <strong>细菌滤膜阻断</strong>，说明需要菌体直接接触 → 必然耐受 DNase、不靠噬菌体（接合）；③ 若 <strong>两者都不阻断</strong> → 必然由<strong>噬菌体</strong>介导（转导或溶原性转换）。点左侧 4 个经典情景按钮可一键验证！';
+    }
+
+    box.style.borderColor = color;
+    box.innerHTML = `
+      <span class="verdict-tag" style="background:${color}">${tag}</span>
+      <h3 class="verdict-title" style="color:${color};">${title}</h3>
+      <p style="margin:0; font-size:13.8px;">${desc}</p>
+    `;
+  }
+
+  /* 3 Self-Test MCQs */
+  const questions = [
+    {
+      stem: '1. 在 U 型管实验中，用细菌滤膜隔开供体与受体菌后基因转移仍能正常发生，但向培养液中加入 DNase 后基因转移完全中止。该转移方式是？',
+      options: [
+        'A. 转化（Transformation）',
+        'B. 接合（Conjugation）',
+        'C. 普遍性转导（Generalized transduction）',
+        'D. 溶原性转换（Lysogenic conversion）'
+      ],
+      ans: 0,
+      exp: '正确选 A：四种方式中，唯有「转化」的供体 DNA 裸露游离于细胞外，因此对 DNase 敏感（一加 DNase 就阻断），且游离 DNA 可自由通过细菌滤膜。接合会被滤膜阻断，转导与溶原性转换受噬菌体衣壳保护而不怕 DNase。'
+    },
+    {
+      stem: '2. 关于普遍性转导与局限性转导的比较，下列哪一项表述完全正确？',
+      options: [
+        'A. 普遍性转导只能由毒性噬菌体介导，局限性转导可由毒性或温和噬菌体介导',
+        'B. 普遍性转导在裂解期随机包装供体菌任何 DNA 片段（毒性或温和噬菌体均可）；局限性转导仅由温和噬菌体在溶原期异常切出，只转移前噬菌体整合位点两侧的特定基因',
+        'C. 局限性转导表达的是前噬菌体自身编码的毒素基因，无需供体菌染色体参与',
+        'D. 普遍性转导需要供体菌与受体菌通过性菌毛直接接触'
+      ],
+      ans: 1,
+      exp: '正确选 B：「普」遍性转导 = 毒性/温和噬菌体皆可 + 裂解期 + 任何 DNA 片段；「局」限性转导 = 仅温和噬菌体 + 溶原期前噬菌体偏切 + 整合位点两旁特定供体基因。C 项描述的是溶原性转换，D 项是接合。'
+    },
+    {
+      stem: '3. 无毒白喉棒状杆菌被 β-棒状噬菌体感染溶原化后获得产生白喉毒素的能力，以及 G⁻ 菌通过 R 质粒迅速扩散多重耐药性（MDR），这两者分别属于哪种机制？',
+      options: [
+        'A. 普遍性转导；转化',
+        'B. 局限性转导；原生质体融合',
+        'C. 溶原性转换；接合（由 R 质粒 RTF 与携带多 Tn 的 r 决定因子介导）',
+        'D. 转化；溶原性转换'
+      ],
+      ans: 2,
+      exp: '正确选 C：白喉毒素、致热外毒素（红疹毒素）、肉毒毒素和 α 毒素均是「溶原性转换」的经典实例（前噬菌体自身基因表达）；R 质粒靠 RTF 编码性菌毛经「接合」在 G⁻ 菌间扩散，其 r 决定因子上多个 Tn 相邻连接造成多重耐药（MDR）。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderTab();
+  updateDiagUI();
+  renderQuiz();
+</script>
+</body>
+</html>

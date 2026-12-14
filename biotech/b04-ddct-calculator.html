@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B04 ΔΔCt 相对定量计算器与归一化 · ΔΔCt Relative Quantitation &amp; Normalisation</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  /* Presets */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 56px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .preset-btn.active small { color: #0f766e; }
+
+  /* Two columns of sliders */
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .sample-panel {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #fafcff;
+  }
+  .sample-panel.ctrl { border-color: #bfdbfe; background: #f8fbff; }
+  .sample-panel.test { border-color: #99f6e4; background: #f4fdfb; }
+  .panel-hdr {
+    font-size: 14.5px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sl-row { margin-bottom: 10px; }
+  .sl-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ct-num {
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .sample-panel.ctrl input[type="range"] { accent-color: var(--blue); }
+
+  /* Step-by-step Formula Pipeline */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pipe-step {
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+  }
+  .pipe-step .step-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .pipe-step .formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .pipe-step .result {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .pipe-step.up { background: var(--green-soft); border-color: #86efac; }
+  .pipe-step.up .result { color: #166534; }
+  .pipe-step.down { background: var(--red-soft); border-color: #fca5a5; }
+  .pipe-step.down .result { color: #991b1b; }
+  .pipe-step.flat { background: var(--blue-soft); border-color: #93c5fd; }
+  .pipe-step.flat .result { color: #1e3a8a; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 560px; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #115e59; }
+  .explain-box.alert { background: var(--amber-soft); border-left-color: var(--amber); }
+  .explain-box.alert strong { color: #92400e; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B04 相对定量 · 互动课件</div>
+    <h1>2<sup>−ΔΔCₜ</sup> 相对定量计算器：管家基因如何救回「上样量陷阱」？</h1>
+    <p class="subtitle">Live ΔCₜ → ΔΔCₜ → 2<sup>−ΔΔCₜ</sup> Fold-Change Calculator &amp; Housekeeping Gene (ACTB / GAPDH) Normalisation Simulator</p>
+  </header>
+
+  <!-- Step 1: Presets & Sliders -->
+  <section class="card">
+    <h2 class="section-title">第一步：选择经典教学场景或自由拖动 4 个 Cₜ 滑块 <span class="pill">无需标准曲线</span></h2>
+
+    <div class="presets" role="group" aria-label="相对定量预设场景">
+      <button type="button" class="preset-btn active" id="pre-up" onclick="applyPreset('up')">
+        <span>① 药物诱导上调（8.0×）</span>
+        <small>ΔΔCₜ = −3.0 → 2³ = 8 倍上调</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-down" onclick="applyPreset('down')">
+        <span>② siRNA 敲低（0.125×）</span>
+        <small>ΔΔCₜ = +3.0 → 2⁻³ = 降至 1/8</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-zeb1" onclick="applyPreset('zeb1')">
+        <span>③ 实验 1：ZEB1 侵袭株（~21×）</span>
+        <small>MDA-MB-231 vs MCF-7（ACTB 内参）</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-trap" onclick="applyPreset('trap')">
+        <span>④ 原始 Cₜ 陷阱被归一化救回！</span>
+        <small>原始似降 0.5× → 校正后实为升 4.0×！</small>
+      </button>
+    </div>
+
+    <div class="group-grid">
+      <div class="sample-panel ctrl">
+        <div class="panel-hdr" style="color:#1e3a8a;">
+          <span>对照组 / 校准品（Control / Calibrator）</span>
+          <span style="font-size:12px;">基准 = 1.0×</span>
+        </div>
+        <div class="sl-row">
+          <div class="sl-head">
+            <span>目的基因 Target Cₜ（对照）</span>
+            <span class="ct-num" id="v-ct-ct">26.5</span>
+          </div>
+          <input type="range" id="sl-ct-ct" min="12" max="36" step="0.1" value="26.5" oninput="onSlider()" aria-label="对照组目的基因Ct">
+        </div>
+        <div class="sl-row" style="margin-bottom:0;">
+          <div class="sl-head">
+            <span>管家基因 ACTB Cₜ（对照）</span>
+            <span class="ct-num" id="v-hk-ct">23.0</span>
+          </div>
+          <input type="range" id="sl-hk-ct" min="12" max="36" step="0.1" value="23.0" oninput="onSlider()" aria-label="对照组管家基因Ct">
+        </div>
+      </div>
+
+      <div class="sample-panel test">
+        <div class="panel-hdr" style="color:#115e59;">
+          <span>处理组 / 实验组（Treated / Test）</span>
+          <span style="font-size:12px;">相对对照计算倍数</span>
+        </div>
+        <div class="sl-row">
+          <div class="sl-head">
+            <span>目的基因 Target Cₜ（处理）</span>
+            <span class="ct-num" id="v-ct-tr">23.0</span>
+          </div>
+          <input type="range" id="sl-ct-tr" min="12" max="36" step="0.1" value="23.0" oninput="onSlider()" aria-label="处理组目的基因Ct">
+        </div>
+        <div class="sl-row" style="margin-bottom:0;">
+          <div class="sl-head">
+            <span>管家基因 ACTB Cₜ（处理）</span>
+            <span class="ct-num" id="v-hk-tr">22.5</span>
+          </div>
+          <input type="range" id="sl-hk-tr" min="12" max="36" step="0.1" value="22.5" oninput="onSlider()" aria-label="处理组管家基因Ct">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Live Step-by-Step Math & Comparison Visual -->
+  <section class="card">
+    <h2 class="section-title">第二步：四步实时推导（ΔCₜ → ΔΔCₜ → 2<sup>−ΔΔCₜ</sup>）与「原始 vs 归一化」对比</h2>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="step-tag">Step 1A · 对照组归一化</div>
+        <div class="formula" id="f-dct-c">ΔCₜ(Ctrl) = 26.5 − 23.0</div>
+        <div class="result" id="r-dct-c">+3.50</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-tag">Step 1B · 处理组归一化</div>
+        <div class="formula" id="f-dct-t">ΔCₜ(Test) = 23.0 − 22.5</div>
+        <div class="result" id="r-dct-t">+0.50</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-tag">Step 2 · 组间相减 ΔΔCₜ</div>
+        <div class="formula" id="f-ddct">ΔΔCₜ = 0.50 − 3.50</div>
+        <div class="result" id="r-ddct">−3.00</div>
+      </div>
+      <div class="pipe-step up" id="box-fc">
+        <div class="step-tag">Step 3 · 相对表达倍数</div>
+        <div class="formula" id="f-fc">2^(−(−3.00)) = 2^(+3.00)</div>
+        <div class="result" id="r-fc">8.00× 上调</div>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="ddct-svg" viewBox="0 0 840 270" role="img" aria-label="原始未归一化对比与管家基因归一化后真实倍数对比可视化"></svg>
+    </div>
+
+    <div class="explain-box" id="ddct-explain"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>记住负号方向（考场防算反！）</b>
+        • Cₜ 越<strong>小</strong> = 模板越<strong>多</strong>！<br>
+        • ΔΔCₜ = <strong>−1</strong> → 2<sup>+1</sup> = <strong>上调 2 倍（Up-regulated）</strong><br>
+        • ΔΔCₜ = <strong>+1</strong> → 2<sup>−1</sup> = <strong>下调至 0.5 倍（Down-regulated）</strong><br>
+        • ΔΔCₜ = <strong>0</strong> → 2<sup>0</sup> = <strong>1.0（无变化）</strong>
+      </div>
+      <div class="term-card">
+        <b>ΔΔCₜ 方法的 2 个关键前提（SAQ 必写）</b>
+        ① <strong>管家基因稳定</strong>：ACTB / GAPDH / B2M / TBP 在所选实验条件下表达恒定，用于校正 RNA 质量、逆转录效率与上样量差异。<br>
+        ② <strong>扩增效率相近</strong>：目的基因与管家基因的 PCR 扩增效率必须近似（≈100%），否则 2<sup>−ΔΔCₜ</sup> 会产生偏差！
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B04 ΔΔCₜ 相对定量互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  const presets = {
+    up:   { ctC: 26.5, hkC: 23.0, ctT: 23.0, hkT: 22.5 },
+    down: { ctC: 26.5, hkC: 23.0, ctT: 28.5, hkT: 22.0 },
+    zeb1: { ctC: 28.1, hkC: 21.2, ctT: 23.5, hkT: 21.0 },
+    trap: { ctC: 24.0, hkC: 20.0, ctT: 25.0, hkT: 23.0 }
+  };
+  let activePreset = 'up';
+
+  function applyPreset(key) {
+    activePreset = key;
+    const p = presets[key];
+    document.getElementById('sl-ct-ct').value = p.ctC;
+    document.getElementById('sl-hk-ct').value = p.hkC;
+    document.getElementById('sl-ct-tr').value = p.ctT;
+    document.getElementById('sl-hk-tr').value = p.hkT;
+    ['up', 'down', 'zeb1', 'trap'].forEach(k => {
+      document.getElementById('pre-' + k).classList.toggle('active', k === key);
+    });
+    renderCalc();
+  }
+
+  function onSlider() {
+    activePreset = null;
+    ['up', 'down', 'zeb1', 'trap'].forEach(k => {
+      document.getElementById('pre-' + k).classList.remove('active');
+    });
+    renderCalc();
+  }
+
+  function fmtSigned(n) {
+    return (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n).toFixed(2);
+  }
+  function fmtFC(fc) {
+    if (fc >= 100) return fc.toFixed(0) + '×';
+    if (fc >= 10) return fc.toFixed(1) + '×';
+    if (fc >= 0.01) return fc.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '×';
+    return fc.toExponential(2) + '×';
+  }
+
+  function renderCalc() {
+    const ctC = Number(document.getElementById('sl-ct-ct').value);
+    const hkC = Number(document.getElementById('sl-hk-ct').value);
+    const ctT = Number(document.getElementById('sl-ct-tr').value);
+    const hkT = Number(document.getElementById('sl-hk-tr').value);
+
+    document.getElementById('v-ct-ct').textContent = ctC.toFixed(1);
+    document.getElementById('v-hk-ct').textContent = hkC.toFixed(1);
+    document.getElementById('v-ct-tr').textContent = ctT.toFixed(1);
+    document.getElementById('v-hk-tr').textContent = hkT.toFixed(1);
+
+    const dCtC = ctC - hkC;
+    const dCtT = ctT - hkT;
+    const ddCt = dCtT - dCtC;
+    const fc = Math.pow(2, -ddCt);
+
+    // Raw (misleading unnormalised) fold change if someone blindly did 2^-(ctT - ctC)
+    const rawDiff = ctT - ctC;
+    const rawFC = Math.pow(2, -rawDiff);
+    const hkDiff = hkT - hkC; // positive means Treated had LESS cDNA loaded!
+
+    document.getElementById('f-dct-c').textContent = `ΔCₜ(Ctrl) = ${ctC.toFixed(1)} − ${hkC.toFixed(1)}`;
+    document.getElementById('r-dct-c').textContent = fmtSigned(dCtC);
+
+    document.getElementById('f-dct-t').textContent = `ΔCₜ(Test) = ${ctT.toFixed(1)} − ${hkT.toFixed(1)}`;
+    document.getElementById('r-dct-t').textContent = fmtSigned(dCtT);
+
+    document.getElementById('f-ddct').textContent = `ΔΔCₜ = ${dCtT.toFixed(2)} − (${dCtC.toFixed(2)})`;
+    document.getElementById('r-ddct').textContent = fmtSigned(ddCt);
+
+    const negDdct = -ddCt;
+    document.getElementById('f-fc').textContent = `2^(${fmtSigned(negDdct)})`;
+    const boxFC = document.getElementById('box-fc');
+    let dirText = '无明显变化';
+    if (fc > 1.05) { boxFC.className = 'pipe-step up'; dirText = '上调 Up'; }
+    else if (fc < 0.95) { boxFC.className = 'pipe-step down'; dirText = '下调 Down'; }
+    else { boxFC.className = 'pipe-step flat'; dirText = '持平'; }
+    document.getElementById('r-fc').textContent = `${fmtFC(fc)} ${dirText}`;
+
+    // Build SVG comparing:
+    // Left: Raw C_T visual bars (inverted height = abundance!) + HK loading ratio
+    // Right: Log2 Fold Change Divergence Bar (Raw Misleading vs ACTB-Normalised True!)
+    const svg = document.getElementById('ddct-svg');
+    // Left panel: x 10..405
+    // Map Ct (12..36) to abundance bar height (smaller Ct = taller bar!)
+    const ctBarH = ct => Math.max(14, Math.min(148, ((38 - ct) / 26) * 148));
+    const hCtC = ctBarH(ctC), hHkC = ctBarH(hkC), hCtT = ctBarH(ctT), hHkT = ctBarH(hkT);
+    const baseY = 210;
+
+    // Right panel: x 420..830 — Log2(FC) bar chart centered at 0 (x = 625)
+    const cx0 = 625;
+    const maxLog = 6; // ±6 cycles -> 64x
+    const logToW = val => Math.max(-165, Math.min(165, (val / maxLog) * 165));
+    const wRaw = logToW(-rawDiff);
+    const wTrue = logToW(-ddCt);
+
+    const rawCol = -rawDiff >= 0 ? '#94a3b8' : '#f87171';
+    const trueCol = -ddCt > 0.05 ? '#16a34a' : (-ddCt < -0.05 ? '#dc2626' : '#2563eb');
+    const flipWarning = (rawDiff * ddCt < 0) && Math.abs(hkDiff) >= 1.0;
+
+    let html = `
+      <!-- Left: Relative Template Abundance by Ct (Lower Ct = Higher Abundance) -->
+      <rect x="10" y="10" width="398" height="250" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="24" y="34" font-size="13" font-weight="700" fill="#172033">Cₜ 对应的模板量直观图（柱越高 = Cₜ 越小 = 越多）</text>
+      <line x1="28" y1="${baseY}" x2="392" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <!-- Control pair -->
+      <rect x="52" y="${baseY - hCtC}" width="46" height="${hCtC}" rx="6" fill="#2563eb"/>
+      <text x="75" y="${baseY - hCtC - 6}" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Cₜ ${ctC.toFixed(1)}</text>
+      <text x="75" y="${baseY + 15}" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">目的基因</text>
+
+      <rect x="108" y="${baseY - hHkC}" width="46" height="${hHkC}" rx="6" fill="#93c5fd"/>
+      <text x="131" y="${baseY - hHkC - 6}" font-size="10.5" font-weight="800" fill="#3b82f6" text-anchor="middle">Cₜ ${hkC.toFixed(1)}</text>
+      <text x="131" y="${baseY + 15}" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">ACTB</text>
+      <text x="103" y="${baseY + 34}" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">对照组 Control</text>
+
+      <!-- Divider -->
+      <line x1="208" y1="48" x2="208" y2="245" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+
+      <!-- Treated pair -->
+      <rect x="242" y="${baseY - hCtT}" width="46" height="${hCtT}" rx="6" fill="#0d9488"/>
+      <text x="265" y="${baseY - hCtT - 6}" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">Cₜ ${ctT.toFixed(1)}</text>
+      <text x="265" y="${baseY + 15}" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">目的基因</text>
+
+      <rect x="298" y="${baseY - hHkT}" width="46" height="${hHkT}" rx="6" fill="#5eead4"/>
+      <text x="321" y="${baseY - hHkT - 6}" font-size="10.5" font-weight="800" fill="#0d9488" text-anchor="middle">Cₜ ${hkT.toFixed(1)}</text>
+      <text x="321" y="${baseY + 15}" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">ACTB</text>
+      <text x="293" y="${baseY + 34}" font-size="11.5" font-weight="800" fill="#115e59" text-anchor="middle">处理组 Treated</text>
+
+      <!-- Right: Raw vs Normalised Fold Change -->
+      <rect x="422" y="10" width="408" height="250" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="436" y="34" font-size="13" font-weight="700" fill="#172033">不归一化（错误直比）vs 管家基因归一化（正确结果）</text>
+
+      <!-- Zero axis -->
+      <line x1="${cx0}" y1="54" x2="${cx0}" y2="210" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text x="${cx0}" y="226" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">1.0× (无变化)</text>
+      <text x="462" y="226" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">← 下调 Down</text>
+      <text x="788" y="226" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">上调 Up →</text>
+
+      <!-- Bar 1: Raw unnormalised -->
+      <text x="438" y="72" font-size="11.5" font-weight="700" fill="#64748b">① 若盲目直接比原始 Target Cₜ（未归一化）：</text>
+      <rect x="${wRaw >= 0 ? cx0 : cx0 + wRaw}" y="82" width="${Math.max(4, Math.abs(wRaw))}" height="28" rx="6" fill="${rawCol}" opacity="0.85"/>
+      <text x="${wRaw >= 0 ? Math.min(815, cx0 + Math.abs(wRaw) + 8) : Math.max(438, cx0 + wRaw - 8)}" y="100" font-size="12" font-weight="800" fill="#475569" text-anchor="${wRaw >= 0 ? 'start' : 'end'}">${fmtFC(rawFC)}</text>
+
+      <!-- Bar 2: Normalised 2^-ddCt -->
+      <text x="438" y="146" font-size="12" font-weight="800" fill="#172033">② 经 ACTB 归一化后（真实 2⁻ΔΔCₜ）：</text>
+      <rect x="${wTrue >= 0 ? cx0 : cx0 + wTrue}" y="156" width="${Math.max(4, Math.abs(wTrue))}" height="32" rx="6" fill="${trueCol}"/>
+      <text x="${wTrue >= 0 ? Math.min(815, cx0 + Math.abs(wTrue) + 8) : Math.max(438, cx0 + wTrue - 8)}" y="177" font-size="13" font-weight="900" fill="${trueCol}" text-anchor="${wTrue >= 0 ? 'start' : 'end'}">${fmtFC(fc)}</text>
+
+      <rect x="438" y="234" width="376" height="20" rx="5" fill="${flipWarning ? '#fef2f2' : '#f0fdfa'}" stroke="${flipWarning ? '#fca5a5' : '#99f6e4'}"/>
+      <text x="626" y="248" font-size="10.5" font-weight="700" fill="${flipWarning ? '#991b1b' : '#0f766e'}" text-anchor="middle">${flipWarning ? '⚠ 方向完全反转！不归一化会把真实上调误判为下调！' : `ACTB 差值 ΔCₜ(HK) = ${fmtSigned(hkDiff)} cycles（约 ${Math.pow(2, Math.abs(hkDiff)).toFixed(1)}× 上样量差）`}</text>
+    `;
+    svg.innerHTML = html;
+
+    // Dynamic explanation
+    const expEl = document.getElementById('ddct-explain');
+    if (flipWarning) {
+      expEl.className = 'explain-box alert';
+      expEl.innerHTML = `<strong>⚠ 经典考场陷阱（上样量/RT 效率偏差被管家基因救回！）：</strong>单看原始目的基因 Cₜ，处理组（${ctT.toFixed(1)}）反而比对照组（${ctC.toFixed(1)}）更晚，貌似「下调」至 <strong>${fmtFC(rawFC)}</strong>！但看管家基因 ACTB：处理组晚了 <strong>${Math.abs(hkDiff).toFixed(1)}</strong> 个循环，说明处理组 cDNA 投入量少了约 <strong>${Math.pow(2, Math.abs(hkDiff)).toFixed(1)} 倍</strong>。经 ACTB 归一化后，ΔΔCₜ = <strong>${fmtSigned(ddCt)}</strong> → 真实表达实际是 <strong>${fmtFC(fc)}（${dirText}）</strong>！`;
+    } else if (Math.abs(hkDiff) > 2.0) {
+      expEl.className = 'explain-box alert';
+      expEl.innerHTML = `<strong>⚠ 管家基因波动提示：</strong>两组 ACTB 的 Cₜ 相差 <strong>${Math.abs(hkDiff).toFixed(1)}</strong> 个循环（超过 2 个循环）。除了上样量/RNA 浓度明显不同外，在真实实验中也要警惕：该管家基因是否在你的处理条件下本身不稳定？若不稳定须换用其他内参（如 GAPDH、B2M、TBP）。`;
+    } else {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = `<strong>✓ 归一化计算完成：</strong>两组 ACTB 均稳定（相差仅 ${Math.abs(hkDiff).toFixed(1)} 个循环），表明 RNA 投入量与逆转录效率可比。经 <code>ΔCₜ(Test) − ΔCₜ(Ctrl) = ${fmtSigned(ddCt)}</code> 算得 <code>2<sup>−ΔΔCₜ</sup> = ${fmtFC(fc)}</code>，即处理组目的基因表达相对对照组<strong>${dirText}</strong>（±1 循环 ≈ 2 倍变化）。`;
+    }
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 在 RT-qPCR 相对定量实验中，对照组目的基因 Cₜ = 26.5、GAPDH Cₜ = 23.0；药物处理组目的基因 Cₜ = 23.0、GAPDH Cₜ = 22.5。药物处理后该基因的相对表达倍数（2⁻ΔΔCₜ）是多少？',
+      options: [
+        'A. 0.125 倍（下调至 1/8）',
+        'B. 3.0 倍（上调 3 倍）',
+        'C. 8.0 倍（上调 8 倍）',
+        'D. 16.0 倍（上调 16 倍）'
+      ],
+      ans: 2,
+      exp: '正确选 C（B04 课件 p12 原例题）：ΔCₜ(对照) = 26.5 − 23.0 = +3.5；ΔCₜ(处理) = 23.0 − 22.5 = +0.5；ΔΔCₜ = 0.5 − 3.5 = −3.0；Fold change = 2^(−(−3.0)) = 2³ = 8.0 倍上调！'
+    },
+    {
+      stem: '2. 为什么在相对定量 RT-qPCR 中必须在同一样本中同时检测管家基因（housekeeping gene，如 ACTB 或 GAPDH）？',
+      options: [
+        'A. 用来替代标准曲线计算样本里 RNA 的绝对拷贝数（copies/mL）',
+        'B. 用来校正样本间 RNA 质量、投入量、逆转录（cDNA 合成）效率及上样量的技术差异（归一化）',
+        'C. 让目的基因的扩增效率自动提高到 100%',
+        'D. 防止引物二聚体在 SYBR Green 反应中发光'
+      ],
+      ans: 1,
+      exp: '正确选 B（课堂题 L05L06 p24 原题）：A housekeeping gene is stably expressed under the selected conditions and normalises for technical variations in RNA quantity/quality, cDNA synthesis efficiency and loading.'
+    },
+    {
+      stem: '3. 使用 2⁻ΔΔCₜ 法计算相对表达倍数时，除了要求管家基因表达稳定，还必须满足哪一个核心假设？',
+      options: [
+        'A. 目的基因与管家基因的扩增产物长度必须完全相同',
+        'B. 必须先跑琼脂糖凝胶电泳测条带灰度值',
+        'C. 目的基因与管家基因的 PCR 扩增效率相近（均接近 100%）',
+        'D. 必须绘制 6 个浓度的标准曲线才能算 ΔΔCₜ'
+      ],
+      ans: 2,
+      exp: '正确选 C：2⁻ΔΔCₜ 中的底数「2」默认两个基因每轮都翻倍（效率相近且接近 100%）；若两者效率差异大，ΔΔCₜ 会严重失真。注意相对定量不需要标准曲线，也不需要跑胶。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  applyPreset('up');
+  renderQuiz();
+</script>
+</body>
+</html>

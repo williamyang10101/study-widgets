@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch00 表观分布容积 Vd 与体液房室分配 · Apparent Volume of Distribution &amp; Compartments</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Presets */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.8px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active small { color: #1d4ed8; }
+
+  /* Sliders & Toggles */
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .ctrl-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fafcff;
+  }
+  .slider-item { margin-bottom: 12px; }
+  .slider-item:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 9px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+
+  .toggles { display: flex; flex-direction: column; gap: 10px; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    min-height: 58px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+  }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-label strong { display: block; font-size: 13.8px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-purple .switch::after,
+  .toggle-row.on-amber .switch::after { transform: translateX(22px); }
+
+  .formula-bar {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .formula-eq {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* SVG Box */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+  .bar-anim { transition: width 0.35s ease, x 0.35s ease, fill 0.25s ease; }
+
+  /* Stats & Answer Template */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
+  .stat-box.blue { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+  .stat-box.amber { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.purple { background: var(--purple-soft); border-color: #ddd6fe; color: #5b21b6; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .en-template {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px dashed #93c5fd;
+    font-size: 13.2px;
+    color: #1e293b;
+  }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.3px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch00 B 卷必考计算 · 互动课件</div>
+    <h1>表观分布容积 Vd 与体液房室分配</h1>
+    <p class="subtitle">Apparent Volume of Distribution (Vd = Dose / C₀) · 70 kg Adult Body-Water Compartments &amp; Drug Distribution</p>
+  </header>
+
+  <!-- Step 1: Controls -->
+  <section class="card">
+    <h2 class="section-title">第一步：选代表药或拖动剂量与 C₀ 滑块 <span class="pill">70 kg 成人基准</span></h2>
+
+    <div class="presets" role="group" aria-label="代表药预设">
+      <button type="button" class="preset-btn active" id="pre-warfarin" onclick="applyPreset('warfarin')">
+        <span>① 血浆滞留（~3.5 L）</span>
+        <small>华法林 / 肝素 · 样卷 P1 Q2</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-genta" onclick="applyPreset('genta')">
+        <span>② 细胞外液（~14–16 L）</span>
+        <small>庆大霉素 / 羧苄西林（WS1）</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-ethanol" onclick="applyPreset('ethanol')">
+        <span>③ 全身体液（~42–45 L）</span>
+        <small>乙醇 / 苯妥英 / 磺胺二甲嘧啶</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-digoxin" onclick="applyPreset('digoxin')">
+        <span>④ 广泛组织结合（&gt;50 L）</span>
+        <small>地高辛（~630 L）/ 硫喷妥</small>
+      </button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-panel">
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>静注剂量 Dose (Q)</span>
+            <span class="slider-val" id="lbl-dose">70 mg</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-dose" min="20" max="1000" step="10" value="70" oninput="onSliderInput()">
+          </div>
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>外推初始血浆浓度 C₀（t = 0）</span>
+            <span class="slider-val" id="lbl-c0">20.0 mg/L</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-c0log" min="-0.3" max="2.3" step="0.01" value="1.301" oninput="onSliderInput()">
+          </div>
+          <div style="font-size:11.8px; color:var(--muted);">拖动对数滑块（0.5 – 200 mg/L）：药物越往组织跑，血浆 C₀ 越低，表观 Vd 越大！</div>
+        </div>
+      </div>
+
+      <div class="ctrl-panel">
+        <div style="font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px;">理化性质调节开关（看对 C₀ 与 Vd 的实时影响）</div>
+        <div class="toggles">
+          <button type="button" class="toggle-row" id="tog-lipo" onclick="toggleProp('lipo')" aria-pressed="false">
+            <div class="toggle-label">
+              <strong>高脂溶性 / 强组织结合（Lipophilic / Tissue Binding）</strong>
+              <span>药物离开血浆进入细胞/脂肪 → C₀ 显著下降 → Vd 大幅增大</span>
+            </div>
+            <div class="switch" aria-hidden="true"></div>
+          </button>
+
+          <button type="button" class="toggle-row" id="tog-ppb" onclick="toggleProp('ppb')" aria-pressed="false">
+            <div class="toggle-label">
+              <strong>高血浆蛋白结合（High Plasma-Protein Binding）</strong>
+              <span>药物被白蛋白“拴”在血管内 → C₀ 偏高 → Vd 趋近血浆（~3–4 L）</span>
+            </div>
+            <div class="switch" aria-hidden="true"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <span>核心计算公式：<span class="formula-eq" id="formula-live">Vd = 70 mg ÷ 20.0 mg/L = 3.5 L (0.05 L/kg)</span></span>
+      <span style="font-size:12.5px; color:var(--muted);">单位核对：mg ÷ (mg/L) = <strong>L</strong> · 除以 70 kg = <strong>L/kg</strong></span>
+    </div>
+  </section>
+
+  <!-- Step 2: Animated SVG Body-Water Compartment Diagram -->
+  <section class="card">
+    <h2 class="section-title">第二步：体液房室分布与 Vd 标尺动画</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 820 355" role="img" aria-label="70 kg 成人体液房室与表观分布容积 Vd 动态分布图">
+        <!-- Left Panel: Nested Anatomical Compartments -->
+        <rect x="8" y="8" width="380" height="339" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="24" y="34" font-size="14.5" font-weight="700" fill="#1e293b">体液与组织房室示意图（70 kg 成人）</text>
+
+        <!-- Layer 4: Deep Tissue / Fat (>50 L) -->
+        <rect id="zone-tissue" x="22" y="48" width="352" height="284" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+        <text x="34" y="70" font-size="12.5" font-weight="700" fill="#6b21a8">深部组织 / 脂肪结合（Tissue / Fat，Vd &gt; 45–50 L）</text>
+
+        <!-- Layer 3: Intracellular Fluid (TBW ~42–45 L) -->
+        <rect id="zone-tbw" x="38" y="84" width="320" height="232" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+        <text x="50" y="106" font-size="12.5" font-weight="700" fill="#92400e">细胞内液 + 细胞外液 = 全身体液 TBW（~42–45 L · 60%）</text>
+
+        <!-- Layer 2: Interstitial / ECF (~14–16 L) -->
+        <rect id="zone-ecf" x="56" y="122" width="284" height="176" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+        <text x="68" y="144" font-size="12.5" font-weight="700" fill="#0f766e">细胞外液 ECF（血浆 + 组织间液，~14–16 L · 20%）</text>
+
+        <!-- Layer 1: Plasma (~3–3.6 L) -->
+        <rect id="zone-plasma" x="86" y="164" width="224" height="114" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="198" y="188" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">血浆 Plasma（~3–3.6 L · 5%）</text>
+        <text id="svg-c0-tag" x="198" y="208" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">测得 C₀ = 20.0 mg/L</text>
+        <text id="svg-binding-tag" x="198" y="264" font-size="11" fill="#475569" text-anchor="middle">采血仅能测到血管内血浆浓度</text>
+
+        <!-- Dynamic drug molecule dots container -->
+        <g id="drug-dots"></g>
+
+        <!-- Right Panel: Vd Compartment Scale Bar -->
+        <rect x="404" y="8" width="408" height="339" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="422" y="34" font-size="14.5" font-weight="700" fill="#1e293b">Vd 数值与体液房室标尺（动态条形图）</text>
+
+        <!-- Reference Compartment Bars -->
+        <text x="422" y="68" font-size="12" font-weight="700" fill="#1d4ed8">① 血浆 Plasma（~3–3.6 L · 0.05 L/kg）</text>
+        <rect x="422" y="75" width="370" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+        <rect x="422" y="75" width="44" height="18" rx="9" fill="#3b82f6"/>
+        <text x="474" y="88" font-size="11" fill="#334155">肝素、华法林（大分子/高蛋白结合）</text>
+
+        <text x="422" y="118" font-size="12" font-weight="700" fill="#0f766e">② 细胞外液 ECF（~14–16 L · 0.2 L/kg）</text>
+        <rect x="422" y="125" width="370" height="18" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+        <rect x="422" y="125" width="120" height="18" rx="9" fill="#0d9488"/>
+        <text x="550" y="138" font-size="11" fill="#334155">庆大霉素、阿莫西林、羧苄西林</text>
+
+        <text x="422" y="168" font-size="12" font-weight="700" fill="#b45309">③ 全身体液 TBW（~42–45 L · 0.6 L/kg）</text>
+        <rect x="422" y="175" width="370" height="18" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+        <rect x="422" y="175" width="228" height="18" rx="9" fill="#d97706"/>
+        <text x="658" y="188" font-size="11" fill="#334155">乙醇、苯妥英、茶碱</text>
+
+        <text x="422" y="218" font-size="12" font-weight="700" fill="#6b21a8">④ 广泛组织/脂肪结合（&gt;50 L · &gt;0.7 L/kg）</text>
+        <rect x="422" y="225" width="370" height="18" rx="9" fill="#faf5ff" stroke="#ddd6fe"/>
+        <rect x="422" y="225" width="370" height="18" rx="9" fill="#7c3aed"/>
+        <text x="598" y="238" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">地高辛（~630 L）、硫喷妥、氯喹（理论值远超人体总水量）</text>
+
+        <!-- Current Calculated Vd Live Bar -->
+        <rect x="420" y="262" width="374" height="72" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="434" y="284" font-size="13" font-weight="700" fill="#0f172a">当前计算 Vd（对数标尺定位）</text>
+        <text id="svg-vd-readout" x="782" y="284" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="end">3.5 L (0.05 L/kg)</text>
+        <rect x="434" y="295" width="346" height="22" rx="11" fill="#e2e8f0"/>
+        <rect id="live-vd-bar" class="bar-anim" x="434" y="295" width="44" height="22" rx="11" fill="#2563eb"/>
+        <text id="svg-vd-zone-badge" x="607" y="311" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">血浆房室 Plasma</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Step 3: Live Interpretation & 3-Sentence Exam Template -->
+  <section class="card">
+    <h2 class="section-title">第三步：实时房室结论与 B 卷 3 分英文答题模板</h2>
+
+    <div class="summary-grid">
+      <div class="stat-box blue" id="card-vd">
+        <div class="k">表观分布容积 Vd（70 kg）</div>
+        <div class="v" id="v-vd">3.5 L · 0.05 L/kg</div>
+      </div>
+      <div class="stat-box teal" id="card-comp">
+        <div class="k">最可能分布房室（必须点名 1 个）</div>
+        <div class="v" id="v-comp">血浆 Plasma（~3.6 L）</div>
+      </div>
+      <div class="stat-box amber" id="card-prop">
+        <div class="k">推断药物理化性质</div>
+        <div class="v" id="v-prop">大分子 / 高极性 / 高蛋白结合</div>
+      </div>
+      <div class="stat-box purple" id="card-ld">
+        <div class="k">提示：目标 10 mg/L 所需 IV 负荷剂量</div>
+        <div class="v" id="v-ld">LD = 10 × 3.5 = 35 mg</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explain-box">
+      <div id="explain-cn"></div>
+      <div class="en-template" id="explain-en"></div>
+    </div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>B 卷 Vd 扣分警戒线（Assignment 1 &amp; P1 Q2E）</b>
+        ① <strong>C₀ 必须是外推到 t = 0 的值</strong>（先写 ln C₀ 再算 e<sup>ln C₀</sup>），不能直接拿第一个采样点；<br>
+        ② 答分布题必须<strong>明确点名 1 个最接近的房室</strong>（血浆 / 细胞外液 / 全身体液 / 远超全身体液），并按三句法写清理化性质。
+      </div>
+      <div class="term-card">
+        <b>为什么 Vd 可以大于 45 L 甚至达 630 L？</b>
+        Vd 是<strong>理论（表观）容积</strong>而非真实解剖体积！地高辛等药高度结合心肌/骨骼肌或脂肪，导致血浆浓度 C₀ 极低，按 <code>Vd = Dose / C₀</code> 算出的数值就会远超全身体液（~45 L）。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch00 互动课件 · 单文件离线可用 · 依据 2026 课件与 Specimen Paper 1 Q2 / Assignment 1 制作</footer>
+</div>
+
+<script>
+  let baseDose = 70;
+  let baseC0 = 20.0;
+  let propLipo = false;
+  let propPPB = false;
+
+  const PRESETS = {
+    warfarin: { dose: 70, c0: 20.0, lipo: false, ppb: true },
+    genta:    { dose: 500, c0: 35.7, lipo: false, ppb: false },
+    ethanol:  { dose: 900, c0: 20.5, lipo: false, ppb: false },
+    digoxin:  { dose: 100, c0: 0.65, lipo: true,  ppb: false }
+  };
+
+  function c0ToLog(c0) {
+    return Math.log10(Math.max(0.5, Math.min(200, c0)));
+  }
+  function logToC0(v) {
+    return Math.pow(10, v);
+  }
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    baseDose = p.dose;
+    baseC0 = p.c0;
+    propLipo = p.lipo;
+    propPPB = p.ppb;
+    document.getElementById('sl-dose').value = baseDose;
+    document.getElementById('sl-c0log').value = c0ToLog(baseC0).toFixed(2);
+    ['warfarin','genta','ethanol','digoxin'].forEach(k => {
+      document.getElementById('pre-' + k).classList.toggle('active', k === key);
+    });
+    renderAll();
+  }
+
+  function onSliderInput() {
+    baseDose = parseFloat(document.getElementById('sl-dose').value);
+    baseC0 = logToC0(parseFloat(document.getElementById('sl-c0log').value));
+    ['warfarin','genta','ethanol','digoxin'].forEach(k => {
+      document.getElementById('pre-' + k).classList.remove('active');
+    });
+    renderAll();
+  }
+
+  function toggleProp(which) {
+    if (which === 'lipo') {
+      propLipo = !propLipo;
+      if (propLipo) {
+        propPPB = false;
+        baseC0 = Math.max(0.5, baseC0 * 0.25);
+      } else {
+        baseC0 = Math.min(200, baseC0 * 3.0);
+      }
+    } else {
+      propPPB = !propPPB;
+      if (propPPB) {
+        propLipo = false;
+        baseC0 = Math.min(200, Math.max(baseC0 * 2.8, baseDose / 3.8));
+      } else {
+        baseC0 = Math.max(0.5, baseC0 * 0.4);
+      }
+    }
+    document.getElementById('sl-c0log').value = c0ToLog(baseC0).toFixed(2);
+    ['warfarin','genta','ethanol','digoxin'].forEach(k => {
+      document.getElementById('pre-' + k).classList.remove('active');
+    });
+    renderAll();
+  }
+
+  function classifyVd(vd) {
+    if (vd < 7.5) {
+      return {
+        zone: 'plasma',
+        color: '#2563eb',
+        cnName: '血浆 Plasma（约 3–3.6 L）',
+        propCn: '大分子 / 极性高 / 血浆蛋白高度结合',
+        examples: '肝素（heparin）、华法林（warfarin）',
+        cnExp: 'Vd 接近 70 kg 成人血浆容积（~3–3.6 L，占体重 ~5%），说明药物几乎全部滞留在血管内血浆中，极少进入组织。典型原因：分子量大、极性高或血浆蛋白结合率极高。',
+        enTemplate: (vdStr, lkgStr) =>
+          `<strong>Exam 3-Sentence Template (3 marks):</strong><br>` +
+          `1. The Vd (${vdStr} L, ${lkgStr} L/kg) is close to the plasma volume of a 70 kg adult (~3.6 L).<br>` +
+          `2. Therefore, the drug is largely confined to the plasma and does not distribute extensively into tissues.<br>` +
+          `3. This suggests it is a large and/or highly polar molecule, or highly bound to plasma proteins (e.g. heparin, warfarin).`
+      };
+    } else if (vd < 27) {
+      return {
+        zone: 'ecf',
+        color: '#0d9488',
+        cnName: '细胞外液 ECF（约 14–16 L）',
+        propCn: '小分子但极性/水溶性高，难穿过细胞膜',
+        examples: '庆大霉素（gentamicin）、阿莫西林、羧苄西林',
+        cnExp: 'Vd 接近 70 kg 成人细胞外液容积（~14–16 L，占体重 ~20%），说明药物能穿过毛细血管壁进入组织间液，但因极性较高无法轻易穿过细胞膜进入细胞内。',
+        enTemplate: (vdStr, lkgStr) =>
+          `<strong>Exam 3-Sentence Template (3 marks):</strong><br>` +
+          `1. The Vd (${vdStr} L, ${lkgStr} L/kg) is close to the extracellular fluid (ECF) volume of a 70 kg adult (~14–16 L).<br>` +
+          `2. This suggests the drug distributes throughout the plasma and interstitial fluid (ECF) but does not readily enter cells.<br>` +
+          `3. It is likely to be a small, polar (water-soluble) molecule that crosses capillary walls but cannot easily cross cell membranes (e.g. gentamicin).`
+      };
+    } else if (vd <= 58) {
+      return {
+        zone: 'tbw',
+        color: '#d97706',
+        cnName: '全身体液 TBW（约 42–45 L）',
+        propCn: '小分子、有一定脂溶性，易自由过膜入细胞',
+        examples: '乙醇（ethanol）、苯妥英（phenytoin）、茶碱、磺胺二甲嘧啶',
+        cnExp: 'Vd 接近 70 kg 成人全身体液容积（~42–45 L，占体重 ~60%），说明药物可自由穿过细胞膜，在血浆、组织间液和细胞内液中广泛均匀分布。',
+        enTemplate: (vdStr, lkgStr) =>
+          `<strong>Exam 3-Sentence Template (3 marks):</strong><br>` +
+          `1. The Vd (${vdStr} L, ${lkgStr} L/kg) is close to the total body water (TBW) of a 70 kg adult (~42–45 L).<br>` +
+          `2. This suggests the drug distributes throughout total body water, including both extracellular and intracellular fluid.<br>` +
+          `3. It is likely to be a small, moderately lipid-soluble molecule that crosses cell membranes easily (e.g. ethanol, phenytoin).`
+      };
+    } else {
+      return {
+        zone: 'tissue',
+        color: '#7c3aed',
+        cnName: '广泛组织 / 脂肪结合（> 50 L）',
+        propCn: '高脂溶性或与外周组织/脂肪紧密结合',
+        examples: '地高辛（digoxin ~630 L）、硫喷妥（thiopental）、氯喹',
+        cnExp: 'Vd 远大于全身体液容积（~45 L），说明药物大量蓄积于外周组织、肌肉或脂肪中，使血浆中残余浓度 C₀ 极低——需要较大负荷剂量（LD = C_target × Vd）才能快速填满组织“储库”。',
+        enTemplate: (vdStr, lkgStr) =>
+          `<strong>Exam 3-Sentence Template (3 marks):</strong><br>` +
+          `1. The Vd (${vdStr} L, ${lkgStr} L/kg) is much greater than the total body water of a 70 kg adult (~45 L).<br>` +
+          `2. This indicates that the drug is extensively concentrated/sequestered in peripheral tissues or body fat, leaving a very low plasma concentration.<br>` +
+          `3. It is likely to be highly lipid-soluble and/or extensively bound to tissue components (e.g. digoxin, thiopental).`
+      };
+    }
+  }
+
+  function renderDots(zone) {
+    const g = document.getElementById('drug-dots');
+    g.innerHTML = '';
+    const coords = {
+      plasma: [[122,226],[148,236],[172,224],[198,238],[224,226],[250,234],[274,225],[138,246],[186,246],[236,246],[262,244],[160,228]],
+      ecf:    [[128,230],[178,234],[234,230],[272,238],[72,166],[72,210],[72,260],[324,168],[324,216],[324,262],[145,288],[248,288]],
+      tbw:    [[150,232],[242,232],[72,188],[322,240],[50,126],[50,230],[50,304],[344,126],[344,230],[344,304],[130,307],[268,307]],
+      tissue: [[198,232],[74,238],[322,190],[30,104],[30,196],[30,290],[364,104],[364,196],[364,290],[92,324],[198,324],[308,324]]
+    };
+    const colors = { plasma: '#2563eb', ecf: '#0d9488', tbw: '#d97706', tissue: '#7c3aed' };
+    coords[zone].forEach(([cx, cy]) => {
+      const c = document.createElementNS(g.namespaceURI, 'circle');
+      c.setAttribute('cx', cx);
+      c.setAttribute('cy', cy);
+      c.setAttribute('r', '5.5');
+      c.setAttribute('fill', colors[zone]);
+      c.setAttribute('stroke', '#ffffff');
+      c.setAttribute('stroke-width', '1.5');
+      g.appendChild(c);
+    });
+  }
+
+  function renderAll() {
+    const vd = baseDose / baseC0;
+    const vdKg = vd / 70;
+    const c0Str = baseC0 >= 10 ? baseC0.toFixed(1) : baseC0.toFixed(2);
+    const vdStr = vd >= 100 ? vd.toFixed(0) : vd.toFixed(1);
+    const lkgStr = vdKg >= 10 ? vdKg.toFixed(1) : vdKg.toFixed(2);
+    const info = classifyVd(vd);
+
+    document.getElementById('lbl-dose').textContent = `${baseDose.toFixed(0)} mg`;
+    document.getElementById('lbl-c0').textContent = `${c0Str} mg/L`;
+    document.getElementById('formula-live').textContent =
+      `Vd = ${baseDose.toFixed(0)} mg ÷ ${c0Str} mg/L = ${vdStr} L (${lkgStr} L/kg)`;
+
+    const tLipo = document.getElementById('tog-lipo');
+    tLipo.classList.toggle('on-purple', propLipo);
+    tLipo.setAttribute('aria-pressed', String(propLipo));
+    const tPPB = document.getElementById('tog-ppb');
+    tPPB.classList.toggle('on-amber', propPPB);
+    tPPB.setAttribute('aria-pressed', String(propPPB));
+
+    // SVG highlights
+    document.getElementById('zone-plasma').setAttribute('stroke-width', info.zone === 'plasma' ? '3.5' : '1.8');
+    document.getElementById('zone-ecf').setAttribute('stroke-width', info.zone === 'ecf' ? '3.5' : '1.8');
+    document.getElementById('zone-tbw').setAttribute('stroke-width', info.zone === 'tbw' ? '3.5' : '1.8');
+    document.getElementById('zone-tissue').setAttribute('stroke-width', info.zone === 'tissue' ? '3.5' : '1.8');
+
+    document.getElementById('svg-c0-tag').textContent = `测得 C₀ = ${c0Str} mg/L`;
+    document.getElementById('svg-binding-tag').textContent =
+      propPPB ? '高蛋白结合：药物被留在血浆中' :
+      propLipo ? '高脂溶性/组织结合：大量离开血浆' :
+      '采血仅能测到血管内血浆浓度';
+
+    // Log scale mapping for live bar (1 L -> 20px, 600 L -> 346px)
+    const logFrac = Math.max(0.05, Math.min(1, (Math.log10(Math.max(1, vd)) - 0.1) / 2.65));
+    const barW = Math.round(logFrac * 346);
+    const liveBar = document.getElementById('live-vd-bar');
+    liveBar.setAttribute('width', String(barW));
+    liveBar.setAttribute('fill', info.color);
+    document.getElementById('svg-vd-readout').textContent = `${vdStr} L (${lkgStr} L/kg)`;
+    document.getElementById('svg-vd-readout').setAttribute('fill', info.color);
+    const badge = document.getElementById('svg-vd-zone-badge');
+    badge.textContent = info.cnName;
+    badge.setAttribute('fill', barW > 210 ? '#ffffff' : '#0f172a');
+
+    renderDots(info.zone);
+
+    // Stats & Template
+    document.getElementById('v-vd').textContent = `${vdStr} L · ${lkgStr} L/kg`;
+    document.getElementById('v-comp').textContent = info.cnName;
+    document.getElementById('v-prop').textContent = info.propCn;
+    const ld10 = 10 * vd;
+    document.getElementById('v-ld').textContent = `LD = 10 × ${vdStr} = ${ld10 >= 1000 ? (ld10/1000).toFixed(2)+' g' : ld10.toFixed(0)+' mg'}`;
+
+    document.getElementById('explain-cn').innerHTML =
+      `<strong>当前判定（代表药：${info.examples}）：</strong>${info.cnExp}`;
+    document.getElementById('explain-en').innerHTML = info.enTemplate(vdStr, lkgStr);
+  }
+
+  // 3 Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. 某药静注 70 mg 给 70 kg 健康成人，由 ln C–t 直线外推至 t = 0 读得 ln C₀ = 3.00（C₀ ≈ 20 mg/L）。其 Vd 与最合理的分布结论是？',
+      options: [
+        'A. Vd ≈ 3.5 L（0.05 L/kg），接近血浆容积（~3.6 L），提示大分子、高极性或高度结合血浆蛋白',
+        'B. Vd ≈ 14.0 L（0.20 L/kg），分布于细胞外液（ECF）',
+        'C. Vd ≈ 45.0 L（0.64 L/kg），均匀分布于全身体液（TBW）',
+        'D. Vd ≈ 23.3 L，说明该药高度蓄积在脂肪组织中'
+      ],
+      ans: 0,
+      exp: '正确选 A（Specimen Paper 1 Q2D–E）：Vd = Dose / C₀ = 70 mg ÷ 20 mg/L = 3.5 L（0.05 L/kg），接近 70 kg 成人的血浆容积（~3.6 L），故药物主要留在血浆中，推断为大分子、高极性或高度结合血浆蛋白。'
+    },
+    {
+      stem: '2. 地高辛（digoxin）在 70 kg 成人的表观分布容积高达 ~630 L（9 L/kg），远远超过人体全身体液（~42–45 L）。这最直接说明了什么？',
+      options: [
+        'A. 地高辛几乎完全结合在血浆白蛋白上，无法离开血管',
+        'B. 测量公式算错了，Vd 理论上不可能超过人体总体重',
+        'C. 地高辛高度结合外周组织（如骨骼肌与心肌），使血浆浓度 C₀ 极低，因此算出的表观 Vd 极大',
+        'D. 地高辛在胃肠道完全不被吸收，生物利用度 F = 0'
+      ],
+      ans: 2,
+      exp: '正确选 C：Vd 是理论“表观”容积（Vd = Dose / C₀），不是真实解剖容积。当药物高脂溶性或广泛结合组织蛋白时，大量药物离开血液进入组织，导致血浆 C₀ 极低，算出的 Vd 远超 45 L（因此地高辛需要较大负荷剂量 LD = C_target × Vd）。'
+    },
+    {
+      stem: '3. 某抗生素（如庆大霉素 gentamicin 或羧苄西林 carbenicillin）给 70 kg 成人静注 500 mg 后，外推 C₀ = 35.7 mg/L。关于其 Vd 与答题规范，正确的是？',
+      options: [
+        'A. Vd ≈ 14.0 L，接近全身体液，提示能自由进入细胞内',
+        'B. Vd ≈ 14.0 L（0.20 L/kg），最接近细胞外液（ECF ~14–16 L），提示小分子但极性较高、难以穿过细胞膜进入细胞',
+        'C. 直接用第一个采样点浓度代替 C₀ 即可，不必外推 ln C–t 直线',
+        'D. 答题时只写“进入组织”即可拿满分，不必点名具体哪一个体液房室'
+      ],
+      ans: 1,
+      exp: '正确选 B（Workshop 1 & Assignment 1 评分规范）：500 ÷ 35.7 ≈ 14.0 L（0.20 L/kg），最接近细胞外液（ECF ~14–16 L）。注意两项扣分雷区：① C₀ 必须由 ln C–t 直线外推至 t = 0；② 分布题必须点名“一个”最可能的房室。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  applyPreset('warfarin');
+  renderQuiz();
+</script>
+</body>
+</html>

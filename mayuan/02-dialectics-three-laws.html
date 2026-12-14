@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>02 唯物辩证法三大规律交互图谱</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --primary: #991b1b;
+    --primary-soft: #fef2f2;
+    --c1: #b91c1c; --c1-soft: #fef2f2;
+    --c2: #1d4ed8; --c2-soft: #eff6ff;
+    --c3: #0f766e; --c3-soft: #f0fdfa;
+    --c4: #b45309; --c4-soft: #fffbeb;
+    --c5: #6d28d9; --c5-soft: #f5f3ff;
+    --green: #15803d; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #881337 56%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+  }
+  .tab-btn strong { font-size: 14.5px; }
+  .tab-btn small { font-size: 12px; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #7f1d1d;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+  .slider-group {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--c1); background: var(--c1-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--c1-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .case-btn {
+    min-height: 64px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .case-btn strong { display: block; font-size: 14px; color: var(--ink); }
+  .case-btn small { font-size: 12px; color: var(--muted); }
+  .case-btn.active { border-color: #b91c1c; background: #fef2f2; }
+  .state-banner {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    border: 1.5px solid var(--line);
+  }
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 720px) {
+    .compare-box { grid-template-columns: 1fr; }
+  }
+  .cmp-card {
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    transition: all 0.18s ease;
+  }
+  .cmp-card.hi-good { border-color: #15803d; background: #f0fdf4; }
+  .cmp-card.hi-bad { border-color: #b91c1c; background: #fef2f2; }
+  .cmp-card h4 { margin: 0 0 6px; font-size: 15px; }
+  .cmp-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .cmp-card li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">马克思主义基本原理（2023 年版） · 第一章 · 互动图谱</div>
+    <h1>唯物辩证法三大规律交互图谱</h1>
+    <p class="subtitle">一次理清：为什么发展（对立统一）· 以什么状态发展（量变质变）· 朝什么方向道路发展（否定之否定）</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：切换唯物辩证法三大规律 <span class="pill">动力 · 状态 · 道路</span></h2>
+    <div class="tab-bar" role="tablist" aria-label="唯物辩证法三大规律">
+      <button type="button" class="tab-btn active" id="tab-law1" onclick="switchLaw('law1')" role="tab" aria-selected="true">
+        <strong>一、对立统一规律（实质与核心）</strong>
+        <small>揭示发展的源泉和动力 · 矛盾分析方法</small>
+      </button>
+      <button type="button" class="tab-btn" id="tab-law2" onclick="switchLaw('law2')" role="tab" aria-selected="false">
+        <strong>二、量变质变规律（“度”滑块）</strong>
+        <small>揭示发展的状态和形式 · 渐进与飞跃</small>
+      </button>
+      <button type="button" class="tab-btn" id="tab-law3" onclick="switchLaw('law3')" role="tab" aria-selected="false">
+        <strong>三、否定之否定规律（螺旋上升）</strong>
+        <small>揭示发展的趋势和道路 · 辩证“扬弃”</small>
+      </button>
+    </div>
+
+    <!-- LAW 1 -->
+    <div id="pane-law1" class="pane active">
+      <div class="stage">
+        <div class="svg-box">
+          <svg viewBox="0 0 540 360" role="img" aria-label="对立统一规律关系图">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 z" fill="#b91c1c"/>
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <rect x="145" y="14" width="250" height="44" rx="22" fill="#991b1b"/>
+            <text x="270" y="34" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">对立统一规律（根本规律）</text>
+            <text x="270" y="50" font-size="11" fill="#fecaca" text-anchor="middle">实质和核心 · 揭示联系根本内容与发展内在动力</text>
+
+            <g id="node-attr" class="hotspot" onclick="selectCase('attr')">
+              <rect x="24" y="88" width="224" height="104" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+              <text x="136" y="112" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">矛盾的同一性（统一属性）</text>
+              <text x="136" y="133" font-size="12" fill="#7f1d1d" text-anchor="middle">有条件的、相对的</text>
+              <text x="136" y="154" font-size="11.5" fill="#475569" text-anchor="middle">① 相互依存、互为存在前提</text>
+              <text x="136" y="174" font-size="11.5" fill="#475569" text-anchor="middle">② 相互贯通、一定条件下相互转化</text>
+
+              <rect x="292" y="88" width="224" height="104" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+              <text x="404" y="112" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">矛盾的斗争性（对立属性）</text>
+              <text x="404" y="133" font-size="12" fill="#1e3a8a" text-anchor="middle">无条件的、绝对的</text>
+              <text x="404" y="154" font-size="11.5" fill="#475569" text-anchor="middle">① 相互排斥、相互分离趋势</text>
+              <text x="404" y="174" font-size="11.5" fill="#475569" text-anchor="middle">② 寓于同一性之中，推动转化</text>
+
+              <path d="M 248 128 L 290 128" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arr-red)"/>
+              <path d="M 292 156 L 250 156" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+              <text x="270" y="120" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">结合</text>
+              <text x="270" y="174" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">动力</text>
+            </g>
+
+            <g id="node-harmony" class="hotspot" onclick="selectCase('harmony')">
+              <rect x="24" y="218" width="154" height="118" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+              <text x="101" y="244" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">辨析：和谐与矛盾</text>
+              <text x="101" y="266" font-size="11.5" fill="#334155" text-anchor="middle">和谐 ≠ 矛盾消失</text>
+              <text x="101" y="286" font-size="11.5" fill="#334155" text-anchor="middle">矛盾特殊表现形式</text>
+              <text x="101" y="306" font-size="11" fill="#0f766e" text-anchor="middle">在解决矛盾中实现</text>
+              <text x="101" y="324" font-size="10.5" fill="#64748b" text-anchor="middle">点此看辨析拆解</text>
+            </g>
+
+            <g id="node-univ" class="hotspot" onclick="selectCase('univ')">
+              <rect x="193" y="218" width="154" height="118" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+              <text x="270" y="244" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">普遍性与特殊性</text>
+              <text x="270" y="266" font-size="11.5" fill="#334155" text-anchor="middle">矛盾问题的精髓</text>
+              <text x="270" y="286" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">共性寓于个性之中</text>
+              <text x="270" y="306" font-size="11" fill="#334155" text-anchor="middle">具体问题具体分析</text>
+              <text x="270" y="324" font-size="10.5" fill="#64748b" text-anchor="middle">点此看精髓与案例</text>
+            </g>
+
+            <g id="node-main" class="hotspot" onclick="selectCase('main')">
+              <rect x="362" y="218" width="154" height="118" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+              <text x="439" y="244" font-size="13" font-weight="800" fill="#5b21b6" text-anchor="middle">主次矛盾与主次方面</text>
+              <text x="439" y="266" font-size="11.5" fill="#334155" text-anchor="middle">主要矛盾：办事情抓重点</text>
+              <text x="439" y="286" font-size="11.5" fill="#5b21b6" text-anchor="middle">主要方面：定事物性质</text>
+              <text x="439" y="306" font-size="11" fill="#334155" text-anchor="middle">两点论与重点论统一</text>
+              <text x="439" y="324" font-size="10.5" fill="#64748b" text-anchor="middle">点此看判别口诀</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" id="law1-panel"></div>
+      </div>
+
+      <div class="case-grid" role="group" aria-label="对立统一互动案例卡">
+        <button type="button" class="case-btn active" data-case="attr" onclick="selectCase('attr')">
+          <strong>① 同一性与斗争性</strong>
+          <small>相对有条件与绝对无条件 · 共同动力</small>
+        </button>
+        <button type="button" class="case-btn" data-case="harmony" onclick="selectCase('harmony')">
+          <strong>② 辨析：和谐意味矛盾消失？</strong>
+          <small>必考辨析 · 相对平衡协调而非绝对同一</small>
+        </button>
+        <button type="button" class="case-btn" data-case="univ" onclick="selectCase('univ')">
+          <strong>③ 普遍性与特殊性（精髓）</strong>
+          <small>共性寓于个性 · 中国式现代化案例</small>
+        </button>
+        <button type="button" class="case-btn" data-case="main" onclick="selectCase('main')">
+          <strong>④ 主次矛盾与主次方面</strong>
+          <small>牵牛鼻子与看主流 · 两点论与重点论</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- LAW 2 -->
+    <div id="pane-law2" class="pane">
+      <div class="chip-row">
+        <button type="button" class="chip-btn active" id="sc-water" onclick="setScenario('water')">经典物理模型：水的温度与相变（0℃ / 100℃）</button>
+        <button type="button" class="chip-btn" id="sc-study" onclick="setScenario('study')">学习与实践模型：日常积累与适度原则（度）</button>
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span id="slider-label">调节温度（观察“度”的关节点与质变飞跃）</span>
+          <span class="slider-val" id="slider-readout">25 ℃</span>
+        </div>
+        <input type="range" id="degree-slider" min="-20" max="120" value="25" oninput="updateDegree()">
+      </div>
+
+      <div class="stage">
+        <div class="svg-box">
+          <svg viewBox="0 0 540 310" role="img" aria-label="量变质变与度的临界点动态图" id="law2-svg"></svg>
+        </div>
+        <div class="panel">
+          <div class="state-banner" id="degree-banner"></div>
+          <div class="detail-block" id="degree-detail"></div>
+          <div class="quote-box">
+            <strong>教材核心原句（2023 年版）：</strong>
+            度是保持事物质的稳定性的<strong>数量界限</strong>，度的两端叫关节点或临界点，超出度的范围，此物就转化为他物。量变是质变的必要准备；质变是量变的必然结果，并为新的量变开辟道路；量变和质变是相互渗透的。
+          </div>
+        </div>
+      </div>
+      <div class="tip-bar">
+        <strong>选择题易错提示：</strong>① 不仅数量增减是量变，<strong>组成要素排列次序的变动</strong>（如金刚石与石墨、田忌赛马）也属于量变引起质变！② 把握“度”要求我们在实践中坚持<strong>适度原则</strong>（防止“过”或“不及”），同时在量变期踏实积累、质变来临时果断抓住机遇促成飞跃。
+      </div>
+    </div>
+
+    <!-- LAW 3 -->
+    <div id="pane-law3" class="pane">
+      <div class="stage">
+        <div class="svg-box">
+          <svg viewBox="0 0 540 340" role="img" aria-label="否定之否定螺旋式上升示意图">
+            <defs>
+              <marker id="arr-spiral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+            <!-- Vertical axis for advancement -->
+            <line x1="62" y1="305" x2="62" y2="28" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="62,20 56,34 68,34" fill="#64748b"/>
+            <text x="50" y="165" font-size="12" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 50 165)">前进性（由低级到高级 · 开放无终点）</text>
+
+            <!-- Spiral path -->
+            <path d="M 130 286 C 240 315, 445 270, 420 215 C 398 168, 125 205, 136 155 C 148 106, 435 128, 412 72 C 398 40, 290 36, 232 34"
+                  fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arr-spiral)"/>
+
+            <!-- Turning arrows label -->
+            <text x="278" y="324" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">曲折性（回复性 · 迂回、暂时停顿甚至倒退）</text>
+
+            <!-- Stage 1 -->
+            <g id="sp-1" class="hotspot" onclick="selectSpiral(1)">
+              <circle cx="136" cy="284" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+              <text x="136" y="289" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">肯定</text>
+              <rect x="166" y="264" width="136" height="36" rx="8" fill="#fff" stroke="#b91c1c" stroke-width="1.5"/>
+              <text x="234" y="280" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">第一阶段：肯定</text>
+              <text x="234" y="294" font-size="10.5" fill="#64748b" text-anchor="middle">如：原始麦粒 / 传统</text>
+            </g>
+
+            <!-- Stage 2 -->
+            <g id="sp-2" class="hotspot" onclick="selectSpiral(2)">
+              <circle cx="418" cy="204" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+              <text x="418" y="209" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">否定</text>
+              <rect x="262" y="186" width="128" height="36" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+              <text x="326" y="202" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">第一次否定（质变）</text>
+              <text x="326" y="216" font-size="10.5" fill="#64748b" text-anchor="middle">如：麦粒发芽成麦株</text>
+            </g>
+
+            <!-- Stage 3 -->
+            <g id="sp-3" class="hotspot" onclick="selectSpiral(3)">
+              <circle cx="144" cy="148" r="24" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+              <text x="144" y="145" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">否定之</text>
+              <text x="144" y="159" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">否定</text>
+              <rect x="178" y="128" width="166" height="40" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="261" y="145" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">第二次否定（更高级回复）</text>
+              <text x="261" y="161" font-size="10.5" fill="#64748b" text-anchor="middle">如：结出更多优质新麦粒</text>
+            </g>
+
+            <!-- Next open cycle -->
+            <g id="sp-4" class="hotspot" onclick="selectSpiral(4)">
+              <circle cx="408" cy="70" r="20" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+              <text x="408" y="75" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">新起点</text>
+              <text x="336" y="54" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">开放周期 · 螺旋上升</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" id="spiral-panel"></div>
+      </div>
+
+      <div class="chip-row" style="margin-top:14px;">
+        <button type="button" class="chip-btn active" id="neg-both" onclick="setNegView('both')">对比视图：辩证否定观与形而上学否定观</button>
+        <button type="button" class="chip-btn" id="neg-dialectic" onclick="setNegView('dialectic')">聚焦：辩证否定“扬弃”</button>
+        <button type="button" class="chip-btn" id="neg-meta" onclick="setNegView('meta')">排雷：形而上学否定观</button>
+      </div>
+      <div class="compare-box">
+        <div class="cmp-card hi-good" id="cmp-good">
+          <h4>✓ 辩证否定观（实质是“扬弃”）</h4>
+          <ul>
+            <li><strong>自我否定</strong>：事物内部矛盾运动的结果，不是外力强加。</li>
+            <li><strong>发展的环节</strong>：旧事物向新事物的转变、从旧质到新质的飞跃。</li>
+            <li><strong>联系的环节</strong>：新事物孕育于旧事物，通过否定环节与旧事物相连。</li>
+            <li><strong>实质是“扬弃”</strong>：既批判又继承，既克服消极因素又保留积极因素。</li>
+            <li><strong>实践案例</strong>：对中华优秀传统文化坚持<strong>创造性转化、创新性发展</strong>。</li>
+          </ul>
+        </div>
+        <div class="cmp-card" id="cmp-bad">
+          <h4>✕ 形而上学否定观（考场排雷）</h4>
+          <ul>
+            <li><strong>外力否定</strong>：把否定看作外在力量对事物的简单消灭。</li>
+            <li><strong>割裂联系</strong>：把肯定和否定绝对对立起来，看不到新旧事物的内在继承。</li>
+            <li><strong>极端态度</strong>：要么<strong>全盘肯定</strong>（复古守旧、照搬照抄），要么<strong>全盘否定</strong>（历史虚无主义、一棍子打死）。</li>
+            <li><strong>错误轨迹</strong>：把发展看作直线前进（忽视曲折性）或原地转圈的循环论（否认前进性）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第二步：3 道即时自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>马克思主义基本原理（2023 年版）第一章互动课件 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const law1Cases = {
+    attr: {
+      border: '#b91c1c',
+      title: '① 矛盾的同一性与斗争性（发展的源泉和动力）',
+      points: [
+        '<strong>同一性（统一属性）</strong>：矛盾双方相互依存、相互贯通并在一定条件下相互转化，是<strong>有条件的、相对的</strong>。',
+        '<strong>斗争性（对立属性）</strong>：矛盾双方相互排斥、相互分离的性质和趋势，是<strong>无条件的、绝对的</strong>。',
+        '<strong>高频考坑</strong>：斗争性寓于同一性之中；<strong>矛盾的同一性和斗争性相结合</strong>，共同构成事物发展的源泉和动力（单选千万别只选斗争性！）。'
+      ],
+      quote: '“对立统一规律揭示了事物普遍联系的根本内容和变化发展的内在动力，从根本上回答了事物为什么会发展的问题。”'
+    },
+    harmony: {
+      border: '#0f766e',
+      title: '② 必考辨析：和谐意味着矛盾消失了（错误！）',
+      points: [
+        '<strong>第一步（判断）</strong>：该观点是<strong>错误的</strong>。',
+        '<strong>第二步（普遍性）</strong>：矛盾存在于一切事物中、贯穿发展始终，旧矛盾解决又产生新矛盾，绝不会消失。',
+        '<strong>第三步（和谐本质）</strong>：和谐是矛盾的一种<strong>特殊表现形式</strong>，体现矛盾双方相互依存、相互促进、共同发展；和谐是<strong>相对的、有条件的</strong>，而非矛盾的绝对同一。',
+        '<strong>第四步（落脚点）</strong>：社会和谐、人与自然和谐都是在<strong>不断解决矛盾的过程中</strong>实现的。'
+      ],
+      quote: '“和谐并不意味着矛盾的绝对同一，和谐是相对的、有条件的，只有在矛盾双方处于平衡、协调、合作的情况下，事物才展现出和谐状态。”'
+    },
+    univ: {
+      border: '#b45309',
+      title: '③ 矛盾的普遍性与特殊性（矛盾问题的精髓）',
+      points: [
+        '<strong>关系定位</strong>：普遍性即<strong>共性</strong>（无条件、绝对），特殊性即<strong>个性</strong>（有条件、相对）。',
+        '<strong>方向铁律</strong>：<strong>共性寓于个性之中</strong>（绝不能写反成“个性寓于共性之中”！），没有离开个性的共性，也没有离开共性的个性。',
+        '<strong>实践意义</strong>：是马克思主义基本原理同各国实际相结合的哲学基础；矛盾特殊性要求<strong>具体问题具体分析</strong>（马克思主义活的灵魂）。',
+        '<strong>结合事例</strong>：中国式现代化既有各国现代化的共同特征（共性），更有基于中国国情的中国特色（个性）；各地因地制宜发展新质生产力，反对“一刀切”。'
+      ],
+      quote: '“任何现实存在的事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。”'
+    },
+    main: {
+      border: '#6d28d9',
+      title: '④ 主要矛盾与矛盾的主要方面（两点论与重点论）',
+      points: [
+        '<strong>主要矛盾</strong>：在多个矛盾构成的复杂体系中处于支配地位、起决定作用的矛盾（用于<strong>办事情抓中心</strong>，如“牵牛要牵牛鼻子”“好钢用在刀刃上”）。',
+        '<strong>矛盾的主要方面</strong>：在<strong>一对矛盾内部</strong>处于支配地位、起主导作用的方面（用于<strong>看问题分清主流支流</strong>，如评价功过、评估形势）。',
+        '<strong>决定性质铁律</strong>：事物的性质是由<strong>主要矛盾的主要方面</strong>所决定的！',
+        '<strong>方法论</strong>：坚持<strong>“两点论”和“重点论”的统一</strong>，反对均衡论和一点论。'
+      ],
+      quote: '“事物的性质是由主要矛盾的主要方面所决定的。把主要矛盾和次要矛盾、矛盾的主要方面和次要方面的辩证关系运用到实际工作中，就是要坚持‘两点论’和‘重点论’的统一。”'
+    }
+  };
+
+  function switchLaw(id) {
+    ['law1', 'law2', 'law3'].forEach(k => {
+      const act = k === id;
+      document.getElementById('tab-' + k).classList.toggle('active', act);
+      document.getElementById('tab-' + k).setAttribute('aria-selected', String(act));
+      document.getElementById('pane-' + k).classList.toggle('active', act);
+    });
+  }
+
+  function selectCase(cid) {
+    document.querySelectorAll('.case-btn').forEach(b => b.classList.toggle('active', b.dataset.case === cid));
+    ['attr', 'harmony', 'univ', 'main'].forEach(k => {
+      const node = document.getElementById('node-' + k);
+      if (node) node.classList.toggle('dimmed', k !== cid);
+    });
+    const c = law1Cases[cid];
+    const panel = document.getElementById('law1-panel');
+    panel.style.borderColor = c.border;
+    panel.innerHTML = `
+      <h3 style="margin:0 0 8px; font-size:16.5px; color:${c.border};">${c.title}</h3>
+      <div class="detail-block">
+        <h3>核心考点拆解</h3>
+        <ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="quote-box"><strong>教材原句：</strong>${c.quote}</div>
+    `;
+  }
+
+  let scenario = 'water';
+  function setScenario(sc) {
+    scenario = sc;
+    document.getElementById('sc-water').classList.toggle('active', sc === 'water');
+    document.getElementById('sc-study').classList.toggle('active', sc === 'study');
+    const slider = document.getElementById('degree-slider');
+    if (sc === 'water') {
+      document.getElementById('slider-label').textContent = '调节标准大气压下水的温度（关节点：0℃ 与 100℃）';
+      slider.min = -20; slider.max = 120; slider.value = 25;
+    } else {
+      document.getElementById('slider-label').textContent = '调节日常积累 / 实践用力程度（0–100 刻度，演示适度与飞跃）';
+      slider.min = 0; slider.max = 100; slider.value = 45;
+    }
+    updateDegree();
+  }
+
+  function updateDegree() {
+    const v = Number(document.getElementById('degree-slider').value);
+    const svg = document.getElementById('law2-svg');
+    const banner = document.getElementById('degree-banner');
+    const detail = document.getElementById('degree-detail');
+
+    if (scenario === 'water') {
+      document.getElementById('slider-readout').textContent = v + ' ℃';
+      const pct = (v + 20) / 140;
+      const xPos = 55 + pct * 430;
+      let phase = '', bg = '', col = '', desc = '';
+      if (v < 0) {
+        phase = '固态冰区间（量变保持固态）'; bg = '#eff6ff'; col = '#1d4ed8';
+        desc = '温度在 0℃ 以下变动时，冰的冷热程度发生数量增减，但依然保持固态的质的稳定性，体现渐进过程的<strong>连续性</strong>。';
+      } else if (v === 0) {
+        phase = '⚡ 关节点 / 临界点（0℃：固液质变分界）'; bg = '#fef3c7'; col = '#b45309';
+        desc = '0℃ 是冰与液态水相互转化的<strong>关节点（临界点）</strong>，继续吸热将突破旧“度”，发生从固态到液态的质变飞跃！';
+      } else if (v < 100) {
+        phase = '液态水区间（“度” = 0℃ ～ 100℃）'; bg = '#f0fdfa'; col = '#0f766e';
+        desc = '在 0℃ 到 100℃ 这个“度”的范围内，水温升高或降低都属于<strong>量变</strong>，水仍保持液态的质；同时水温不断积累热量，为沸腾质变作必要准备。';
+      } else if (v === 100) {
+        phase = '⚡ 关节点 / 临界点（100℃：液气质变分界）'; bg = '#fef3c7'; col = '#b45309';
+        desc = '100℃ 是液态水转化为水蒸气的<strong>关节点（临界点）</strong>！量变积累到极限，连续性中断，发生根本性质飞跃。';
+      } else {
+        phase = '气态水蒸气（突破“度”→ 转化为他物，开启新量变）'; bg = '#fef2f2'; col = '#b91c1c';
+        desc = '突破 100℃ 关节点后，液态水发生<strong>质变</strong>转化为水蒸气；随后在 100℃ 以上继续升温，又在新的质态基础上开启了<strong>新的量变</strong>！';
+      }
+      banner.style.background = bg; banner.style.borderColor = col; banner.style.color = col;
+      banner.textContent = phase;
+      detail.innerHTML = `<h3>当前状态解析</h3><div>${desc}</div>`;
+
+      const x0 = 55 + (20 / 140) * 430;
+      const x100 = 55 + (120 / 140) * 430;
+      svg.innerHTML = `
+        <rect x="55" y="130" width="${x0 - 55}" height="44" rx="6" fill="#dbeafe"/>
+        <rect x="${x0}" y="130" width="${x100 - x0}" height="44" fill="#ccfbf1"/>
+        <rect x="${x100}" y="130" width="${485 - x100}" height="44" rx="6" fill="#fee2e2"/>
+        <line x1="55" y1="152" x2="485" y2="152" stroke="#334155" stroke-width="3"/>
+        <line x1="${x0}" y1="76" x2="${x0}" y2="218" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="${x100}" y1="76" x2="${x100}" y2="218" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="${(55+x0)/2}" y="114" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">固态冰</text>
+        <text x="${(x0+x100)/2}" y="102" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">液态水的“度”（0℃ ～ 100℃）</text>
+        <text x="${(x0+x100)/2}" y="120" font-size="11" fill="#0f766e" text-anchor="middle">量变区间 · 保持质的相对稳定</text>
+        <text x="${(x100+485)/2}" y="114" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">水蒸气</text>
+        <text x="${x0}" y="66" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">关节点 0℃</text>
+        <text x="${x100}" y="66" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">关节点 100℃</text>
+        <text x="${x0}" y="236" font-size="11" fill="#64748b" text-anchor="middle">质变分界</text>
+        <text x="${x100}" y="236" font-size="11" fill="#64748b" text-anchor="middle">质变分界</text>
+        <circle cx="${xPos}" cy="152" r="14" fill="${col}" stroke="#fff" stroke-width="3"/>
+        <rect x="${Math.max(20, Math.min(440, xPos - 40))}" y="255" width="80" height="30" rx="8" fill="${col}"/>
+        <text x="${Math.max(60, Math.min(480, xPos))}" y="275" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">${v} ℃</text>
+      `;
+    } else {
+      document.getElementById('slider-readout').textContent = '刻度 ' + v + ' / 100';
+      const xPos = 55 + (v / 100) * 430;
+      const xLow = 55 + 0.3 * 430;
+      const xHigh = 55 + 0.78 * 430;
+      let phase = '', bg = '', col = '', desc = '';
+      if (v < 30) {
+        phase = '“不及”阶段（量变积累不足，尚未达标）'; bg = '#eff6ff'; col = '#1d4ed8';
+        desc = '积累过少、尚未达到必要界限，此时要踏踏实实做好日常量变积累，切忌急躁冒进。对应“不积跬步，无以至千里”。';
+      } else if (v <= 78) {
+        phase = '✓ 最佳“适度”区间（掌握适度原则，稳步积累与提升）'; bg = '#f0fdf4'; col = '#15803d';
+        desc = '处在事物最佳界限内，既避免“不及”又防止“过犹不及”；在量变中孕育着部分质变，为关键节点的飞跃作准备。';
+      } else {
+        phase = '⚡ 突破上限关节点（正向飞跃或“过犹不及”反面质变）'; bg = '#fef2f2'; col = '#b91c1c';
+        desc = '<strong>双向辨证看质变：</strong>若是正面知识/能力积累突破临界点，应<strong>果断抓住机遇促成质变飞跃</strong>；若是负面隐患或过度透支（如疲劳/过火），则会向反面转化，必须<strong>防微杜渐、坚守底线思维</strong>！';
+      }
+      banner.style.background = bg; banner.style.borderColor = col; banner.style.color = col;
+      banner.textContent = phase;
+      detail.innerHTML = `<h3>方法论与考场对应</h3><div>${desc}</div>`;
+
+      svg.innerHTML = `
+        <rect x="55" y="130" width="${xLow - 55}" height="44" rx="6" fill="#dbeafe"/>
+        <rect x="${xLow}" y="130" width="${xHigh - xLow}" height="44" fill="#dcfce7"/>
+        <rect x="${xHigh}" y="130" width="${485 - xHigh}" height="44" rx="6" fill="#fee2e2"/>
+        <line x1="55" y1="152" x2="485" y2="152" stroke="#334155" stroke-width="3"/>
+        <line x1="${xLow}" y1="76" x2="${xLow}" y2="218" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="${xHigh}" y1="76" x2="${xHigh}" y2="218" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="${(55+xLow)/2}" y="114" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">量变起步（不及）</text>
+        <text x="${(xLow+xHigh)/2}" y="102" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">适度区间（掌握“度”）</text>
+        <text x="${(xLow+xHigh)/2}" y="120" font-size="11" fill="#15803d" text-anchor="middle">渐进连续 · 踏实准备</text>
+        <text x="${(xHigh+485)/2}" y="114" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">质变临界外</text>
+        <text x="${xLow}" y="66" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">下限关节点</text>
+        <text x="${xHigh}" y="66" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">上限关节点</text>
+        <circle cx="${xPos}" cy="152" r="14" fill="${col}" stroke="#fff" stroke-width="3"/>
+        <rect x="${Math.max(20, Math.min(440, xPos - 44))}" y="255" width="88" height="30" rx="8" fill="${col}"/>
+        <text x="${Math.max(64, Math.min(476, xPos))}" y="275" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">刻度 ${v}</text>
+      `;
+    }
+  }
+
+  const spiralInfo = {
+    1: {
+      title: '第一阶段：肯定阶段（出发点）',
+      border: '#b91c1c',
+      body: '任何事物内部都包含着<strong>肯定因素</strong>（维持现存事物存在的因素）和<strong>否定因素</strong>（促使现存事物灭亡的因素）。在初始阶段，肯定因素占主导，事物保持原有规定性（例如一颗完整的麦粒）。'
+    },
+    2: {
+      title: '第二阶段：第一次否定（由肯定走向对立面）',
+      border: '#1d4ed8',
+      body: '随着内部矛盾发展，否定因素战胜肯定因素，事物完成<strong>第一次质变</strong>，转化为自己的对立面（例如麦粒在适宜条件下萌发长成麦株，否定了原来的麦粒形态，但继承了它的生命基因）。'
+    },
+    3: {
+      title: '第三阶段：第二次否定（否定之否定 · 更高级的回复）',
+      border: '#0f766e',
+      body: '经过两次否定、三个阶段，事物在更高阶段上仿佛回到了出发点，展现出<strong>回复性（曲折性）</strong>，但绝不是原地重复，而是吸取了前两阶段积极成果的新飞跃（例如麦株结出十倍、二十倍更饱满的新麦粒）。'
+    },
+    4: {
+      title: '开放周期：前进性与曲折性的辩证统一',
+      border: '#b45309',
+      body: '每一个周期都是<strong>开放的</strong>，前一个周期的终点正是下一个周期的起点，不存在不被否定的终极终点。事物发展不是直线式前进，也不是圆圈式循环，而是<strong>波浪式前进、螺旋式上升</strong>。'
+    }
+  };
+
+  function selectSpiral(idx) {
+    [1, 2, 3, 4].forEach(k => {
+      const el = document.getElementById('sp-' + k);
+      if (el) el.classList.toggle('dimmed', k !== idx);
+    });
+    const s = spiralInfo[idx];
+    const p = document.getElementById('spiral-panel');
+    p.style.borderColor = s.border;
+    p.innerHTML = `
+      <h3 style="margin:0 0 8px; font-size:16.5px; color:${s.border};">${s.title}</h3>
+      <div class="detail-block"><h3>阶段特征（点左图任意节点切换）</h3><div>${s.body}</div></div>
+      <div class="quote-box"><strong>教材原句：</strong>事物的辩证否定不是一次完成的，而是经历事物自我发展的<strong>两次否定、三个阶段</strong>，即“肯定—否定—否定之否定”的有规律的过程。否定之否定规律揭示了事物发展的<strong>前进性与曲折性的统一</strong>。</div>
+    `;
+  }
+
+  function setNegView(mode) {
+    document.getElementById('neg-both').classList.toggle('active', mode === 'both');
+    document.getElementById('neg-dialectic').classList.toggle('active', mode === 'dialectic');
+    document.getElementById('neg-meta').classList.toggle('active', mode === 'meta');
+    const g = document.getElementById('cmp-good');
+    const b = document.getElementById('cmp-bad');
+    g.style.opacity = mode === 'meta' ? '0.35' : '1';
+    b.style.opacity = mode === 'dialectic' ? '0.35' : '1';
+    g.classList.toggle('hi-good', mode !== 'meta');
+    b.classList.toggle('hi-bad', mode === 'meta');
+  }
+
+  const questions = [
+    {
+      stem: '1. 在唯物辩证法的三大规律中，揭示事物发展的“状态和形式”与揭示事物发展的“趋势和道路”的规律分别是（ ）。',
+      options: [
+        'A. 对立统一规律；量变质变规律',
+        'B. 量变质变规律；否定之否定规律',
+        'C. 否定之否定规律；对立统一规律',
+        'D. 量变质变规律；对立统一规律'
+      ],
+      ans: 1,
+      exp: '正确选 B。对立统一规律揭示发展的源泉和动力（实质与核心）；量变质变规律揭示发展的状态和形式（渐进性与飞跃性统一）；否定之否定规律揭示发展的趋势和道路（前进性与曲折性统一）。'
+    },
+    {
+      stem: '2. 关于矛盾的普遍性与特殊性，以及“和谐”与矛盾的关系，下列符合 2023 版教材表述的是（ ）。',
+      options: [
+        'A. 矛盾的个性寓于共性之中，共性比个性更丰富',
+        'B. 和谐意味着矛盾双方达到了绝对同一、矛盾已经消失',
+        'C. 共性寓于个性之中，和谐是矛盾的特殊表现形式，在不断解决矛盾中实现',
+        'D. 事物的性质是由次要矛盾和矛盾的次要方面共同决定的'
+      ],
+      ans: 2,
+      exp: '正确选 C。教材明确指出：共性寓于个性之中（A 写反了）；和谐是矛盾的一种特殊表现形式，是相对的、有条件的，绝不是矛盾消失或绝对同一（B 错）；事物性质由主要矛盾的主要方面决定（D 错）。'
+    },
+    {
+      stem: '3. 辩证否定观认为，辩证否定的实质是“扬弃”。下列对“扬弃”理解最准确的是（ ）。',
+      options: [
+        'A. 对旧事物实行全盘抛弃、彻底斩断一切历史联系',
+        'B. 外在力量对旧事物的强制消灭',
+        'C. 新事物对旧事物既批判又继承，既克服其消极因素又保留其积极因素',
+        'D. 事物在原有水平上的简单重复与循环'
+      ],
+      ans: 2,
+      exp: '正确选 C。辩证否定是事物的自我否定，是发展的环节和联系的环节，实质是“扬弃”——既批判又继承，既克服消极因素又保留积极因素（A、B 为形而上学否定观，D 为循环论）。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  selectCase('attr');
+  updateDegree();
+  selectSpiral(3);
+  renderQuiz();
+</script>
+</body>
+</html>

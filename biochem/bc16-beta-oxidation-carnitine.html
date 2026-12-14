@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC16 肉碱穿梭与脂肪酸 β 氧化 106 ATP 算账器 · Carnitine Shuttle &amp; Beta-Oxidation</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --slate: #475569;
+    --slate-soft: #f1f5f9;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active small { color: #0f766e; }
+  .preset-btn.active-blue {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active-blue small { color: #1d4ed8; }
+  .preset-btn.active-red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .preset-btn.active-red small { color: #b91c1c; }
+  .preset-btn.active-amber {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+  .preset-btn.active-amber small { color: #b45309; }
+  .preset-btn.active-purple {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .preset-btn.active-purple small { color: #6d28d9; }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    width: 100%;
+  }
+  .toggle-row.on { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 14px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on .switch { background: var(--teal); }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on .switch::after,
+  .toggle-row.on-purple .switch::after,
+  .toggle-row.on-amber .switch::after,
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .slider-sub { font-size: 12px; color: var(--muted); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  .dual-svg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-wide { min-width: 600px; }
+  .flow-dash {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.1s linear infinite;
+  }
+  .flow-slow {
+    stroke-dasharray: 6 8;
+    animation: dashMove 2.6s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13px; }
+  .bar-track {
+    height: 16px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .warn-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .danger-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .data-table th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+  .data-table tr.hi td { background: var(--teal-soft); font-weight: 700; color: #115e59; }
+  .table-wrap { overflow-x: auto; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  .action-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    background: var(--teal);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .action-btn:active { opacity: 0.85; }
+  .action-btn.sec {
+    background: #fff;
+    color: var(--teal);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .stack-bar { display: flex; height: 26px; border-radius: 999px; overflow: hidden; background: #eef2f7; margin-top: 8px; }
+  .stack-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; color: #fff; transition: width 0.3s ease; white-space: nowrap; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC16 脂肪酸分解与酮体 · 互动课件</div>
+    <h1>肉碱穿梭（转运系统必背图）与偶数碳脂肪酸 β-氧化 106 ATP 算账器</h1>
+    <p class="subtitle">Carnitine Shuttle (Carnitine Palmitoyltransferase I / Translocase / II), Malonyl-CoA Regulation, Even-Chain β-Oxidation Calculator &amp; Ketogenesis</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：切换肉碱穿梭调控与生酮状态，并拖动脂肪酸碳链长度 <span class="pill">默认软脂酸 Palmitate C16:0 = 106 ATP</span></h2>
+    <div class="presets" role="group" aria-label="肉碱穿梭与生酮状态">
+      <button type="button" class="preset-btn active" id="st-burn" onclick="setMode('burn')">
+        <span>① 空腹燃脂模式（低 malonyl-CoA）</span>
+        <small>carnitine palmitoyltransferase I 开启 → β-氧化全速</small>
+      </button>
+      <button type="button" class="preset-btn" id="st-fed" onclick="setMode('fed')">
+        <span>② 饱食合成模式（高 malonyl-CoA）</span>
+        <small>malonyl-CoA 抑制 carnitine palmitoyltransferase I → 防边造边烧</small>
+      </button>
+      <button type="button" class="preset-btn" id="st-def" onclick="setMode('defect')">
+        <span>③ 肉碱穿梭缺陷（临床病例）</span>
+        <small>伤骨骼肌、心肌、肾 · 饮食补肉碱缓解</small>
+      </button>
+      <button type="button" class="preset-btn" id="st-keto" onclick="setMode('keto')">
+        <span>④ 长期饥饿 / 缺糖 → 酮体生成</span>
+        <small>缺 oxaloacetate → acetyl-CoA 经 3-hydroxy-3-methylglutaryl-CoA 造酮体</small>
+      </button>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>偶数饱和脂肪酸碳链长度（Even-chain Fatty Acid）</span>
+          <span class="slider-val" id="v-carbon">C16:0 软脂酸 Palmitate</span>
+        </div>
+        <input type="range" id="sl-carbon" min="12" max="20" step="2" value="16" oninput="renderAll()">
+        <div class="slider-sub">可选：C12 月桂酸 (laurate) · C14 肉豆蔻酸 (myristate) · <strong>C16 软脂酸 (palmitate)</strong> · C18 硬脂酸 (stearate) · C20 花生酸 (arachidate)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第二步：肉碱穿梭（胞质 → 线粒体基质）与 β-氧化 4 步循环 + 酮体出口</h2>
+    <div class="svg-box">
+      <svg class="svg-wide" viewBox="0 0 880 410" role="img" aria-label="脂肪酸活化、肉碱穿梭跨线粒体内膜、β氧化四步循环与酮体生成图">
+        <defs>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#16a34a"/></marker>
+          <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#d97706"/></marker>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
+        </defs>
+
+        <!-- Cytosol -->
+        <rect x="8" y="8" width="236" height="394" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="20" y="30" font-size="13.5" font-weight="700" fill="#1e3a8a">胞质 Cytosol</text>
+
+        <rect x="24" y="46" width="204" height="58" rx="10" fill="#1e3a8a"/>
+        <text id="svg-fa-name" x="126" y="70" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">软脂酸 Palmitate (C16)</text>
+        <text x="126" y="90" font-size="10.5" fill="#dbeafe" text-anchor="middle">acyl-CoA synthetase: 耗 2 ATP 当量</text>
+
+        <line x1="126" y1="104" x2="126" y2="142" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arr-b)"/>
+        <text x="134" y="128" font-size="10" font-weight="700" fill="#b91c1c">ATP → AMP + PPi (−2 ~P)</text>
+
+        <rect x="24" y="146" width="204" height="44" rx="10" fill="#2563eb"/>
+        <text x="126" y="167" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">脂酰辅酶 A · Fatty acyl-CoA</text>
+        <text x="126" y="182" font-size="10" fill="#dbeafe" text-anchor="middle">不能直接穿过线粒体内膜！</text>
+
+        <!-- Malonyl-CoA inhibitor box -->
+        <rect id="box-malonyl" x="24" y="294" width="204" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="36" y="316" font-size="12" font-weight="700" fill="#334155">丙二酸单酰 CoA 刹车</text>
+        <text x="36" y="334" font-size="10.5" fill="#475569">malonyl-CoA（脂肪酸合成中间物）</text>
+        <text id="txt-malonyl-stat" x="36" y="356" font-size="11" font-weight="700" fill="#16a34a">当前浓度低 → 转移酶 I 畅通无阻</text>
+        <text x="36" y="374" font-size="10" fill="#64748b">防呆：合成与氧化绝不同时开启</text>
+
+        <!-- Mitochondrial Inner Membrane -->
+        <rect x="256" y="8" width="166" height="394" rx="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="339" y="30" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">线粒体膜</text>
+        <text x="339" y="46" font-size="10.5" fill="#475569" text-anchor="middle">肉碱穿梭（必背图）</text>
+
+        <!-- CPT I -->
+        <rect id="node-cpt1" x="268" y="64" width="142" height="68" rx="10" fill="#0d9488"/>
+        <text x="339" y="86" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">① 肉碱棕榈酰转移酶 I</text>
+        <text x="339" y="102" font-size="9.5" fill="#ccfbf1" text-anchor="middle">carnitine</text>
+        <text x="339" y="114" font-size="9.5" fill="#ccfbf1" text-anchor="middle">palmitoyltransferase I</text>
+        <text x="339" y="126" font-size="9" fill="#fef08a" text-anchor="middle">限速调控点 → 脂酰肉碱</text>
+
+        <!-- Translocase -->
+        <rect id="node-trans" x="268" y="160" width="142" height="64" rx="10" fill="#2563eb"/>
+        <text x="339" y="182" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">② 肉碱移位酶</text>
+        <text x="339" y="198" font-size="9.5" fill="#dbeafe" text-anchor="middle">carnitine–acylcarnitine</text>
+        <text x="339" y="212" font-size="9.5" fill="#dbeafe" text-anchor="middle">translocase（反向交换）</text>
+
+        <!-- CPT II -->
+        <rect id="node-cpt2" x="268" y="252" width="142" height="68" rx="10" fill="#0d9488"/>
+        <text x="339" y="274" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">③ 肉碱棕榈酰转移酶 II</text>
+        <text x="339" y="290" font-size="9.5" fill="#ccfbf1" text-anchor="middle">carnitine</text>
+        <text x="339" y="302" font-size="9.5" fill="#ccfbf1" text-anchor="middle">palmitoyltransferase II</text>
+        <text x="339" y="314" font-size="9" fill="#fef08a" text-anchor="middle">换回基质 CoA · 放空肉碱</text>
+
+        <text x="339" y="352" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">④ 空肉碱返回胞质</text>
+        <text x="339" y="368" font-size="9.5" fill="#64748b" text-anchor="middle">（不混用两池 CoA！）</text>
+
+        <!-- Shuttle arrows -->
+        <path id="arr-sh-in" d="M 228 168 L 250 168 L 250 98 L 266 98" fill="none" stroke="#16a34a" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-g)"/>
+        <line id="arr-sh-mid" x1="339" y1="132" x2="339" y2="158" stroke="#16a34a" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-g)"/>
+        <line id="arr-sh-mid2" x1="339" y1="224" x2="339" y2="250" stroke="#16a34a" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-g)"/>
+        <line id="arr-sh-out" x1="410" y1="286" x2="454" y2="286" stroke="#16a34a" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-g)"/>
+
+        <!-- Block badge on CPT I -->
+        <g id="cpt-block" opacity="0">
+          <circle cx="339" cy="98" r="22" fill="#dc2626" stroke="#fff" stroke-width="3"/>
+          <text x="339" y="106" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">✕</text>
+        </g>
+
+        <!-- Mitochondrial Matrix -->
+        <rect x="434" y="8" width="438" height="394" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+        <text x="448" y="30" font-size="13.5" font-weight="700" fill="#115e59">线粒体基质 Mitochondrial Matrix（β-氧化 4 步循环）</text>
+
+        <!-- 4-step beta-oxidation boxes -->
+        <rect x="454" y="48" width="194" height="52" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="551" y="68" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">步① 氧化：acyl-CoA dehydrogenase</text>
+        <text x="551" y="87" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">产 1 FADH₂ → trans-Δ²-enoyl-CoA</text>
+
+        <rect x="664" y="48" width="194" height="52" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="761" y="68" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">步② 加水：enoyl-CoA hydratase</text>
+        <text x="761" y="87" font-size="11" fill="#334155" text-anchor="middle">+ H₂O → L-3-hydroxyacyl-CoA</text>
+
+        <rect x="664" y="122" width="194" height="52" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="761" y="141" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">步③ 氧化：L-3-hydroxyacyl-CoA</text>
+        <text x="761" y="155" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">dehydrogenase</text>
+        <text x="761" y="169" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">产 1 NADH → 3-ketoacyl-CoA</text>
+
+        <rect x="454" y="122" width="194" height="52" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="551" y="142" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">步④ 硫解：thiolase (+CoA)</text>
+        <text x="551" y="161" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">切下 acetyl-CoA + 短 2C 链</text>
+
+        <line x1="648" y1="74" x2="662" y2="74" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="761" y1="100" x2="761" y2="120" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="664" y1="148" x2="650" y2="148" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-g)"/>
+
+        <!-- Output box -->
+        <rect id="box-acoa" x="454" y="198" width="404" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text id="svg-rounds-txt" x="656" y="222" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">C16 软脂酸走 7 轮 → 8 acetyl-CoA + 7 FADH₂ + 7 NADH</text>
+        <text id="svg-fate-txt" x="656" y="244" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="middle">草酰乙酸充足 → acetyl-CoA 全部进三羧酸循环产能！</text>
+
+        <!-- Ketogenesis branch -->
+        <rect id="box-keto" x="454" y="278" width="404" height="110" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="468" y="300" font-size="12.5" font-weight="700" fill="#92400e">肝脏酮体生成支路（Ketogenesis，缺草酰乙酸时启动）</text>
+        <text x="468" y="320" font-size="10" fill="#78350f">2 acetyl-CoA →(thiolase)→ acetoacetyl-CoA →(合酶)→</text>
+        <text x="468" y="337" font-size="10" font-weight="700" fill="#9a3412">3-hydroxy-3-methylglutaryl-CoA →(裂解酶)→ acetoacetate</text>
+        <text x="468" y="355" font-size="10.5" fill="#78350f">→ D-3-hydroxybutyrate（NADH 还原）+ acetone（自发脱羧烂苹果味）</text>
+        <text x="468" y="375" font-size="10.5" font-weight="700" fill="#b91c1c">★ 肝缺 3-ketoacyl-CoA transferase，自产不自用，送给心、肌与饥饿脑！</text>
+      </svg>
+    </div>
+
+    <!-- Exact ATP Ledger -->
+    <div class="summary-grid">
+      <div class="stat-box info"><div class="k">β-氧化轮数 (n/2 − 1)</div><div class="v" id="st-rounds">7 轮</div></div>
+      <div class="stat-box teal"><div class="k">Acetyl-CoA (× 10 ATP)</div><div class="v" id="st-acoa">8 × 10 = 80 ATP</div></div>
+      <div class="stat-box info"><div class="k">NADH (× 2.5) + FADH₂ (× 1.5)</div><div class="v" id="st-red">17.5 + 10.5 = 28 ATP</div></div>
+      <div class="stat-box warn"><div class="k">活化成本（ATP → AMP + PPi）</div><div class="v">−2 ATP 当量</div></div>
+      <div class="stat-box good"><div class="k">净得总 ATP（NET ATP）</div><div class="v" id="st-net" style="font-size:18px;">106 ATP</div></div>
+    </div>
+
+    <div class="stack-bar" aria-label="ATP 来源构成条">
+      <div class="stack-seg" id="seg-acoa" style="width:74%;background:#0d9488;">Acetyl-CoA: 80</div>
+      <div class="stack-seg" id="seg-nadh" style="width:16%;background:#2563eb;">NADH: 17.5</div>
+      <div class="stack-seg" id="seg-fadh" style="width:10%;background:#7c3aed;">FADH₂: 10.5</div>
+    </div>
+    <div style="font-size:12px;color:#52607a;margin-top:6px;" id="formula-line"></div>
+
+    <div class="explain-box" id="explain-box"></div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小测（3 题） <span class="pill">即时解析</span></h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+  <footer>SNU213 生物化学 · BC16 互动课件 · 离线单文件 HTML（支持 iPad / 手机 Safari 触控）</footer>
+</div>
+<script>
+
+  let mode = 'burn';
+  const faNames = {
+    12: '月桂酸 Laurate (C12:0)',
+    14: '肉豆蔻酸 Myristate (C14:0)',
+    16: '软脂酸 Palmitate (C16:0)',
+    18: '硬脂酸 Stearate (C18:0)',
+    20: '花生酸 Arachidate (C20:0)'
+  };
+
+  function setMode(m) {
+    mode = m;
+    const clsMap = { burn: 'active', fed: 'active-red', defect: 'active-red', keto: 'active-amber' };
+    ['burn', 'fed', 'defect', 'keto'].forEach(k => {
+      const id = 'st-' + (k === 'defect' ? 'def' : k);
+      document.getElementById(id).className = 'preset-btn' + (k === m ? ' ' + clsMap[k] : '');
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    const n = parseInt(document.getElementById('sl-carbon').value, 10);
+    const rounds = n / 2 - 1;
+    const acoa = n / 2;
+    const acoaAtp = acoa * 10;
+    const nadhAtp = rounds * 2.5;
+    const fadhAtp = rounds * 1.5;
+    const gross = acoaAtp + nadhAtp + fadhAtp;
+    const net = gross - 2;
+
+    document.getElementById('v-carbon').textContent = faNames[n];
+    document.getElementById('svg-fa-name').textContent = faNames[n];
+    document.getElementById('st-rounds').textContent = `${rounds} 轮（切 ${rounds} 刀）`;
+    document.getElementById('st-acoa').textContent = `${acoa} × 10 = ${acoaAtp} ATP`;
+    document.getElementById('st-red').textContent = `${nadhAtp.toFixed(1)} + ${fadhAtp.toFixed(1)} = ${(nadhAtp + fadhAtp).toFixed(1)} ATP`;
+    document.getElementById('st-net').textContent = `${net} ATP`;
+    document.getElementById('formula-line').innerHTML = `<strong>通用公式验算：</strong>(${n}/2) × 10 + (${n}/2 − 1) × (2.5 + 1.5) − 2 = ${acoaAtp} + ${(nadhAtp + fadhAtp).toFixed(1)} − 2 = <strong>${net} ATP</strong>（总计 ${gross} − 活化 2 = ${net}）`;
+
+    document.getElementById('seg-acoa').style.width = ((acoaAtp / gross) * 100).toFixed(1) + '%';
+    document.getElementById('seg-acoa').textContent = `Acetyl-CoA: ${acoaAtp}`;
+    document.getElementById('seg-nadh').style.width = ((nadhAtp / gross) * 100).toFixed(1) + '%';
+    document.getElementById('seg-nadh').textContent = `NADH: ${nadhAtp.toFixed(1)}`;
+    document.getElementById('seg-fadh').style.width = ((fadhAtp / gross) * 100).toFixed(1) + '%';
+    document.getElementById('seg-fadh').textContent = `FADH₂: ${fadhAtp.toFixed(1)}`;
+
+    document.getElementById('svg-rounds-txt').textContent = `C${n} 走 ${rounds} 轮 → ${acoa} acetyl-CoA + ${rounds} FADH₂ + ${rounds} NADH`;
+
+    const shuttleOpen = (mode === 'burn' || mode === 'keto');
+    ['arr-sh-in', 'arr-sh-mid', 'arr-sh-mid2', 'arr-sh-out'].forEach(id => {
+      const el = document.getElementById(id);
+      el.setAttribute('stroke', shuttleOpen ? '#16a34a' : '#94a3b8');
+      el.setAttribute('stroke-width', shuttleOpen ? '4.5' : '2');
+      el.setAttribute('class', shuttleOpen ? 'flow-dash' : '');
+      el.setAttribute('marker-end', shuttleOpen ? 'url(#arr-g)' : 'url(#arr-m)');
+    });
+    document.getElementById('cpt-block').setAttribute('opacity', shuttleOpen ? '0' : '1');
+
+    const boxM = document.getElementById('box-malonyl');
+    const txtM = document.getElementById('txt-malonyl-stat');
+    const boxK = document.getElementById('box-keto');
+    const fateTxt = document.getElementById('svg-fate-txt');
+    const exp = document.getElementById('explain-box');
+
+    if (mode === 'burn') {
+      boxM.setAttribute('fill', '#f8fafc'); boxM.setAttribute('stroke', '#cbd5e1');
+      txtM.textContent = '当前浓度低 → 转移酶 I 畅通无阻'; txtM.setAttribute('fill', '#16a34a');
+      boxK.setAttribute('fill', '#f8fafc'); boxK.setAttribute('stroke', '#cbd5e1');
+      fateTxt.textContent = '草酰乙酸充足 → acetyl-CoA 全部进三羧酸循环产能！';
+      exp.innerHTML = `<strong>空腹燃脂模式：</strong>脂酰 CoA 不能直接跨过线粒体内膜，由 <strong>carnitine palmitoyltransferase I</strong> 转到肉碱上，经 <strong>carnitine–acylcarnitine translocase</strong> 换进基质，再由 <strong>carnitine palmitoyltransferase II</strong> 换回基质 CoA。每轮 β-氧化按「<strong>氧(FADH₂) → 水 → 氧(NADH) → 硫解切下 acetyl-CoA</strong>」进行，<strong>${faNames[n]}</strong> 走 <strong>${rounds} 轮</strong>出 <strong>${acoa} 个 acetyl-CoA</strong>，扣掉活化 2 ATP 后净得 <strong>${net} ATP</strong>！`;
+    } else if (mode === 'fed') {
+      boxM.setAttribute('fill', '#fef2f2'); boxM.setAttribute('stroke', '#dc2626');
+      txtM.textContent = '浓度极高 ↑ → 抑制转移酶 I ✕'; txtM.setAttribute('fill', '#dc2626');
+      boxK.setAttribute('fill', '#f8fafc'); boxK.setAttribute('stroke', '#cbd5e1');
+      fateTxt.textContent = '入口已锁死：饱食期肝脏专注脂肪酸合成，不烧新造的脂肪！';
+      exp.innerHTML = '<strong>饱食合成模式（Malonyl-CoA 互反锁）：</strong>饱食胰岛素升高激活胞质 acetyl-CoA carboxylase 生成大量 <strong>malonyl-CoA</strong>（脂肪酸合成的第一步中间物），它强力抑制线粒体外膜侧的 <strong>carnitine palmitoyltransferase I</strong>，确保刚合成的脂肪酸不会被立刻拉进线粒体烧掉！';
+    } else if (mode === 'defect') {
+      boxM.setAttribute('fill', '#fffbeb'); boxM.setAttribute('stroke', '#d97706');
+      txtM.textContent = '肉碱 / 转移酶 / 移位酶缺陷！'; txtM.setAttribute('fill', '#b45309');
+      boxK.setAttribute('fill', '#f8fafc'); boxK.setAttribute('stroke', '#cbd5e1');
+      fateTxt.textContent = '长链脂肪酸滞留胞质 → 肌肉痉挛无力、心肌与肾受损！';
+      exp.innerHTML = '<strong>肉碱穿梭缺陷（临床病例高频考点）：</strong>可由营养不良缺肉碱、细胞膜肉碱转运体缺陷或 carnitine palmitoyltransferase / carnitine–acylcarnitine translocase 突变引起。最先受损的是最依赖脂肪酸供能的<strong>骨骼肌、心肌和肾脏</strong>（痉挛、无力甚至危及生命）。<strong>治疗：</strong>高剂量<strong>饮食补充肉碱（dietary carnitine）</strong>提高血浆浓度迫使其非特异性入细胞常可显著改善！';
+    } else {
+      boxM.setAttribute('fill', '#f8fafc'); boxM.setAttribute('stroke', '#cbd5e1');
+      txtM.textContent = '极低 → 大量脂肪酸涌入肝脏线粒体'; txtM.setAttribute('fill', '#d97706');
+      boxK.setAttribute('fill', '#fffbeb'); boxK.setAttribute('stroke', '#d97706');
+      fateTxt.textContent = '缺草酰乙酸（被抽去做糖异生）→ 乙酰 CoA 分流生成酮体！';
+      exp.innerHTML = '<strong>肝脏酮体生成（Ketogenesis）：</strong>长期饥饿或未治疗 1 型糖尿病时，草酰乙酸被抽走做糖异生，大量脂肪酸 β-氧化产生的 <strong>acetyl-CoA</strong> 进不了三羧酸循环，经 thiolase → <strong>3-hydroxy-3-methylglutaryl-CoA synthase</strong> → <strong>3-hydroxy-3-methylglutaryl-CoA lyase</strong> 转为 <strong>acetoacetate</strong> 与 <strong>D-3-hydroxybutyrate</strong> 输出。肝脏因缺乏 <strong>3-ketoacyl-CoA transferase</strong> 自己不用酮体，全送给心肌、骨骼肌与饥饿时的脑（最多供脑 75% 能量）！';
+    }
+  }
+
+  const questions = [
+    {
+      stem: '1. 1 分子 14 碳的肉豆蔻酸（myristate, C14:0）经完整 β-氧化及三羧酸循环、氧化磷酸化后，净产出多少 ATP？',
+      options: [
+        'A. 78 ATP',
+        'B. 92 ATP（6 轮 β-氧化 + 7 个 acetyl-CoA − 2 活化）',
+        'C. 94 ATP（忘记扣除活化消耗的 2 ATP）',
+        'D. 106 ATP（软脂酸 C16 的产量）'
+      ],
+      ans: 1,
+      exp: '套公式：C14 走 (14/2 − 1) = 6 轮，产 7 acetyl-CoA (70 ATP) + 6 NADH (15 ATP) + 6 FADH₂ (9 ATP) = 94 ATP，减去活化消耗 2 ATP 当量（ATP → AMP + PPi）= 92 ATP！'
+    },
+    {
+      stem: '2. 为什么脂肪酸合成进行时，不会同时发生剧烈的脂肪酸 β-氧化？',
+      options: [
+        'A. 脂肪酸合成的中间物 malonyl-CoA 直接抑制线粒体入口酶 carnitine palmitoyltransferase I',
+        'B. 胞质内的 thiolase 被葡萄糖不可逆破坏',
+        'C. 胰高血糖素阻断 carnitine–acylcarnitine translocase',
+        'D. 肉碱只能在夜间合成'
+      ],
+      ans: 0,
+      exp: '核心互反调节：饱食时脂肪酸合成产生的 malonyl-CoA 强力抑制 carnitine palmitoyltransferase I，挡住长链脂酰基进入线粒体基质，杜绝边造脂边烧脂。'
+    },
+    {
+      stem: '3. 肝脏大量合成酮体（acetoacetate 与 D-3-hydroxybutyrate），为什么肝脏自身却不能氧化利用酮体？',
+      options: [
+        'A. 肝脏没有线粒体',
+        'B. 肝脏缺乏将 acetoacetate 活化为 acetoacetyl-CoA 的 3-ketoacyl-CoA transferase',
+        'C. 肝脏缺乏 thiolase',
+        'D. 酮体无法穿过肝细胞线粒体膜'
+      ],
+      ans: 1,
+      exp: '经典必考！肝细胞缺乏 3-ketoacyl-CoA transferase（以 succinyl-CoA 为 CoA 供体活化 acetoacetate 的酶），因此肝脏像慷慨的燃料工厂，把造好的酮体全部送给心肌、肾皮质和饥饿时的大脑。'
+    }
+  ];
+
+  renderAll();
+
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>

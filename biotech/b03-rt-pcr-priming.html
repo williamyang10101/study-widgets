@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B03 RT-PCR 逆转录引物策略与外显子跨界 · RT-PCR Priming &amp; Exon-Exon Junction</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  /* Controls */
+  .btn-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .choice-btn {
+    min-height: 56px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .choice-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .choice-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .choice-btn.active small { color: #0f766e; }
+  .choice-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .choice-btn.active-blue small { color: #1d4ed8; }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+  }
+  .toggle-row.on-warn { border-color: var(--red); background: var(--red-soft); }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-label strong { display: block; font-size: 14px; }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on-warn .switch { background: var(--red); }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-warn .switch::after,
+  .toggle-row.on-purple .switch::after { transform: translateX(22px); }
+
+  /* SVG Box */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 560px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #115e59; }
+  .explain-box.alert { background: var(--red-soft); border-left-color: var(--red); }
+  .explain-box.alert strong { color: #991b1b; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B03 RT-PCR · 互动课件</div>
+    <h1>RT-PCR：逆转录三种引物策略 &amp; 跨外显子防 gDNA 污染</h1>
+    <p class="subtitle">Reverse Transcription Priming [Oligo(dT) vs Random Hexamers vs Gene-Specific Primers] &amp; Exon–Exon Junction vs Genomic DNA Contamination Gel Simulator</p>
+  </header>
+
+  <!-- Part 1: RT Priming Strategy -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换第一链 cDNA 合成的逆转录引物 <span class="pill">点击对比三种策略</span></h2>
+
+    <div class="btn-grid-3" role="group" aria-label="逆转录引物选择">
+      <button type="button" class="choice-btn active" id="rt-oligodt" onclick="setRTPrimer('oligodt')">
+        <span>① Oligo(dT) / poly-dT 引物</span>
+        <small>只结合真核 mRNA 3′ 端 poly-A 尾</small>
+      </button>
+      <button type="button" class="choice-btn" id="rt-random" onclick="setRTPrimer('random')">
+        <span>② 随机六聚体 Random Hexamers</span>
+        <small>所有 6-nt 序列混合，随机贴全 RNA</small>
+      </button>
+      <button type="button" class="choice-btn" id="rt-gsp" onclick="setRTPrimer('gsp')">
+        <span>③ 基因特异引物 Gene-Specific (GSP)</span>
+        <small>仅互补结合单个目标 RNA 序列</small>
+      </button>
+    </div>
+
+    <div class="toggles">
+      <button type="button" class="toggle-row" id="tog-degraded" onclick="toggleDegraded()" aria-pressed="false">
+        <div class="toggle-label">
+          <strong>模拟 RNA 降解 / 无 poly-A 尾（如病毒 RNA、rRNA）</strong>
+          <span>看看哪种引物在模板断裂或缺少 poly-A 尾时仍能工作！</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="rt-svg" viewBox="0 0 820 265" role="img" aria-label="逆转录三种引物结合位置与第一链 cDNA:RNA 杂交链示意图"></svg>
+    </div>
+
+    <div class="summary-grid" id="rt-stats"></div>
+    <div class="explain-box" id="rt-explain"></div>
+  </section>
+
+  <!-- Part 2: Exon-Exon Junction vs gDNA Contamination Simulator -->
+  <section class="card">
+    <h2 class="section-title">第二步：跨外显子引物设计 &amp; 基因组 DNA（gDNA）污染跑胶模拟 <span class="pill">切换引物位置与污染开关</span></h2>
+
+    <div class="btn-grid-3" role="group" aria-label="PCR 引物定位策略">
+      <button type="button" class="choice-btn active-blue" id="ex-same" onclick="setExonMode('same')">
+        <span>① 同一外显子内引物（Same-Exon）</span>
+        <small>cDNA 与 gDNA 产物同大（180 bp）</small>
+      </button>
+      <button type="button" class="choice-btn" id="ex-span" onclick="setExonMode('span')">
+        <span>② 跨内含子引物（Intron-Spanning）</span>
+        <small>F 在外显子 1，R 在外显子 2（差内含子大小）</small>
+      </button>
+      <button type="button" class="choice-btn" id="ex-junc" onclick="setExonMode('junc')">
+        <span>③ 跨外显子接头引物（Exon–Exon Junction）</span>
+        <small>引物横跨剪接点，无法结合含内含子的 gDNA</small>
+      </button>
+    </div>
+
+    <div class="toggles">
+      <button type="button" class="toggle-row on-warn" id="tog-gdna" onclick="toggleGDNA()" aria-pressed="true">
+        <div class="toggle-label">
+          <strong>RNA 样本混有基因组 DNA（+ gDNA Contamination）</strong>
+          <span>未充分 DNase 消化导致样本残留 gDNA</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+
+      <button type="button" class="toggle-row" id="tog-ntc" onclick="toggleNTC()" aria-pressed="false">
+        <div class="toggle-label">
+          <strong>试剂/枪头交叉污染（NTC Contamination）</strong>
+          <span>对比 No-RT 污染 vs NTC 污染的本质区别</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="exon-svg" viewBox="0 0 840 340" role="img" aria-label="外显子内含子基因结构与模拟琼脂糖凝胶电泳条带图"></svg>
+    </div>
+
+    <div class="explain-box" id="exon-explain"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>No-RT 对照 vs NTC 对照（高频必考区分）</b>
+        • <strong>No-RT（不加逆转录酶）有条带</strong> → RNA 样本里混了<strong>基因组 DNA（gDNA）</strong>，处理：用 <strong>DNase</strong> 消化并重新提取。<br>
+        • <strong>NTC（无模板对照，水代模板）有条带</strong> → <strong>试剂或引物</strong>污染，整次实验作废！
+      </div>
+      <div class="term-card">
+        <b>RT-PCR 易错 3 句</b>
+        • <strong>RT = Reverse Transcription（逆转录）</strong>，不是 Real-Time！<br>
+        • 逆转录第一链产物是 <strong>DNA:RNA hybrid（杂交分子）</strong>，而非双链 DNA。<br>
+        • 常规 RT-PCR 跑胶看终点条带，只能<strong>定性（qualitatively）</strong>检测 RNA（定量需用 RT-qPCR）。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B03 RT-PCR 互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let rtPrimer = 'oligodt';
+  let isDegraded = false;
+  let exonMode = 'same';
+  let hasGDNA = true;
+  let hasNTC = false;
+
+  function setRTPrimer(p) {
+    rtPrimer = p;
+    renderRT();
+  }
+  function toggleDegraded() {
+    isDegraded = !isDegraded;
+    renderRT();
+  }
+  function setExonMode(m) {
+    exonMode = m;
+    renderExon();
+  }
+  function toggleGDNA() {
+    hasGDNA = !hasGDNA;
+    renderExon();
+  }
+  function toggleNTC() {
+    hasNTC = !hasNTC;
+    renderExon();
+  }
+
+  function renderRT() {
+    ['oligodt', 'random', 'gsp'].forEach(k => {
+      document.getElementById('rt-' + k).classList.toggle('active', rtPrimer === k);
+    });
+    const td = document.getElementById('tog-degraded');
+    td.classList.toggle('on-purple', isDegraded);
+    td.setAttribute('aria-pressed', String(isDegraded));
+
+    const svg = document.getElementById('rt-svg');
+    let html = `
+      <defs>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+      </defs>
+      <rect x="8" y="8" width="804" height="249" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="24" y="34" font-size="13.5" font-weight="700" fill="#172033">第一链 cDNA 合成示意图（产物：DNA:RNA 杂交双链 hybrid）</text>
+    `;
+
+    // Track 1: Eukaryotic mRNA (with poly-A tail)
+    if (!isDegraded) {
+      html += `
+        <text x="24" y="68" font-size="12" font-weight="700" fill="#2563eb">① 真核完整 mRNA（带 3′ poly-A 尾）</text>
+        <line x1="56" y1="88" x2="640" y2="88" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        <line x1="640" y1="88" x2="770" y2="88" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+        <text x="34" y="92" font-size="11.5" font-weight="800" fill="#2563eb">5′</text>
+        <text x="778" y="92" font-size="11.5" font-weight="800" fill="#7c3aed">3′</text>
+        <text x="705" y="79" font-size="11" font-weight="800" fill="#7c3aed" text-anchor="middle">AAAAAAA… (poly-A)</text>
+        <rect x="330" y="76" width="90" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="375" y="91" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">目标基因序列</text>
+      `;
+    } else {
+      html += `
+        <text x="24" y="68" font-size="12" font-weight="700" fill="#b45309">① 断裂降解的 mRNA（5′ 目标区已与 3′ poly-A 尾断开！）</text>
+        <line x1="56" y1="88" x2="450" y2="88" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        <text x="478" y="92" font-size="14" font-weight="800" fill="#dc2626">✂ 断裂</text>
+        <line x1="540" y1="88" x2="640" y2="88" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        <line x1="640" y1="88" x2="770" y2="88" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+        <text x="34" y="92" font-size="11.5" font-weight="800" fill="#2563eb">5′</text>
+        <text x="778" y="92" font-size="11.5" font-weight="800" fill="#7c3aed">3′</text>
+        <text x="705" y="79" font-size="11" font-weight="800" fill="#7c3aed" text-anchor="middle">AAAAAAA…</text>
+        <rect x="270" y="76" width="96" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="318" y="91" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">目标区（无尾）</text>
+      `;
+    }
+
+    // Track 2: Non-polyA RNA (rRNA / viral RNA)
+    html += `
+      <text x="24" y="176" font-size="12" font-weight="700" fill="#475569">② 非 poly-A RNA（如 rRNA、细菌 mRNA、部分 RNA 病毒）</text>
+      <line x1="56" y1="196" x2="680" y2="196" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+      <text x="34" y="200" font-size="11.5" font-weight="800" fill="#475569">5′</text>
+      <text x="690" y="200" font-size="11.5" font-weight="800" fill="#475569">3′ (无 poly-A 尾)</text>
+    `;
+
+    // Primer-specific cDNA synthesis drawings
+    if (rtPrimer === 'oligodt') {
+      const stopX = isDegraded ? 544 : 80;
+      html += `
+        <line x1="762" y1="106" x2="650" y2="106" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <text x="706" y="124" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">5′-TTTTTTT-3′ (Oligo-dT)</text>
+        <line x1="646" y1="106" x2="${stopX}" y2="106" stroke="#dc2626" stroke-width="4" stroke-dasharray="7 4" marker-end="url(#arr-red)"/>
+        <rect x="${stopX + 40}" y="114" width="176" height="22" rx="6" fill="${isDegraded ? '#fef2f2' : '#f0fdf4'}" stroke="${isDegraded ? '#fca5a5' : '#86efac'}"/>
+        <text x="${stopX + 128}" y="129" font-size="11" font-weight="700" fill="${isDegraded ? '#991b1b' : '#166534'}" text-anchor="middle">${isDegraded ? '✕ 断裂处终止，漏掉目标区！' : '✓ 逆转录酶 5′→3′ 合成全长 cDNA'}</text>
+        <text x="380" y="226" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="middle">✕ 无 poly-A 尾，Oligo(dT) 无法结合 → 不产生 rRNA cDNA（自动富集 mRNA）</text>
+      `;
+    } else if (rtPrimer === 'random') {
+      html += `
+        <!-- Random hexamers on mRNA -->
+        <line x1="210" y1="106" x2="175" y2="106" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="173" y1="106" x2="72" y2="106" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <line x1="418" y1="106" x2="383" y2="106" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="381" y1="106" x2="255" y2="106" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <line x1="628" y1="106" x2="593" y2="106" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="591" y1="106" x2="545" y2="106" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <text x="340" y="132" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">✓ 随机六聚体（NNNNNN）多点起跑：即使 mRNA 断裂也能覆写目标区！</text>
+        <!-- Also binds non-polyA RNA -->
+        <line x1="280" y1="214" x2="245" y2="214" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="243" y1="214" x2="110" y2="214" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <line x1="570" y1="214" x2="535" y2="214" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+        <line x1="533" y1="214" x2="390" y2="214" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <text x="370" y="242" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">⚠ 也会逆转录所有 rRNA 和病毒 RNA（可检无尾 RNA，但非 mRNA 占比高）</text>
+      `;
+    } else {
+      const gspX = isDegraded ? 378 : 434;
+      html += `
+        <line x1="${gspX}" y1="106" x2="${gspX - 46}" y2="106" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/>
+        <line x1="${gspX - 50}" y1="106" x2="${gspX - 185}" y2="106" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+        <rect x="${gspX - 170}" y="116" width="215" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+        <text x="${gspX - 62}" y="131" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">✓ 精准结合目标 RNA，灵敏度最高</text>
+        <text x="380" y="226" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">• 不结合其他无关 RNA（每次 RT 只能用于该单一目标基因）</text>
+      `;
+    }
+
+    svg.innerHTML = html;
+
+    const info = {
+      oligodt: {
+        stats: [
+          { k: '覆盖对象 Target RNA', v: '仅带 3′ poly-A 尾的真核 mRNA', cls: 'good' },
+          { k: '能否后续查多个基因？', v: '可以（一份 cDNA 库测多基因）', cls: 'good' },
+          { k: '模板降解/无尾表现', v: isDegraded ? '差（断裂处后 5′ 目标丢失）' : '依赖完整 mRNA（实验 1 采用）', cls: isDegraded ? 'bad' : 'warn' }
+        ],
+        exp: '<strong>Oligo(dT) 引物：</strong>由一串脱氧胸苷（dT）组成，特异性贴附在真核 mRNA 3′ 端的 <strong>poly-A 尾</strong>上，天然排除占总 RNA 80%+ 的 rRNA（实验 1 即用 oligo-dT）。<strong>缺点：</strong>若 RNA 发生降解断裂、或目标没有 poly-A 尾（如原核 RNA、部分病毒 RNA），就无法有效合成目标区 cDNA。'
+      },
+      random: {
+        stats: [
+          { k: '覆盖对象 Target RNA', v: '样本中全部 RNA（mRNA + rRNA + 病毒）', cls: 'good' },
+          { k: '能否后续查多个基因？', v: '可以（且适合 5′ 端远端及片段化 RNA）', cls: 'good' },
+          { k: '缺点 / 注意点', v: '大量 cDNA 来自 rRNA，产物为较短片段', cls: 'warn' }
+        ],
+        exp: '<strong>随机六聚体（Random Hexamers）：</strong>所有可能 6 碱基序列（4⁶ = 4,096 种）的混合物，沿任意 RNA 多点退火。<strong>最适合降解 RNA、超长 mRNA 5′ 端或无 poly-A 尾 RNA（如 rRNA、细菌/病毒 RNA）</strong>；特异性留给下一步基因特异 PCR 引物！'
+      },
+      gsp: {
+        stats: [
+          { k: '覆盖对象 Target RNA', v: '仅 1 个特定目标序列（最高特异性）', cls: 'good' },
+          { k: '能否后续查多个基因？', v: '不能（须为每个基因单独做 RT）', cls: 'warn' },
+          { k: '典型应用场景', v: '一步法 RT-PCR / 临床低拷贝病毒检测', cls: 'good' }
+        ],
+        exp: '<strong>基因特异引物（Gene-Specific Primer, GSP）：</strong>仅与目标 RNA 互补，逆转录阶段即筛选目标，<strong>特异性与低丰度灵敏度最高</strong>，常用于一步法（one-step）RT-PCR 临床病原体检测；但得到的 cDNA 不能反复拿去测其他基因。'
+      }
+    }[rtPrimer];
+
+    document.getElementById('rt-stats').innerHTML = info.stats
+      .map(s => `<div class="stat-box ${s.cls}"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('');
+    document.getElementById('rt-explain').innerHTML = info.exp;
+  }
+
+  function renderExon() {
+    ['same', 'span', 'junc'].forEach(k => {
+      document.getElementById('ex-' + k).classList.toggle('active-blue', exonMode === k);
+    });
+    const tg = document.getElementById('tog-gdna');
+    tg.classList.toggle('on-warn', hasGDNA);
+    tg.setAttribute('aria-pressed', String(hasGDNA));
+    const tn = document.getElementById('tog-ntc');
+    tn.classList.toggle('on-warn', hasNTC);
+    tn.setAttribute('aria-pressed', String(hasNTC));
+
+    // Determine amplicon bands (in bp)
+    // cDNA amplicon = 180 bp; Intron = 450 bp -> Intron-spanning gDNA amplicon = 630 bp
+    let plusRTBands = [180];
+    let noRTBands = [];
+    let ntcBands = hasNTC ? [180] : [];
+
+    if (hasGDNA) {
+      if (exonMode === 'same') {
+        noRTBands.push(180);
+      } else if (exonMode === 'span') {
+        plusRTBands.push(630);
+        noRTBands.push(630);
+      } else if (exonMode === 'junc') {
+        // Exon-exon junction primer cannot bind gDNA!
+      }
+    }
+    if (hasNTC) {
+      if (!noRTBands.includes(180)) noRTBands.push(180);
+    }
+
+    // Map bp to gel Y coordinate (top well = 72, bottom = 300)
+    // Ladder: 1000, 700, 500, 300, 200, 100 bp
+    function bpToY(bp) {
+      const logMin = Math.log10(80);
+      const logMax = Math.log10(1200);
+      const frac = (logMax - Math.log10(bp)) / (logMax - logMin);
+      return 84 + frac * 198;
+    }
+
+    // Left diagram (x: 10..470): gDNA vs spliced cDNA with primers
+    let leftSvg = `
+      <rect x="10" y="10" width="465" height="320" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="26" y="34" font-size="13.5" font-weight="700" fill="#172033">基因模板对比：基因组 DNA（含内含子）vs 成熟 cDNA</text>
+
+      <!-- gDNA track -->
+      <text x="26" y="68" font-size="12" font-weight="700" fill="#991b1b">基因组 DNA（gDNA，未剪接 · 含 450 bp 内含子）</text>
+      <rect x="34" y="80" width="126" height="28" rx="6" fill="#2563eb"/>
+      <text x="97" y="98" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Exon 1</text>
+      <rect x="160" y="86" width="160" height="16" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-dasharray="4 3"/>
+      <text x="240" y="98" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">Intron (450 bp)</text>
+      <rect x="320" y="80" width="130" height="28" rx="6" fill="#0d9488"/>
+      <text x="385" y="98" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Exon 2</text>
+
+      <!-- Splicing arrows -->
+      <path d="M 160 112 Q 240 148 320 112" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <text x="240" y="144" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">剪接切除内含子 Splicing + 逆转录 → cDNA</text>
+
+      <!-- cDNA track -->
+      <text x="26" y="182" font-size="12" font-weight="700" fill="#0f766e">成熟 mRNA 逆转录产物（cDNA，外显子紧邻）</text>
+      <rect x="108" y="194" width="126" height="28" rx="6" fill="#2563eb"/>
+      <text x="171" y="212" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Exon 1</text>
+      <rect x="234" y="194" width="130" height="28" rx="6" fill="#0d9488"/>
+      <text x="299" y="212" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Exon 2</text>
+      <line x1="234" y1="188" x2="234" y2="228" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+      <text x="234" y="242" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">剪接接头</text>
+    `;
+
+    // Draw primers on both gDNA and cDNA
+    if (exonMode === 'same') {
+      leftSvg += `
+        <!-- gDNA primers inside Exon 1 -->
+        <line x1="48" y1="116" x2="78" y2="116" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        <line x1="146" y1="72" x2="116" y2="72" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        <text x="97" y="131" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">gDNA → 180 bp!</text>
+        <!-- cDNA primers inside Exon 1 -->
+        <line x1="122" y1="230" x2="152" y2="230" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="220" y1="186" x2="190" y2="186" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <text x="171" y="256" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">cDNA → 180 bp（与 gDNA 撞大小！）</text>
+      `;
+    } else if (exonMode === 'span') {
+      leftSvg += `
+        <!-- gDNA F in Exon 1, R in Exon 2 -->
+        <line x1="100" y1="116" x2="134" y2="116" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <line x1="380" y1="72" x2="346" y2="72" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <text x="240" y="72" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">gDNA → 630 bp（多出 450 bp 内含子）</text>
+        <!-- cDNA -->
+        <line x1="174" y1="230" x2="208" y2="230" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="294" y1="186" x2="260" y2="186" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <text x="234" y="262" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">cDNA → 180 bp（与 630 bp gDNA 肉眼可分！）</text>
+      `;
+    } else {
+      leftSvg += `
+        <!-- gDNA: junction primer broken! -->
+        <line x1="142" y1="116" x2="162" y2="116" stroke="#94a3b8" stroke-width="5" stroke-dasharray="3 3"/>
+        <text x="240" y="72" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">✕ 接头引物被内含子劈开 → gDNA 无法结合扩增！</text>
+        <!-- cDNA: spans junction -->
+        <line x1="216" y1="230" x2="252" y2="230" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+        <line x1="342" y1="186" x2="308" y2="186" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+        <text x="280" y="262" font-size="11" font-weight="800" fill="#5b21b6" text-anchor="middle">✓ 仅在 cDNA 剪接接头处配对 → 纯净 180 bp！</text>
+      `;
+    }
+
+    // Legend strip bottom left
+    leftSvg += `
+      <rect x="24" y="278" width="436" height="38" rx="8" fill="#f8fafc" stroke="#dbe3ef"/>
+      <text x="242" y="301" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">补救铁律：No-RT 出现任何条带 → 用 DNase 消化 RNA 样本并重提！</text>
+    `;
+
+    // Right diagram (x: 486..830): Simulated UV Agarose Gel
+    const ladder = [1000, 700, 500, 300, 200, 100];
+    let rightSvg = `
+      <rect x="486" y="10" width="344" height="320" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="502" y="34" font-size="13" font-weight="700" fill="#e2e8f0">UV 荧光模拟胶（2% Agarose · SafeView）</text>
+      <text x="512" y="54" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="middle">M</text>
+      <text x="598" y="54" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="middle">+RT 样本</text>
+      <text x="690" y="54" font-size="10.5" font-weight="700" fill="#fbbf24" text-anchor="middle">No-RT</text>
+      <text x="778" y="54" font-size="10.5" font-weight="700" fill="#f87171" text-anchor="middle">NTC</text>
+    `;
+
+    // Wells
+    [512, 598, 690, 778].forEach(cx => {
+      rightSvg += `<rect x="${cx - 22}" y="60" width="44" height="10" rx="2" fill="#334155" stroke="#64748b"/>`;
+    });
+
+    // Ladder bands
+    ladder.forEach(bp => {
+      const y = bpToY(bp);
+      const h = bp === 500 ? 4.5 : 3;
+      rightSvg += `
+        <rect x="494" y="${y}" width="36" height="${h}" rx="1.5" fill="#94a3b8"/>
+        <text x="536" y="${y + 4}" font-size="9.5" fill="#cbd5e1">${bp}</text>
+      `;
+    });
+
+    // Draw sample bands helper
+    function drawBands(cx, bands, isControlAlert) {
+      let out = '';
+      bands.forEach(bp => {
+        const y = bpToY(bp);
+        const col = isControlAlert ? '#f87171' : (bp === 630 ? '#fbbf24' : '#4ade80');
+        out += `
+          <rect x="${cx - 22}" y="${y - 2}" width="44" height="7" rx="3" fill="${col}" opacity="0.28"/>
+          <rect x="${cx - 19}" y="${y}" width="38" height="4" rx="2" fill="${col}"/>
+          <text x="${cx}" y="${y - 5}" font-size="9.5" font-weight="700" fill="${col}" text-anchor="middle">${bp} bp</text>
+        `;
+      });
+      return out;
+    }
+
+    rightSvg += drawBands(598, plusRTBands, false);
+    rightSvg += drawBands(690, noRTBands, true);
+    rightSvg += drawBands(778, ntcBands, true);
+
+    rightSvg += `
+      <text x="502" y="314" font-size="10.5" fill="#94a3b8">(−) 负极上样孔 → (+) 正极方向</text>
+      <text x="816" y="314" font-size="10.5" font-weight="700" fill="${(noRTBands.length || ntcBands.length) ? '#f87171' : '#4ade80'}" text-anchor="end">${ntcBands.length ? '✕ 试剂污染：整批作废' : (noRTBands.length ? '⚠ 检出 gDNA 污染' : '✓ 对照干净可判读')}</text>
+    `;
+
+    document.getElementById('exon-svg').innerHTML = leftSvg + rightSvg;
+
+    // Explanation box
+    const expEl = document.getElementById('exon-explain');
+    if (hasNTC) {
+      expEl.className = 'explain-box alert';
+      expEl.innerHTML = '<strong>✕ 红色警报（NTC 有 180 bp 条带）：</strong>无模板对照（用水代替模板）竟然扩增出产物，说明<strong>试剂、水或移液枪头存在外源 DNA 污染</strong>！此时所有样本结果均不可信，必须更换新试剂重做。';
+    } else if (!hasGDNA) {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = '<strong>✓ 纯净 RNA 样本（无 gDNA 污染）：</strong>仅 <code>+RT</code> 泳道在预期 180 bp 处出现清晰单带，<code>No-RT</code> 与 <code>NTC</code> 均无条带，证明条带 100% 来自样本 mRNA 逆转录的 cDNA。';
+    } else if (exonMode === 'same') {
+      expEl.className = 'explain-box alert';
+      expEl.innerHTML = '<strong>⚠ 同一外显子引物 + gDNA 污染（最危险陷阱！）：</strong>cDNA 与 gDNA 扩增出的都是 <strong>180 bp</strong>！如果不设 <strong>No-RT 对照</strong>，你根本分不清 <code>+RT</code> 的 180 bp 亮带到底来自 mRNA 还是残留 gDNA！幸好 <code>No-RT</code> 亮起 180 bp 警报，提示必须用 <strong>DNase</strong> 消化去除 gDNA。';
+    } else if (exonMode === 'span') {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = '<strong>✓ 跨内含子引物（Intron-Spanning）成功识别 gDNA：</strong>cDNA 已剪接掉 450 bp 内含子，出 <strong>180 bp</strong> 小带；残留 gDNA 保留内含子，在 <code>+RT</code> 和 <code>No-RT</code> 均出 <strong>630 bp</strong> 大带，肉眼瞬间区分两者！但仍建议 DNase 处理，以免 gDNA 竞争反应原料。';
+    } else {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = '<strong>✓ 跨外显子接头引物（Exon–Exon Junction）：</strong>一条引物横跨 Exon 1–Exon 2 剪接位点，在 gDNA 上被 450 bp 内含子隔开而<strong>无法退火结合</strong>，因此即便混有少量 gDNA，<code>No-RT</code> 也无产物，仅特异扩增成熟 mRNA 来源的 180 bp cDNA！';
+    }
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 做 RT-PCR 时，以下哪一项最准确地描述了第一链 cDNA 合成中 Oligo(dT) 与随机六聚体（Random Hexamers）的区别？',
+      options: [
+        'A. Oligo(dT) 可逆转录细菌 RNA 和所有 rRNA，随机六聚体只结合 poly-A 尾',
+        'B. Oligo(dT) 特异性结合真核 mRNA 3′ 端的 poly-A 尾；随机六聚体是所有 6-nt 序列的混合物，可在任意 RNA 多点退火（适合降解或无 poly-A 尾的 RNA）',
+        'C. 第一链 cDNA 合成产物直接就是双链 DNA，无需 RNase 或第二链合成',
+        'D. RT-PCR 中的 RT 代表 Real-Time，不需要逆转录酶'
+      ],
+      ans: 1,
+      exp: '正确选 B：Oligo(dT) 结合真核 mRNA 的 poly-A 尾；Random hexamers 是所有可能 6-nt 序列混合物，可覆盖无 poly-A 尾或已部分降解的 RNA。注意：第一链产物是 DNA:RNA hybrid，RT = Reverse Transcription。'
+    },
+    {
+      stem: '2. 一次 RT-PCR 实验中，NTC（无模板对照）完全干净无条带，但 No-RT 对照（未加逆转录酶）出现了与目的基因一致的清晰条带。最可能的原因及标准补救措施是？',
+      options: [
+        'A. PCR 缓冲液被外源产物污染；无需处理继续读样本即可',
+        'B. 逆转录酶失活；提高退火温度即可解决',
+        'C. 提取的 RNA 样本中混有基因组 DNA（gDNA）污染；应用 DNase 处理样本并重新提取',
+        'D. 琼脂糖凝胶浓度过低；改用 2% 凝胶重跑即可'
+      ],
+      ans: 2,
+      exp: '正确选 C（Challenge Question 4 必考）：No-RT 不加逆转录酶，不可能生成 cDNA，出带只能来自 RNA 样本里残留的基因组 DNA（gDNA），需用 DNase 消化去除；而 NTC 出带才代表试剂/引物污染。'
+    },
+    {
+      stem: '3. 为了防止微量的基因组 DNA（gDNA）在 RT-PCR 中产生与成熟 mRNA 相同大小的假阳性条带，最优的 PCR 引物设计策略是？',
+      options: [
+        'A. 将正、反向引物都设计在同一个外显子（same exon）内部',
+        'B. 设计跨内含子（intron-spanning）或横跨外显子-外显子剪接接头（exon–exon junction）的引物',
+        'C. 将引物长度缩短至 8 bp 以提高特异性',
+        'D. 省略 No-RT 对照以避免看到多余条带'
+      ],
+      ans: 1,
+      exp: '正确选 B：跨内含子引物会使 gDNA 产物比 cDNA 多出内含子长度（肉眼可分）；横跨外显子接头的引物在含内含子的 gDNA 上无法连续配对，可直接屏蔽 gDNA 扩增。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderRT();
+  renderExon();
+  renderQuiz();
+</script>
+</body>
+</html>

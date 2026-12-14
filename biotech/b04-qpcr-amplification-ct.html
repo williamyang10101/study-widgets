@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B04 qPCR 扩增曲线与 Ct 阈值原理 · qPCR Amplification Curve &amp; Ct Threshold</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Controls */
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .seg-group {
+    display: inline-flex;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .seg-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: var(--blue); color: #fff; }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .val-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .slider-note { font-size: 11.5px; color: var(--muted); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
+  .stat-box .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .explain-box.warn-box { background: var(--amber-soft); border-left-color: var(--amber); }
+  .explain-box.warn-box strong { color: #92400e; }
+  .explain-box.bad-box { background: var(--red-soft); border-left-color: var(--red); }
+  .explain-box.bad-box strong { color: #991b1b; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #1d4ed8; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B04 荧光与 qPCR · 互动课件</div>
+    <h1>qPCR 实时扩增曲线与 Cₜ 阈值原理：为什么起始越多，Cₜ 越小？</h1>
+    <p class="subtitle">Interactive Linear / Log Amplification Curves, Starting Copy Number (10¹–10⁶), Fluorescence Threshold &amp; PCR Efficiency (ΔCₜ = 3.32 / 10-fold)</p>
+  </header>
+
+  <!-- Step 1: Interactive Sliders -->
+  <section class="card">
+    <div class="top-row">
+      <h2 class="section-title" style="margin:0;">第一步：调节起始拷贝数、荧光阈值与扩增效率 <span class="pill">实时看 Cₜ 移动</span></h2>
+      <div class="seg-group" role="group" aria-label="纵轴坐标刻度切换">
+        <button type="button" class="seg-btn active" id="scale-lin" onclick="setScale('linear')">线性纵轴 Linear</button>
+        <button type="button" class="seg-btn" id="scale-log" onclick="setScale('log')">对数纵轴 Log₁₀</button>
+      </div>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>待测样本 A 起始拷贝数</span>
+          <span class="val-pill" id="val-copies">10⁵ (100,000)</span>
+        </div>
+        <input type="range" id="sl-copies" min="1" max="6" step="0.5" value="5" oninput="updateAll()" aria-label="起始拷贝数对数">
+        <div class="slider-note">蓝色曲线（对比灰色 10⁶→10¹ 十倍梯度系列）</div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>荧光阈值 Threshold（RFU）</span>
+          <span class="val-pill" id="val-thresh">120 RFU</span>
+        </div>
+        <input type="range" id="sl-thresh" min="10" max="920" step="10" value="120" oninput="updateAll()" aria-label="荧光阈值">
+        <div class="slider-note">拖动体会：过低落进噪声、过高落进平台期！</div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>PCR 扩增效率 Efficiency (E)</span>
+          <span class="val-pill" id="val-eff">100%</span>
+        </div>
+        <input type="range" id="sl-eff" min="75" max="105" step="1" value="100" oninput="updateAll()" aria-label="PCR扩增效率">
+        <div class="slider-note">100% 效率 = 每轮翻 2 倍，10 倍稀释 ΔCₜ = 3.32</div>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="qpcr-svg" viewBox="0 0 850 375" role="img" aria-label="qPCR 实时扩增曲线与标准曲线互动图"></svg>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat-box good" id="box-ct">
+        <div class="k">待测样本 A 的 Cₜ 值</div>
+        <div class="v" id="stat-ct">18.2</div>
+        <div class="s">越过阈值时的循环数（不是时间！）</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">每 10 倍稀释 Cₜ 间距（ΔCₜ）</div>
+        <div class="v" id="stat-dct10">3.32 cycles</div>
+        <div class="s" id="stat-slope">标准曲线斜率 Slope = −3.32</div>
+      </div>
+      <div class="stat-box" id="box-tstat">
+        <div class="k">当前阈值设定评价</div>
+        <div class="v" id="stat-tstat">✓ 最佳（位于指数期）</div>
+        <div class="s" id="stat-tsub">高于基线噪声、远低于平台期</div>
+      </div>
+      <div class="stat-box warn">
+        <div class="k">第 40 轮终点荧光对比</div>
+        <div class="v">10⁶ 与 10² 几乎重合</div>
+        <div class="s">证明终点 PCR 跑胶无法定量！</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explain-box"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>两张曲线坐标轴别写反！（必考 SAQ）</b>
+        • <strong>扩增曲线 Amplification curve</strong>：x = 循环数（Cycle number，不是时间），y = 荧光强度（Fluorescence）。<br>
+        • <strong>绝对定量标准曲线 Standard curve</strong>：x = 模板浓度 / log(起始量)，y = Cₜ。
+      </div>
+      <div class="term-card">
+        <b>阈值与 Cₜ 的两大高频陷阱</b>
+        • 荧光阈值（Fluorescence threshold）<strong>不是</strong>仪器能测到的最低荧光（最低值落进基线噪声）！<br>
+        • 只有在<strong>指数期（exponential phase）</strong>产物才与起始模板成正比；平台期原料耗尽、效率下降。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第二步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B04 qPCR 互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let yScale = 'linear';
+
+  function setScale(mode) {
+    yScale = mode;
+    document.getElementById('scale-lin').classList.toggle('active', mode === 'linear');
+    document.getElementById('scale-log').classList.toggle('active', mode === 'log');
+    updateAll();
+  }
+
+  // Logistic amplification model grounded in exact efficiency E:
+  // Signal(c) = baseline + Plateau / (1 + (Plateau / (F0 * (1+E)^c)))
+  // Choose F0 per copy so 10^6 crosses 120 RFU at ~15.0 cycles at E=100%
+  const BASELINE = 12;
+  const PLATEAU = 1000;
+  const F_PER_COPY = 120 / (1e6 * Math.pow(2, 14.9)); // ~3.93e-9
+
+  function fluoAt(cycle, copies, effFrac) {
+    const growth = F_PER_COPY * copies * Math.pow(1 + effFrac, cycle);
+    // Smooth Michaelis/logistic saturation toward PLATEAU
+    const sig = (PLATEAU * growth) / (PLATEAU + growth);
+    return BASELINE + sig;
+  }
+
+  function calcCt(copies, threshold, effFrac) {
+    if (threshold <= BASELINE + 2) return null;
+    if (threshold >= BASELINE + PLATEAU - 15) return null;
+    // Invert sig = (P * g) / (P + g) => g = P * sig / (P - sig)
+    const sig = threshold - BASELINE;
+    const gNeeded = (PLATEAU * sig) / (PLATEAU - sig);
+    const ratio = gNeeded / (F_PER_COPY * copies);
+    if (ratio <= 0) return null;
+    const ct = Math.log(ratio) / Math.log(1 + effFrac);
+    return (ct >= 1 && ct <= 45) ? ct : null;
+  }
+
+  function updateAll() {
+    const logCopies = Number(document.getElementById('sl-copies').value);
+    const copies = Math.pow(10, logCopies);
+    const thresh = Number(document.getElementById('sl-thresh').value);
+    const effPct = Number(document.getElementById('sl-eff').value);
+    const effFrac = effPct / 100;
+
+    // Labels
+    const sup = Number.isInteger(logCopies) ? `10^${logCopies}` : `10^${logCopies.toFixed(1)}`;
+    const fmtCopies = copies >= 1000 ? Math.round(copies).toLocaleString('en-US') : Math.round(copies);
+    document.getElementById('val-copies').textContent = `${sup} (${fmtCopies})`;
+    document.getElementById('val-thresh').textContent = `${thresh} RFU`;
+    document.getElementById('val-eff').textContent = `${effPct}%`;
+
+    const dCt10 = Math.log(10) / Math.log(1 + effFrac);
+    document.getElementById('stat-dct10').textContent = `${dCt10.toFixed(2)} cycles`;
+    document.getElementById('stat-slope').textContent = `标准曲线斜率 Slope = −${dCt10.toFixed(2)}`;
+
+    const sampleCt = calcCt(copies, thresh, effFrac);
+    document.getElementById('stat-ct').textContent = sampleCt !== null ? sampleCt.toFixed(2) : '未过阈值 / 超界';
+
+    // Threshold quality check
+    let tState = 'good';
+    let tLabel = '✓ 最佳（位于指数期）';
+    let tSub = '高于基线噪声、远低于平台期';
+    if (thresh < 40) {
+      tState = 'bad';
+      tLabel = '✕ 过低（落入基线噪声！）';
+      tSub = '背景波动会触发假 Cₜ，结果不可靠';
+    } else if (thresh > 650) {
+      tState = 'warn';
+      tLabel = '⚠ 过高（逼近平台期！）';
+      tSub = '扩增效率已衰减，线性定量变差';
+    }
+    document.getElementById('box-tstat').className = 'stat-box ' + tState;
+    document.getElementById('stat-tstat').textContent = tLabel;
+    document.getElementById('stat-tsub').textContent = tSub;
+
+    // Build SVG
+    const svg = document.getElementById('qpcr-svg');
+    // Left chart: Amplification curve (x: 58..540, y: 42..318)
+    const lx0 = 58, lx1 = 540, ly0 = 42, ly1 = 318;
+    const xCycle = c => lx0 + (c / 45) * (lx1 - lx0);
+    const yFluo = f => {
+      if (yScale === 'linear') {
+        return ly1 - (Math.min(1080, Math.max(0, f)) / 1080) * (ly1 - ly0);
+      } else {
+        const lg = Math.log10(Math.max(5, f));
+        // log10(5)=0.70 to log10(1200)=3.08
+        return ly1 - ((lg - 0.7) / (3.08 - 0.7)) * (ly1 - ly0);
+      }
+    };
+
+    let html = `
+      <!-- Left: Amplification Plot -->
+      <rect x="8" y="8" width="552" height="359" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="24" y="30" font-size="13.5" font-weight="700" fill="#172033">实时扩增曲线（${yScale === 'linear' ? '线性纵轴 Linear' : '对数纵轴 Log₁₀ · 指数期呈直线！'}）</text>
+
+      <!-- Baseline noise band -->
+      <rect x="${lx0}" y="${yFluo(35)}" width="${lx1 - lx0}" height="${Math.max(6, ly1 - yFluo(35))}" fill="#fef2f2" opacity="0.7"/>
+      <text x="${lx1 - 6}" y="${ly1 - 5}" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">基线背景噪声区 Baseline Noise</text>
+
+      <!-- Plateau band -->
+      <rect x="${lx0}" y="${ly0}" width="${lx1 - lx0}" height="${Math.max(10, yFluo(720) - ly0)}" fill="#fffbeb" opacity="0.7"/>
+      <text x="${lx1 - 6}" y="${ly0 + 13}" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="end">平台期 Plateau（原料耗尽 · 终点检测无差异）</text>
+    `;
+
+    // Axes & Grid
+    html += `
+      <line x1="${lx0}" y1="${ly0}" x2="${lx0}" y2="${ly1}" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="${lx0}" y1="${ly1}" x2="${lx1}" y2="${ly1}" stroke="#64748b" stroke-width="1.5"/>
+      <text x="${(lx0 + lx1)/2}" y="352" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">循环数 Cycle Number（不是时间！）</text>
+      <text x="18" y="185" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 18 185)" text-anchor="middle">${yScale === 'linear' ? '荧光强度 Fluorescence (RFU)' : 'log₁₀ 荧光强度 (RFU)'}</text>
+    `;
+
+    for (let c = 0; c <= 45; c += 5) {
+      const xx = xCycle(c);
+      html += `
+        <line x1="${xx}" y1="${ly0}" x2="${xx}" y2="${ly1}" stroke="#f1f5f9"/>
+        <text x="${xx}" y="${ly1 + 15}" font-size="10" fill="#64748b" text-anchor="middle">${c}</text>
+      `;
+    }
+    const yTicks = yScale === 'linear' ? [0, 200, 400, 600, 800, 1000] : [10, 30, 100, 300, 1000];
+    yTicks.forEach(v => {
+      const yy = yFluo(v);
+      html += `
+        <line x1="${lx0}" y1="${yy}" x2="${lx1}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <text x="${lx0 - 6}" y="${yy + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">${v}</text>
+      `;
+    });
+
+    // Plot 10-fold dilution series (10^6 down to 10^1) in subtle gray/teal
+    const seriesExps = [6, 5, 4, 3, 2, 1];
+    seriesExps.forEach(exp => {
+      const pts = [];
+      for (let c = 0; c <= 45; c += 0.5) {
+        pts.push(`${xCycle(c).toFixed(1)},${yFluo(fluoAt(c, Math.pow(10, exp), effFrac)).toFixed(1)}`);
+      }
+      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.6" opacity="0.65"/>`;
+      // Small label near mid-exponential
+      const ctMid = calcCt(Math.pow(10, exp), 350, effFrac);
+      if (ctMid && ctMid < 43) {
+        html += `<text x="${xCycle(ctMid)}" y="${yFluo(350) - 5}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">10${['⁰','¹','²','³','⁴','⁵','⁶'][exp]}</text>`;
+      }
+    });
+
+    // Plot NTC flat baseline with tiny ripple
+    const ntcPts = [];
+    for (let c = 0; c <= 45; c += 1) {
+      const nF = BASELINE + Math.sin(c * 1.3) * 2.5;
+      ntcPts.push(`${xCycle(c).toFixed(1)},${yFluo(nF).toFixed(1)}`);
+    }
+    html += `<polyline points="${ntcPts.join(' ')}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>`;
+    html += `<text x="${lx1 - 8}" y="${yFluo(BASELINE) - 6}" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">NTC (无模板对照)</text>`;
+
+    // Plot Active Sample A in bold blue
+    const aPts = [];
+    for (let c = 0; c <= 45; c += 0.4) {
+      aPts.push(`${xCycle(c).toFixed(1)},${yFluo(fluoAt(c, copies, effFrac)).toFixed(1)}`);
+    }
+    html += `<polyline points="${aPts.join(' ')}" fill="none" stroke="#2563eb" stroke-width="4"/>`;
+
+    // Threshold horizontal line
+    const ty = yFluo(thresh);
+    const tCol = tState === 'good' ? '#dc2626' : (tState === 'warn' ? '#d97706' : '#991b1b');
+    html += `
+      <line x1="${lx0}" y1="${ty}" x2="${lx1}" y2="${ty}" stroke="${tCol}" stroke-width="2.2" stroke-dasharray="7 4"/>
+      <rect x="${lx0 + 6}" y="${ty - 21}" width="128" height="18" rx="4" fill="#ffffff" stroke="${tCol}"/>
+      <text x="${lx0 + 70}" y="${ty - 8.5}" font-size="10" font-weight="800" fill="${tCol}" text-anchor="middle">荧光阈值 = ${thresh} RFU</text>
+    `;
+
+    // Intersection marker for Sample A
+    if (sampleCt !== null) {
+      const cx = xCycle(sampleCt);
+      html += `
+        <line x1="${cx}" y1="${ty}" x2="${cx}" y2="${ly1}" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="${cx}" cy="${ty}" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.2"/>
+        <rect x="${Math.min(lx1 - 92, Math.max(lx0 + 4, cx - 44))}" y="${ly1 - 24}" width="88" height="20" rx="5" fill="#2563eb"/>
+        <text x="${Math.min(lx1 - 48, Math.max(lx0 + 48, cx))}" y="${ly1 - 10}" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">Cₜ = ${sampleCt.toFixed(2)}</text>
+      `;
+    }
+
+    // Right chart: Mini Standard Curve (x: log10 copies 1..6, y: Ct 10..42)
+    const rx0 = 612, rx1 = 824, ry0 = 62, ry1 = 296;
+    const xLogC = lc => rx0 + ((lc - 1) / 5) * (rx1 - rx0);
+    const yCt = ct => ry1 - ((Math.max(8, Math.min(44, ct)) - 8) / 36) * (ry1 - ry0);
+
+    html += `
+      <rect x="572" y="8" width="270" height="359" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="586" y="30" font-size="13" font-weight="700" fill="#172033">绝对定量标准曲线</text>
+      <text x="586" y="47" font-size="10.5" fill="#52607a">x = log₁₀(模板拷贝数) · y = Cₜ</text>
+
+      <line x1="${rx0}" y1="${ry0}" x2="${rx0}" y2="${ry1}" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#64748b" stroke-width="1.5"/>
+      <text x="${(rx0+rx1)/2}" y="330" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">log₁₀(起始模板拷贝数)</text>
+      <text x="584" y="180" font-size="10.5" font-weight="700" fill="#334155" transform="rotate(-90 584 180)" text-anchor="middle">阈值循环数 Cₜ</text>
+    `;
+    [1,2,3,4,5,6].forEach(lc => {
+      const xx = xLogC(lc);
+      html += `<text x="${xx}" y="${ry1 + 14}" font-size="9.5" fill="#64748b" text-anchor="middle">10${['⁰','¹','²','³','⁴','⁵','⁶'][lc]}</text>`;
+    });
+    [10, 20, 30, 40].forEach(ct => {
+      const yy = yCt(ct);
+      html += `
+        <line x1="${rx0}" y1="${yy}" x2="${rx1}" y2="${yy}" stroke="#f1f5f9"/>
+        <text x="${rx0 - 6}" y="${yy + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">${ct}</text>
+      `;
+    });
+
+    // Plot standard curve line
+    const scPts = [];
+    seriesExps.forEach(exp => {
+      const cVal = calcCt(Math.pow(10, exp), thresh, effFrac);
+      if (cVal !== null && cVal <= 44) {
+        scPts.push({ exp, ct: cVal });
+      }
+    });
+    if (scPts.length >= 2) {
+      const pStr = scPts.map(p => `${xLogC(p.exp).toFixed(1)},${yCt(p.ct).toFixed(1)}`).join(' ');
+      html += `<polyline points="${pStr}" fill="none" stroke="#0d9488" stroke-width="2.5"/>`;
+      scPts.forEach(p => {
+        html += `<circle cx="${xLogC(p.exp)}" cy="${yCt(p.ct)}" r="3.8" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>`;
+      });
+    }
+    if (sampleCt !== null && sampleCt <= 44) {
+      const sx = xLogC(logCopies), sy = yCt(sampleCt);
+      html += `
+        <line x1="${rx0}" y1="${sy}" x2="${sx}" y2="${sy}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${ry1}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <circle cx="${sx}" cy="${sy}" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      `;
+    }
+    html += `
+      <rect x="586" y="338" width="242" height="20" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
+      <text x="707" y="352" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">斜率 = −${dCt10.toFixed(2)}（Cₜ 与起始量成反比）</text>
+    `;
+
+    svg.innerHTML = html;
+
+    // Dynamic Explanation
+    const expEl = document.getElementById('explain-box');
+    if (tState === 'bad') {
+      expEl.className = 'explain-box bad-box';
+      expEl.innerHTML = '<strong>✕ 阈值过低警告：</strong>当前阈值落入基线背景噪声区（Baseline noise）！课件反复强调：<strong>荧光阈值不是仪器能测到的最低荧光</strong>，设在噪声里会让假波动提前触发 Cₜ，导致定量完全失真。请把阈值调回指数期（约 80–300 RFU）。';
+    } else if (tState === 'warn') {
+      expEl.className = 'explain-box warn-box';
+      expEl.innerHTML = '<strong>⚠ 阈值过高警告：</strong>当前阈值已接近平台期（Plateau phase）！此时引物、dNTP 逐渐耗尽，酶活性衰减，扩增不再呈稳定指数增长，各曲线间距变窄，定量准确度下降。';
+    } else {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = `<strong>✓ 标准指数期定量：</strong>起始模板 <strong>${sup}</strong> 拷贝在 <strong>E = ${effPct}%</strong> 效率下于 <strong>Cₜ = ${sampleCt !== null ? sampleCt.toFixed(2) : '—'}</strong> 越过阈值。起始量每增加 10 倍，Cₜ 提前 <strong>${dCt10.toFixed(2)}</strong> 个循环（100% 效率时 2<sup>3.32</sup> ≈ 10）；每增加 2 倍，Cₜ 提前约 <strong>1.0</strong> 个循环。切换到「对数纵轴」可直观看到指数期是一条完美直线！`;
+    }
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 为什么普通终点 PCR（跑胶看条带）只能说「有没有」，而 qPCR 可以定量起始模板量？',
+      options: [
+        'A. 终点 PCR 不使用 Taq 聚合酶，无法合成双链 DNA',
+        'B. 终点检测在平台期（plateau phase）读数，原料耗尽后高低模板量样本的最终产物趋于一致；只有在指数期（exponential phase）产物才与起始模板量成正比',
+        'C. qPCR 不会进入平台期，产物可以无限翻倍',
+        'D. 荧光染料只在循环结束后加入，因此比电泳更灵敏'
+      ],
+      ans: 1,
+      exp: '正确选 B（PE1 Q2A 高频大题）：Only in the exponential phase is product amount proportional to initial template concentration. 到平台期后效率下降，不同起始量的样本终点产量相近，无法定量。'
+    },
+    {
+      stem: '2. 关于 qPCR 的阈值循环数（Cₜ）与荧光阈值（fluorescence threshold），下列哪一项完全正确？',
+      options: [
+        'A. Cₜ 是每次 PCR 循环所需的时间（秒），Cₜ 越大代表起始模板越多',
+        'B. 荧光阈值应设在仪器刚好能测到的最低荧光值（lowest detectable fluorescence）处',
+        'C. Cₜ 是荧光刚好越过高于背景的设定阈值时的循环数，且与起始模板浓度成反比（inversely proportional）',
+        'D. 扩增效率为 100% 时，起始模板稀释 10 倍会使 Cₜ 减小 10 个循环'
+      ],
+      ans: 2,
+      exp: '正确选 C（课堂题 L03L04 p49、Rev MCQ 3）：Cₜ 是循环数而非时间，且与起始量成反比；阈值高于背景而非最低可测值；100% 效率下稀释 10 倍会使 Cₜ 增加约 3.32 个循环（2^3.32 ≈ 10）。'
+    },
+    {
+      stem: '3. 在医院用 qPCR 做病毒载量绝对定量（如 HIV 拷贝数/mL）时，需要绘制标准曲线（standard curve）。其 x 轴与 y 轴分别是什么？',
+      options: [
+        'A. x 轴 = 循环数（Cycle number），y 轴 = 荧光强度（Fluorescence）',
+        'B. x 轴 = 模板浓度 / 已知起始量（Template concentration），y 轴 = 阈值循环数（Cₜ）',
+        'C. x 轴 = 温度（Temperature），y 轴 = 荧光下降速率（−dF/dT）',
+        'D. x 轴 = Cₜ，y 轴 = 琼脂糖胶迁移距离（mm）'
+      ],
+      ans: 1,
+      exp: '正确选 B（PE1 Q2E 必考）：标准曲线 x-axis = template concentration（常取 log），y-axis = Cₜ（负斜率直线，100% 效率斜率约 −3.32）；A 是扩增曲线，C 是熔解曲线，三张图切勿混淆！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  updateAll();
+  renderQuiz();
+</script>
+</body>
+</html>

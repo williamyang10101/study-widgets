@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch04 ln C-t 一室与二室及零级消除曲线 · Compartmental &amp; Zero-Order Kinetics</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Controls */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 56px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .preset-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .preset-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .preset-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+  .axis-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+  .seg-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-size: 13.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .seg-btn.active {
+    background: #ffffff;
+    color: #1e3a8a;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.12);
+  }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fafcff;
+    border: 1px solid var(--line);
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; color: #1e3a8a; }
+  .stat-box.teal .v { color: #0f766e; }
+  .stat-box.purple .v { color: #6d28d9; }
+  .stat-box.red .v { color: #b91c1c; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  table.cmp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.2px;
+  }
+  table.cmp-tbl th, table.cmp-tbl td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.cmp-tbl th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  table.cmp-tbl tr.hl-row { background: #eff6ff; font-weight: 600; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch04 应用药代动力学 · 互动课件</div>
+    <h1>ln C–t 曲线：一室、二室与零级饱和消除</h1>
+    <p class="subtitle">One-Compartment First-Order (Carbenicillin), Two-Compartment α/β (Diazepam) &amp; Zero-Order Saturation (Ethanol / Phenytoin)</p>
+  </header>
+
+  <!-- Step 1: Model & Axis Switcher -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换消除模型与纵轴坐标 <span class="pill">对应 Workshop 1 三组真题数据</span></h2>
+
+    <div class="presets" role="group" aria-label="药代动力学模型切换">
+      <button type="button" class="preset-btn active-blue" id="btn-one" onclick="setModel('one')">
+        <span>① 一室 · 一级消除（Carbenicillin）</span>
+        <small>WS1 数据 C：ln C–t 呈直线 · 恒定比例消除</small>
+      </button>
+      <button type="button" class="preset-btn" id="btn-two" onclick="setModel('two')">
+        <span>② 二室 · 双指数（Diazepam）</span>
+        <small>WS1 数据 A：ln C–t 先陡（α分布）后缓（β消除）</small>
+      </button>
+      <button type="button" class="preset-btn" id="btn-zero" onclick="setModel('zero')">
+        <span>③ 零级 · 饱和消除（Ethanol / Phenytoin）</span>
+        <small>WS1 数据 B：C–t 呈直线 · 恒定量消除</small>
+      </button>
+    </div>
+
+    <div class="axis-row">
+      <div>
+        <strong style="font-size:14px;">纵轴变换（最核心辨型技巧）：</strong>
+        <span id="axis-hint" style="font-size:13px; color:var(--muted);">当前看 ln C–t：一室一级呈直线，斜率 = −k<sub>el</sub>，截距 = ln C₀</span>
+      </div>
+      <div class="seg-group" role="group" aria-label="纵轴坐标切换">
+        <button type="button" class="seg-btn" id="ax-linear" onclick="setAxis('linear')">C – t 普通坐标</button>
+        <button type="button" class="seg-btn active" id="ax-ln" onclick="setAxis('ln')">ln C – t 自然对数</button>
+      </div>
+    </div>
+
+    <!-- Interactive Slope/Intercept Parameters (Active in One-Comp, visible for exploration) -->
+    <div class="slider-grid" id="one-sliders">
+      <div>
+        <div class="slider-head">
+          <span>消除速率常数 k<sub>el</sub>（斜率绝对值）</span>
+          <span class="slider-val" id="val-kel">0.174 h⁻¹</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="sl-kel" min="0.06" max="0.35" step="0.002" value="0.174" oninput="renderPlot()">
+        </div>
+      </div>
+      <div>
+        <div class="slider-head">
+          <span>外推初始浓度 C₀（ln C₀ = 截距）</span>
+          <span class="slider-val" id="val-c0">35.8 mg/L</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="sl-c0" min="10" max="60" step="0.2" value="35.8" oninput="renderPlot()">
+        </div>
+      </div>
+      <div>
+        <div class="slider-head">
+          <span>IV 推注剂量 Dose (Q)</span>
+          <span class="slider-val" id="val-dose">500 mg</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="sl-dose" min="100" max="1000" step="50" value="500" oninput="renderPlot()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Interactive SVG Plot -->
+  <section class="card">
+    <h2 class="section-title">第二步：观察曲线形状、截距外推与斜率求参</h2>
+    <div class="svg-box">
+      <svg id="pk-svg" viewBox="0 0 820 390" role="img" aria-label="血药浓度与时间关系交互曲线图"></svg>
+    </div>
+  </section>
+
+  <!-- Step 3: Live Slope/Intercept Calculator & Model Table -->
+  <section class="card">
+    <h2 class="section-title">第三步：实时截距/斜率参数计算链与三模型对比</h2>
+
+    <div class="summary-grid">
+      <div class="stat-box">
+        <div class="k">y 截距（ln C₀）→ C₀</div>
+        <div class="v" id="out-c0">3.58 → 35.8 mg/L</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">斜率绝对值 k<sub>el</sub></div>
+        <div class="v" id="out-kel">0.174 h⁻¹</div>
+      </div>
+      <div class="stat-box teal">
+        <div class="k">半衰期 t½ = 0.693/k<sub>el</sub></div>
+        <div class="v" id="out-t12">4.0 h</div>
+      </div>
+      <div class="stat-box purple">
+        <div class="k">分布容积 Vd = Q / C₀</div>
+        <div class="v" id="out-vd">14.0 L</div>
+      </div>
+      <div class="stat-box teal">
+        <div class="k">总清除率 CL = k<sub>el</sub> × Vd</div>
+        <div class="v" id="out-cl">2.43 L/h (40.6 mL/min)</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">总暴露 AUC₀₋∞ = C₀/k<sub>el</sub></div>
+        <div class="v" id="out-auc">206 mg·h/L</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="model-explain"></div>
+
+    <table class="cmp-tbl" aria-label="三种消除模型特征对比表">
+      <thead>
+        <tr>
+          <th>消除模型 Model</th>
+          <th>C–t 图形状</th>
+          <th>ln C–t 图形状</th>
+          <th>消除特点与 t½</th>
+          <th>必背代表药（WS1）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="row-one" class="hl-row">
+          <td>一室 · 一级动力学</td>
+          <td>指数下降曲线</td>
+          <td><strong>一条直线</strong>（斜率 = −k<sub>el</sub>）</td>
+          <td>恒定<strong>比例</strong>消除；t½ 恒定</td>
+          <td>羧苄西林 Carbenicillin（WS1 C）</td>
+        </tr>
+        <tr id="row-two">
+          <td>二室 · 双指数</td>
+          <td>快降后慢降曲线</td>
+          <td><strong>先陡（α 分布）后缓（β 消除）</strong></td>
+          <td>先向低灌注外周室分布，仅从中央室消除</td>
+          <td>地西泮 Diazepam（WS1 A）</td>
+        </tr>
+        <tr id="row-zero">
+          <td>零级 · 饱和动力学</td>
+          <td><strong>一条直线</strong>（每小时降固定量）</td>
+          <td>向下弯曲的曲线（越来越陡）</td>
+          <td>酶饱和，恒定<strong>量</strong>消除；t½ <strong>不恒定</strong>，小幅加量易中毒</td>
+          <td>乙醇 Ethanol（WS1 B）、苯妥英 Phenytoin</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Step 4: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch04 互动课件 · 单文件离线可用 · 依据 2026 课件 L9–12 与 Workshop 1 制作</footer>
+</div>
+
+<script>
+  let currentModel = 'one'; // 'one' | 'two' | 'zero'
+  let currentAxis = 'ln';   // 'linear' | 'ln'
+
+  // Workshop 1 datasets
+  const WS1_T = [1, 2, 4, 6, 8, 12, 16];
+  const WS1_A = [19.4, 13.9, 9.19, 7.38, 6.38, 5.00, 3.97]; // Diazepam (two-comp)
+  const WS1_B = [28, 26, 22, 18, 14, 6]; // Ethanol (zero-order, up to 12h)
+  const WS1_C = [30, 25.3, 17.9, 12.6, 8.9, 4.5, 2.2]; // Carbenicillin (one-comp)
+
+  function setModel(m) {
+    currentModel = m;
+    document.getElementById('btn-one').className = 'preset-btn' + (m === 'one' ? ' active-blue' : '');
+    document.getElementById('btn-two').className = 'preset-btn' + (m === 'two' ? ' active-purple' : '');
+    document.getElementById('btn-zero').className = 'preset-btn' + (m === 'zero' ? ' active-red' : '');
+
+    document.getElementById('one-sliders').style.display = (m === 'one') ? 'grid' : 'none';
+    document.getElementById('row-one').classList.toggle('hl-row', m === 'one');
+    document.getElementById('row-two').classList.toggle('hl-row', m === 'two');
+    document.getElementById('row-zero').classList.toggle('hl-row', m === 'zero');
+    renderPlot();
+  }
+
+  function setAxis(ax) {
+    currentAxis = ax;
+    document.getElementById('ax-linear').classList.toggle('active', ax === 'linear');
+    document.getElementById('ax-ln').classList.toggle('active', ax === 'ln');
+    renderPlot();
+  }
+
+  function renderPlot() {
+    const kel = parseFloat(document.getElementById('sl-kel').value);
+    const c0 = parseFloat(document.getElementById('sl-c0').value);
+    const dose = parseFloat(document.getElementById('sl-dose').value);
+
+    document.getElementById('val-kel').textContent = `${kel.toFixed(3)} h⁻¹`;
+    document.getElementById('val-c0').textContent = `${c0.toFixed(1)} mg/L`;
+    document.getElementById('val-dose').textContent = `${dose.toFixed(0)} mg`;
+
+    const svg = document.getElementById('pk-svg');
+    const W = 820, H = 390;
+    const padL = 74, padR = 40, padT = 36, padB = 54;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const tMax = 16;
+
+    // Axis bounds
+    let yMin, yMax, yTicks, yLabel;
+    if (currentAxis === 'linear') {
+      yMin = 0;
+      yMax = (currentModel === 'one') ? Math.max(40, Math.ceil(c0 / 10) * 10) : 35;
+      yTicks = [];
+      const step = yMax > 45 ? 10 : 5;
+      for (let v = 0; v <= yMax; v += step) yTicks.push(v);
+      yLabel = '血浆浓度 Cp (mg/L)';
+    } else {
+      yMin = 0;
+      yMax = 4.4;
+      yTicks = [0, 0.8, 1.6, 2.4, 3.2, 4.0];
+      yLabel = 'ln Cp（无单位）';
+    }
+
+    const xOf = t => padL + (t / tMax) * plotW;
+    const yOf = y => padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+    let html = '';
+    // Background card inside SVG
+    html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+    // Horizontal grid & Y labels
+    yTicks.forEach(yv => {
+      const yy = yOf(yv);
+      html += `<line x1="${padL}" y1="${yy}" x2="${padL + plotW}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+      html += `<text x="${padL - 10}" y="${yy + 4}" font-size="12" fill="#475569" text-anchor="end">${currentAxis === 'linear' ? yv : yv.toFixed(1)}</text>`;
+    });
+
+    // Vertical grid & X labels
+    for (let t = 0; t <= tMax; t += 2) {
+      const xx = xOf(t);
+      html += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1"/>`;
+      html += `<text x="${xx}" y="${padT + plotH + 20}" font-size="12" fill="#475569" text-anchor="middle">${t}</text>`;
+    }
+
+    // Axes lines
+    html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="2"/>`;
+    html += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="2"/>`;
+    html += `<text x="${padL + plotW / 2}" y="${H - 12}" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">时间 Time (h)</text>`;
+    html += `<text x="20" y="${padT + plotH / 2}" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle" transform="rotate(-90 20 ${padT + plotH / 2})">${yLabel}</text>`;
+
+    // Compute curve & annotations by model
+    if (currentModel === 'one') {
+      const pts = [];
+      for (let i = 0; i <= 160; i++) {
+        const t = (i / 160) * tMax;
+        const c = c0 * Math.exp(-kel * t);
+        const yVal = currentAxis === 'linear' ? c : Math.log(c);
+        if (yVal >= yMin - 0.1 && yVal <= yMax + 0.1) {
+          pts.push(`${xOf(t).toFixed(1)},${yOf(Math.max(yMin, Math.min(yMax, yVal))).toFixed(1)}`);
+        }
+      }
+      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5"/>`;
+
+      // Show WS1 Carbenicillin dots when near default
+      const isDefault = Math.abs(kel - 0.174) < 0.005 && Math.abs(c0 - 35.8) < 0.6;
+      if (isDefault) {
+        WS1_T.forEach((t, idx) => {
+          const val = currentAxis === 'linear' ? WS1_C[idx] : Math.log(WS1_C[idx]);
+          html += `<circle cx="${xOf(t)}" cy="${yOf(val)}" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>`;
+        });
+      }
+
+      // Highlight y-intercept and slope triangle in ln mode
+      if (currentAxis === 'ln') {
+        const lnC0 = Math.log(c0);
+        const y0 = yOf(Math.min(yMax, lnC0));
+        html += `<circle cx="${xOf(0)}" cy="${y0}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>`;
+        html += `<rect x="${xOf(0) + 12}" y="${Math.max(padT + 4, y0 - 16)}" width="166" height="28" rx="7" fill="#fef2f2" stroke="#fca5a5"/>`;
+        html += `<text x="${xOf(0) + 95}" y="${Math.max(padT + 22, y0 + 2)}" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">截距 ln C₀ = ${lnC0.toFixed(2)} → C₀ = ${c0.toFixed(1)}</text>`;
+
+        // Slope triangle between t=2 and t=12
+        const t1 = 2, t2 = 12;
+        const y1v = Math.max(yMin, Math.log(c0) - kel * t1);
+        const y2v = Math.max(yMin, Math.log(c0) - kel * t2);
+        const x1 = xOf(t1), y1 = yOf(y1v), x2 = xOf(t2), y2 = yOf(y2v);
+        html += `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y2}" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4"/>`;
+        html += `<line x1="${x1}" y1="${y2}" x2="${x2}" y2="${y2}" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4"/>`;
+        html += `<circle cx="${x1}" cy="${y1}" r="5.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>`;
+        html += `<circle cx="${x2}" cy="${y2}" r="5.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>`;
+        html += `<rect x="${(x1 + x2)/2 - 90}" y="${y2 + 8}" width="180" height="26" rx="7" fill="#f0fdfa" stroke="#5eead4"/>`;
+        html += `<text x="${(x1 + x2)/2}" y="${y2 + 25}" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">斜率 = −k_el = −${kel.toFixed(3)} h⁻¹</text>`;
+
+        // Straight line badge
+        html += `<rect x="${padL + plotW - 236}" y="${padT + 10}" width="224" height="30" rx="8" fill="#dbeafe" stroke="#60a5fa"/>`;
+        html += `<text x="${padL + plotW - 124}" y="${padT + 29}" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">✓ 直线 → 一室模型 · 一级消除</text>`;
+      } else {
+        // Exponential decay badge
+        html += `<rect x="${padL + plotW - 252}" y="${padT + 10}" width="240" height="30" rx="8" fill="#eff6ff" stroke="#93c5fd"/>`;
+        html += `<text x="${padL + plotW - 132}" y="${padT + 29}" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">指数下降曲线（切 ln C–t 变直线！）</text>`;
+      }
+
+      // Update live stats
+      const lnC0 = Math.log(c0);
+      const t12 = 0.693 / kel;
+      const vd = dose / c0;
+      const clLh = kel * vd;
+      const clMlMin = clLh * 1000 / 60;
+      const auc = c0 / kel;
+      document.getElementById('out-c0').textContent = `${lnC0.toFixed(2)} → ${c0.toFixed(1)} mg/L`;
+      document.getElementById('out-kel').textContent = `${kel.toFixed(3)} h⁻¹`;
+      document.getElementById('out-t12').textContent = `${t12.toFixed(2)} h`;
+      document.getElementById('out-vd').textContent = `${vd.toFixed(1)} L`;
+      document.getElementById('out-cl').textContent = `${clLh.toFixed(2)} L/h (${clMlMin.toFixed(1)} mL/min)`;
+      document.getElementById('out-auc').textContent = `${auc.toFixed(0)} mg·h/L`;
+      document.getElementById('axis-hint').innerHTML = currentAxis === 'ln'
+        ? '当前为 <strong>ln C–t 直线</strong>：截距 = ln C₀，−斜率 = k<sub>el</sub>，直接串出全部 6 个参数！'
+        : '当前为 <strong>C–t 普通坐标</strong>：一级消除呈向下弯曲的指数曲线，点击右侧切到 ln C–t 立即拉直！';
+      document.getElementById('model-explain').innerHTML =
+        `<strong>一室模型 · 一级动力学（如羧苄西林 Carbenicillin，WS1 数据 C）：</strong>消除速率与血浆浓度成正比（<code>Cp = C₀ · e<sup>−k_el·t</sup></code>），每小时消除<strong>恒定比例</strong>。取自然对数得 <code>ln Cp = ln C₀ − k_el·t</code>，因此 <strong>ln C–t 为一条直线</strong>。拖动上方滑块可实时观察斜率与截距如何决定 t½、Vd、CL 与 AUC！`;
+
+    } else if (currentModel === 'two') {
+      // Two-compartment model fitting WS1 A (Diazepam): C(t) = 19.6*e^(-0.60*t) + 10.6*e^(-0.0615*t)
+      const fTwo = t => 19.6 * Math.exp(-0.60 * t) + 10.6 * Math.exp(-0.0615 * t);
+
+      if (currentAxis === 'ln') {
+        // Shaded alpha (0-5h) and beta (6-16h) regions
+        html += `<rect x="${xOf(0)}" y="${padT}" width="${xOf(5) - xOf(0)}" height="${plotH}" fill="#f5f3ff" opacity="0.65"/>`;
+        html += `<text x="${(xOf(0)+xOf(5))/2}" y="${padT + 24}" font-size="12.5" font-weight="700" fill="#6d28d9" text-anchor="middle">α 快相（分布相）</text>`;
+        html += `<text x="${(xOf(0)+xOf(5))/2}" y="${padT + 40}" font-size="11" fill="#7c3aed" text-anchor="middle">中央室 → 外周室，斜率陡</text>`;
+
+        html += `<rect x="${xOf(6)}" y="${padT}" width="${xOf(16) - xOf(6)}" height="${plotH}" fill="#f0fdfa" opacity="0.6"/>`;
+        html += `<text x="${(xOf(6)+xOf(16))/2}" y="${padT + 24}" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">β 慢相（终末消除相）</text>`;
+        html += `<text x="${(xOf(6)+xOf(16))/2}" y="${padT + 40}" font-size="11" fill="#0d9488" text-anchor="middle">分布平衡后仅从中央室消除，呈直线</text>`;
+
+        // Dashed back-extrapolation of terminal beta line: ln(10.6) - 0.0615*t
+        const bx0 = xOf(0), by0 = yOf(Math.log(10.6));
+        const bx1 = xOf(16), by1 = yOf(Math.log(10.6) - 0.0615 * 16);
+        html += `<line x1="${bx0}" y1="${by0}" x2="${bx1}" y2="${by1}" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 5"/>`;
+        html += `<text x="${xOf(0.5)}" y="${by0 - 8}" font-size="11.5" font-weight="700" fill="#0f766e">β 直线外推截距 ln C₂</text>`;
+      }
+
+      const pts = [];
+      for (let i = 0; i <= 160; i++) {
+        const t = (i / 160) * tMax;
+        const c = fTwo(t);
+        const yVal = currentAxis === 'linear' ? c : Math.log(c);
+        pts.push(`${xOf(t).toFixed(1)},${yOf(Math.max(yMin, Math.min(yMax, yVal))).toFixed(1)}`);
+      }
+      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#7c3aed" stroke-width="3.5"/>`;
+
+      WS1_T.forEach((t, idx) => {
+        const val = currentAxis === 'linear' ? WS1_A[idx] : Math.log(WS1_A[idx]);
+        html += `<circle cx="${xOf(t)}" cy="${yOf(val)}" r="5" fill="#6d28d9" stroke="#fff" stroke-width="1.8"/>`;
+      });
+
+      document.getElementById('out-c0').textContent = '双指数：C₁ + C₂ ≈ 30.2 mg/L';
+      document.getElementById('out-kel').textContent = 'α ≈ 0.60 / β ≈ 0.062 h⁻¹';
+      document.getElementById('out-t12').textContent = '终末 t½β ≈ 11.3 h（示例）';
+      document.getElementById('out-vd').textContent = '中央室 + 外周室（k12/k21）';
+      document.getElementById('out-cl').textContent = '仅从中央室消除（k_exc/k_met）';
+      document.getElementById('out-auc').textContent = 'C₁/kα + C₂/kβ';
+      document.getElementById('axis-hint').innerHTML = currentAxis === 'ln'
+        ? '当前为 <strong>ln C–t</strong>：明显<strong>先陡后缓</strong>（先 α 分布相，后 β 消除相）→ 二室模型！'
+        : '当前为 <strong>C–t 普通坐标</strong>：呈弯曲下降；切到 ln C–t 仍不是单一直线，而是两段折弯！';
+      document.getElementById('model-explain').innerHTML =
+        `<strong>二室模型（如地西泮 Diazepam，WS1 数据 A）：</strong>血药浓度按双指数衰减（<code>Cp = C₁e<sup>−kα·t</sup> + C₂e<sup>−kβ·t</sup></code>）。静注后药物先快速从<strong>中央室</strong>（血浆 + 心肺肝肾脑等高灌注器官）分布到<strong>外周室</strong>（肌肉、脂肪、皮肤等低灌注组织），形成陡峭的 <strong>α 快相</strong>；平衡后进入较平缓的 <strong>β 消除相</strong>（注意：消除只从中央室发生）。`;
+
+    } else {
+      // Zero-order (WS1 B: Ethanol C(t) = 30 - 2*t, valid 0..14.6h)
+      const pts = [];
+      const tEnd = 14.5;
+      for (let i = 0; i <= 145; i++) {
+        const t = (i / 145) * tEnd;
+        const c = Math.max(0.5, 30 - 2 * t);
+        const yVal = currentAxis === 'linear' ? c : Math.log(c);
+        if (yVal >= yMin && yVal <= yMax) {
+          pts.push(`${xOf(t).toFixed(1)},${yOf(yVal).toFixed(1)}`);
+        }
+      }
+      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#dc2626" stroke-width="3.5"/>`;
+
+      const tB = [1, 2, 4, 6, 8, 12];
+      tB.forEach((t, idx) => {
+        const val = currentAxis === 'linear' ? WS1_B[idx] : Math.log(WS1_B[idx]);
+        html += `<circle cx="${xOf(t)}" cy="${yOf(val)}" r="5" fill="#b91c1c" stroke="#fff" stroke-width="1.8"/>`;
+      });
+
+      if (currentAxis === 'linear') {
+        html += `<rect x="${padL + plotW - 266}" y="${padT + 10}" width="254" height="30" rx="8" fill="#fef2f2" stroke="#fca5a5"/>`;
+        html += `<text x="${padL + plotW - 139}" y="${padT + 29}" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">✓ C–t 为直线 → 零级饱和消除（−2 mg/L/h）</text>`;
+      } else {
+        html += `<rect x="${padL + plotW - 266}" y="${padT + 10}" width="254" height="30" rx="8" fill="#fffbeb" stroke="#fcd34d"/>`;
+        html += `<text x="${padL + plotW - 139}" y="${padT + 29}" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">向下弯曲（越后越陡）→ 切 C–t 立即变直线！</text>`;
+      }
+
+      document.getElementById('out-c0').textContent = 'C₀ = 30.0 mg/L（C–t 截距）';
+      document.getElementById('out-kel').textContent = '恒定量速率 k₀ = 2.0 mg/L/h';
+      document.getElementById('out-t12').textContent = '不恒定！（随浓度降低而变短）';
+      document.getElementById('out-vd').textContent = '酶已饱和（饱和动力学）';
+      document.getElementById('out-cl').textContent = '不恒定（不能用一级 CL 公式）';
+      document.getElementById('out-auc').textContent = '小幅加量 → 浓度不成比例暴升！';
+      document.getElementById('axis-hint').innerHTML = currentAxis === 'linear'
+        ? '当前为 <strong>C–t 普通坐标</strong>：<strong>完美直线</strong>（每小时恒定降 2 mg/L）→ 一眼认出零级消除！'
+        : '当前为 <strong>ln C–t</strong>：呈向下弯曲的凹曲线——切回 C–t 普通坐标就能看到直线！';
+      document.getElementById('model-explain').innerHTML =
+        `<strong>零级 / 饱和动力学（如乙醇 Ethanol、苯妥英 Phenytoin，WS1 数据 B）：</strong>消除酶已饱和，单位时间内只能消除<strong>固定的量</strong>（如每小时恒降 2 mg/L），因此 <strong>C–t 呈直线下降</strong>，而 ln C–t 向下弯曲且 <strong>t½ 不恒定</strong>。临床警戒：苯妥英治疗窗窄（10–20 mg/L），一旦进入饱和区，小幅增加剂量就会导致血药浓度不成比例暴升而中毒！`;
+    }
+
+    svg.innerHTML = html;
+  }
+
+  // 3 Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. 在 Workshop 1 三组静注血药浓度数据中：A 组 ln C–t 先陡后缓，B 组 C–t 每小时恒定下降 2 mg/L，C 组 ln C–t 呈一条直线。这三组数据分别对应哪三个代表药？',
+      options: [
+        'A. A = 羧苄西林，B = 乙醇，C = 地西泮',
+        'B. A = 地西泮（二室），B = 乙醇（零级），C = 羧苄西林（一室一级）',
+        'C. A = 乙醇，B = 地西泮，C = 羧苄西林',
+        'D. A = 地西泮，B = 羧苄西林，C = 乙醇'
+      ],
+      ans: 1,
+      exp: '正确选 B（Workshop 1 必考辨型）：C–t 直线（每小时恒降 2 mg/L）= 零级（B = 乙醇）；ln C–t 直线 = 一室一级（C = 羧苄西林）；ln C–t 先陡后缓（α 分布 + β 消除）= 二室（A = 地西泮）。'
+    },
+    {
+      stem: '2. 某药静注后作 ln C–t 图得到一条直线，从直线上取两点 (2 h, 2.80) 与 (30 h, 0.03)，外推到 t = 0 的截距为 3.00。下列哪组计算完全正确？',
+      options: [
+        'A. k_el = −0.099 h⁻¹；C₀ = 10³ = 1000 mg/L',
+        'B. k_el = (2.80 − 0.03)/(30 − 2) ≈ 0.099 h⁻¹；t½ = 0.693/0.099 ≈ 7.0 h；C₀ = e³ ≈ 20 mg/L',
+        'C. k_el = 0.099 mg/h；C₀ = 第一个采样点浓度 16.4 mg/L',
+        'D. 该直线说明药物呈零级饱和动力学，t½ 随剂量增大而延长'
+      ],
+      ans: 1,
+      exp: '正确选 B（Specimen Paper 1 Q2D）：ln C–t 斜率是负的，但 k_el 取正值且单位为 h⁻¹；截距是自然对数 ln C₀，求 C₀ 必须算 e^(ln C₀)（不是 10^截距，也不是第一个采样点）。'
+    },
+    {
+      stem: '3. 为什么苯妥英（phenytoin）在治疗窗（10–20 mg/L）内小幅增加剂量就极易引起严重中毒？',
+      options: [
+        'A. 苯妥英呈一级动力学，加大剂量会缩短消除半衰期 t½',
+        'B. 苯妥英几乎全部滞留在血浆（Vd ≈ 3.5 L）',
+        'C. 苯妥英代谢酶在治疗浓度附近趋于饱和（零级动力学），单位时间只能消除固定量，加量后血药浓度不成比例地急剧上升',
+        'D. 苯妥英是强效 CYP 酶抑制剂，抑制自身经肾脏滤过'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch04 §16–17）：苯妥英兼具三大考点——抗癫痫药、CYP 酶诱导剂、窄治疗窗（10–20 mg/L）且呈零级（饱和）动力学。酶饱和后消除速率达上限，小幅加量即可令血药浓度不成比例暴升且难以达稳态。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setModel('one');
+  renderQuiz();
+</script>
+</body>
+</html>

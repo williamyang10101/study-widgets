@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Interactive Study Widgets · 互动学习课件目录</title>
+<title>Interactive Study Widgets · 七门课全套互动学习课件目录（67 份）</title>
 <style>
   :root {
     --bg: #f6f8fb;
@@ -12,39 +12,60 @@
     --muted: #52607a;
     --line: #dbe3ef;
     --blue: #2563eb;
-    --teal: #0d9488;
-    --purple: #7c3aed;
     --radius: 16px;
     --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 24px 16px 48px;
+    padding: 20px 16px 56px;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.6;
   }
-  .wrap { max-width: 960px; margin: 0 auto; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
   header {
     background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
     color: #fff;
     padding: 24px 22px;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
-  h1 { margin: 0 0 6px; font-size: 24px; }
-  header p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.9); }
+  h1 { margin: 0 0 6px; font-size: 23px; }
+  header p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 8px;
+  }
+  .pill {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
   .group-title {
-    margin: 22px 0 12px;
+    margin: 26px 0 12px;
     font-size: 17px;
     font-weight: 800;
     color: var(--ink);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+  }
+  .cnt {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
   }
   .grid {
     display: grid;
@@ -52,13 +73,14 @@
     gap: 14px;
   }
   a.widget-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
     color: inherit;
     background: var(--card);
     border: 1.5px solid var(--line);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 16px 18px;
     box-shadow: var(--shadow);
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
@@ -68,227 +90,452 @@
   }
   .tag {
     display: inline-block;
+    align-self: flex-start;
     font-size: 12px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 8px;
   }
+  .tag-neuro { background: #f5f3ff; color: #6d28d9; }
+  .tag-maogai { background: #fef2f2; color: #b91c1c; }
+  .tag-mayuan { background: #fff7ed; color: #c2410c; }
   .tag-pharm { background: #eff6ff; color: #1d4ed8; }
   .tag-micro { background: #f0fdfa; color: #0f766e; }
-  .tag-neuro { background: #f5f3ff; color: #6d28d9; }
-  h2 { margin: 0 0 6px; font-size: 16.5px; }
-  p.desc { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
-  .cta { font-size: 13.5px; font-weight: 700; color: var(--blue); }
+  .tag-biochem { background: #ecfdf5; color: #047857; }
+  .tag-biotech { background: #eef2ff; color: #4338ca; }
+  h2 { margin: 0 0 6px; font-size: 15.5px; line-height: 1.4; }
+  p.desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); flex-grow: 1; }
+  .cta { font-size: 13px; font-weight: 700; color: var(--blue); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>互动学习课件目录 · Interactive Study Widgets</h1>
-    <p>单文件触屏互动课件（支持手机 / iPad Safari 直接打开 · 无外部依赖）</p>
+    <h1>七门课互动学习课件总目录 · Interactive Study Widgets（共 67 份）</h1>
+    <p>按期末考期排序 · 单文件触屏互动课件（支持手机 / iPad Safari 直接打开 · 零外部依赖 · 含自测小题）</p>
   </header>
-
-  <div class="group-title">💊 药理学 · Pharmacology</div>
+  <nav class="nav-bar"><a class="pill tag-neuro" href="#sec-neuro">神经</a> <a class="pill tag-maogai" href="#sec-maogai">毛概</a> <a class="pill tag-mayuan" href="#sec-mayuan">马原</a> <a class="pill tag-pharm" href="#sec-pharm">药理</a> <a class="pill tag-micro" href="#sec-micro">微生物</a> <a class="pill tag-biochem" href="#sec-biochem">生化</a> <a class="pill tag-biotech" href="#sec-biotech">生技</a></nav>
+  <div class="group-title" id="sec-neuro">英方神经生物学 · Neurobiology（1/5 下午） <span class="cnt">6 份</span></div>
   <div class="grid">
-    <a class="widget-card" href="./pharm/ch02-ph-ion-trapping.html">
-      <span class="tag tag-pharm">药理 · Ch02</span>
-      <h2>Ch02 pH 与离子捕获</h2>
-      <p class="desc">切换弱酸/弱碱与胃液/血浆/碱化酸化尿液隔室，实时计算解离比并看离子捕获与中毒促排原理。</p>
+    <a class="widget-card" href="neuro/n05-myelin-saltatory-conduction.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N05 髓鞘与跳跃传导实验台 · Myelin &amp;amp; Saltatory Conduction</h2>
+      <p class="desc">Myelin, Cable Properties &amp;amp; Saltatory Conduction — 对比无髓细轴突、乌贼巨轴突、有髓跳跃传导与…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./pharm/ch03-renal-excretion-clearance.html">
-      <span class="tag tag-pharm">药理 · Ch03</span>
-      <h2>Ch03 肾排泄三步与清除率</h2>
-      <p class="desc">调节肾小球滤过、近曲小管主动分泌（OAT/丙磺舒竞争）与远曲小管重吸收，实时判别净分泌或净重吸收。</p>
+    <a class="widget-card" href="neuro/n08-neurotransmitter-cycles.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N08 递质合成、装载与清除循环 · Neurotransmitter Synthesis &amp;amp; Recycling Cycles</h2>
+      <p class="desc">切换乙酰胆碱（ACh）、谷氨酸（Glutamate）、GABA 与儿茶酚胺（Catecholamines），点击突触循环各环节掌握限速酶、囊泡转运体与…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./pharm/ch05-drug-targets-receptors.html">
-      <span class="tag tag-pharm">药理 · Ch05</span>
-      <h2>Ch05 四大药物靶点与四型受体</h2>
-      <p class="desc">对比四大蛋白靶点与四型受体超家族（毫秒到小时级起效时间轴），点选速记结构、效应器与代表药。</p>
+    <a class="widget-card" href="neuro/n09-gpcr-second-messengers.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N09 GPCR 跨膜受体、第二信使与 CREB 核内转录 · GPCR &amp;amp; Second Messengers</h2>
+      <p class="desc">手绘七次跨膜 GPCR 示意图，一键切换 Gs、Gi、Gq 三大经典通路与 CREB 核内转录汇聚，看清信号如何放大并从短暂变化转为长期记忆。</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./pharm/ch05-partial-agonist-potency-efficacy.html">
-      <span class="tag tag-pharm">药理 · Ch05</span>
-      <h2>Ch05 部分激动剂与效价效能</h2>
-      <p class="desc">交互半对数剂量反应曲线画板，对比效价 EC50 vs 效能 Emax，演示部分激动剂合用时的竞争性拮抗效应。</p>
+    <a class="widget-card" href="neuro/n13-pain-gate-control.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N13 脊髓背角痛觉闸门控制与下行镇痛 · Pain Gate Control &amp;amp; Descending Modulation</h2>
+      <p class="desc">拨动下方 3 条独立通路开关或点选 4 种经典生理场景，直观观察「伤害纤维开闸门 → Aβ 搓揉关闸门 → 中脑 PAG–RVM 与脑啡肽下行压制」如…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./pharm/ch06-autonomic-synapse-targets.html">
-      <span class="tag tag-pharm">药理 · Ch06</span>
-      <h2>Ch06 胆碱能与肾上腺能突触药物作用点</h2>
-      <p class="desc">切换去甲肾上腺素能 8 环节与胆碱能突触靶点，点选各药看作用机制、受体效应与压力反射不良反应推导。</p>
+    <a class="widget-card" href="neuro/n20-umn-vs-lmn-signs.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N20 上下运动神经元损伤体征对比 · UMN vs LMN Lesion Signs</h2>
+      <p class="desc">Upper vs Lower Motor Neuron Lesion Signs — 皮层 → 内囊 → 延髓锥体交叉 → 脊髓前角 → 骨骼肌全通路…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./pharm/ch07-asthma-beta2-ics.html">
-      <span class="tag tag-pharm">药理 · Ch07</span>
-      <h2>Ch07 哮喘 β₂ 激动剂与吸入激素</h2>
-      <p class="desc">对比支气管扩张药（β₂/M₃/茶碱）与抗炎药（ICS/LTRA/单抗）信号通路，演练 NICE NG245 AIR→MART 阶梯。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch08-raas-targets.html">
-      <span class="tag tag-pharm">药理 · Ch08</span>
-      <h2>Ch08 RAAS 肾素血管紧张素系统药物靶点</h2>
-      <p class="desc">切换 ACEi、ARB、β₁ 阻滞剂、MRA 与阿利吉仑，实时观察入/出球小动脉舒缩、GFR、血钾与缓激肽干咳机制。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch08-diuretics-nephron.html">
-      <span class="tag tag-pharm">药理 · Ch08</span>
-      <h2>Ch08 利尿药在肾单位的作用部位</h2>
-      <p class="desc">点选肾单位四段（PCT/NKCC2/NCC/集合管 ENaC），实时对比袢、噻嗪样、保钾与碳酸酐酶抑制剂的离子与代谢变化。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch08-antiarrhythmics-ap.html">
-      <span class="tag tag-pharm">药理 · Ch08</span>
-      <h2>Ch08 抗心律失常药与心肌动作电位</h2>
-      <p class="desc">切换 Vaughan-Williams I–IV 类药物与腺苷，动态形变心室肌快反应与窦房结慢反应动作电位并对比离子流。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch09-gastric-acid-ppi-h2.html">
-      <span class="tag tag-pharm">药理 · Ch09</span>
-      <h2>Ch09 胃酸分泌与 PPI / H2 阻滞剂</h2>
-      <p class="desc">切换无药、H2 受体拮抗剂、PPI 与抗酸药，动态对比壁细胞三条泌酸通路与质子泵最后共同通路。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch12-levodopa-carbidopa.html">
-      <span class="tag tag-pharm">药理 · Ch12</span>
-      <h2>Ch12 左旋多巴与卡比多巴</h2>
-      <p class="desc">切换单用 L-dopa、加卡比多巴与加恩他卡朋（Stalevo），动态观察外周 DDC / COMT 与血脑屏障转运变化。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch13-gout-uric-acid.html">
-      <span class="tag tag-pharm">药理 · Ch13</span>
-      <h2>Ch13 痛风尿酸代谢通路与药物靶点</h2>
-      <p class="desc">串联嘌呤→黄嘌呤→尿酸通路，切换急性期消炎与慢性期降尿酸药，演示急性期误启别嘌醇为何反弹加重。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch13-cox1-cox2.html">
-      <span class="tag tag-pharm">药理 · Ch13</span>
-      <h2>Ch13 COX-1 与 COX-2 抑制对比</h2>
-      <p class="desc">对比非选择性 NSAIDs、低剂量阿司匹林、塞来昔布与对乙酰氨基酚在胃黏膜保护与血小板 TXA₂/PGI₂ 平衡上的差异。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./pharm/ch14-cyp-polymorphism.html">
-      <span class="tag tag-pharm">药理 · Ch14</span>
-      <h2>Ch14 CYP450 基因多态性与药物相互作用</h2>
-      <p class="desc">切换 PM/IM/EM/UM 代谢表型与诱导/抑制剂，动态观察原型活性药（华法林）与前药（可待因/氯吡格雷）反向结局。</p>
+    <a class="widget-card" href="neuro/n24-neural-tube-morphogens.html">
+      <span class="tag tag-neuro">神经</span>
+      <h2>N24 神经管背腹轴与形态发生素梯度 · Neural Tube &amp;amp; Morphogen Gradients</h2>
+      <p class="desc">Neural Tube Dorsoventral Patterning &amp;amp; Morphogen Gradients — 顶板 BMP/Wnt …</p>
       <div class="cta">打开互动课件 →</div>
     </a>
   </div>
-
-  <div class="group-title">🦠 医学微生物学 · Microbiology</div>
+  <div class="group-title" id="sec-maogai">中方毛概 · 概论（1/6 下午） <span class="cnt">3 份</span></div>
   <div class="grid">
-    <a class="widget-card" href="./micro/05-resistance-mechanisms.html">
-      <span class="tag tag-micro">微生物 · 05</span>
-      <h2>05 细菌耐药的核心生化机制</h2>
-      <p class="desc">点选 4 大细胞耐药机制（钝化酶、靶位改变、渗透障碍、外排泵）与细菌生物被膜（BF），定位结构并速记考点。</p>
+    <a class="widget-card" href="maogai/01-sinicization-timeline.html">
+      <span class="tag tag-maogai">毛概</span>
+      <h2>01 马克思主义中国化时代化会议著作与飞跃时间轴</h2>
+      <p class="desc">16 大历史坐标（1917 → 2022）· 三次历史性飞跃（导论 P7–P9 原文表述）· 毛泽东思想活的灵魂三大支柱</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./micro/07-exotoxin-vs-endotoxin.html">
-      <span class="tag tag-micro">微生物 · 07</span>
-      <h2>07 外毒素与内毒素对比</h2>
-      <p class="desc">切换 A-B 亚单位外毒素与革兰阴性菌 LPS 脂质 A 结构图，10 维度交互翻牌速记必考鉴别表。</p>
+    <a class="widget-card" href="maogai/03-socialist-transformation.html">
+      <span class="tag tag-maogai">毛概</span>
+      <h2>03 新民主主义五种经济成分与一化三改演进</h2>
+      <p class="desc">拖动 1949 → 1953 → 1956 历史滑块看五种经济成分如何归并，切换三大改造阶梯图一秒记牢“四马分肥”与“定股定息”</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./micro/08-infection-types.html">
-      <span class="tag tag-micro">微生物 · 08</span>
-      <h2>08 感染类型与全身感染五型判读</h2>
-      <p class="desc">隐性/显性/带菌三大结局 + 全身感染五型（毒血症/内毒素血症/菌血症/败血症/脓毒血症）交互判读台。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/09-staphylococcus-identification.html">
-      <span class="tag tag-micro">微生物 · 09</span>
-      <h2>09 葡萄球菌鉴定与致病物质</h2>
-      <p class="desc">临床微生物鉴定交互台（触酶、凝固酶、甘露醇、新生霉素、SPA 协同凝集）与四大致病物质卡片。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/11-enterotoxin-lt-cholera-camp.html">
-      <span class="tag tag-micro">微生物 · 11</span>
-      <h2>11 肠毒素 LT 与霍乱毒素 cAMP 机制</h2>
-      <p class="desc">五步动画拆解 AB₅→GM1→A₁ 锁定 Gsα→AC→cAMP↑ 水样腹泻链条，对照 ST→cGMP 与简答 14/15 速记。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/12-widal-test.html">
-      <span class="tag tag-micro">微生物 · 12</span>
-      <h2>12 肥达试验判读</h2>
-      <p class="desc">自由调节 TO/TH/PA/PB/PC 滴度、双份 4 倍动态与 Vi 带菌开关，一键演练 5 组临床病例与肠热症四周时间轴。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/13-helicobacter-pylori.html">
-      <span class="tag tag-micro">微生物 · 13</span>
-      <h2>13 幽门螺杆菌脲酶与胃黏膜定植</h2>
-      <p class="desc">动画演示强酸胃腔中脲酶产氨云中和胃酸、鞭毛钻入黏液层、VacA/CagA 致病与 ¹³C/¹⁴C 尿素呼气试验原理。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/14-tetanus-vs-botulinum.html">
-      <span class="tag tag-micro">微生物 · 14</span>
-      <h2>14 破伤风与肉毒毒素神经阻滞对比</h2>
-      <p class="desc">并排对比同源锌内肽酶：脊髓抑制性中间神经元（Gly/GABA→痉挛瘫）vs 神经肌肉接头（ACh→弛缓瘫）与急诊优先顺序。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/15-tuberculin-koch.html">
-      <span class="tag tag-micro">微生物 · 15</span>
-      <h2>15 结核菌素试验与郭霍现象</h2>
-      <p class="desc">滑动 PPD 硬结直径与免疫状态/BCG 开关实时判读（含教材/临床双阈值与假阴性陷阱），切换初次 vs 再次接种郭霍现象。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/16-diphtheria-toxin-ef2.html">
-      <span class="tag tag-micro">微生物 · 16</span>
-      <h2>16 白喉毒素抑制 EF-2 蛋白合成</h2>
-      <p class="desc">拆解 β-棒状噬菌体溶原性转换与 A/B 亚单位催化 NAD⁺ 失活 EF-2 全链条，横向总对照四大 A-B 毒素。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/17-chlamydia-cycle.html">
-      <span class="tag tag-micro">微生物 · 17</span>
-      <h2>17 衣原体原体与始体发育周期</h2>
-      <p class="desc">交互发育时钟演示 EB 入侵→RB 胞内二分裂形成包涵体→再分化 EB 释放，配四类非典型原核病原体速查台。</p>
-      <div class="cta">打开互动课件 →</div>
-    </a>
-    <a class="widget-card" href="./micro/18-fungal-structure.html">
-      <span class="tag tag-micro">微生物 · 18</span>
-      <h2>18 真菌结构与抗真菌靶点</h2>
-      <p class="desc">点击真菌细胞壁（β-葡聚糖/几丁质）、麦角固醇细胞膜与核酸，高亮卡泊芬净、多烯类、唑类与 5-FC 作用靶点。</p>
+    <a class="widget-card" href="maogai/05-theory-system-comparison.html">
+      <span class="tag tag-maogai">毛概</span>
+      <h2>05 邓小平理论、“三个代表”与科学发展观对比矩阵</h2>
+      <p class="desc">一键切换「时代课题 / 写入党章会议 / 核心关键词易混陷阱」，彻底消灭三代理论张冠李戴失分点</p>
       <div class="cta">打开互动课件 →</div>
     </a>
   </div>
-
-  <div class="group-title">🧠 神经生物学 · Neurobiology</div>
+  <div class="group-title" id="sec-mayuan">中方马原 · 马克思主义基本原理（1/7 下午） <span class="cnt">3 份</span></div>
   <div class="grid">
-    <a class="widget-card" href="./neuro/n24-neural-tube-morphogens.html">
-      <span class="tag tag-neuro">神经 · N24</span>
-      <h2>N24 神经管与形态发生素梯度</h2>
-      <p class="desc">操控背侧 BMP/Wnt 与腹侧脊索 Shh 双向梯度及切除/异位移植实验，动态观察神经管背腹命运决定。</p>
+    <a class="widget-card" href="mayuan/02-dialectics-three-laws.html">
+      <span class="tag tag-mayuan">马原</span>
+      <h2>02 唯物辩证法三大规律交互图谱</h2>
+      <p class="desc">一次理清：为什么发展（对立统一）· 以什么状态发展（量变质变）· 朝什么方向道路发展（否定之否定）</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./neuro/n13-pain-gate-control.html">
-      <span class="tag tag-neuro">神经 · N13</span>
-      <h2>N13 痛觉闸门控制与下行调制</h2>
-      <p class="desc">切换 C/Aδ 伤害纤维、Aβ 搓揉关闸门与中脑 PAG-RVM/阿片肽下行抑制，实时看上行痛觉信号强弱。</p>
+    <a class="widget-card" href="mayuan/06-law-of-value.html">
+      <span class="tag tag-mayuan">马原</span>
+      <h2>06 商品二因素、劳动二重性与价值规律波动</h2>
+      <p class="desc">点击联动关系图破除“两种独立劳动”陷阱，滑动社会必要劳动时间与供求关系实时看价格围绕价值波动</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./neuro/n05-myelin-saltatory-conduction.html">
-      <span class="tag tag-neuro">神经 · N05</span>
-      <h2>N05 髓鞘与跳跃传导</h2>
-      <p class="desc">对比无髓鞘连续传导、有髓鞘跳跃传导与脱髓鞘病变，动态观察膜电阻/电容、郎飞结 Na⁺ 通道与传导速度。</p>
+    <a class="widget-card" href="mayuan/06-surplus-value-calculator.html">
+      <span class="tag tag-mayuan">马原</span>
+      <h2>06 资本构成、剩余价值率与利润率交互计算器</h2>
+      <p class="desc">内置 4 道课本与题库经典预设病例（含固定资本折旧陷阱 &amp;amp; 绝对/相对剩余价值切换），考场计算一步秒杀</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./neuro/n08-neurotransmitter-cycles.html">
-      <span class="tag tag-neuro">神经 · N08</span>
-      <h2>N08 四大递质合成与回收循环</h2>
-      <p class="desc">切换 ACh、谷氨酸（星形胶质循环）、GABA 与儿茶酚胺四条突触循环，点选限速酶、囊泡转运与终止机制。</p>
+  </div>
+  <div class="group-title" id="sec-pharm">英方药理学 · Pharmacology（1/8 上午） <span class="cnt">19 份</span></div>
+  <div class="grid">
+    <a class="widget-card" href="pharm/ch00-vd-compartments.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch00 表观分布容积 Vd 与体液房室分配 · Apparent Volume of Distribution &amp;amp; Compartments</h2>
+      <p class="desc">Apparent Volume of Distribution (Vd = Dose / C₀) · 70 kg Adult Body-Water C…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./neuro/n09-gpcr-second-messengers.html">
-      <span class="tag tag-neuro">神经 · N09</span>
-      <h2>N09 GPCR 第二信使与 CREB 汇聚</h2>
-      <p class="desc">动态演示 Gₛ→AC→cAMP→PKA、Gᵢ⊣AC、G_q→PLC→IP₃/DAG→Ca²⁺/PKC 及三条通路汇聚核内 CREB 转录。</p>
+    <a class="widget-card" href="pharm/ch02-ph-ion-trapping.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch02 pH 分配与离子捕获 · pH Partitioning &amp;amp; Ion Trapping</h2>
+      <p class="desc">Weak Acids &amp;amp; Weak Bases, Henderson–Hasselbalch Equation, pH Partitionin…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
-    <a class="widget-card" href="./neuro/n20-umn-vs-lmn-signs.html">
-      <span class="tag tag-neuro">神经 · N20</span>
-      <h2>N20 上下运动神经元损伤体征对比</h2>
-      <p class="desc">切换正常、UMN 急性脊髓休克、UMN 慢性期与 LMN 损伤及锥体交叉上下定侧，实时对照 7 项临床体征。</p>
+    <a class="widget-card" href="pharm/ch03-renal-excretion-clearance.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch03 肾排泄三步与清除率 · Renal Excretion &amp;amp; Clearance</h2>
+      <p class="desc">肾小球滤过（fu·GFR）＋ 近曲小管 OAT/OCT 分泌（丙磺舒竞争） − 远曲小管重吸收（尿 pH 调节）＝ 实时对比 CLR 与 fu·GFR</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch04-compartment-lnct.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch04 ln C-t 一室与二室及零级消除曲线 · Compartmental &amp;amp; Zero-Order Kinetics</h2>
+      <p class="desc">One-Compartment First-Order (Carbenicillin), Two-Compartment α/β (Diazepam)…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch04-steady-state-loading-dose.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch04 多剂量达稳态与负荷剂量模拟 · Multiple Dosing, Steady State &amp;amp; Loading Dose</h2>
+      <p class="desc">Multiple-Dose Sawtooth Simulator · 4–5 × t½ Steady-State Rule, Therapeutic …</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch05-drug-targets-receptors.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch05 四大药物靶点与四型受体 · Drug Targets &amp;amp; Four Receptor Superfamilies</h2>
+      <p class="desc">点击卡片掌握 4 大蛋白靶点（＋ 顺铂 DNA 例外），沿「毫秒 → 秒 → 小时 → 小时–天」时间轴拆解 I–IV 型受体结构与信号通路</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch05-partial-agonist-potency-efficacy.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch05 部分激动剂、效价效能与反向激动剂 · Potency, Efficacy &amp;amp; Partial/Inverse Agonists</h2>
+      <p class="desc">半对数 DRC 交互画板：自由调节 EC50（左右效价）与 Emax（高低效能），演示部分激动剂如何把完全激动剂压低、以及反向激动剂如何压低组成性基础…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch06-autonomic-synapse-targets.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch06 胆碱能与肾上腺能突触药物作用点 · Autonomic Synapse Drug Targets</h2>
+      <p class="desc">Noradrenergic vs Cholinergic Synapse Drug Targets — 切换双突触，点击图上任意靶点亮出代表药（含 ℞…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch07-asthma-beta2-ics.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch07 哮喘 β2 激动剂与吸入激素 · Asthma β2 Agonists &amp;amp; ICS</h2>
+      <p class="desc">Airway Smooth Muscle &amp;amp; Inflammatory Cell Dual-Pathway Explorer — 切换四大类核…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch08-antiarrhythmics-ap.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch08 抗心律失常药与心肌动作电位 · Antiarrhythmics &amp;amp; Cardiac Action Potential</h2>
+      <p class="desc">Antiarrhythmic Classes I–IV &amp;amp; Adenosine Action Potential Simulator — 实时…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch08-diuretics-nephron.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch08 利尿药在肾单位的作用部位 · Diuretic Sites Along the Nephron</h2>
+      <p class="desc">Nephron Diuretic Sites &amp;amp; Electrolyte Explorer — 点击肾单位 4 段或下方按钮，实时对比袢利尿药…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch08-raas-targets.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch08 RAAS 肾素–血管紧张素–醛固酮系统药物靶点 · RAAS Drug Targets</h2>
+      <p class="desc">RAAS Cascade &amp;amp; Glomerular Arteriole Haemodynamics — 一键切换 5 类 RAAS 阻断药，直…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch09-gastric-acid-ppi-h2.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch09 胃酸分泌与 PPI / H₂ 拮抗剂 · Gastric Acid Secretion, PPIs &amp;amp; H₂ Antagonists</h2>
+      <p class="desc">Parietal Cell Acid Secretion Pathways, H⁺/K⁺-ATPase (Proton Pump), H₂-Recep…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch10-opioid-local-anaesthetic.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch10 阿片受体镇痛与局麻药使用依赖性阻滞 · Opioid Analgesia &amp;amp; Local Anaesthetics</h2>
+      <p class="desc">Tab 1: Opioid μ-Receptor (↓cAMP, ↑K⁺ Efflux, ↓Ca²⁺ Influx &amp;amp; Naloxone) ·…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch11-gabaa-antidepressant-synapse.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch11 GABA-A 受体调节与抗抑郁药单胺突触 · GABA-A Modulation &amp;amp; Antidepressant Synapse</h2>
+      <p class="desc">Tab 1: GABA_A Pentamer (α/β/γ), BDZ Ceiling Safety, Flumazenil &amp;amp; β-Carb…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch12-levodopa-carbidopa.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch12 左旋多巴与卡比多巴 · Levodopa &amp;amp; Carbidopa across the BBB</h2>
+      <p class="desc">Levodopa (L-dopa), Peripheral DOPA Decarboxylase (DDC) Inhibitors &amp;amp; COM…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch13-cox1-cox2.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch13 COX-1 与 COX-2 抑制对比 · COX-1 vs COX-2 Inhibition Workbench</h2>
+      <p class="desc">Arachidonic Acid Dual-Pathway Explorer — 切换非选择性 NSAIDs、低剂量阿司匹林、塞来昔布与对乙酰氨基酚，…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch13-gout-uric-acid.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch13 痛风尿酸代谢通路与药物靶点 · Gout Uric Acid Pathway &amp;amp; Drug Targets</h2>
+      <p class="desc">Purine → Uric Acid Pathway &amp;amp; Gout Drug Target Explorer — 一键切换急性期消炎药 vs …</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="pharm/ch14-cyp-polymorphism.html">
+      <span class="tag tag-pharm">药理</span>
+      <h2>Ch14 CYP450 基因多态性与药物相互作用 · CYP450 Polymorphism &amp;amp; DDI Simulator</h2>
+      <p class="desc">CYP450 Phenotype (PM / IM / EM / UM) &amp;amp; Inducer / Inhibitor Simulator — …</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+  </div>
+  <div class="group-title" id="sec-micro">中方微生物 · Microbiology（1/11 上午） <span class="cnt">16 份</span></div>
+  <div class="grid">
+    <a class="widget-card" href="micro/01-gram-stain-cell-wall.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>01 革兰阳性与阴性细胞壁及革兰染色四步机制 · Gram-Positive vs. Gram-Negative Cell Wall &amp;amp; Gram Stain</h2>
+      <p class="desc">Gram-Positive vs. Gram-Negative Cell Wall Cross-Section &amp;amp; 4-Step Gram S…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/02-bacterial-growth-curve.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>02 细菌群体生长曲线四期与抗菌药敏感窗口 · Bacterial Growth Curve &amp;amp; Generation Time</h2>
+      <p class="desc">Bacterial Growth Curve (Lag · Log · Stationary · Decline) &amp;amp; Binary Fiss…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/03-sterilisation-methods.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>03 消毒与灭菌方法选择及效果判读 · Sterilisation &amp;amp; Disinfection Method Selector</h2>
+      <p class="desc">Sterilisation &amp;amp; Disinfection Decision Selector · 70–75% vs. 95% Ethanol…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/04-horizontal-gene-transfer.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>04 细菌基因转移四种方式（转化·接合·转导·溶原转换） · Horizontal Gene Transfer</h2>
+      <p class="desc">Horizontal Gene Transfer (Transformation · Conjugation · Transduction · Lys…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/05-resistance-mechanisms.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>05 细菌耐药的核心生化机制 · Bacterial Drug-Resistance Mechanisms</h2>
+      <p class="desc">Biochemical Mechanisms of Bacterial Drug-Resistance — 点选下方卡片或直接点击细菌结构图上的作用位点</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/07-exotoxin-vs-endotoxin.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>07 外毒素 vs 内毒素对比 · Exotoxin vs Endotoxin</h2>
+      <p class="desc">Exotoxin vs. Endotoxin — 切换「结构与释放图解」与「10 维度交互对比翻牌表」，攻克简答题 11 与高频选择坑</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/08-infection-types.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>08 细菌感染的临床类型与全身感染五型判读 · Clinical Types of Bacterial Infection</h2>
+      <p class="desc">Clinical Types of Bacterial Infection &amp;amp; Systemic Infection 5-Type Diagn…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/09-staphylococcus-identification.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>09 葡萄球菌鉴定与致病物质 · Staphylococcus Lab &amp;amp; Virulence</h2>
+      <p class="desc">Staphylococcus Identification Bench &amp;amp; Major Virulence Factors — 模拟 5 项经…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/11-enterotoxin-lt-cholera-camp.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>11 肠毒素 LT 与霍乱毒素 cAMP 机制 · LT / Cholera Toxin &amp;amp; ST Comparison</h2>
+      <p class="desc">Heat-Labile Enterotoxin (LT) &amp;amp; Cholera Toxin (CT) cAMP Cascade vs. Heat…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/12-widal-test.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>12 肥达试验判读 · Widal Test Interactive Interpreter</h2>
+      <p class="desc">Widal Test Serological Interpreter — 自由调节 TO / TH / 副伤寒甲乙丙 H 滴度与双份血清 4 倍动态，…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/13-helicobacter-pylori.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>13 幽门螺杆菌脲酶与胃黏膜定植 · H. pylori Urease &amp;amp; Gastric Colonization</h2>
+      <p class="desc">Helicobacter pylori Urease Ammonia Cloud, Mucus Penetration, VacA/CagA &amp;amp…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/14-tetanus-vs-botulinum.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>14 破伤风与肉毒毒素神经阻滞对比 · Tetanospasmin vs. Botulinum Toxin</h2>
+      <p class="desc">Tetanospasmin (&quot;Brake Removed&quot; → Spastic Paralysis) vs. Botulinum Toxin (&quot;A…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/15-tuberculin-koch.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>15 结核菌素试验与郭霍现象 · Tuberculin Skin Test &amp;amp; Koch Phenomenon</h2>
+      <p class="desc">Tuberculin Skin Test (Induration &amp;amp; False-Negative Interpreter) + Koch P…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/16-diphtheria-toxin-ef2.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>16 白喉毒素抑制 EF-2 蛋白合成 · Diphtheria Toxin &amp;amp; EF-2 Interactive</h2>
+      <p class="desc">Diphtheria Toxin Mechanism &amp;amp; Four A-B Toxins — 细菌停在黏膜上，毒素走遍全身（内吞 → 酸化转位…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/17-chlamydia-cycle.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>17 衣原体原体与始体发育周期 · Chlamydia EB–RB Developmental Cycle</h2>
+      <p class="desc">Chlamydia Biphasic Developmental Cycle &amp;amp; Four Atypical Prokaryotes — 拖动…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="micro/18-fungal-structure.html">
+      <span class="tag tag-micro">微生物</span>
+      <h2>18 真菌结构与抗真菌靶点 · Fungal Cell Structure &amp;amp; Antifungal Targets</h2>
+      <p class="desc">Fungal Eukaryotic Architecture &amp;amp; Antifungal Pharmacology — 点击细胞结构直接高亮对应…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+  </div>
+  <div class="group-title" id="sec-biochem">英方生物化学 · Biochemistry（1/12 上午） <span class="cnt">8 份</span></div>
+  <div class="grid">
+    <a class="widget-card" href="biochem/bc06-michaelis-menten-inhibition.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC06 米氏酶动力学与双倒数图三种抑制对比 · Michaelis–Menten &amp;amp; Lineweaver–Burk</h2>
+      <p class="desc">Michaelis–Menten Kinetics &amp;amp; Lineweaver–Burk Double-Reciprocal Plot: Com…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc11-glycolysis-gluconeogenesis-regulation.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC11 糖酵解与糖异生互反调节 · Glycolysis vs Gluconeogenesis</h2>
+      <p class="desc">Reciprocal Regulation of Glycolysis &amp;amp; Gluconeogenesis: Fructose 2,6-Bis…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc12-glycogen-hormone-cascade.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC12 糖原分解与合成的激素磷酸化级联 · Glycogen Hormone Cascade</h2>
+      <p class="desc">Reciprocal Regulation of Glycogen Degradation &amp;amp; Synthesis: Glucagon, Ad…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc14-pdh-citric-acid-cycle.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC14 丙酮酸脱氢酶复合体与三羧酸循环产能账本 · Pyruvate Dehydrogenase Complex &amp;amp; Citric Acid Cycle</h2>
+      <p class="desc">Pyruvate Dehydrogenase Complex (5 Cofactors &amp;amp; Kinase/Phosphatase) + Int…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc15-etc-atp-synthase.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC15 电子传递链质子泵与 ATP 合酶旋转催化 · Electron Transport Chain &amp;amp; ATP Synthase</h2>
+      <p class="desc">Electron Transport Chain (Complexes I–IV, Ubiquinone, Cytochrome c), Rotary…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc16-beta-oxidation-carnitine.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC16 肉碱穿梭与脂肪酸 β 氧化 106 ATP 算账器 · Carnitine Shuttle &amp;amp; Beta-Oxidation</h2>
+      <p class="desc">Carnitine Shuttle (Carnitine Palmitoyltransferase I / Translocase / II), Ma…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc19-urea-cycle-compartments.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC19 尿素循环跨线粒体-胞质定位与双环偶联 · Urea Cycle &amp;amp; Hyperammonaemia</h2>
+      <p class="desc">Urea Cycle Compartmentalisation (Carbamoyl Phosphate Synthetase I &amp;amp; Orn…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biochem/bc23-metabolic-integration-states.html">
+      <span class="tag tag-biochem">生化</span>
+      <h2>BC23 全身代谢整合总图（饱食·早禁食·长期饥饿·运动切换） · Metabolic Integration</h2>
+      <p class="desc">Whole-Body Organ Integration (Liver, Adipose, Skeletal Muscle, Brain, Eryth…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+  </div>
+  <div class="group-title" id="sec-biotech">英方生物技术 · Biotechnology（1/15 上午） <span class="cnt">12 份</span></div>
+  <div class="grid">
+    <a class="widget-card" href="biotech/b03-agarose-gel-electrophoresis.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B03 核酸琼脂糖凝胶电泳与条带判读 · Agarose Gel Electrophoresis Simulator</h2>
+      <p class="desc">Agarose Gel Concentration (0.8%–2.5%), Sample Diagnostics (PCR / gDNA / Pri…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b03-pcr-thermal-cycling.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B03 PCR 三步热循环与引物设计 · PCR Thermal Cycling &amp;amp; Primer Design</h2>
+      <p class="desc">PCR Thermal Cycling (Denaturation → Annealing → Extension), Exact Target Am…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b03-rt-pcr-priming.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B03 RT-PCR 逆转录引物策略与外显子跨界 · RT-PCR Priming &amp;amp; Exon-Exon Junction</h2>
+      <p class="desc">Reverse Transcription Priming [Oligo(dT) vs Random Hexamers vs Gene-Specifi…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b04-ddct-calculator.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B04 ΔΔCt 相对定量计算器与归一化 · ΔΔCt Relative Quantitation &amp;amp; Normalisation</h2>
+      <p class="desc">Live ΔCₜ → ΔΔCₜ → 2−ΔΔCₜ Fold-Change Calculator &amp;amp; Housekeeping Gene (AC…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b04-qpcr-amplification-ct.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B04 qPCR 扩增曲线与 Ct 阈值原理 · qPCR Amplification Curve &amp;amp; Ct Threshold</h2>
+      <p class="desc">Interactive Linear / Log Amplification Curves, Starting Copy Number (10¹–10…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b04-sybr-vs-taqman.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B04 SYBR Green 熔解曲线与 TaqMan 探针对比 · SYBR Melt Curve vs TaqMan FRET Probe</h2>
+      <p class="desc">Side-by-Side Mechanism (Intercalation vs TaqMan FRET Cleavage) &amp;amp; Intera…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b05-blotting-comparison.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B05 Southern · Northern · Western 三大印迹对比 · Blotting Comparison &amp;amp; Fragile X</h2>
+      <p class="desc">SNOW DROP Mnemonic, Step-by-Step Workflow (Gel → Transfer → Blocking → Prob…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b05-fish-hybridisation.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B05 荧光原位杂交（FISH）探针与染色体判读 · FISH Probes &amp;amp; Chromosomal Diagnostics</h2>
+      <p class="desc">Interactive Fluorescence Microscope Simulator: Normal vs HER2 Amplification…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b07-sds-page-chromatography.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B07 SDS-PAGE 与三大柱层析分离模拟 · Chromatography &amp;amp; SDS-PAGE Simulator</h2>
+      <p class="desc">Ion-Exchange (pH vs pI &amp;amp; Salt Elution), Gel Filtration (Sephadex G-50 &amp;…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b08-elisa-four-formats.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B08 ELISA 四种格式与侧流层析排错 · ELISA &amp;amp; Lateral Flow Simulator</h2>
+      <p class="desc">Direct / Indirect / Sandwich (2 Distinct Epitopes) / Competitive (Inverse C…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b09-immunofluorescence.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B09 直接与间接免疫荧光及多色光谱配置 · Immunofluorescence &amp;amp; Spectra</h2>
+      <p class="desc">Direct vs Indirect Immunofluorescence Signal Amplification · Host-Species M…</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="biotech/b10-flow-cytometry-gating.html">
+      <span class="tag tag-biotech">生技</span>
+      <h2>B10 流式细胞术散点图圈门与荧光补偿 · Flow Cytometry Gating &amp;amp; Compensation</h2>
+      <p class="desc">FSC (Cell Size) vs SSC (90° Granularity) Leukocyte Gating · Doublet Exclusi…</p>
       <div class="cta">打开互动课件 →</div>
     </a>
   </div>

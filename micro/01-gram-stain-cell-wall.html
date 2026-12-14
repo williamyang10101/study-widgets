@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>01 革兰阳性与阴性细胞壁及革兰染色四步机制 · Gram-Positive vs. Gram-Negative Cell Wall &amp; Gram Stain</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --gp: #6d28d9; --gp-soft: #f5f3ff; --gp-mid: #8b5cf6;
+    --gn: #db2777; --gn-soft: #fdf2f8; --gn-mid: #ec4899;
+    --blue: #2563eb; --blue-soft: #eff6ff;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --red: #dc2626; --red-soft: #fef2f2;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #3b0764 0%, #6d28d9 48%, #be185d 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--gp-soft);
+    color: var(--gp);
+  }
+  .pill-pink { background: var(--gn-soft); color: var(--gn); }
+
+  /* Mode Switch */
+  .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    box-shadow: var(--shadow); transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--gp); background: var(--gp-soft); }
+  .mode-btn.active strong { color: var(--gp); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  /* Part selector pills */
+  .part-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .part-btn {
+    min-height: 52px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+  .part-btn small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .part-btn.active { border-color: var(--gp); background: var(--gp-soft); color: var(--gp); }
+  .part-btn[data-part="om"].active,
+  .part-btn[data-part="peri"].active { border-color: var(--gn); background: var(--gn-soft); color: var(--gn); }
+  .part-btn[data-part="drug"].active { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+  /* Stage layout */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.2s ease; }
+  .dimmed { opacity: 0.25; }
+  .pulse { animation: pulseAnim 1.5s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Drug toggle bar */
+  .drug-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .drug-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .drug-btn.active-pen { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-lys { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  /* Detail Panel */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+
+  /* Quick comparison table */
+  .cmp-wrap { overflow-x: auto; margin-top: 14px; }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 560px;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.cmp th { background: #f1f5f9; font-weight: 700; }
+  table.cmp th.gp-col { background: var(--gp-soft); color: var(--gp); }
+  table.cmp th.gn-col { background: var(--gn-soft); color: var(--gn); }
+
+  /* Gram stain 4-step player */
+  .step-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .step-bar { grid-template-columns: 1fr 1fr; } }
+  .step-btn {
+    min-height: 54px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .step-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .step-btn.active { border-color: var(--gp); background: var(--gp); color: #fff; }
+  .step-btn.active small { color: rgba(255,255,255,0.88); }
+
+  .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ctrl-btn.primary { background: var(--gp); border-color: var(--gp); color: #fff; }
+  .ctrl-btn:disabled { opacity: 0.45; cursor: default; }
+
+  .stain-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .stain-grid { grid-template-columns: 1fr; } }
+
+  .trap-note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--gp-soft);
+    color: var(--gp);
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 01 细菌的基本结构与特殊结构 · 互动课件</div>
+    <h1>革兰阳性（G⁺）与阴性（G⁻）细胞壁结构及革兰染色四步机制</h1>
+    <p class="subtitle">Gram-Positive vs. Gram-Negative Cell Wall Cross-Section &amp; 4-Step Gram Staining Mechanism — 点击结构层定位考点，演练四步染色</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="学习模块切换">
+    <button type="button" class="mode-btn active" id="tab-wall" onclick="switchMode('wall')" role="tab" aria-selected="true">
+      <strong>模块一：G⁺ vs G⁻ 细胞壁剖面与药物靶点</strong>
+      <small>肽聚糖（五肽交联桥 vs DAP）、磷壁酸、外膜 LPS、周浆间隙、青霉素/溶菌酶靶位</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-stain" onclick="switchMode('stain')" role="tab" aria-selected="false">
+      <strong>模块二：革兰染色四步动画播放器</strong>
+      <small>结晶紫初染 → 碘液媒染 → 95% 乙醇关键脱色 → 沙黄/复红复染</small>
+    </button>
+  </div>
+
+  <!-- MODE 1: CELL WALL CROSS-SECTION -->
+  <div class="mode-panel active" id="panel-wall">
+    <section class="card">
+      <h2 class="section-title">第一步：点击细胞壁组分或开启药物靶点叠加 <span class="pill">G⁺ 紫·厚·三维</span> <span class="pill pill-pink">G⁻ 红·薄·外膜</span></h2>
+
+      <div class="part-grid" role="tablist" aria-label="细胞壁结构组分">
+        <button type="button" class="part-btn active" data-part="pg" onclick="selectPart('pg')">
+          ① 肽聚糖（共有骨架）
+          <small>G⁺ 15–50 层 3D vs G⁻ 1–2 层 2D</small>
+        </button>
+        <button type="button" class="part-btn" data-part="ta" onclick="selectPart('ta')">
+          ② 磷壁酸（G⁺ 特有）
+          <small>壁磷壁酸 WTA · 脂磷壁酸 LTA</small>
+        </button>
+        <button type="button" class="part-btn" data-part="om" onclick="selectPart('om')">
+          ③ 外膜与 LPS（G⁻ 特有）
+          <small>脂质 A（毒）· 核心 · O 抗原 · 孔蛋白</small>
+        </button>
+        <button type="button" class="part-btn" data-part="peri" onclick="selectPart('peri')">
+          ④ 周浆间隙（G⁻ 特有）
+          <small>水解酶区 · 脂蛋白锚定</small>
+        </button>
+        <button type="button" class="part-btn" data-part="drug" onclick="selectPart('drug')">
+          ⑤ 青霉素与溶菌酶靶位
+          <small>转肽酶 PBP · β-1,4 糖苷键 · L 型</small>
+        </button>
+      </div>
+
+      <div class="stage">
+        <div class="svg-box">
+          <svg viewBox="0 0 600 415" role="img" aria-label="革兰阳性菌与革兰阴性菌细胞壁并排剖面示意图">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L10 5 L0 9 z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- Column headers -->
+            <rect x="14" y="10" width="272" height="36" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="150" y="33" font-size="14" font-weight="800" fill="#5b21b6" text-anchor="middle">革兰阳性菌 G⁺（厚壁 · 三维网状）</text>
+
+            <rect x="314" y="10" width="272" height="36" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+            <text x="450" y="33" font-size="14" font-weight="800" fill="#9d174d" text-anchor="middle">革兰阴性菌 G⁻（薄壁 + 外膜）</text>
+
+            <!-- Divider -->
+            <line x1="300" y1="54" x2="300" y2="398" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+            <!-- ==================== LEFT: G+ ==================== -->
+            <!-- G+ Peptidoglycan (15-50 layers, thick 3D mesh) -->
+            <g id="svg-gp-pg" class="hotspot" onclick="selectPart('pg')">
+              <rect x="24" y="88" width="252" height="176" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.2"/>
+              <!-- Repeating G-M rows + vertical pentaglycine cross-bridges -->
+              <g stroke="#7c3aed" stroke-width="2">
+                <line x1="38" y1="112" x2="262" y2="112"/>
+                <line x1="38" y1="146" x2="262" y2="146"/>
+                <line x1="38" y1="180" x2="262" y2="180"/>
+                <line x1="38" y1="214" x2="262" y2="214"/>
+                <line x1="38" y1="246" x2="262" y2="246"/>
+              </g>
+              <!-- G and M beads -->
+              <g font-size="9" font-weight="700" text-anchor="middle">
+                <circle cx="54" cy="112" r="8" fill="#8b5cf6"/><text x="54" y="115" fill="#fff">G</text>
+                <circle cx="84" cy="112" r="8" fill="#4c1d95"/><text x="84" y="115" fill="#fff">M</text>
+                <circle cx="114" cy="112" r="8" fill="#8b5cf6"/><text x="114" y="115" fill="#fff">G</text>
+                <circle cx="144" cy="112" r="8" fill="#4c1d95"/><text x="144" y="115" fill="#fff">M</text>
+                <circle cx="174" cy="112" r="8" fill="#8b5cf6"/><text x="174" y="115" fill="#fff">G</text>
+                <circle cx="204" cy="112" r="8" fill="#4c1d95"/><text x="204" y="115" fill="#fff">M</text>
+                <circle cx="234" cy="112" r="8" fill="#8b5cf6"/><text x="234" y="115" fill="#fff">G</text>
+
+                <circle cx="54" cy="180" r="8" fill="#8b5cf6"/><text x="54" y="183" fill="#fff">G</text>
+                <circle cx="84" cy="180" r="8" fill="#4c1d95"/><text x="84" y="183" fill="#fff">M</text>
+                <circle cx="114" cy="180" r="8" fill="#8b5cf6"/><text x="114" y="183" fill="#fff">G</text>
+                <circle cx="144" cy="180" r="8" fill="#4c1d95"/><text x="144" y="183" fill="#fff">M</text>
+                <circle cx="174" cy="180" r="8" fill="#8b5cf6"/><text x="174" y="183" fill="#fff">G</text>
+                <circle cx="204" cy="180" r="8" fill="#4c1d95"/><text x="204" y="183" fill="#fff">M</text>
+                <circle cx="234" cy="180" r="8" fill="#8b5cf6"/><text x="234" y="183" fill="#fff">G</text>
+              </g>
+              <!-- Pentaglycine cross-bridges (5 Gly) -->
+              <g stroke="#ea580c" stroke-width="3" stroke-dasharray="3 2">
+                <line x1="84" y1="120" x2="84" y2="172"/>
+                <line x1="144" y1="120" x2="144" y2="172"/>
+                <line x1="204" y1="120" x2="204" y2="172"/>
+                <line x1="84" y1="188" x2="84" y2="242"/>
+                <line x1="144" y1="188" x2="144" y2="242"/>
+                <line x1="204" y1="188" x2="204" y2="242"/>
+              </g>
+              <rect x="44" y="130" width="212" height="32" rx="8" fill="rgba(255,255,255,0.94)" stroke="#6d28d9" stroke-width="1.4"/>
+              <text x="150" y="144" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">厚肽聚糖（15–50 层 · 三维立体）</text>
+              <text x="150" y="157" font-size="10" fill="#c2410c" font-weight="700" text-anchor="middle">含五肽交联桥（5 Gly）+ 第 3 位 L-赖氨酸</text>
+            </g>
+
+            <!-- G+ Teichoic Acids (WTA & LTA) -->
+            <g id="svg-gp-ta" class="hotspot" onclick="selectPart('ta')">
+              <!-- WTA linked to M -->
+              <path d="M 66 56 Q 60 72 66 88 Q 72 104 66 116" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+              <rect x="24" y="54" width="90" height="24" rx="12" fill="#0d9488"/>
+              <text x="69" y="70" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">壁磷壁酸 WTA</text>
+              <!-- LTA spanning to cytoplasmic membrane -->
+              <path d="M 248 56 Q 254 96 248 136 Q 242 176 248 216 Q 254 256 248 296" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+              <rect x="174" y="54" width="106" height="24" rx="12" fill="#0284c7"/>
+              <text x="227" y="70" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">脂磷壁酸 LTA (黏附)</text>
+            </g>
+
+            <!-- G+ Cytoplasmic Membrane -->
+            <rect x="24" y="294" width="252" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="150" y="315" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">细胞膜（胞质膜）· 无外膜 · 无周浆间隙</text>
+            <rect x="24" y="336" width="252" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="150" y="358" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">细菌胞浆 Cytoplasm</text>
+            <text x="150" y="376" font-size="10.5" fill="#64748b" text-anchor="middle">壁缺陷 L 型 = 原生质体（Protoplast）</text>
+
+            <!-- ==================== RIGHT: G- ==================== -->
+            <!-- G- Outer Membrane + LPS + Porins -->
+            <g id="svg-gn-om" class="hotspot" onclick="selectPart('om')">
+              <!-- O-antigen chains on top -->
+              <g stroke="#be185d" stroke-width="2.5" fill="none">
+                <path d="M 342 86 L 342 62 M 372 86 L 372 62 M 402 86 L 402 62 M 508 86 L 508 62 M 538 86 L 538 62 M 566 86 L 566 62"/>
+              </g>
+              <!-- Core polysaccharide beads -->
+              <g fill="#f472b6">
+                <circle cx="342" cy="84" r="4.5"/><circle cx="372" cy="84" r="4.5"/><circle cx="402" cy="84" r="4.5"/>
+                <circle cx="508" cy="84" r="4.5"/><circle cx="538" cy="84" r="4.5"/><circle cx="566" cy="84" r="4.5"/>
+              </g>
+              <!-- Outer membrane lipid bilayer -->
+              <rect x="324" y="92" width="252" height="58" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2.2"/>
+              <!-- Lipid A red band inside outer leaflet -->
+              <rect x="330" y="96" width="240" height="16" rx="5" fill="#ef4444" fill-opacity="0.88"/>
+              <text x="450" y="108" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">脂质 A（Lipid A · 内毒素全部毒性所在）</text>
+
+              <!-- Porin transmembrane channel -->
+              <rect x="430" y="90" width="42" height="62" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+              <rect x="444" y="90" width="14" height="62" fill="#dbeafe"/>
+              <text x="451" y="125" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">孔蛋白</text>
+
+              <!-- LPS label banner -->
+              <rect x="324" y="54" width="252" height="24" rx="12" fill="#be185d"/>
+              <text x="450" y="70" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">外膜 LPS = O 抗原(种) + 核心多糖(属) + 脂质 A(毒)</text>
+              <text x="378" y="138" font-size="10" font-weight="700" fill="#9d174d" text-anchor="middle">脂质双层（屏障）</text>
+              <text x="526" y="138" font-size="10" font-weight="700" fill="#9d174d" text-anchor="middle">占壁干重 80%</text>
+            </g>
+
+            <!-- G- Periplasmic space + Lipoprotein -->
+            <g id="svg-gn-peri" class="hotspot" onclick="selectPart('peri')">
+              <rect x="324" y="156" width="252" height="130" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <!-- Lipoprotein anchors -->
+              <line x1="354" y1="150" x2="354" y2="206" stroke="#ea580c" stroke-width="4"/>
+              <line x1="546" y1="150" x2="546" y2="206" stroke="#ea580c" stroke-width="4"/>
+              <text x="394" y="176" font-size="10.5" font-weight="700" fill="#c2410c">脂蛋白（锚定外膜）</text>
+              <!-- Hydrolytic enzymes dots -->
+              <circle cx="496" cy="176" r="6" fill="#fb923c"/><circle cx="514" cy="184" r="5" fill="#fb923c"/>
+              <text x="450" y="274" font-size="11" font-weight="700" fill="#9a3412" text-anchor="middle">周浆间隙（Periplasmic Space · 含多种水解酶）</text>
+            </g>
+
+            <!-- G- Thin Peptidoglycan (1-2 layers, 2D) inside periplasm -->
+            <g id="svg-gn-pg" class="hotspot" onclick="selectPart('pg')">
+              <rect x="334" y="204" width="232" height="46" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+              <line x1="346" y1="220" x2="554" y2="220" stroke="#7c3aed" stroke-width="2"/>
+              <circle cx="364" cy="220" r="6.5" fill="#8b5cf6"/>
+              <circle cx="394" cy="220" r="6.5" fill="#4c1d95"/>
+              <circle cx="424" cy="220" r="6.5" fill="#8b5cf6"/>
+              <circle cx="454" cy="220" r="6.5" fill="#4c1d95"/>
+              <circle cx="484" cy="220" r="6.5" fill="#8b5cf6"/>
+              <circle cx="514" cy="220" r="6.5" fill="#4c1d95"/>
+              <text x="450" y="242" font-size="10.2" font-weight="800" fill="#5b21b6" text-anchor="middle">薄肽聚糖（1–2 层 · 2D · 无五肽桥 · 含 DAP）</text>
+            </g>
+
+            <!-- G- Cytoplasmic Membrane -->
+            <rect x="324" y="294" width="252" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="450" y="315" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">细胞膜（胞质膜）</text>
+            <rect x="324" y="336" width="252" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="450" y="358" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">细菌胞浆 Cytoplasm</text>
+            <text x="450" y="376" font-size="10.5" fill="#64748b" text-anchor="middle">壁缺陷 L 型 = 原生质球（Spheroplast）</text>
+
+            <!-- ==================== DRUG TARGET OVERLAYS ==================== -->
+            <!-- Penicillin overlay -->
+            <g id="overlay-pen" style="display:none;">
+              <rect x="108" y="192" width="136" height="40" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" class="pulse"/>
+              <text x="176" y="209" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">青霉素（抑制 PBP/转肽酶）</text>
+              <text x="176" y="224" font-size="10" fill="#fee2e2" text-anchor="middle">阻断四肽与五肽交联桥！</text>
+              <!-- Blocked on G- outer membrane -->
+              <rect x="336" y="106" width="114" height="32" rx="8" fill="#991b1b" stroke="#fff" stroke-width="1.5"/>
+              <text x="393" y="126" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">✕ 外膜挡住青霉素</text>
+            </g>
+            <!-- Lysozyme overlay -->
+            <g id="overlay-lys" style="display:none;">
+              <rect x="44" y="92" width="170" height="36" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2" class="pulse"/>
+              <text x="129" y="108" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">溶菌酶（水解 β-1,4 糖苷键）</text>
+              <text x="129" y="122" font-size="10" fill="#fef3c7" text-anchor="middle">直接切断 G-M 聚糖骨架！</text>
+              <rect x="458" y="106" width="112" height="32" rx="8" fill="#b45309" stroke="#fff" stroke-width="1.5"/>
+              <text x="514" y="126" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">✕ 外膜阻挡溶菌酶</text>
+            </g>
+          </svg>
+
+          <div class="drug-bar">
+            <span style="font-size:12.5px; font-weight:700; color:var(--muted);">叠加药物/酶靶点：</span>
+            <button type="button" class="drug-btn" id="btn-pen" onclick="toggleDrug('pen')">💉 青霉素（PBP 转肽酶）</button>
+            <button type="button" class="drug-btn" id="btn-lys" onclick="toggleDrug('lys')">✂️ 溶菌酶（β-1,4 糖苷键）</button>
+          </div>
+        </div>
+
+        <div class="detail-panel" id="wall-detail">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>高频对比项</th>
+              <th class="gp-col">革兰阳性菌 G⁺</th>
+              <th class="gn-col">革兰阴性菌 G⁻</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>肽聚糖组成</strong>（共有成分）</td>
+              <td>3 部分：聚糖骨架 + 四肽侧链（第 3 位 <strong>L-赖氨酸</strong>）+ <strong>五肽交联桥（5 Gly）</strong>，15–50 层，<strong>三维网状</strong></td>
+              <td>2 部分：聚糖骨架 + 四肽侧链（第 3 位 <strong>DAP</strong>），<strong>无五肽交联桥</strong>，1–2 层，<strong>二维结构</strong></td>
+            </tr>
+            <tr>
+              <td><strong>细胞壁特有组分</strong></td>
+              <td><strong>磷壁酸</strong>（WTA + LTA 脂磷壁酸）</td>
+              <td><strong>外膜</strong>（占壁干重 80%：脂质双层 + 脂蛋白 + 脂多糖 LPS）+ <strong>周浆间隙</strong></td>
+            </tr>
+            <tr>
+              <td><strong>内毒素（LPS）</strong></td>
+              <td><strong>无</strong>（外毒素可产）</td>
+              <td><strong>有</strong>（LPS = 脂质 A + 核心多糖 + O 抗原；<strong>毒性全在脂质 A</strong>）</td>
+            </tr>
+            <tr>
+              <td><strong>青霉素 / 溶菌酶</strong></td>
+              <td><strong>敏感</strong>（肽聚糖厚且无外膜阻挡）</td>
+              <td><strong>较耐受</strong>（外膜脂质双层形成通透屏障）</td>
+            </tr>
+            <tr>
+              <td><strong>L 型（细胞壁缺陷）</strong></td>
+              <td><strong>原生质体（Protoplast）</strong>，革兰染色均呈阴性</td>
+              <td><strong>原生质球（Spheroplast）</strong>，高渗低琼脂含血清培养基长「荷包蛋样菌落」</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODE 2: 4-STEP GRAM STAIN PLAYER -->
+  <div class="mode-panel" id="panel-stain">
+    <section class="card">
+      <h2 class="section-title">革兰染色四步交互播放器 <span class="pill">关键鉴别步：第 3 步 95% 乙醇脱色</span></h2>
+
+      <div class="step-bar" role="tablist" aria-label="革兰染色四步">
+        <button type="button" class="step-btn active" data-step="0" onclick="setStep(0)">
+          第 1 步：初染
+          <small>结晶紫 Crystal Violet</small>
+        </button>
+        <button type="button" class="step-btn" data-step="1" onclick="setStep(1)">
+          第 2 步：媒染
+          <small>碘液 Iodine Mordant</small>
+        </button>
+        <button type="button" class="step-btn" data-step="2" onclick="setStep(2)">
+          第 3 步：脱色 ★
+          <small>95% 乙醇 Ethanol</small>
+        </button>
+        <button type="button" class="step-btn" data-step="3" onclick="setStep(3)">
+          第 4 步：复染
+          <small>沙黄 / 稀释复红 Safranin</small>
+        </button>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">← 上一步</button>
+        <button type="button" class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">下一步 →</button>
+        <button type="button" class="ctrl-btn" id="btn-play" onclick="togglePlay()">▶ 自动播放四步</button>
+      </div>
+
+      <div class="stain-grid">
+        <div class="svg-box">
+          <svg viewBox="0 0 540 330" role="img" aria-label="革兰染色四步中 G+ 球菌与 G- 杆菌颜色与细胞壁变化示意图">
+            <!-- Microscope slide background -->
+            <rect x="14" y="14" width="512" height="302" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <text id="stain-banner" x="270" y="42" font-size="14" font-weight="800" fill="#4c1d95" text-anchor="middle">第 1 步：结晶紫初染（1 min）— 两类菌全部染成紫色</text>
+
+            <!-- Reagent bottle indicator -->
+            <g id="reagent-pill">
+              <rect id="reagent-bg" x="170" y="54" width="200" height="28" rx="14" fill="#6d28d9"/>
+              <text id="reagent-txt" x="270" y="72" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">滴加：结晶紫 Crystal Violet</text>
+            </g>
+
+            <!-- Left Dish: G+ Cocci -->
+            <rect x="36" y="98" width="218" height="196" rx="14" fill="#fff" stroke="#ddd6fe" stroke-width="2"/>
+            <text x="145" y="120" font-size="13" font-weight="800" fill="#5b21b6" text-anchor="middle">革兰阳性菌 G⁺（如葡萄球菌）</text>
+            <!-- Thick wall halo + cocci -->
+            <g id="gp-cells">
+              <circle id="gp-c1" cx="110" cy="176" r="24" fill="#6d28d9" stroke="#3b0764" stroke-width="5"/>
+              <circle id="gp-c2" cx="158" cy="166" r="24" fill="#6d28d9" stroke="#3b0764" stroke-width="5"/>
+              <circle id="gp-c3" cx="144" cy="214" r="24" fill="#6d28d9" stroke="#3b0764" stroke-width="5"/>
+            </g>
+            <text id="gp-state" x="145" y="264" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">状态：紫色（结晶紫进入厚壁）</text>
+            <text id="gp-sub" x="145" y="282" font-size="10.5" fill="#64748b" text-anchor="middle">厚肽聚糖 15–50 层</text>
+
+            <!-- Right Dish: G- Bacilli -->
+            <rect x="286" y="98" width="218" height="196" rx="14" fill="#fff" stroke="#fbcfe8" stroke-width="2"/>
+            <text x="395" y="120" font-size="13" font-weight="800" fill="#9d174d" text-anchor="middle">革兰阴性菌 G⁻（如大肠埃希菌）</text>
+            <!-- Outer membrane ring + bacilli -->
+            <g id="gn-cells">
+              <rect id="gn-b1" x="322" y="152" width="76" height="28" rx="14" fill="#6d28d9" stroke="#db2777" stroke-width="3" transform="rotate(-14 360 166)"/>
+              <rect id="gn-b2" x="392" y="182" width="76" height="28" rx="14" fill="#6d28d9" stroke="#db2777" stroke-width="3" transform="rotate(18 430 196)"/>
+              <rect id="gn-b3" x="330" y="204" width="72" height="26" rx="13" fill="#6d28d9" stroke="#db2777" stroke-width="3" transform="rotate(-6 366 217)"/>
+            </g>
+            <text id="gn-state" x="395" y="264" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">状态：紫色（暂被初染上色）</text>
+            <text id="gn-sub" x="395" y="282" font-size="10.5" fill="#64748b" text-anchor="middle">富脂外膜 + 薄肽聚糖 1–2 层</text>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="stain-detail">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="trap-note">
+        <strong>高频易错红线：</strong>
+        ① <strong>细菌 L 型</strong>（不论原菌是 G⁺ 还是 G⁻）因缺少细胞壁肽聚糖，革兰染色<strong>均呈阴性（红色）</strong>；
+        ② <strong>结核分枝杆菌</strong>细胞壁富含<strong>分枝菌酸（mycolic acid）</strong>，不靠革兰染色鉴别，改用<strong>抗酸染色</strong>（抗酸杆菌呈红色）；
+        ③ 观察典型革兰染色与形态必须选用<strong>对数期</strong>细菌（老龄 G⁺ 菌自溶破壁后可能假阴性变红）。
+      </div>
+    </section>
+  </div>
+
+  <!-- STEP 3: 3 SELF-TEST MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小测（3 题 · 点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 01 互动课件 · 单文件离线可用 · 依据第 1 章细菌的形态与结构知识点整理</footer>
+</div>
+
+<script>
+  const parts = {
+    pg: {
+      badge: '① 肽聚糖 · 共有骨架',
+      color: '#6d28d9',
+      title: '肽聚糖（Peptidoglycan）：G⁺ 三维厚壁 vs G⁻ 二维薄壁',
+      en: 'Common component of both G⁺ and G⁻ cell walls; unique to prokaryotic cells',
+      core: '<strong>聚糖骨架</strong>（N-乙酰葡糖胺 G 与 N-乙酰胞壁酸 M 交替排列，靠 <strong>β-1,4 糖苷键</strong>连接）+ <strong>四肽侧链</strong>为两类菌共有。',
+      points: [
+        '<strong>G⁺ 菌（3 部分 · 三维网状 · 15–50 层）</strong>：聚糖骨架 + 四肽侧链（第 3 位为 <strong>L-赖氨酸</strong>）+ <strong>五肽交联桥（5 个甘氨酸）</strong>。',
+        '<strong>G⁻ 菌（2 部分 · 二维薄层 · 1–2 层）</strong>：仅聚糖骨架 + 四肽侧链（第 3 位换为<strong>二氨基庚二酸 DAP</strong>），<strong>无五肽交联桥</strong>，直接交联，机械强度较低。',
+        '<strong>必考鉴别</strong>：问「G⁺ 肽聚糖<strong>特有</strong>什么」→ 选<strong>五肽交联桥</strong>（不要选磷壁酸，磷壁酸不是肽聚糖成分）。'
+      ],
+      quote: 'In Gram-positive bacteria, peptidoglycan consists of three parts (polysaccharide backbone, tetrapeptide side chain, and pentapeptide cross-bridge), forming a 3D structure; Gram-negative peptidoglycan lacks the pentapeptide cross-bridge and forms a 2D structure.'
+    },
+    ta: {
+      badge: '② 磷壁酸 · G⁺ 特有组分',
+      color: '#0d9488',
+      title: '磷壁酸（Teichoic Acid）：WTA 与 LTA',
+      en: 'Special component unique to the Gram-positive bacterial cell wall',
+      core: '仅存在于<strong>革兰阳性菌</strong>细胞壁中，G⁻ 菌完全没有；带负电荷，是 G⁺ 菌重要表面抗原，参与血清分型。',
+      points: [
+        '<strong>壁磷壁酸（WTA）</strong>：通过磷酸二酯键与肽聚糖中的 <strong>M（N-乙酰胞壁酸）</strong>共价连接。',
+        '<strong>膜磷壁酸 / 脂磷壁酸（LTA）</strong>：末端糖脂锚定于细胞膜外层，能<strong>黏附于人体细胞表面，与细菌致病性密切相关</strong>。',
+        '<strong>易错提示</strong>：题干问「G⁻ 菌细胞壁<strong>没有</strong>的成分」→ 选磷壁酸。'
+      ],
+      quote: 'Lipoteichoic acid (LTA) is linked to the glycolipid of the cell membrane and can adhere to the surface of human cells, which is related to the pathogenicity of bacteria.'
+    },
+    om: {
+      badge: '③ 外膜与 LPS · G⁻ 特有',
+      color: '#db2777',
+      title: '外膜（Outer Membrane）与脂多糖（LPS = 内毒素）',
+      en: 'Accounts for 80% of G⁻ cell wall dry weight: lipid bilayer + lipoprotein + LPS',
+      core: '外膜位于 G⁻ 菌肽聚糖外侧，占细胞壁干重 <strong>80%</strong>，由<strong>脂质双层（含孔蛋白）、脂蛋白、脂多糖（LPS）</strong>三部分构成。',
+      points: [
+        '<strong>脂质 A（Lipid A）</strong>：内毒素生物活性与<strong>全部毒性所在</strong>，<strong>无种属特异性</strong>。',
+        '<strong>核心多糖（Core polysaccharide）</strong>：具<strong>属特异性</strong>。',
+        '<strong>特异性多糖（O 抗原）</strong>：即 G⁻ 菌菌体抗原，具<strong>种特异性</strong>（由末端重复单位决定）。',
+        '<strong>孔蛋白（Porins）与脂质双层</strong>：构成通透性屏障，阻挡青霉素、溶菌酶、去污剂及碱性染料；外膜还是<strong>噬菌体与性菌毛吸附受体</strong>。'
+      ],
+      quote: 'Lipopolysaccharide (LPS) consists of lipid A, core polysaccharide, and specific polysaccharide (O antigen). Lipid A is responsible for all the toxicity of endotoxin.'
+    },
+    peri: {
+      badge: '④ 周浆间隙 · G⁻ 特有',
+      color: '#ea580c',
+      title: '周浆间隙（Periplasmic Space）与脂蛋白锚定',
+      en: 'Compartment between cytoplasmic membrane and outer membrane (absent in G⁺)',
+      core: '<strong>周浆间隙</strong>位于 G⁻ 菌胞质膜外表面与外膜内表面之间，内含多种<strong>水解酶</strong>（分解大分子营养供代谢；部分耐药菌还将 β-内酰胺酶集中于此）。',
+      points: [
+        '<strong>脂蛋白（Lipoprotein）</strong>：像铆钉一样将外膜牢固<strong>锚定</strong>在下方薄层肽聚糖上。',
+        '<strong>核心对比</strong>：<strong>G⁺ 菌没有周浆间隙</strong>，也没有外膜。',
+        '<strong>名词解释必记</strong>：periplasmic space 是高频英文名词解释词条。'
+      ],
+      quote: 'The area between the external surface of the cytoplasmic membrane and the internal surface of the outer membrane is referred to as the periplasmic space, containing a variety of hydrolytic enzymes.'
+    },
+    drug: {
+      badge: '⑤ 抗菌靶点 · 破壁与 L 型',
+      color: '#dc2626',
+      title: '青霉素、溶菌酶靶位与细菌 L 型（壁缺陷型）',
+      en: 'Penicillin inhibits PBP (transpeptidase); lysozyme cleaves β-1,4 glycosidic bond',
+      core: '两类破壁因子分别切断肽聚糖的「肽-肽交联」与「糖-糖骨架」；因 G⁻ 菌有外膜通透屏障，<strong>G⁺ 菌对青霉素和溶菌酶远比 G⁻ 菌敏感</strong>。',
+      points: [
+        '<strong>青霉素（Penicillin）</strong>：共价结合<strong>青霉素结合蛋白（PBP / 转肽酶）</strong>，抑制四肽侧链与五肽交联桥之间的交联反应（对活跃增殖的<strong>对数期</strong>细菌最有效）。',
+        '<strong>溶菌酶（Lysozyme）</strong>：直接水解聚糖骨架 G 与 M 之间的 <strong>β-1,4 糖苷键</strong>。',
+        '<strong>细菌 L 型</strong>：高渗环境下细胞壁缺陷存活——G⁺ 称<strong>原生质体（Protoplast）</strong>，G⁻ 称<strong>原生质球（Spheroplast）</strong>，多形性、革兰染色均呈阴性、长出<strong>荷包蛋样菌落</strong>，常致尿路感染/骨髓炎等慢性感染。'
+      ],
+      quote: 'Lysozyme hydrolyzes the β-1,4 glycosidic bond of the polysaccharide backbone; penicillin inhibits transpeptidases (PBPs) that catalyse cross-linking in peptidoglycan synthesis.'
+    }
+  };
+
+  let penOn = false, lysOn = false;
+
+  function selectPart(id) {
+    document.querySelectorAll('.part-btn').forEach(b => b.classList.toggle('active', b.dataset.part === id));
+    const map = {
+      pg: ['svg-gp-pg', 'svg-gn-pg'],
+      ta: ['svg-gp-ta'],
+      om: ['svg-gn-om'],
+      peri: ['svg-gn-peri'],
+      drug: ['svg-gp-pg', 'svg-gn-om', 'svg-gn-pg']
+    };
+    ['svg-gp-pg', 'svg-gp-ta', 'svg-gn-om', 'svg-gn-peri', 'svg-gn-pg'].forEach(elId => {
+      document.getElementById(elId).classList.toggle('dimmed', !map[id].includes(elId));
+    });
+    if (id === 'drug' && !penOn && !lysOn) {
+      penOn = true; lysOn = true; updateDrugOverlays();
+    }
+    const p = parts[id];
+    const panel = document.getElementById('wall-detail');
+    panel.style.borderColor = p.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${p.color}">${p.badge}</span>
+      <h3 class="detail-title">${p.title}</h3>
+      <p class="detail-en">${p.en}</p>
+      <div class="detail-block">
+        <h4>核心机制</h4>
+        <div>${p.core}</div>
+      </div>
+      <div class="detail-block">
+        <h4>高频考点拆解</h4>
+        <ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>英文大题金句：</strong>${p.quote}</div>
+    `;
+  }
+
+  function toggleDrug(which) {
+    if (which === 'pen') penOn = !penOn;
+    if (which === 'lys') lysOn = !lysOn;
+    updateDrugOverlays();
+    if (penOn || lysOn) selectPart('drug');
+  }
+
+  function updateDrugOverlays() {
+    document.getElementById('overlay-pen').style.display = penOn ? 'block' : 'none';
+    document.getElementById('overlay-lys').style.display = lysOn ? 'block' : 'none';
+    document.getElementById('btn-pen').classList.toggle('active-pen', penOn);
+    document.getElementById('btn-lys').classList.toggle('active-lys', lysOn);
+  }
+
+  function switchMode(mode) {
+    document.getElementById('tab-wall').classList.toggle('active', mode === 'wall');
+    document.getElementById('tab-stain').classList.toggle('active', mode === 'stain');
+    document.getElementById('tab-wall').setAttribute('aria-selected', String(mode === 'wall'));
+    document.getElementById('tab-stain').setAttribute('aria-selected', String(mode === 'stain'));
+    document.getElementById('panel-wall').classList.toggle('active', mode === 'wall');
+    document.getElementById('panel-stain').classList.toggle('active', mode === 'stain');
+    if (mode !== 'stain') stopPlay();
+  }
+
+  /* 4-Step Gram Stain Player */
+  const stainSteps = [
+    {
+      banner: '第 1 步：结晶紫初染（1 min）— 两类菌全部染成紫色',
+      reagent: '滴加：结晶紫 Crystal Violet',
+      reagentBg: '#6d28d9',
+      gpFill: '#7c3aed', gpStroke: '#4c1d95',
+      gnFill: '#7c3aed', gnStroke: '#db2777',
+      gpState: '状态：紫色（结晶紫自由进入胞内）',
+      gnState: '状态：紫色（同样染成紫色）',
+      gpSub: '厚肽聚糖 15–50 层',
+      gnSub: '完整外膜 + 薄肽聚糖 1–2 层',
+      badge: 'STEP 1 · 初染 Primary Stain',
+      color: '#6d28d9',
+      title: '结晶紫初染（Crystal Violet）',
+      en: 'Both Gram-positive and Gram-negative bacteria stain purple',
+      core: '碱性染料结晶紫带正电荷，与带负电荷的细菌细胞壁与胞质成分结合，<strong>此时 G⁺ 与 G⁻ 菌全部染成紫色，尚无法区分</strong>。',
+      points: [
+        '作用时间：约 1 分钟后水洗。',
+        '染色前需先进行<strong>涂片、干燥、火焰固定</strong>（杀死细菌并固定于载玻片上）。'
+      ],
+      quote: 'Crystal violet stains both Gram-positive and Gram-negative bacterial cells purple.'
+    },
+    {
+      banner: '第 2 步：碘液媒染（1 min）— 胞内形成大分子结晶紫-碘（CV-I）复合物',
+      reagent: '滴加：卢戈碘液 Iodine Mordant',
+      reagentBg: '#92400e',
+      gpFill: '#4c1d95', gpStroke: '#2e1065',
+      gnFill: '#4c1d95', gnStroke: '#db2777',
+      gpState: '状态：深紫色（形成难溶性 CV-I 复合物）',
+      gnState: '状态：深紫色（同样形成 CV-I 复合物）',
+      gpSub: 'CV-I 复合物卡在 3D 厚网中',
+      gnSub: 'CV-I 复合物位于薄壁与胞浆中',
+      badge: 'STEP 2 · 媒染 Mordant',
+      color: '#b45309',
+      title: '碘液媒染（Iodine Mordant）',
+      en: 'Forms large insoluble crystal violet–iodine (CV-I) complexes inside cells',
+      core: '碘液作为媒染剂，与细胞内的结晶紫结合形成体积更大的<strong>结晶紫-碘复合物（CV-I complex）</strong>，增强染料与菌体的结合力。',
+      points: [
+        '此时 G⁺ 与 G⁻ 菌仍均呈<strong>深紫色</strong>。',
+        '形成大分子复合物是下一步能否被厚肽聚糖网「锁住」的前提。'
+      ],
+      quote: 'Iodine acts as a mordant, binding with crystal violet to form a large insoluble CV-I complex trapped within thick peptidoglycan.'
+    },
+    {
+      banner: '第 3 步：95% 乙醇脱色（20–30 s · 关键鉴别步！）— G⁺ 仍紫，G⁻ 脱成无色',
+      reagent: '滴加：95% 乙醇 Ethanol Decolourizer',
+      reagentBg: '#0284c7',
+      gpFill: '#4c1d95', gpStroke: '#1e1b4b',
+      gnFill: '#ffffff', gnStroke: '#94a3b8',
+      gpState: '状态：保持深紫色！（厚壁脱水收紧孔隙）',
+      gnState: '状态：变成无色！（外膜脂质溶解，CV-I 漏出）',
+      gpSub: '3D 厚肽聚糖收缩 → 死死锁住 CV-I',
+      gnSub: '富脂外膜溶解 + 薄 2D 壁漏出染料',
+      badge: 'STEP 3 · 关键脱色 Decolourisation ★',
+      color: '#0284c7',
+      title: '95% 乙醇脱色（最关键的鉴别步骤）',
+      en: 'G⁺ retains purple CV-I complex; G⁻ loses lipid outer membrane and becomes colourless',
+      core: '<strong>细胞壁结构差异在此步彻底分出胜负！</strong>脱色时间必须严格控制（20–30 秒）：脱色过度会让 G⁺ 假阴性，脱色不足会让 G⁻ 假阳性。',
+      points: [
+        '<strong>G⁺ 菌不被脱色</strong>：厚而致密的 3D 肽聚糖遇乙醇<strong>脱水收缩、网孔变小</strong>，将大分子 CV-I 复合物牢牢锁在菌体内 → <strong>保持紫色</strong>。',
+        '<strong>G⁻ 菌被彻底脱色</strong>：外膜<strong>脂质含量高（占壁干重 80%）</strong>，易被乙醇溶解破坏，下方仅 1–2 层薄肽聚糖网孔大，无法阻留 CV-I → 复合物洗脱 → <strong>呈无色透明</strong>。'
+      ],
+      quote: 'Ethanol dehydrates the thick G⁺ peptidoglycan and traps the CV-I complex, whereas it dissolves the lipid-rich outer membrane of G⁻ bacteria and washes the dye out through the thin peptidoglycan.'
+    },
+    {
+      banner: '第 4 步：沙黄/稀释石炭酸复红复染（30–60 s）— G⁺ 紫色，G⁻ 红色！',
+      reagent: '滴加：沙黄 / 稀释复红 Safranin',
+      reagentBg: '#db2777',
+      gpFill: '#4c1d95', gpStroke: '#2e1065',
+      gnFill: '#ec4899', gnStroke: '#9d174d',
+      gpState: '最终结果：革兰阳性 G⁺ = 紫色 Purple',
+      gnState: '最终结果：革兰阴性 G⁻ = 红色 Red/Pink',
+      gpSub: '深紫覆盖淡红，仍呈紫色',
+      gnSub: '无色菌体吸收复染剂呈红色',
+      badge: 'STEP 4 · 复染 Counterstain',
+      color: '#db2777',
+      title: '沙黄 / 稀释石炭酸复红复染（Safranin Counterstain）',
+      en: 'Final differentiation: G⁺ = Purple, G⁻ = Red / Pink',
+      core: '用较浅的红色染料复染，让第 3 步已脱成无色的 <strong>G⁻ 菌显出红色</strong>以便光镜观察；而 <strong>G⁺ 菌</strong>已被深紫色 CV-I 饱和，仍呈<strong>紫色</strong>。',
+      points: [
+        '<strong>革兰染色临床三大意义</strong>：① 鉴别细菌（缩小致病菌范围）；② 指导选择抗菌药物（G⁺ 多对青霉素敏感，G⁻ 外膜耐受）；③ 反映致病性差异（G⁻ 含内毒素 LPS）。',
+        '<strong>口诀速记</strong>：「<strong>紫阳红阴</strong>」（结晶紫 → 碘 → 95% 乙醇 → 沙黄）。'
+      ],
+      quote: 'Gram-positive bacteria remain purple (retaining the crystal violet–iodine complex), while Gram-negative bacteria take up the counterstain and appear red or pink.'
+    }
+  ];
+
+  let currentStep = 0;
+  let playTimer = null;
+
+  function setStep(idx) {
+    currentStep = idx;
+    const s = stainSteps[idx];
+    document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === idx));
+    document.getElementById('btn-prev').disabled = idx === 0;
+    document.getElementById('btn-next').disabled = idx === stainSteps.length - 1;
+
+    document.getElementById('stain-banner').textContent = s.banner;
+    document.getElementById('reagent-bg').setAttribute('fill', s.reagentBg);
+    document.getElementById('reagent-txt').textContent = s.reagent;
+    ['gp-c1', 'gp-c2', 'gp-c3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.setAttribute('fill', s.gpFill);
+      el.setAttribute('stroke', s.gpStroke);
+    });
+    ['gn-b1', 'gn-b2', 'gn-b3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.setAttribute('fill', s.gnFill);
+      el.setAttribute('stroke', s.gnStroke);
+      el.setAttribute('stroke-dasharray', idx === 2 ? '5 3' : 'none');
+    });
+    document.getElementById('gp-state').textContent = s.gpState;
+    document.getElementById('gp-state').setAttribute('fill', '#5b21b6');
+    document.getElementById('gn-state').textContent = s.gnState;
+    document.getElementById('gn-state').setAttribute('fill', idx === 2 ? '#475569' : (idx === 3 ? '#be185d' : '#5b21b6'));
+    document.getElementById('gp-sub').textContent = s.gpSub;
+    document.getElementById('gn-sub').textContent = s.gnSub;
+
+    const panel = document.getElementById('stain-detail');
+    panel.style.borderColor = s.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${s.color}">${s.badge}</span>
+      <h3 class="detail-title">${s.title}</h3>
+      <p class="detail-en">${s.en}</p>
+      <div class="detail-block">
+        <h4>机制解释</h4>
+        <div>${s.core}</div>
+      </div>
+      <div class="detail-block">
+        <h4>操作与考点要点</h4>
+        <ul>${s.points.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>英文表述：</strong>${s.quote}</div>
+    `;
+  }
+
+  function moveStep(delta) {
+    stopPlay();
+    const next = Math.max(0, Math.min(stainSteps.length - 1, currentStep + delta));
+    setStep(next);
+  }
+
+  function togglePlay() {
+    if (playTimer) { stopPlay(); return; }
+    document.getElementById('btn-play').textContent = '⏸ 停止自动播放';
+    setStep(0);
+    playTimer = setInterval(() => {
+      if (currentStep < stainSteps.length - 1) setStep(currentStep + 1);
+      else stopPlay();
+    }, 2400);
+  }
+
+  function stopPlay() {
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    document.getElementById('btn-play').textContent = '▶ 自动播放四步';
+  }
+
+  /* 3 Self-Test MCQs */
+  const questions = [
+    {
+      stem: '1. 下列哪一项是革兰阳性菌（G⁺）肽聚糖所特有、而革兰阴性菌（G⁻）肽聚糖缺乏的成分？',
+      options: [
+        'A. 聚糖骨架（N-乙酰葡糖胺与 N-乙酰胞壁酸交替连接）',
+        'B. 四肽侧链',
+        'C. 五肽交联桥（5 个甘氨酸组成）',
+        'D. 磷壁酸（Teichoic acid）'
+      ],
+      ans: 2,
+      exp: '正确选 C：聚糖骨架和四肽侧链为 G⁺ 与 G⁻ 肽聚糖共有；五肽交联桥是 G⁺ 肽聚糖特有的第 3 部分（使 G⁺ 形成三维网状结构）。注意 D 项磷壁酸虽是 G⁺ 细胞壁特有组分，但不属于「肽聚糖」的组成部分！'
+    },
+    {
+      stem: '2. 关于革兰染色的关键机理与结果，下列哪项叙述正确？',
+      options: [
+        'A. 碘液媒染是区分 G⁺ 与 G⁻ 的最关键一步',
+        'B. 95% 乙醇溶解 G⁻ 菌富脂外膜并使薄层肽聚糖洗脱 CV-I 复合物，导致 G⁻ 脱成无色、复染后呈红色',
+        'C. G⁺ 菌失去细胞壁形成 L 型（原生质体）后，革兰染色仍呈阳性紫色',
+        'D. 结核分枝杆菌因肽聚糖极厚，常规通过革兰染色鉴别为强阳性'
+      ],
+      ans: 1,
+      exp: '正确选 B：第 3 步 95% 乙醇脱色才是关键鉴别步——G⁺ 厚 3D 肽聚糖脱水收紧锁住 CV-I 仍呈紫色，G⁻ 外膜脂质被溶且肽聚糖薄而脱色，复染呈红色。L 型细菌因缺壁无论原菌均染为革兰阴性；结核分枝杆菌用抗酸染色鉴别。'
+    },
+    {
+      stem: '3. 关于溶菌酶、青霉素的作用靶位及 G⁻ 菌外膜 LPS，下列哪项配对完全正确？',
+      options: [
+        'A. 溶菌酶抑制转肽酶（PBP）；青霉素切断 β-1,4 糖苷键；LPS 毒性在 O 抗原',
+        'B. 溶菌酶切断 β-1,4 糖苷键；青霉素抑制转肽酶（PBP）阻断交联；LPS 全部毒性在脂质 A',
+        'C. 溶菌酶结合 50S 核糖体；青霉素溶解脂质双层；LPS 毒性在核心多糖',
+        'D. G⁻ 菌比 G⁺ 菌对青霉素和溶菌酶更敏感，因为其肽聚糖层更薄'
+      ],
+      ans: 1,
+      exp: '正确选 B：溶菌酶水解聚糖骨架 β-1,4 糖苷键，青霉素抑制转肽酶（PBP）阻断四肽与五肽交联桥连接；G⁻ 菌外膜脂质双层作为通透屏障挡住青霉素和溶菌酶，因此比 G⁺ 菌更耐受；LPS 裂解后全部内毒素毒性都在脂质 A（Lipid A）。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  selectPart('pg');
+  setStep(0);
+  renderQuiz();
+</script>
+</body>
+</html>

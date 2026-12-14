@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC19 尿素循环跨线粒体-胞质定位与双环偶联 · Urea Cycle &amp; Hyperammonaemia</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --slate: #475569;
+    --slate-soft: #f1f5f9;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active small { color: #0f766e; }
+  .preset-btn.active-blue {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active-blue small { color: #1d4ed8; }
+  .preset-btn.active-red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .preset-btn.active-red small { color: #b91c1c; }
+  .preset-btn.active-amber {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+  .preset-btn.active-amber small { color: #b45309; }
+  .preset-btn.active-purple {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .preset-btn.active-purple small { color: #6d28d9; }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    width: 100%;
+  }
+  .toggle-row.on { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 14px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on .switch { background: var(--teal); }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on .switch::after,
+  .toggle-row.on-purple .switch::after,
+  .toggle-row.on-amber .switch::after,
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .slider-sub { font-size: 12px; color: var(--muted); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  .dual-svg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-wide { min-width: 600px; }
+  .flow-dash {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.1s linear infinite;
+  }
+  .flow-slow {
+    stroke-dasharray: 6 8;
+    animation: dashMove 2.6s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13px; }
+  .bar-track {
+    height: 16px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .warn-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .danger-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .data-table th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+  .data-table tr.hi td { background: var(--teal-soft); font-weight: 700; color: #115e59; }
+  .table-wrap { overflow-x: auto; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  .action-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    background: var(--teal);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .action-btn:active { opacity: 0.85; }
+  .action-btn.sec {
+    background: #fff;
+    color: var(--teal);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC19 蛋白质降解与尿素循环 · 互动课件</div>
+    <h1>尿素循环：线粒体-胞质跨区室定位、双环偶联与高氨血症急救模拟</h1>
+    <p class="subtitle">Urea Cycle Compartmentalisation (Carbamoyl Phosphate Synthetase I &amp; Ornithine Transcarbamoylase in Matrix; Cytosolic Steps), Aspartate–Argininosuccinate Shunt &amp; Clinical Enzyme Defects</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：选择尿素循环运行模式 / 先天酶缺陷与解毒方案 <span class="pill">肝脏专属 · 两线粒体三胞质</span></h2>
+    <div class="presets" role="group" aria-label="尿素循环模式选择">
+      <button type="button" class="preset-btn active" id="uc-norm" onclick="setMode('normal')">
+        <span>① 正常生理运转</span>
+        <small>N-acetylglutamate 激活 carbamoyl phosphate synthetase I</small>
+      </button>
+      <button type="button" class="preset-btn" id="uc-high" onclick="setMode('high')">
+        <span>② 高蛋白负荷（氨基酸 ↑）</span>
+        <small>arginine 激活 N-acetylglutamate synthase ↑</small>
+      </button>
+      <button type="button" class="preset-btn" id="uc-otc" onclick="setMode('otc')">
+        <span>③ 鸟氨酸转氨甲酰酶缺陷（X 连锁）</span>
+        <small>ornithine transcarbamoylase 缺 → 乳清酸 ↑↑</small>
+      </button>
+      <button type="button" class="preset-btn" id="uc-asl" onclick="setMode('asl')">
+        <span>④ 精氨琥珀酸裂解酶缺陷</span>
+        <small>argininosuccinate lyase 缺 → 高氨血症</small>
+      </button>
+    </div>
+
+    <div class="toggles">
+      <button type="button" class="toggle-row on" id="tog-shunt" onclick="toggleShunt()" aria-pressed="true">
+        <div class="toggle-label">
+          <strong>高亮双环偶联（Aspartate–Argininosuccinate Shunt）</strong>
+          <span>延胡索酸 fumarate → 三羧酸循环 → 草酰乙酸 → 糖异生 / 再生 aspartate</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+      <button type="button" class="toggle-row" id="tog-rescue" onclick="toggleRescue()" aria-pressed="false">
+        <div class="toggle-label">
+          <strong>启动临床绕路解毒方案（Therapeutic Rescue）</strong>
+          <span>ornithine transcarbamoylase 缺用苯甲酸钠/苯乙酸钠；argininosuccinate lyase 缺补精氨酸</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第二步：跨区室尿素循环与双环偶联示意图 <span class="pill">2 氮来源：游离 NH₄⁺ + Aspartate · 耗 3 ATP (4 ~P)</span></h2>
+    <div class="svg-box">
+      <svg class="svg-wide" viewBox="0 0 880 460" role="img" aria-label="尿素循环线粒体基质两步与胞质三步及双环偶联示意图">
+        <defs>
+          <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0d9488"/></marker>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+          <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
+        </defs>
+
+        <!-- Mitochondrial Matrix (Left) -->
+        <rect x="8" y="8" width="320" height="444" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+        <text x="22" y="32" font-size="13.5" font-weight="700" fill="#991b1b">线粒体基质 Mitochondrial Matrix（第 1–2 步）</text>
+
+        <!-- NAG activator box -->
+        <rect id="box-nag" x="22" y="46" width="290" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="167" y="68" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">必需别构激活剂：N-acetylglutamate</text>
+        <text id="txt-nag-sub" x="167" y="88" font-size="10.5" fill="#166534" text-anchor="middle">由 acetyl-CoA + glutamate 合成（arginine ⊕ 激活）</text>
+
+        <!-- Step 1 -->
+        <rect x="24" y="122" width="286" height="62" rx="10" fill="#dc2626"/>
+        <text x="167" y="142" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">步① carbamoyl phosphate synthetase I</text>
+        <text x="167" y="159" font-size="10.5" fill="#fee2e2" text-anchor="middle">HCO₃⁻ (碳来源) + NH₄⁺ (氮①) + 2 ATP</text>
+        <text x="167" y="175" font-size="11" font-weight="700" fill="#fef08a" text-anchor="middle">→ carbamoyl phosphate（定向限速步）</text>
+
+        <!-- Spillover arrow for OTC defect -->
+        <g id="otc-spill" opacity="0">
+          <path d="M 310 144 L 380 86" fill="none" stroke="#dc2626" stroke-width="4" class="flow-dash" marker-end="url(#arr-r)"/>
+          <rect x="366" y="38" width="212" height="48" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="472" y="58" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">溢出胞质 → 嘧啶合成通路！</text>
+          <text x="472" y="75" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">尿中乳清酸 orotic acid 飙升 ↑↑</text>
+        </g>
+
+        <line id="e-s12" x1="167" y1="184" x2="167" y2="232" stroke="#0d9488" stroke-width="4" class="flow-dash" marker-end="url(#arr-t)"/>
+
+        <!-- Step 2 -->
+        <rect id="box-otc" x="24" y="236" width="286" height="62" rx="10" fill="#0d9488"/>
+        <text x="167" y="257" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">步② ornithine transcarbamoylase</text>
+        <text x="167" y="275" font-size="10.5" fill="#ccfbf1" text-anchor="middle">ornithine + carbamoyl phosphate</text>
+        <text x="167" y="291" font-size="11" font-weight="700" fill="#fef08a" text-anchor="middle">→ citrulline（瓜氨酸）+ Pi</text>
+
+        <!-- Ornithine in matrix -->
+        <rect x="78" y="356" width="178" height="42" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+        <text x="167" y="381" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">鸟氨酸 Ornithine</text>
+        <line id="e-orn-up" x1="167" y1="356" x2="167" y2="300" stroke="#0d9488" stroke-width="3.5" marker-end="url(#arr-t)"/>
+
+        <!-- Cytosol (Right) -->
+        <rect x="342" y="8" width="530" height="444" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+        <text x="356" y="32" font-size="13.5" font-weight="700" fill="#1e3a8a">胞质 Cytosol（第 3–5 步）+ 双环偶联</text>
+
+        <!-- Transporter arrows across membrane -->
+        <line id="e-cit-out" x1="310" y1="266" x2="394" y2="146" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-b)"/>
+        <text x="346" y="196" font-size="10" font-weight="700" fill="#1d4ed8">瓜氨酸出</text>
+
+        <line id="e-orn-in" x1="398" y1="378" x2="260" y2="378" stroke="#0d9488" stroke-width="4" class="flow-dash" marker-end="url(#arr-t)"/>
+        <text x="334" y="370" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">鸟氨酸回</text>
+
+        <!-- Step 3 -->
+        <rect x="396" y="110" width="248" height="68" rx="10" fill="#2563eb"/>
+        <text x="520" y="131" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">步③ argininosuccinate synthetase</text>
+        <text x="520" y="149" font-size="10.5" fill="#dbeafe" text-anchor="middle">citrulline + aspartate (氮②) + ATP</text>
+        <text x="520" y="166" font-size="10.5" font-weight="700" fill="#fef08a" text-anchor="middle">→ argininosuccinate + AMP + PPi (2 ~P)</text>
+
+        <line id="e-s34" x1="520" y1="178" x2="520" y2="216" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-b)"/>
+
+        <!-- Step 4 -->
+        <rect id="box-asl" x="396" y="220" width="248" height="62" rx="10" fill="#2563eb"/>
+        <text x="520" y="241" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">步④ argininosuccinate lyase</text>
+        <text x="520" y="258" font-size="10" fill="#dbeafe" text-anchor="middle">(argininosuccinase 精氨琥珀酸酶)</text>
+        <text x="520" y="274" font-size="10.5" font-weight="700" fill="#fef08a" text-anchor="middle">→ arginine + fumarate（延胡索酸）</text>
+
+        <line id="e-s45" x1="520" y1="282" x2="520" y2="332" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-b)"/>
+
+        <!-- Step 5 -->
+        <rect x="396" y="336" width="248" height="64" rx="10" fill="#16a34a"/>
+        <text x="520" y="357" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">步⑤ arginase（精氨酸酶）</text>
+        <text x="520" y="375" font-size="10.5" fill="#dcfce7" text-anchor="middle">arginine + H₂O → ornithine + 尿素 Urea</text>
+        <text x="520" y="392" font-size="10.5" font-weight="700" fill="#fef08a" text-anchor="middle">尿素 (NH₂)₂CO 运至肾脏随尿排出！</text>
+
+        <!-- Aspartate-Argininosuccinate Shunt (Right column in Cytosol) -->
+        <g id="shunt-group">
+          <rect x="676" y="110" width="182" height="290" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <text x="767" y="134" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">双环偶联（三羧酸分路）</text>
+          <text x="767" y="151" font-size="9.5" fill="#6d28d9" text-anchor="middle">aspartate–argininosuccinate shunt</text>
+
+          <rect x="692" y="226" width="150" height="44" rx="8" fill="#7c3aed"/>
+          <text x="767" y="246" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">延胡索酸 Fumarate</text>
+          <text x="767" y="261" font-size="9.5" fill="#ede9fe" text-anchor="middle">保留 aspartate 碳骨架</text>
+
+          <path d="M 644 250 L 690 250" fill="none" stroke="#7c3aed" stroke-width="3.5" class="flow-dash" marker-end="url(#arr-p)"/>
+
+          <line x1="767" y1="226" x2="767" y2="196" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-p)"/>
+          <rect x="692" y="160" width="150" height="34" rx="8" fill="#fff" stroke="#a78bfa"/>
+          <text x="767" y="181" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">malate → oxaloacetate</text>
+
+          <path d="M 692 174 L 646 144" fill="none" stroke="#7c3aed" stroke-width="3.5" class="flow-dash" marker-end="url(#arr-p)"/>
+          <text x="767" y="302" font-size="10.5" fill="#5b21b6" text-anchor="middle">• 转氨基再生 aspartate</text>
+          <text x="767" y="320" font-size="10.5" fill="#5b21b6" text-anchor="middle">  重新送入第 3 步</text>
+          <text x="767" y="346" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">• 或 oxaloacetate 走糖异生</text>
+          <text x="767" y="364" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">  生成葡萄糖！（fumarate</text>
+          <text x="767" y="380" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">  是重要生糖前体）</text>
+        </g>
+
+        <!-- Defect X badge -->
+        <g id="uc-block" opacity="0">
+          <circle id="uc-block-c" cx="167" cy="267" r="24" fill="#dc2626" stroke="#fff" stroke-width="3"/>
+          <text id="uc-block-t" x="167" y="275" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">✕</text>
+        </g>
+
+        <!-- Rescue Banner at bottom -->
+        <g id="rescue-banner" opacity="0">
+          <rect x="356" y="410" width="502" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+          <text id="txt-rescue" x="607" y="431" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">绕路解毒已激活！</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat-box info"><div class="k">尿素 (NH₂)₂CO 原子来源</div><div class="v">N₁ = NH₄⁺ · N₂ = Aspartate · C = HCO₃⁻</div></div>
+      <div class="stat-box warn"><div class="k">每分子尿素能耗</div><div class="v">3 ATP 分子 = 4 个高能磷酸键</div></div>
+      <div class="stat-box" id="st-nh4-box"><div class="k">血氨与代谢标志物</div><div class="v" id="st-nh4">正常清除（无氨中毒）</div></div>
+    </div>
+
+    <div class="explain-box" id="explain-box"></div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小测（3 题） <span class="pill">即时解析</span></h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+  <footer>SNU213 生物化学 · BC19 互动课件 · 离线单文件 HTML（支持 iPad / 手机 Safari 触控）</footer>
+</div>
+<script>
+
+  let mode = 'normal';
+  let showShunt = true;
+  let showRescue = false;
+
+  function setMode(m) {
+    mode = m;
+    const cls = { normal: 'active', high: 'active-blue', otc: 'active-red', asl: 'active-red' };
+    ['normal', 'high', 'otc', 'asl'].forEach(k => {
+      const id = 'uc-' + (k === 'normal' ? 'norm' : k);
+      document.getElementById(id).className = 'preset-btn' + (k === m ? ' ' + cls[k] : '');
+    });
+    renderAll();
+  }
+
+  function toggleShunt() {
+    showShunt = !showShunt;
+    const el = document.getElementById('tog-shunt');
+    el.className = 'toggle-row' + (showShunt ? ' on-purple' : '');
+    el.setAttribute('aria-pressed', String(showShunt));
+    renderAll();
+  }
+
+  function toggleRescue() {
+    showRescue = !showRescue;
+    const el = document.getElementById('tog-rescue');
+    el.className = 'toggle-row' + (showRescue ? ' on' : '');
+    el.setAttribute('aria-pressed', String(showRescue));
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('shunt-group').setAttribute('opacity', showShunt ? '1' : '0.2');
+
+    const isOtc = (mode === 'otc');
+    const isAsl = (mode === 'asl');
+    const blockG = document.getElementById('uc-block');
+    const blockC = document.getElementById('uc-block-c');
+    const blockT = document.getElementById('uc-block-t');
+    document.getElementById('otc-spill').setAttribute('opacity', isOtc ? '1' : '0');
+
+    if (isOtc) {
+      blockG.setAttribute('opacity', '1');
+      blockC.setAttribute('cx', '167'); blockC.setAttribute('cy', '267');
+      blockT.setAttribute('x', '167'); blockT.setAttribute('y', '275');
+    } else if (isAsl) {
+      blockG.setAttribute('opacity', '1');
+      blockC.setAttribute('cx', '520'); blockC.setAttribute('cy', '251');
+      blockT.setAttribute('x', '520'); blockT.setAttribute('y', '259');
+    } else {
+      blockG.setAttribute('opacity', '0');
+    }
+
+    const rBan = document.getElementById('rescue-banner');
+    const rTxt = document.getElementById('txt-rescue');
+    if (showRescue && (isOtc || isAsl)) {
+      rBan.setAttribute('opacity', '1');
+      rTxt.textContent = isOtc
+        ? '急救：低蛋白 + 苯甲酸钠 (带走 glycine 成马尿酸) + 苯乙酸钠/苯丁酸钠 (带走 glutamine)！'
+        : '急救：限蛋白 + 补充过量精氨酸 → 尿素循环走到第 3 步排出 argininosuccinate（每 1 精氨酸排 2 氮）！';
+    } else {
+      rBan.setAttribute('opacity', '0');
+    }
+
+    const nh4Box = document.getElementById('st-nh4-box');
+    const nh4Val = document.getElementById('st-nh4');
+    const exp = document.getElementById('explain-box');
+
+    if (mode === 'normal') {
+      nh4Box.className = 'stat-box good'; nh4Val.textContent = '血氨正常 · 每年约排 10 kg 尿素';
+      document.getElementById('txt-nag-sub').textContent = '由 acetyl-CoA + glutamate 合成（arginine ⊕ 激活）';
+      exp.innerHTML = '<strong>正常尿素循环（肝专属，2 步在线粒体 + 3 步在胞质）：</strong>第 1 步 <strong>carbamoyl phosphate synthetase I</strong> 消耗 2 ATP 并必须有别构激活剂 <strong>N-acetylglutamate</strong>；第 2 步 <strong>ornithine transcarbamoylase</strong> 生成瓜氨酸送出线粒体；胞质中第 3 步引入第二个氮（<strong>aspartate</strong>，消耗 ATP → AMP + PPi，即 2 个高能键），第 4 步释放 <strong>fumarate</strong>（双环偶联！），第 5 步水解放出尿素并再生鸟氨酸。';
+    } else if (mode === 'high') {
+      nh4Box.className = 'stat-box teal'; nh4Val.textContent = '循环提速 · 迅速清除多余氨';
+      document.getElementById('txt-nag-sub').textContent = '氨基酸充足 → arginine 强力激活 → N-acetylglutamate ↑↑';
+      exp.innerHTML = '<strong>高蛋白负荷调节：</strong>当氨基酸大量分解时，谷氨酸（glutamate）与精氨酸（arginine）浓度上升；<strong>arginine 别构激活 N-acetylglutamate synthase</strong>，合成更多 <strong>N-acetylglutamate</strong>，强力启动线粒体限速酶 <strong>carbamoyl phosphate synthetase I</strong>，防止血氨堆积！';
+    } else if (mode === 'otc') {
+      nh4Box.className = showRescue ? 'stat-box warn' : 'stat-box bad';
+      nh4Val.textContent = showRescue ? '旁路排氮启动：血氨受控下降' : '高氨血症 + 尿乳清酸 orotic acid 飙升！';
+      exp.innerHTML = showRescue
+        ? '<strong>鸟氨酸转氨甲酰酶缺陷绕路解毒（已启用）：</strong>采取高碳水低蛋白饮食，并给予<strong>苯甲酸钠（sodium benzoate）</strong>结合 glycine 成马尿酸排出、<strong>苯乙酸钠 / 苯丁酸钠（sodium phenylacetate / phenylbutyrate）</strong>结合 glutamine 成 phenylacetylglutamine 排出——机体重新合成这两种氨基酸时就会耗掉血中多余的 NH₄⁺！'
+        : '<strong>鸟氨酸转氨甲酰酶缺陷（Ornithine transcarbamoylase deficiency，X 连锁）：</strong>第 2 步卡死，线粒体中堆积的 <strong>carbamoyl phosphate</strong> 溢出到胞质，闯入嘧啶合成通路生成过量<strong>乳清酸（orotic acid）</strong>！同时血氨升高引发肝性脑病（干扰 glutamate 与 γ-aminobutyric acid 神经递质平衡）。请打开上方「临床绕路解毒开关」看怎么救！';
+    } else {
+      nh4Box.className = showRescue ? 'stat-box warn' : 'stat-box bad';
+      nh4Val.textContent = showRescue ? '精氨琥珀酸替代尿素排氮（每 1 精氨酸排 2 氮）' : '高氨血症 + 精氨琥珀酸堆积！';
+      exp.innerHTML = showRescue
+        ? '<strong>精氨琥珀酸裂解酶缺陷绕路解毒（已启用）：</strong>限制总蛋白并补充<strong>过量饮食精氨酸（dietary arginine surplus）</strong>！精氨酸经第 5 步 arginase 变成鸟氨酸进入线粒体，一路接住 1 个 NH₄⁺ 和 1 个 aspartate 的氮，停在可溶的 <strong>argininosuccinate</strong> 直接随尿排出，每补 1 分子精氨酸就排掉 2 个有毒氮原子！'
+        : '<strong>精氨琥珀酸裂解酶缺陷（Argininosuccinate lyase / argininosuccinase deficiency）：</strong>第 4 步受阻，循环断裂、鸟氨酸耗竭导致高氨血症。请打开上方「临床绕路解毒开关」，看如何用精氨酸把 argininosuccinate 变成尿素的替身！';
+    }
+  }
+
+  const questions = [
+    {
+      stem: '1. 尿素分子 (NH₂)₂CO 中的两个氮原子、一个碳原子，以及每合成 1 分子尿素消耗的高能磷酸键数分别是？',
+      options: [
+        'A. 两个氮均来自游离 NH₄⁺；碳来自丙酮酸；耗 2 个高能磷酸键',
+        'B. 一个氮来自游离 NH₄⁺，另一个氮来自 aspartate；碳来自 HCO₃⁻ (CO₂)；耗 3 分子 ATP（相当于 4 个高能磷酸键）',
+        'C. 两个氮均来自 glutamate；碳来自 fumarate；耗 1 分子 ATP',
+        'D. 一个氮来自 glycine，另一个来自 glutamine；耗 6 个高能磷酸键'
+      ],
+      ans: 1,
+      exp: '总反应：CO₂ + NH₄⁺ + 3 ATP + aspartate + 2 H₂O → urea + 2 ADP + 2 Pi + AMP + PPi + fumarate。因第 3 步消耗 ATP → AMP + PPi（2 个高能键），故 3 ATP = 4 个高能磷酸键！'
+    },
+    {
+      stem: '2. 某男性新生儿出现严重高氨血症，同时尿液检测出极高浓度的乳清酸（orotic acid）。最可能缺乏哪个酶，且应首选何种解毒药物？',
+      options: [
+        'A. 缺乏 arginase；给过量甘氨酸',
+        'B. 缺乏 ornithine transcarbamoylase (X 连锁)；低蛋白高碳水饮食 + 苯甲酸钠（结合 glycine）或苯乙酸钠/苯丁酸钠（结合 glutamine）',
+        'C. 缺乏 carbamoyl phosphate synthetase I；补充乳清酸',
+        'D. 缺乏 argininosuccinate lyase；禁用精氨酸'
+      ],
+      ans: 1,
+      exp: 'ornithine transcarbamoylase 缺乏（X 连锁）时，第 1 步生成的 carbamoyl phosphate 堆积并溢出至胞质进入嘧啶合成，产生大量 orotic acid；用苯甲酸钠/苯乙酸钠绕路排氮。'
+    },
+    {
+      stem: '3. 线粒体中尿素循环限速酶 carbamoyl phosphate synthetase I 必须依赖哪个别构激活剂才能启动？',
+      options: [
+        'A. fructose 2,6-bisphosphate',
+        'B. malonyl-CoA',
+        'C. N-acetylglutamate（其合成酶由 arginine 激活）',
+        'D. biotin'
+      ],
+      ans: 2,
+      exp: 'N-acetylglutamate 是 carbamoyl phosphate synthetase I 的必需别构激活剂，而 N-acetylglutamate synthase 受 arginine 激活，确保只有在氨基酸充足时才高速开动尿素循环。'
+    }
+  ];
+
+  renderAll();
+
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>

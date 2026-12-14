@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>06 资本构成、剩余价值率与利润率交互计算器</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --primary: #991b1b;
+    --primary-soft: #fef2f2;
+    --c1: #b91c1c; --c1-soft: #fef2f2;
+    --c2: #1d4ed8; --c2-soft: #eff6ff;
+    --c3: #0f766e; --c3-soft: #f0fdfa;
+    --c4: #b45309; --c4-soft: #fffbeb;
+    --c5: #6d28d9; --c5-soft: #f5f3ff;
+    --green: #15803d; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #881337 56%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+  }
+  .tab-btn strong { font-size: 14.5px; }
+  .tab-btn small { font-size: 12px; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #7f1d1d;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+  .slider-group {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--c1); background: var(--c1-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--c1-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 62px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .preset-btn strong { display: block; font-size: 13.5px; color: var(--ink); }
+  .preset-btn small { font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active { border-color: #b91c1c; background: #fef2f2; }
+  .inp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .num-input {
+    width: 78px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: right;
+    font-family: inherit;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .res-box {
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+  }
+  .res-box.hi { background: #fef2f2; border-color: #fca5a5; }
+  .res-box.hi-blue { background: #eff6ff; border-color: #93c5fd; }
+  .res-box.hi-teal { background: #f0fdfa; border-color: #5eead4; }
+  .res-box .k { font-size: 12px; color: var(--muted); }
+  .res-box .v { font-size: 20px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+  .res-box .f { font-size: 11px; color: #475569; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">马克思主义基本原理（2023 年版） · 第四章第二节 P208–211 · 互动计算器</div>
+    <h1>资本构成、剩余价值率与利润率交互计算器</h1>
+    <p class="subtitle">内置 4 道课本与题库经典预设病例（含固定资本折旧陷阱 &amp; 绝对/相对剩余价值切换），考场计算一步秒杀</p>
+  </header>
+
+  <!-- Preset Cases -->
+  <section class="card">
+    <h2 class="section-title">第一步：一键载入 4 道经典预设病例 <span class="pill">课本 P208–211 &amp; 题库原题</span></h2>
+    <div class="preset-grid">
+      <button type="button" class="preset-btn active" id="pr-1" onclick="loadPreset(1)">
+        <strong>预设 1：固定/流动资本障眼法</strong>
+        <small>真题原题：投 100 万（固定 60+流动 40 含 v=10），W=120 → m'=200%</small>
+      </button>
+      <button type="button" class="preset-btn" id="pr-2" onclick="loadPreset(2)">
+        <strong>预设 2：固定资本部分折旧陷阱</strong>
+        <small>固定 60 万当年只折旧 20%，原材料 20 万，v=20 万 → 辨清 c_消耗 与 c_预付</small>
+      </button>
+      <button type="button" class="preset-btn" id="pr-3" onclick="loadPreset(3)">
+        <strong>预设 3：资本有机构成与年周转</strong>
+        <small>题库原题：总投 100 万，c:v=4:1，m'=100%，年周转 4 次 → M=80 万，M'=400%</small>
+      </button>
+      <button type="button" class="preset-btn" id="pr-4" onclick="loadPreset(4)">
+        <strong>预设 4：绝对与相对剩余价值对比</strong>
+        <small>真题原题：原 8h（4h+4h），剩余各延 2h → 150% 对比 300%（同步切换下方标尺）</small>
+      </button>
+    </div>
+    <div class="tip-bar" id="preset-note" style="margin-top:0;"></div>
+  </section>
+
+  <!-- Main Calculator -->
+  <section class="card">
+    <h2 class="section-title">第二步：自由调节资本参数（实时输出 c、v、c:v、m、M'、W、p'）</h2>
+    <div class="inp-grid">
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>固定资本（厂房机器，万元）</span>
+          <input type="number" class="num-input" id="in-fixed" min="0" max="500" value="60" oninput="syncFromInput('fixed')">
+        </div>
+        <input type="range" id="sl-fixed" min="0" max="200" step="5" value="60" oninput="syncFromSlider('fixed')">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>本轮固定资本折旧转移率（%）</span>
+          <input type="number" class="num-input" id="in-dep" min="0" max="100" value="100" oninput="syncFromInput('dep')">
+        </div>
+        <input type="range" id="sl-dep" min="10" max="100" step="5" value="100" oninput="syncFromSlider('dep')">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>流动不变资本（原材料等，万元）</span>
+          <input type="number" class="num-input" id="in-circ" min="0" max="500" value="30" oninput="syncFromInput('circ')">
+        </div>
+        <input type="range" id="sl-circ" min="0" max="200" step="5" value="30" oninput="syncFromSlider('circ')">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>可变资本 v（购买劳动力，万元）</span>
+          <input type="number" class="num-input" id="in-v" min="1" max="300" value="10" oninput="syncFromInput('v')">
+        </div>
+        <input type="range" id="sl-v" min="5" max="100" step="5" value="10" oninput="syncFromSlider('v')">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>剩余价值率 m' = m / v（%）</span>
+          <input type="number" class="num-input" id="in-mrate" min="0" max="500" value="200" oninput="syncFromInput('mrate')">
+        </div>
+        <input type="range" id="sl-mrate" min="25" max="400" step="25" value="200" oninput="syncFromSlider('mrate')">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>资本年周转次数 n（次 / 年）</span>
+          <input type="number" class="num-input" id="in-n" min="1" max="12" value="1" oninput="syncFromInput('n')">
+        </div>
+        <input type="range" id="sl-n" min="1" max="12" step="1" value="1" oninput="syncFromSlider('n')">
+      </div>
+    </div>
+
+    <div class="res-grid" id="calc-results"></div>
+
+    <div class="svg-box" style="margin-top:14px;">
+      <svg viewBox="0 0 680 150" role="img" aria-label="商品总价值构成与预付资本对比条形图" id="calc-svg"></svg>
+    </div>
+
+    <div class="quote-box">
+      <strong>考场防坑三条铁律：</strong>① 算 <strong>m' = m / v</strong> 只除以买劳动力的 <strong>v</strong>，绝不能除以全部预付资本（那是利润率 <strong>p' = m / (c_预付 + v)</strong>，利润率总是小于剩余价值率，掩盖了剥削程度！）；② 工人新创造的价值是 <strong>v + m</strong>（不含转移来的旧价值 c）；③ 固定资本未全额折旧时，商品总价值 <strong>W = c_消耗 + v + m</strong>，而利润率分母仍用<strong>全部预付资本 c_预付 + v</strong>！
+    </div>
+  </section>
+
+  <!-- Absolute vs Relative Surplus Value Interactive Bar -->
+  <section class="card">
+    <h2 class="section-title">第三步：绝对剩余价值与相对剩余价值工作日对比 <span class="pill pill-amber">m' = 剩余劳动时间 / 必要劳动时间</span></h2>
+    <div class="chip-row">
+      <button type="button" class="chip-btn active" id="wd-base" onclick="setWorkday('base')">原工作日（8h = 必要 4h + 剩余 4h → 100%）</button>
+      <button type="button" class="chip-btn" id="wd-abs" onclick="setWorkday('abs')">绝对剩余价值法（必要不变，总长延至 10h → 150%）</button>
+      <button type="button" class="chip-btn" id="wd-rel" onclick="setWorkday('rel')">相对剩余价值法（总长 8h 不变，必要缩至 2h → 300%）</button>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 660 120" role="img" aria-label="工作日必要劳动时间与剩余劳动时间色条" id="wd-svg"></svg>
+    </div>
+    <div class="detail-block" id="wd-detail" style="margin-top:10px;"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道计算自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>马克思主义基本原理（2023 年版）第四章第二节互动计算器 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const presets = {
+    1: {
+      fixed: 60, dep: 100, circ: 30, v: 10, mrate: 200, n: 1, wd: 'base',
+      note: '<strong>【预设 1 · 本校真题原题】</strong>投资 100 万元（固定资本 60 万，流动资本 40 万中购买劳动力 10 万、原材料 30 万），一轮生产后总资产 120 万 → 先剔除固定/流动障眼法抓住 <strong>v = 10 万</strong>，m = 120 − 100 = 20 万，故 <strong>m\' = 20 / 10 = 200%</strong>，利润率 p\' = 20 / 100 = 20%！'
+    },
+    2: {
+      fixed: 60, dep: 20, circ: 20, v: 20, mrate: 100, n: 1, wd: 'base',
+      note: '<strong>【预设 2 · 固定资本部分折旧转移陷阱】</strong>预付固定资本 60 万（使用 5 年，本轮折旧转移 20% = 12 万）、流动不变资本 20 万、可变资本 v = 20 万，m\' = 100% → 本轮消耗不变资本 <strong>c_消耗 = 12 + 20 = 32 万</strong>，商品总价值 <strong>W = 32 + 20 + 20 = 72 万</strong>（不是 120 万！），但算利润率仍除以全部预付资本 100 万得 <strong>p\' = 20%</strong>！'
+    },
+    3: {
+      fixed: 50, dep: 100, circ: 30, v: 20, mrate: 100, n: 4, wd: 'base',
+      note: '<strong>【预设 3 · 题库原题】</strong>总投资 100 万元，资本有机构成 <strong>c : v = 4 : 1</strong>（拆出 c = 80 万、v = 20 万），剩余价值率 m\' = 100%，一年周转 4 次 → 单次 m = 20 万，<strong>年剩余价值量 M = 20 × 4 = 80 万元</strong>，<strong>年剩余价值率 M\' = 100% × 4 = 400%</strong>！'
+    },
+    4: {
+      fixed: 60, dep: 100, circ: 20, v: 20, mrate: 150, n: 1, wd: 'abs',
+      note: '<strong>【预设 4 · 本校真题原题】</strong>原工作日 8 小时（必要 4h、剩余 4h）。分别用绝对法和相对法使剩余劳动时间各延长 2 小时 → <strong>绝对法</strong>：必要 4h 不变，剩余变 6h（总长 10h），m\' = 6/4 = <strong>150%</strong>；<strong>相对法</strong>：总长 8h 不变，剩余变 6h，必要压缩为 2h，m\' = 6/2 = <strong>300%</strong>（点下方工作日按钮直接对比）。'
+    }
+  };
+
+  function gcd(a, b) {
+    a = Math.round(Math.abs(a));
+    b = Math.round(Math.abs(b));
+    while (b) { const t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+
+  function fmt(num) {
+    return Number.isInteger(num) ? String(num) : num.toFixed(2).replace(/\.?0+$/, '');
+  }
+
+  function syncFromSlider(key) {
+    document.getElementById('in-' + key).value = document.getElementById('sl-' + key).value;
+    compute();
+  }
+  function syncFromInput(key) {
+    const val = Number(document.getElementById('in-' + key).value) || 0;
+    const sl = document.getElementById('sl-' + key);
+    sl.value = Math.max(Number(sl.min), Math.min(Number(sl.max), val));
+    compute();
+  }
+
+  function loadPreset(id) {
+    [1, 2, 3, 4].forEach(k => document.getElementById('pr-' + k).classList.toggle('active', k === id));
+    const p = presets[id];
+    ['fixed', 'dep', 'circ', 'v', 'mrate', 'n'].forEach(k => {
+      document.getElementById('in-' + k).value = p[k];
+      document.getElementById('sl-' + k).value = p[k];
+    });
+    document.getElementById('preset-note').innerHTML = p.note;
+    setWorkday(p.wd);
+    compute();
+  }
+
+  function compute() {
+    const fixed = Math.max(0, Number(document.getElementById('in-fixed').value) || 0);
+    const dep = Math.max(0, Math.min(100, Number(document.getElementById('in-dep').value) || 0));
+    const circ = Math.max(0, Number(document.getElementById('in-circ').value) || 0);
+    const v = Math.max(0.1, Number(document.getElementById('in-v').value) || 1);
+    const mrate = Math.max(0, Number(document.getElementById('in-mrate').value) || 0);
+    const n = Math.max(1, Number(document.getElementById('in-n').value) || 1);
+
+    const cAdv = fixed + circ;
+    const cFixedUsed = fixed * (dep / 100);
+    const cUsed = cFixedUsed + circ;
+    const m = v * (mrate / 100);
+    const newVal = v + m;
+    const W = cUsed + v + m;
+    const totalAdv = cAdv + v;
+    const pRate = totalAdv > 0 ? (m / totalAdv) * 100 : 0;
+    const M = m * n;
+    const Mrate = mrate * n;
+
+    // Simplified c:v ratio
+    let ratioStr = '';
+    if (Number.isInteger(cAdv) && Number.isInteger(v)) {
+      const g = gcd(cAdv, v);
+      ratioStr = `${cAdv / g} : ${v / g}`;
+    } else {
+      ratioStr = `${fmt(cAdv / v)} : 1`;
+    }
+
+    document.getElementById('calc-results').innerHTML = `
+      <div class="res-box"><div class="k">预付不变资本 c_预付</div><div class="v">${fmt(cAdv)} 万</div><div class="f">固定 ${fmt(fixed)} + 流动不变 ${fmt(circ)}</div></div>
+      <div class="res-box"><div class="k">本轮消耗不变资本 c_消耗</div><div class="v">${fmt(cUsed)} 万</div><div class="f">折旧 ${fmt(cFixedUsed)} + 原材料 ${fmt(circ)}</div></div>
+      <div class="res-box hi-blue"><div class="k">资本有机构成 c : v</div><div class="v">${ratioStr}</div><div class="f">预付总资本 = ${fmt(totalAdv)} 万</div></div>
+      <div class="res-box hi"><div class="k">单次剩余价值 m</div><div class="v">${fmt(m)} 万</div><div class="f">m = v × m'（新创造 v+m = ${fmt(newVal)} 万）</div></div>
+      <div class="res-box hi"><div class="k">商品总价值 W</div><div class="v">${fmt(W)} 万</div><div class="f">W = c_消耗 + v + m</div></div>
+      <div class="res-box hi-teal"><div class="k">单次利润率 p'</div><div class="v">${fmt(pRate)}%</div><div class="f">p' = m / (c_预付+v)，小于 m'(${fmt(mrate)}%)</div></div>
+      <div class="res-box hi-blue"><div class="k">年剩余价值量 M</div><div class="v">${fmt(M)} 万</div><div class="f">M = m × n（${n} 次/年）</div></div>
+      <div class="res-box hi-teal"><div class="k">年剩余价值率 M'</div><div class="v">${fmt(Mrate)}%</div><div class="f">M' = m' × n = M / v</div></div>
+    `;
+
+    // Render stacked bar SVG
+    const maxBar = Math.max(W, totalAdv, 1);
+    const wScale = 520 / maxBar;
+    const wCused = cUsed * wScale;
+    const wV = v * wScale;
+    const wM = m * wScale;
+    const wCadv = cAdv * wScale;
+
+    const svg = document.getElementById('calc-svg');
+    svg.innerHTML = `
+      <text x="16" y="26" font-size="12.5" font-weight="800" fill="#1e293b">商品总价值构成 W = ${fmt(W)} 万（c_消耗 + v + m）</text>
+      <rect x="16" y="34" width="${Math.max(0, wCused).toFixed(1)}" height="32" rx="4" fill="#94a3b8"/>
+      <rect x="${(16 + wCused).toFixed(1)}" y="34" width="${Math.max(0, wV).toFixed(1)}" height="32" fill="#2563eb"/>
+      <rect x="${(16 + wCused + wV).toFixed(1)}" y="34" width="${Math.max(0, wM).toFixed(1)}" height="32" rx="4" fill="#dc2626"/>
+      ${wCused > 46 ? `<text x="${(16 + wCused/2).toFixed(1)}" y="54" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">c_消 ${fmt(cUsed)}</text>` : ''}
+      ${wV > 36 ? `<text x="${(16 + wCused + wV/2).toFixed(1)}" y="54" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">v ${fmt(v)}</text>` : ''}
+      ${wM > 36 ? `<text x="${(16 + wCused + wV + wM/2).toFixed(1)}" y="54" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">m ${fmt(m)}</text>` : ''}
+
+      <text x="16" y="96" font-size="12.5" font-weight="800" fill="#1e293b">全部预付资本 = ${fmt(totalAdv)} 万（c_预付 + v，利润率 p' 的分母）</text>
+      <rect x="16" y="104" width="${Math.max(0, wCadv).toFixed(1)}" height="30" rx="4" fill="#64748b"/>
+      <rect x="${(16 + wCadv).toFixed(1)}" y="104" width="${Math.max(0, wV).toFixed(1)}" height="30" rx="4" fill="#2563eb"/>
+      ${wCadv > 56 ? `<text x="${(16 + wCadv/2).toFixed(1)}" y="123" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">c_预付 ${fmt(cAdv)}</text>` : ''}
+      ${wV > 36 ? `<text x="${(16 + wCadv + wV/2).toFixed(1)}" y="123" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">v ${fmt(v)}</text>` : ''}
+
+      <rect x="556" y="34" width="12" height="12" rx="3" fill="#94a3b8"/><text x="574" y="44" font-size="11" fill="#334155">c 转移旧价值</text>
+      <rect x="556" y="54" width="12" height="12" rx="3" fill="#2563eb"/><text x="574" y="64" font-size="11" fill="#334155">v 劳动力价值</text>
+      <rect x="556" y="74" width="12" height="12" rx="3" fill="#dc2626"/><text x="574" y="84" font-size="11" fill="#334155">m 剩余价值</text>
+      <text x="556" y="114" font-size="11" font-weight="700" fill="#991b1b">新价值 = v + m</text>
+      <text x="556" y="130" font-size="11" font-weight="700" fill="#0f766e">剥削率 = m / v</text>
+    `;
+  }
+
+  const wdStates = {
+    base: {
+      nec: 4, sur: 4, label: '基准工作日 8 小时',
+      desc: '必要劳动时间 4 小时（再生产劳动力自身价值 v），剩余劳动时间 4 小时（无偿生产剩余价值 m）→ <strong>m\' = 4 / 4 = 100%</strong>。'
+    },
+    abs: {
+      nec: 4, sur: 6, label: '绝对剩余价值生产（工作日延至 10 小时）',
+      desc: '<strong>必要劳动时间 4 小时保持不变</strong>，通过<strong>延长工作日长度</strong>（或提高劳动强度）使剩余劳动时间增加 2 小时变为 6 小时 → <strong>m\' = 6 / 4 = 150%</strong>。'
+    },
+    rel: {
+      nec: 2, sur: 6, label: '相对剩余价值生产（工作日 8 小时不变）',
+      desc: '<strong>工作日总长 8 小时不变</strong>，依靠全社会劳动生产率提高、降低生活资料和劳动力价值，<strong>缩短必要劳动时间至 2 小时</strong>，从而相对延长剩余劳动时间至 6 小时 → <strong>m\' = 6 / 2 = 300%</strong>！'
+    }
+  };
+
+  function setWorkday(mode) {
+    ['base', 'abs', 'rel'].forEach(k => document.getElementById('wd-' + k).classList.toggle('active', k === mode));
+    const s = wdStates[mode];
+    const unit = 56;
+    const wNec = s.nec * unit;
+    const wSur = s.sur * unit;
+    const rate = Math.round((s.sur / s.nec) * 100);
+    document.getElementById('wd-svg').innerHTML = `
+      <text x="20" y="26" font-size="13.5" font-weight="800" fill="#1e293b">${s.label} · 剩余价值率 m' = ${s.sur} / ${s.nec} = ${rate}%</text>
+      <rect x="20" y="42" width="${wNec}" height="44" rx="6" fill="#2563eb"/>
+      <rect x="${20 + wNec}" y="42" width="${wSur}" height="44" rx="6" fill="#dc2626"/>
+      <text x="${20 + wNec/2}" y="69" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">必要劳动 ${s.nec}h</text>
+      <text x="${20 + wNec + wSur/2}" y="69" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">剩余劳动 ${s.sur}h</text>
+      <text x="20" y="106" font-size="11.5" fill="#475569">0h</text>
+      <text x="${20 + wNec}" y="106" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">${s.nec}h</text>
+      <text x="${20 + wNec + wSur}" y="106" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">${s.nec + s.sur}h（总工作日）</text>
+    `;
+    document.getElementById('wd-detail').innerHTML = s.desc;
+  }
+
+  const questions = [
+    {
+      stem: '1. 某资本家投资 100 万元，其中 60 万元用于购买机器厂房（固定资本），40 万元用于流动资本（其中购买劳动力支付了 10 万元）。一轮生产后产出总价值 120 万元，该企业的剩余价值率 m\' 是（ ）。',
+      options: [
+        'A. 20%',
+        'B. 50%',
+        'C. 100%',
+        'D. 200%'
+      ],
+      ans: 3,
+      exp: '正确选 D。算剩余价值率只抓买劳动力的可变资本 v = 10 万元，剩余价值 m = 120 − 100 = 20 万元，因此 m\' = m / v = 20 / 10 = 200%（20% 是利润率 p\'，千万别上当！）。'
+    },
+    {
+      stem: '2. 某企业预付总资本 100 万元，资本有机构成 c : v = 4 : 1，单次剩余价值率 m\' = 100%，一年周转 4 次。其年剩余价值量 M 和年剩余价值率 M\' 分别为（ ）。',
+      options: [
+        'A. 20 万元；100%',
+        'B. 80 万元；400%',
+        'C. 80 万元；80%',
+        'D. 100 万元；400%'
+      ],
+      ans: 1,
+      exp: '正确选 B。由 c : v = 4 : 1 与 c + v = 100 万得 v = 20 万；单次 m = 20 × 100% = 20 万；一年周转 4 次，则年剩余价值量 M = 20 × 4 = 80 万，年剩余价值率 M\' = m\' × n = 100% × 4 = 400%。'
+    },
+    {
+      stem: '3. 某厂预付固定资本 60 万元（当年折旧转移 20%）、原材料 20 万元、购买劳动力 20 万元，剩余价值率为 100%。则当年商品总价值 W 与利润率 p\' 分别为（ ）。',
+      options: [
+        'A. W = 120 万元；p\' = 20%',
+        'B. W = 72 万元；p\' = 20%',
+        'C. W = 72 万元；p\' = 100%',
+        'D. W = 100 万元；p\' = 25%'
+      ],
+      ans: 1,
+      exp: '正确选 B。固定资本只转移折旧部分 60 × 20% = 12 万，加原材料 20 万得 c_消耗 = 32 万；m = 20 × 100% = 20 万；故 W = c_消耗 + v + m = 32 + 20 + 20 = 72 万元；而利润率按全部预付资本算，p\' = 20 / (60 + 20 + 20) = 20%。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  loadPreset(1);
+  renderQuiz();
+</script>
+</body>
+</html>

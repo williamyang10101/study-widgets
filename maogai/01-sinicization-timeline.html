@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>01 马克思主义中国化时代化会议著作与飞跃时间轴</title>
+<style>
+  :root {
+    --bg: #f8f7f5;
+    --card: #ffffff;
+    --ink: #1a202c;
+    --muted: #556275;
+    --line: #e2e4ea;
+    --primary: #b91c1c;
+    --primary-soft: #fef2f2;
+    --gold: #b45309;
+    --gold-soft: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(26, 32, 44, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 56%, #d97706 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.94); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-gold { background: #fef3c7; color: #92400e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #991b1b;
+    color: #fff;
+    border-color: #991b1b;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 { margin: 0 0 5px; font-size: 13.5px; color: #334155; }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1px dashed #d97706;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .slider-group {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--primary); background: var(--primary-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--primary-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .leap-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .leap-card {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+    text-align: left;
+    font-family: inherit;
+  }
+  .leap-card strong { display: block; font-size: 14px; }
+  .leap-card small { font-size: 12px; color: var(--muted); }
+  .leap-card.l1.active { border-color: #b91c1c; background: #fef2f2; }
+  .leap-card.l2.active { border-color: #1d4ed8; background: #eff6ff; }
+  .leap-card.l3.active { border-color: #b45309; background: #fffbeb; }
+  .leap-card.all.active { border-color: #1e293b; background: #f1f5f9; }
+
+  .tl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .tl-node {
+    min-height: 58px;
+    padding: 8px 6px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tl-node .yr { font-size: 14px; font-weight: 800; }
+  .tl-node .nm { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
+  .tl-node.leap1 .yr { color: #991b1b; }
+  .tl-node.leap2 .yr { color: #1e40af; }
+  .tl-node.leap3 .yr { color: #92400e; }
+  .tl-node.active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .tl-node.leap1.active { border-color: #b91c1c; background: #fef2f2; }
+  .tl-node.leap2.active { border-color: #1d4ed8; background: #eff6ff; }
+  .tl-node.leap3.active { border-color: #b45309; background: #fffbeb; }
+  .tl-node.muted { opacity: 0.28; }
+
+  .soul-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 680px) {
+    .soul-grid { grid-template-columns: 1fr; }
+  }
+  .soul-btn {
+    min-height: 68px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .soul-btn strong { display: block; font-size: 15px; }
+  .soul-btn small { font-size: 12px; color: var(--muted); }
+  .soul-btn.active { border-color: #b91c1c; background: #fef2f2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">毛泽东思想和中国特色社会主义理论体系概论（2023 年版） · 导论 &amp; 第一章</div>
+    <h1>马克思主义中国化时代化会议著作与飞跃时间轴</h1>
+    <p class="subtitle">16 大历史坐标（1917 → 2022）· 三次历史性飞跃（导论 P7–P9 原文表述）· 毛泽东思想活的灵魂三大支柱</p>
+  </header>
+
+  <!-- Module 1: Timeline -->
+  <section class="card">
+    <h2 class="section-title">第一步：按“历史性飞跃”筛选，点选 16 个关键会议与著作 <span class="pill">2023 版教材导论 P7–P9</span></h2>
+    <div class="leap-bar">
+      <button type="button" class="leap-card all active" id="flt-all" onclick="filterLeap('all')">
+        <strong>全部 16 个历史坐标（1917–2022）</strong>
+        <small>一脉相承又与时俱进 · 完整脉络</small>
+      </button>
+      <button type="button" class="leap-card l1" id="flt-leap1" onclick="filterLeap('leap1')">
+        <strong style="color:#991b1b;">第一次历史性飞跃：毛泽东思想</strong>
+        <small>1917–1956（9 节点 · 革命与建设）</small>
+      </button>
+      <button type="button" class="leap-card l2" id="flt-leap2" onclick="filterLeap('leap2')">
+        <strong style="color:#1e40af;">新的飞跃：中国特色社会主义理论体系</strong>
+        <small>1978–2002（5 节点 · 邓/江/胡接续）</small>
+      </button>
+      <button type="button" class="leap-card l3" id="flt-leap3" onclick="filterLeap('leap3')">
+        <strong style="color:#92400e;">新的飞跃：习近平新时代中特思想</strong>
+        <small>2012–2022（2 节点 · “两个结合”）</small>
+      </button>
+    </div>
+
+    <div class="svg-box" style="padding:8px 10px;">
+      <svg viewBox="0 0 880 86" role="img" aria-label="三次历史性飞跃色带图">
+        <rect x="12" y="16" width="466" height="28" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="245" y="34" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">第一次历史性飞跃：毛泽东思想（1917–1956）</text>
+        <rect x="488" y="16" width="256" height="28" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="616" y="34" font-size="12" font-weight="800" fill="#1e40af" text-anchor="middle">新的飞跃：中特理论体系（1978–2012）</text>
+        <rect x="754" y="16" width="114" height="28" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="811" y="34" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">新的飞跃（新时代）</text>
+        <line x1="24" y1="64" x2="856" y2="64" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="64" r="6" fill="#b91c1c"/>
+        <circle cx="370" cy="64" r="6" fill="#b91c1c"/>
+        <circle cx="496" cy="64" r="6" fill="#1d4ed8"/>
+        <circle cx="764" cy="64" r="6" fill="#b45309"/>
+        <circle cx="856" cy="64" r="6" fill="#b45309"/>
+        <text x="24" y="81" font-size="11" fill="#475569">1917</text>
+        <text x="370" y="81" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">1938 正式提出</text>
+        <text x="496" y="81" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">1978 转折</text>
+        <text x="764" y="81" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">2012 十八大</text>
+        <text x="856" y="81" font-size="11" font-weight="700" fill="#92400e" text-anchor="end">2022 二十大</text>
+      </svg>
+    </div>
+
+    <div class="tl-grid" id="tl-grid"></div>
+
+    <div class="panel" id="tl-detail"></div>
+
+    <div class="tip-bar">
+      <strong>高频避坑提醒：</strong>① <strong>1938 年党的六届六中全会《论新阶段》</strong>毛泽东<strong>正式提出</strong>“马克思主义的中国化”，<strong>1945 年党的七大</strong>才是刘少奇作报告并把毛泽东思想确立为指导思想；② <strong>毛泽东思想不属于“中国特色社会主义理论体系”</strong>（后者始于改革开放以来），但同属马克思主义中国化时代化一脉相承又与时俱进的理论成果！
+    </div>
+  </section>
+
+  <!-- Module 2: Living Soul -->
+  <section class="card">
+    <h2 class="section-title">第二步：毛泽东思想“活的灵魂”三大支柱 <span class="pill pill-gold">1981 十一届六中全会《历史决议》</span></h2>
+    <div class="soul-grid" role="tablist">
+      <button type="button" class="soul-btn active" id="soul-ssqs" onclick="selectSoul('ssqs')" role="tab" aria-selected="true">
+        <strong style="color:#991b1b;">① 实事求是</strong>
+        <small>基本点 · 精髓 · 党的思想路线</small>
+      </button>
+      <button type="button" class="soul-btn" id="soul-qzlx" onclick="selectSoul('qzlx')" role="tab" aria-selected="false">
+        <strong style="color:#1e40af;">② 群众路线</strong>
+        <small>生命线 · 根本工作路线 · 传家宝</small>
+      </button>
+      <button type="button" class="soul-btn" id="soul-dlzz" onclick="selectSoul('dlzz')" role="tab" aria-selected="false">
+        <strong style="color:#0f766e;">③ 独立自主</strong>
+        <small>立党立国重要原则 · 走自己的路</small>
+      </button>
+    </div>
+    <div class="panel" id="soul-panel"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道即时自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>毛泽东思想和中国特色社会主义理论体系概论（2023 年版）导论与第一章互动课件 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const milestones = [
+    {
+      yr: '1917', name: '十月革命', leap: 'leap1', tag: '时代背景 · 传入起点',
+      title: '1917 年 · 俄国十月革命',
+      desc: '十月革命一声炮响，给中国送来了马克思列宁主义；改变了整个世界历史的方向，使“战争与革命”成为时代主题，构成了毛泽东思想形成发展的时代背景。',
+      quote: '中国先进分子从马克思列宁主义的科学真理中看到了解决中国问题的出路。'
+    },
+    {
+      yr: '1919', name: '五四运动', leap: 'leap1', tag: '广泛传播 · 新民主主义开端',
+      title: '1919 年 · 五四运动',
+      desc: '五四运动促进了马克思主义在中国的广泛传播，促进了马克思主义同中国工人运动的结合，为中国共产党的成立作了思想上干部上的准备。',
+      quote: '五四运动标志着中国新民主主义革命的开端，促进了马克思主义的广泛传播。'
+    },
+    {
+      yr: '1921', name: '中国共产党成立', leap: 'leap1', tag: '开天辟地 · 根本保证',
+      title: '1921 年 · 中共一大建党',
+      desc: '中国共产党成立，从诞生之日起就把马克思主义确立为自己的指导思想，并在领导中国革命、建设、改革的实践中不断推进马克思主义中国化时代化。',
+      quote: '中国共产党成立，深刻改变了近代以后中华民族发展的方向和进程。'
+    },
+    {
+      yr: '1927', name: '井冈山斗争', leap: 'leap1', tag: '初步形成 · 农村包围城市',
+      title: '1927 年 · 井冈山斗争与三湾改编',
+      desc: '大革命失败后进入土地革命战争时期，1927 年“三湾改编”把支部建在连上，从组织上确立党对军队的领导；开辟井冈山革命根据地，探索“农村包围城市、武装夺取政权”道路，标志着毛泽东思想初步形成。',
+      quote: '农村包围城市、武装夺取政权思想的提出和阐述，标志着毛泽东思想的初步形成。'
+    },
+    {
+      yr: '1930', name: '《反对本本主义》', leap: 'leap1', tag: '独立自主最初明确表述',
+      title: '1930 年 · 毛泽东发表《反对本本主义》',
+      desc: '提出著名论断“没有调查，没有发言权”以及“中国革命斗争的胜利要靠中国同志了解中国情况”，这是党内反对教条主义、坚持独立自主思想的最初明确表述。',
+      quote: '1930 年《反对本本主义》提出“没有调查，没有发言权”，初步阐明实事求是、群众路线与独立自主的思想萌芽。'
+    },
+    {
+      yr: '1935', name: '遵义会议', leap: 'leap1', tag: '生死攸关转折点',
+      title: '1935 年 · 遵义会议',
+      desc: '事实上确立了毛泽东同志在党中央和红军的领导地位，开始确立以毛泽东同志为主要代表的马克思主义正确路线在党中央的领导地位。遵义会议后至抗战时期，毛泽东思想得到多方面展开而趋于成熟。',
+      quote: '遵义会议后，党从正反两方面总结历史经验，毛泽东思想在抗日战争时期走向成熟。'
+    },
+    {
+      yr: '1938', name: '六届六中全会', leap: 'leap1', tag: '★ 正式提出命题（最高频）',
+      title: '1938 年 · 党的六届六中全会《论新阶段》',
+      desc: '毛泽东在党的六届六中全会上作《论新阶段》的政治报告，首次鲜明提出“使马克思主义在中国具体化”，标志着“马克思主义的中国化”这一命题的正式提出！',
+      quote: '“1938年，毛泽东在党的六届六中全会上作了《论新阶段》的报告……这标志着‘马克思主义的中国化’这一命题的正式提出。”'
+    },
+    {
+      yr: '1945', name: '党的七大', leap: 'leap1', tag: '★ 写入党章确立指导思想',
+      title: '1945 年 · 党的七大确立毛泽东思想',
+      desc: '刘少奇代表党中央作《关于修改党章的报告》，从理论上进一步阐述马克思主义中国化，指出毛泽东思想是“中国化的马克思主义”；七大党章正式把毛泽东思想确立为党必须长期坚持的指导思想。',
+      quote: '“中国共产党，以马克思列宁主义的理论与中国革命的实践之统一的思想——毛泽东思想，作为自己一切工作的指针。”'
+    },
+    {
+      yr: '1956', name: '提出“第二次结合”', leap: 'leap1', tag: '社会主义建设初步探索',
+      title: '1956 年 · 提出“第二次结合”与三大改造完成',
+      desc: '毛泽东提出要把马克思列宁主义基本原理同中国具体实际进行“第二次结合”，找出在中国怎样建设社会主义的道路（发表《论十大关系》）；1956 年底三大改造基本完成，确立社会主义基本制度。',
+      quote: '新民主主义革命是“第一次结合”；1956 年提出“第二次结合”，开启社会主义建设道路的艰辛探索。'
+    },
+    {
+      yr: '1978', name: '十一届三中全会', leap: 'leap2', tag: '伟大转折 · 改革开放起点',
+      title: '1978 年 · 党的十一届三中全会',
+      desc: '重新确立实事求是的思想路线，彻底否定“以阶级斗争为纲”，把全党工作着重点转移到社会主义现代化建设上来，作出实行改革开放的重大决策，开启中国特色社会主义新时期。',
+      quote: '党的十一届三中全会实现了新中国成立以来党的历史上具有深远意义的伟大转折。'
+    },
+    {
+      yr: '1982', name: '党的十二大', leap: 'leap2', tag: '确立全部理论实践主题',
+      title: '1982 年 · 党的十二大开幕词',
+      desc: '邓小平在党的十二大开幕词中明确提出“走自己的道路，建设有中国特色的社会主义”。从此，“中国特色社会主义”成为我们党全部理论和实践创新的主题。',
+      quote: '“走自己的道路，建设有中国特色的社会主义”——从此确立了党全部理论和实践一以贯之的主题。'
+    },
+    {
+      yr: '1992', name: '南方谈话', leap: 'leap2', tag: '邓小平理论集大成之作',
+      title: '1992 年 · 邓小平南方谈话（及党的十四大）',
+      desc: '南方谈话系统回答了社会主义本质、“三个有利于”标准、计划和市场都是经济手段等重大问题，使邓小平理论逐步走向成熟；同年党的十四大确立建立社会主义市场经济体制的改革目标。',
+      quote: '“南方谈话是邓小平理论的集大成之作……邓小平理论也逐步走向成熟。”'
+    },
+    {
+      yr: '1997', name: '党的十五大', leap: 'leap2', tag: '邓小平理论写入党章',
+      title: '1997 年 · 党的十五大',
+      desc: '正式提出“邓小平理论”这一科学概念，把邓小平理论同马克思列宁主义、毛泽东思想一起确立为党的指导思想并写入党章（1999 年宪法修正案载入宪法）。',
+      quote: '邓小平理论是中国特色社会主义理论体系的开篇之作。'
+    },
+    {
+      yr: '2002', name: '党的十六大', leap: 'leap2', tag: '“三个代表”写入党章',
+      title: '2002 年 · 党的十六大',
+      desc: '把“三个代表”重要思想同马克思列宁主义、毛泽东思想、邓小平理论一道确立为党必须长期坚持的指导思想并写入党章（2004 年载入宪法），推动中国特色社会主义理论体系跨世纪发展。',
+      quote: '“三个代表”重要思想创造性地回答了建设什么样的党、怎样建设党的问题。'
+    },
+    {
+      yr: '2012', name: '党的十八大', leap: 'leap3', tag: '科学发展观确立 · 进入新时代',
+      title: '2012 年 · 党的十八大',
+      desc: '把科学发展观进一步确立为党必须长期坚持的指导思想（注：2007 年十七大已写入党章并提出“中国特色社会主义理论体系”概念）；同时标志中国特色社会主义进入新时代，创立习近平新时代中国特色社会主义思想，实现马克思主义中国化时代化新的飞跃。',
+      quote: '党的十八大以来，创立了习近平新时代中国特色社会主义思想，实现了马克思主义中国化时代化新的飞跃。'
+    },
+    {
+      yr: '2022', name: '党的二十大', leap: 'leap3', tag: '“两个结合” · 谱写新篇章',
+      title: '2022 年 · 党的二十大',
+      desc: '明确把“不断谱写马克思主义中国化时代化新篇章”作为当代中国共产党人的庄严历史责任，深刻阐述“把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合”（“两个结合”）。',
+      quote: '“实践证明，中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行，是中国化时代化的马克思主义行。”'
+    }
+  ];
+
+  let activeIdx = 6; // Default highlight 1938
+  let activeLeap = 'all';
+
+  function renderTimeline() {
+    const grid = document.getElementById('tl-grid');
+    grid.innerHTML = '';
+    milestones.forEach((m, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const muted = activeLeap !== 'all' && m.leap !== activeLeap;
+      btn.className = `tl-node ${m.leap} ${idx === activeIdx ? 'active' : ''} ${muted ? 'muted' : ''}`;
+      btn.innerHTML = `<span class="yr">${m.yr}</span><span class="nm">${m.name}</span>`;
+      btn.onclick = () => { activeIdx = idx; renderTimeline(); };
+      grid.appendChild(btn);
+    });
+    const m = milestones[activeIdx];
+    const colMap = { leap1: '#b91c1c', leap2: '#1d4ed8', leap3: '#b45309' };
+    const leapText = {
+      leap1: '第一次历史性飞跃：毛泽东思想',
+      leap2: '新的飞跃：中国特色社会主义理论体系',
+      leap3: '新的飞跃：习近平新时代中国特色社会主义思想'
+    };
+    const det = document.getElementById('tl-detail');
+    det.style.borderColor = colMap[m.leap];
+    det.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;">
+        <span class="pill" style="background:${colMap[m.leap]}; color:#fff;">${leapText[m.leap]}</span>
+        <span class="pill pill-gold">${m.tag}</span>
+      </div>
+      <h3 style="margin:0 0 8px; font-size:17px; color:${colMap[m.leap]};">${m.title}</h3>
+      <div class="detail-block" style="margin-top:0;"><div>${m.desc}</div></div>
+      <div class="quote-box"><strong>教材核心表述：</strong>${m.quote}</div>
+    `;
+  }
+
+  function filterLeap(lp) {
+    activeLeap = lp;
+    ['all', 'leap1', 'leap2', 'leap3'].forEach(k => {
+      document.getElementById('flt-' + k).classList.toggle('active', k === lp);
+    });
+    if (lp !== 'all' && milestones[activeIdx].leap !== lp) {
+      activeIdx = milestones.findIndex(m => m.leap === lp);
+    }
+    renderTimeline();
+  }
+
+  const souls = {
+    ssqs: {
+      border: '#b91c1c',
+      title: '① 实事求是（基本点 · 精髓 · 党的思想路线）',
+      points: [
+        '<strong>含义</strong>：一切从实际出发，理论联系实际，坚持在实践中检验真理和发展真理。',
+        '<strong>延安整风界定</strong>：“实事”是客观存在的一切事物，“是”是客观事物的内部联系即规律性，“求”是我们去研究。',
+        '<strong>三项要求</strong>：① 深入实际按客观规律办事；② 清醒认识和正确把握我国基本国情；③ 不断推进实践基础上的理论创新。'
+      ],
+      quote: '“实事求是是毛泽东思想的基本点，是毛泽东思想的精髓……是中国共产党的思想路线。”'
+    },
+    qzlx: {
+      border: '#1d4ed8',
+      title: '② 群众路线（生命线 · 根本工作路线 · 重要传家宝）',
+      points: [
+        '<strong>含义</strong>：一切为了群众，一切依靠群众，从群众中来，到群众中去，把党的正确主张变为群众的自觉行动。',
+        '<strong>三项要求</strong>：① 坚持人民是推动历史发展的根本力量；② 坚持全心全意为人民服务的根本宗旨；③ 保持党同人民群众的血肉联系。',
+        '<strong>易错辨析</strong>：<strong>全心全意为人民服务</strong>是我们党区别于其他一切政党的<strong>根本标志</strong>；<strong>三大优良作风</strong>是<strong>显著标志</strong>，注意区分！'
+      ],
+      quote: '“不论过去、现在和将来，群众路线都是我们党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。”'
+    },
+    dlzz: {
+      border: '#0f766e',
+      title: '③ 独立自主（立党立国重要原则 · 民族精神之魂）',
+      points: [
+        '<strong>含义</strong>：坚持独立思考，走自己的路，坚定不移维护民族独立、捍卫国家主权，把立足点放在依靠自己力量的基础上，同时积极争取外援、学习外国有益事物。',
+        '<strong>两项要求</strong>：① 坚持中国的事情必须由中国人民自己作主张、自己来处理；② 坚持独立自主的和平外交政策，坚定不移走和平发展道路。',
+        '<strong>历史源头</strong>：1930 年毛泽东在《反对本本主义》中指出“中国革命斗争的胜利要靠中国同志了解中国情况”。'
+      ],
+      quote: '“独立自主是中华民族的优良传统，是中国共产党、中华人民共和国立党立国的重要原则。”'
+    }
+  };
+
+  function selectSoul(id) {
+    ['ssqs', 'qzlx', 'dlzz'].forEach(k => {
+      const act = k === id;
+      const el = document.getElementById('soul-' + k);
+      el.classList.toggle('active', act);
+      el.setAttribute('aria-selected', String(act));
+    });
+    const s = souls[id];
+    const p = document.getElementById('soul-panel');
+    p.style.borderColor = s.border;
+    p.innerHTML = `
+      <h3 style="margin:0 0 8px; font-size:16.5px; color:${s.border};">${s.title}</h3>
+      <div class="detail-block">
+        <h3>核心内涵与要求</h3>
+        <ul>${s.points.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+      <div class="quote-box"><strong>教材原句：</strong>${s.quote}</div>
+    `;
+  }
+
+  const questions = [
+    {
+      stem: '1. 标志着“马克思主义的中国化”这一命题正式提出的会议和著作是（ ）。',
+      options: [
+        'A. 1935 年遵义会议决议',
+        'B. 1938 年党的六届六中全会《论新阶段》',
+        'C. 1945 年党的七大《关于修改党章的报告》',
+        'D. 1956 年《论十大关系》'
+      ],
+      ans: 1,
+      exp: '正确选 B。1938 年毛泽东在党的六届六中全会上作《论新阶段》报告，正式提出“马克思主义的中国化”；1945 年党的七大是刘少奇进一步理论阐述并将毛泽东思想确立为党的指导思想。'
+    },
+    {
+      stem: '2. 按照 2023 年版教材关于马克思主义中国化时代化理论成果的论述，下列哪一项表述是错误的？（ ）',
+      options: [
+        'A. 毛泽东思想是马克思主义中国化时代化的第一次历史性飞跃',
+        'B. 马克思主义中国化时代化的理论成果是一脉相承又与时俱进的关系',
+        'C. 毛泽东思想是中国特色社会主义理论体系的开篇之作和重要组成部分',
+        'D. 推进马克思主义中国化时代化必须坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合'
+      ],
+      ans: 2,
+      exp: '正确选 C（此项错误）。中国特色社会主义理论体系是改革开放以来形成的，开篇之作是邓小平理论；毛泽东思想不属于中国特色社会主义理论体系，但为它奠定了重要理论基础，二者同属马克思主义中国化时代化理论成果。'
+    },
+    {
+      stem: '3. 在毛泽东思想“活的灵魂”的三个基本方面中，分别被称为“党的思想路线”“党的生命线和根本工作路线”“立党立国的重要原则”的是（ ）。',
+      options: [
+        'A. 实事求是；群众路线；独立自主',
+        'B. 独立自主；实事求是；群众路线',
+        'C. 群众路线；实事求是；独立自主',
+        'D. 实事求是；独立自主；群众路线'
+      ],
+      ans: 0,
+      exp: '正确选 A。实事求是是基本点、精髓和党的思想路线；群众路线是党的生命线、根本工作路线和重要传家宝；独立自主是立党立国的重要原则。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  renderTimeline();
+  selectSoul('ssqs');
+  renderQuiz();
+</script>
+</body>
+</html>

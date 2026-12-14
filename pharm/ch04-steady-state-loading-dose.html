@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch04 多剂量达稳态与负荷剂量模拟 · Multiple Dosing, Steady State &amp; Loading Dose</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.8px; color: var(--muted); }
+  .preset-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .ctrl-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fafcff;
+  }
+  .slider-item { margin-bottom: 10px; }
+  .slider-item:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+
+  .toggles { display: flex; flex-direction: column; gap: 10px; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    min-height: 58px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+  }
+  .toggle-row.on-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-label strong { display: block; font-size: 13.8px; color: var(--ink); }
+  .toggle-label span { font-size: 11.8px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on-teal .switch { background: var(--teal); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-teal .switch::after,
+  .toggle-row.on-amber .switch::after { transform: translateX(22px); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 600px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; }
+  .stat-box.teal .v { color: #0f766e; }
+  .stat-box.amber { background: var(--amber-soft); border-color: #fde68a; }
+  .stat-box.amber .v { color: #92400e; }
+  .stat-box.red { background: var(--red-soft); border-color: #fecaca; }
+  .stat-box.red .v { color: #991b1b; }
+  .stat-box.green { background: var(--green-soft); border-color: #bbf7d0; }
+  .stat-box.green .v { color: #166534; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.2px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch04 应用药代动力学 · 互动课件</div>
+    <h1>多剂量达稳态与负荷剂量模拟</h1>
+    <p class="subtitle">Multiple-Dose Sawtooth Simulator · 4–5 × t½ Steady-State Rule, Therapeutic Window &amp; Loading Dose (LD = Css × Vd / F)</p>
+  </header>
+
+  <!-- Step 1: Controls -->
+  <section class="card">
+    <h2 class="section-title">第一步：选典型场景或调节 t½、给药间隔 τ 与负荷剂量 <span class="pill">固定 Vd = 25 L 演示</span></h2>
+
+    <div class="presets" role="group" aria-label="给药场景预设">
+      <button type="button" class="preset-btn active" id="pre-std" onclick="applyPreset('std')">
+        <span>① 标准反复给药</span>
+        <small>t½ = 8 h · τ = 8 h · 无 LD</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-digoxin" onclick="applyPreset('digoxin')">
+        <span>② 长 t½ 需负荷剂量（地高辛型）</span>
+        <small>t½ = 42 h · 达稳需 7–9 天！</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-morphine" onclick="applyPreset('morphine')">
+        <span>③ 短 t½ 波动大（吗啡型）</span>
+        <small>t½ = 3 h · τ = 8 h · 易超峰/跌谷</small>
+      </button>
+      <button type="button" class="preset-btn" id="pre-double" onclick="applyPreset('double')">
+        <span>④ 剂量加倍对照实验</span>
+        <small>验证 Css 翻倍但达稳时间不变</small>
+      </button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-panel">
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>消除半衰期 t½</span>
+            <span class="slider-val" id="val-t12">8 h</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-t12" min="2" max="48" step="1" value="8" oninput="onSlider()">
+          </div>
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>给药间隔 τ（Dosing Interval）</span>
+            <span class="slider-val" id="val-tau">8 h</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-tau" min="2" max="24" step="1" value="8" oninput="onSlider()">
+          </div>
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>每次维持剂量 MD（Maintenance Dose）</span>
+            <span class="slider-val" id="val-md">240 mg</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-md" min="80" max="500" step="20" value="240" oninput="onSlider()">
+          </div>
+        </div>
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>生物利用度 F（IV = 1.0 · 口服 &lt; 1.0）</span>
+            <span class="slider-val" id="val-f">1.00</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-f" min="0.5" max="1.0" step="0.05" value="1.0" oninput="onSlider()">
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-panel">
+        <div style="font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px;">关键对比开关（点击切换动态锯齿曲线）</div>
+        <div class="toggles">
+          <button type="button" class="toggle-row" id="tog-ld" onclick="toggleLD()" aria-pressed="false">
+            <div class="toggle-label">
+              <strong>首剂加负荷剂量（With Loading Dose）</strong>
+              <span>LD = Css × Vd / F：第 0 时刻直接“装满容器”进入治疗窗</span>
+            </div>
+            <div class="switch" aria-hidden="true"></div>
+          </button>
+
+          <button type="button" class="toggle-row" id="tog-2x" onclick="toggle2x()" aria-pressed="false">
+            <div class="toggle-label">
+              <strong>叠加「1.5× 加量曲线」对照（Dose Change Test）</strong>
+              <span>肉眼验证：加量只抬高 Css 平台，达稳态时间仍死守 4–5 × t½！</span>
+            </div>
+            <div class="switch" aria-hidden="true"></div>
+          </button>
+        </div>
+
+        <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; font-size:12.6px; color:#1e3a8a;">
+          <strong>核心口诀（Ch04 §9–13）：</strong><br>
+          • 达稳态时间 = <strong>4–5 × t½</strong>（~94–97%），<strong>与剂量/速率无关</strong><br>
+          • 负荷剂量 <strong>LD = Css × Vd / F</strong>（管“装满”）<br>
+          • 维持剂量速率 <strong>MD/τ = Css × CL / F</strong>（管“补漏”）
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Sawtooth SVG Simulator -->
+  <section class="card">
+    <h2 class="section-title">第二步：多剂量锯齿药时曲线与治疗窗模拟</h2>
+    <div class="svg-box">
+      <svg id="ss-svg" viewBox="0 0 820 395" role="img" aria-label="多剂量给药血药浓度锯齿波达稳态与负荷剂量对比图"></svg>
+    </div>
+  </section>
+
+  <!-- Step 3: Live Readouts & Exam Takeaways -->
+  <section class="card">
+    <h2 class="section-title">第三步：实时参数读数与核心考题规律</h2>
+
+    <div class="summary-grid">
+      <div class="stat-box teal">
+        <div class="k">达稳态时间（4–5 × t½）</div>
+        <div class="v" id="out-tss">32 – 40 h（1.3 – 1.7 天）</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">平均稳态浓度 Css,avg</div>
+        <div class="v" id="out-css">13.9 mg/L</div>
+      </div>
+      <div class="stat-box amber">
+        <div class="k">稳态峰谷波动（Peak / Trough）</div>
+        <div class="v" id="out-swing">19.2 / 9.6 mg/L</div>
+      </div>
+      <div class="stat-box green" id="box-ld">
+        <div class="k">所需负荷剂量 LD = Css × Vd / F</div>
+        <div class="v" id="out-ld">346 mg（当前未给）</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="ss-explain"></div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>必背 t½ 爬升阶梯表（Ch04 §9）</b>
+        1 t½ = <strong>50%</strong> · 2 t½ = <strong>75%</strong> · 3 t½ = <strong>87.5%</strong> · 3.3 t½ = <strong>90%</strong> · 4 t½ = <strong>93.8%</strong> · 5 t½ = <strong>96.9%</strong>。<br>
+        样卷问「多久达稳态」一律算 <strong>4–5 × t½</strong> 并按题目要求换算成<strong>天（÷ 24）</strong>！
+      </div>
+      <div class="term-card">
+        <b>Specimen Paper 1 Q2F 地高辛真题核对</b>
+        Mrs. Long (70 kg), Digoxin t½ = 42 h, Vd = 9 L/kg = 630 L：<br>
+        ① 达稳态 = 4–5 × 42 h = 168–210 h = <strong>7–9 天</strong>；<br>
+        ② 目标 0.8 ng/mL (= 0.8 µg/L) 的 IV LD = 0.8 × 630 = <strong>504 µg ≈ 0.5 mg</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道小测（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch04 互动课件 · 单文件离线可用 · 依据 2026 课件 L9–12 与 Specimen Paper 1 Q2F 制作</footer>
+</div>
+
+<script>
+  const VD = 25; // L demonstration baseline
+  const C_THER = 10; // mg/L
+  const C_TOX = 25;  // mg/L
+  let useLD = false;
+  let show2x = false;
+
+  const PRESETS = {
+    std:      { t12: 8,  tau: 8,  md: 240, f: 1.0, ld: false, cmp: false },
+    digoxin:  { t12: 42, tau: 24, md: 160, f: 0.7, ld: true,  cmp: false },
+    morphine: { t12: 3,  tau: 8,  md: 420, f: 1.0, ld: false, cmp: false },
+    double:   { t12: 10, tau: 8,  md: 180, f: 1.0, ld: false, cmp: true  }
+  };
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    document.getElementById('sl-t12').value = p.t12;
+    document.getElementById('sl-tau').value = p.tau;
+    document.getElementById('sl-md').value = p.md;
+    document.getElementById('sl-f').value = p.f;
+    useLD = p.ld;
+    show2x = p.cmp;
+    ['std','digoxin','morphine','double'].forEach(k => {
+      document.getElementById('pre-' + k).classList.toggle('active', k === key);
+    });
+    renderSim();
+  }
+
+  function onSlider() {
+    ['std','digoxin','morphine','double'].forEach(k => {
+      document.getElementById('pre-' + k).classList.remove('active');
+    });
+    renderSim();
+  }
+
+  function toggleLD() {
+    useLD = !useLD;
+    renderSim();
+  }
+
+  function toggle2x() {
+    show2x = !show2x;
+    renderSim();
+  }
+
+  function simulateSawtooth(tMax, kel, tau, doseAbs, initC, steps) {
+    // Instantaneous bolus sawtooth for crystal-clear PK dynamics
+    const pts = [];
+    const dt = tMax / steps;
+    let c = initC;
+    let nextDoseTime = tau;
+    pts.push([0, c]);
+    for (let i = 1; i <= steps; i++) {
+      const t = i * dt;
+      c = c * Math.exp(-kel * dt);
+      if (t >= nextDoseTime - 1e-9) {
+        pts.push([nextDoseTime, c]);
+        c += doseAbs / VD;
+        pts.push([nextDoseTime, c]);
+        nextDoseTime += tau;
+      } else {
+        pts.push([t, c]);
+      }
+    }
+    return pts;
+  }
+
+  function renderSim() {
+    const t12 = parseFloat(document.getElementById('sl-t12').value);
+    const tau = parseFloat(document.getElementById('sl-tau').value);
+    const md = parseFloat(document.getElementById('sl-md').value);
+    const F = parseFloat(document.getElementById('sl-f').value);
+
+    document.getElementById('val-t12').textContent = `${t12} h`;
+    document.getElementById('val-tau').textContent = `${tau} h`;
+    document.getElementById('val-md').textContent = `${md} mg`;
+    document.getElementById('val-f').textContent = F.toFixed(2);
+
+    const tLD = document.getElementById('tog-ld');
+    tLD.classList.toggle('on-teal', useLD);
+    tLD.setAttribute('aria-pressed', String(useLD));
+
+    const t2x = document.getElementById('tog-2x');
+    t2x.classList.toggle('on-amber', show2x);
+    t2x.setAttribute('aria-pressed', String(show2x));
+
+    const kel = Math.LN2 / t12;
+    const cl = kel * VD; // L/h
+    const doseAbs = md * F;
+    const cssAvg = doseAbs / (cl * tau);
+    // Steady state peak & trough for repeated bolus
+    const cMaxSS = (doseAbs / VD) / (1 - Math.exp(-kel * tau));
+    const cMinSS = cMaxSS * Math.exp(-kel * tau);
+    // Exact loading dose to start directly at steady-state peak / target Css
+    const ldFormula = (cssAvg * VD) / F;
+    const initC_noLD = doseAbs / VD;
+    const initC_withLD = cMaxSS;
+
+    const tMax = Math.max(6 * t12, 4 * tau);
+    const maxYRaw = Math.max(C_TOX * 1.25, cMaxSS * (show2x ? 1.6 : 1.15), 32);
+    const yMax = Math.ceil(maxYRaw / 5) * 5;
+
+    const svg = document.getElementById('ss-svg');
+    const W = 820, H = 395;
+    const padL = 68, padR = 32, padT = 36, padB = 56;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xOf = t => padL + (t / tMax) * plotW;
+    const yOf = c => padT + plotH - (Math.min(yMax, Math.max(0, c)) / yMax) * plotH;
+
+    let html = '';
+    html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+    // Therapeutic window shaded band
+    const yTox = yOf(C_TOX);
+    const yTher = yOf(C_THER);
+    html += `<rect x="${padL}" y="${yTox}" width="${plotW}" height="${yTher - yTox}" fill="#dcfce7" opacity="0.58"/>`;
+    html += `<line x1="${padL}" y1="${yTox}" x2="${padL + plotW}" y2="${yTox}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    html += `<line x1="${padL}" y1="${yTher}" x2="${padL + plotW}" y2="${yTher}" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    html += `<text x="${padL + plotW - 6}" y="${yTox - 5}" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="end">中毒上限 C_tox = ${C_TOX} mg/L</text>`;
+    html += `<text x="${padL + plotW - 6}" y="${yTher + 14}" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="end">最低有效浓度 C_ther = ${C_THER} mg/L（绿色带 = 治疗窗）</text>`;
+
+    // 4-5 x t1/2 Steady-State shaded vertical band
+    const x4 = xOf(4 * t12);
+    const x5 = xOf(5 * t12);
+    html += `<rect x="${x4}" y="${padT}" width="${x5 - x4}" height="${plotH}" fill="#dbeafe" opacity="0.55"/>`;
+    html += `<text x="${(x4 + x5) / 2}" y="${padT + 18}" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">4–5 × t½</text>`;
+    html += `<text x="${(x4 + x5) / 2}" y="${padT + 33}" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">达稳态 (94–97%)</text>`;
+
+    // Vertical 1..5 t1/2 dashed markers
+    const pcts = ['50%','75%','87.5%','93.8%','96.9%'];
+    for (let k = 1; k <= 5; k++) {
+      const xk = xOf(k * t12);
+      html += `<line x1="${xk}" y1="${padT}" x2="${xk}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>`;
+      html += `<text x="${xk}" y="${padT + plotH + 17}" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">${k} t½</text>`;
+      html += `<text x="${xk}" y="${padT + plotH + 31}" font-size="10" fill="#64748b" text-anchor="middle">${(k * t12).toFixed(0)}h (${pcts[k-1]})</text>`;
+    }
+
+    // Y axis grid & ticks
+    const yStep = yMax <= 40 ? 5 : 10;
+    for (let yv = 0; yv <= yMax; yv += yStep) {
+      const yy = yOf(yv);
+      html += `<line x1="${padL}" y1="${yy}" x2="${padL + plotW}" y2="${yy}" stroke="#f1f5f9" stroke-width="1"/>`;
+      html += `<text x="${padL - 8}" y="${yy + 4}" font-size="11.5" fill="#475569" text-anchor="end">${yv}</text>`;
+    }
+
+    // Axes
+    html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="2"/>`;
+    html += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="2"/>`;
+    html += `<text x="${padL + plotW / 2}" y="${H - 6}" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">时间 Time（以半衰期 t½ 为标尺 · 总时长 ${tMax.toFixed(0)} h）</text>`;
+    html += `<text x="18" y="${padT + plotH / 2}" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle" transform="rotate(-90 18 ${padT + plotH / 2})">血浆浓度 Cp (mg/L)</text>`;
+
+    // Average Css dashed line
+    const yCss = yOf(cssAvg);
+    html += `<line x1="${padL}" y1="${yCss}" x2="${padL + plotW}" y2="${yCss}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="8 5"/>`;
+    html += `<rect x="${padL + 8}" y="${Math.max(padT + 4, yCss - 22)}" width="136" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/>`;
+    html += `<text x="${padL + 76}" y="${Math.max(padT + 18, yCss - 8)}" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">平均 Css = ${cssAvg.toFixed(1)} mg/L</text>`;
+
+    // Ghost curve without LD when LD is ON
+    const ptsNoLD = simulateSawtooth(tMax, kel, tau, doseAbs, initC_noLD, 420);
+    const polyNoLD = ptsNoLD.map(([t, c]) => `${xOf(t).toFixed(1)},${yOf(c).toFixed(1)}`).join(' ');
+
+    if (useLD) {
+      html += `<polyline points="${polyNoLD}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>`;
+      const ptsLD = simulateSawtooth(tMax, kel, tau, doseAbs, initC_withLD, 420);
+      const polyLD = ptsLD.map(([t, c]) => `${xOf(t).toFixed(1)},${yOf(c).toFixed(1)}`).join(' ');
+      html += `<polyline points="${polyLD}" fill="none" stroke="#0d9488" stroke-width="3"/>`;
+      // Legend badge
+      html += `<rect x="${padL + 8}" y="${padT + 6}" width="256" height="24" rx="6" fill="#f0fdfa" stroke="#5eead4"/>`;
+      html += `<text x="${padL + 136}" y="${padT + 22}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">实线 = 加负荷剂量（立即达稳）· 灰虚线 = 无 LD</text>`;
+    } else {
+      html += `<polyline points="${polyNoLD}" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+    }
+
+    // Optional 1.5x dose overlay to demonstrate Css scales but time to SS does NOT change
+    if (show2x) {
+      const pts15 = simulateSawtooth(tMax, kel, tau, doseAbs * 1.5, (useLD ? initC_withLD : initC_noLD) * 1.5, 420);
+      const poly15 = pts15.map(([t, c]) => `${xOf(t).toFixed(1)},${yOf(c).toFixed(1)}`).join(' ');
+      html += `<polyline points="${poly15}" fill="none" stroke="#d97706" stroke-width="2.4"/>`;
+      const yCss15 = yOf(cssAvg * 1.5);
+      html += `<line x1="${padL}" y1="${yCss15}" x2="${padL + plotW}" y2="${yCss15}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+      html += `<rect x="${padL + 154}" y="${Math.max(padT + 4, yCss15 - 22)}" width="218" height="20" rx="5" fill="#fffbeb" stroke="#fcd34d"/>`;
+      html += `<text x="${padL + 263}" y="${Math.max(padT + 18, yCss15 - 8)}" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">1.5× 剂量：Css = ${(cssAvg*1.5).toFixed(1)}（仍 4–5 t½ 达稳！）</text>`;
+    }
+
+    svg.innerHTML = html;
+
+    // Update readouts
+    const h4 = 4 * t12, h5 = 5 * t12;
+    const d4 = (h4 / 24).toFixed(1), d5 = (h5 / 24).toFixed(1);
+    document.getElementById('out-tss').textContent = `${h4}–${h5} h（${d4}–${d5} 天）`;
+    document.getElementById('out-css').textContent = `${cssAvg.toFixed(1)} mg/L`;
+    document.getElementById('out-swing').textContent = `峰 ${cMaxSS.toFixed(1)} / 谷 ${cMinSS.toFixed(1)} mg/L`;
+    document.getElementById('out-ld').textContent = `${ldFormula.toFixed(0)} mg（${useLD ? '已开启首剂 LD' : '未开启 LD'}）`;
+
+    const boxLD = document.getElementById('box-ld');
+    boxLD.className = 'stat-box ' + (useLD ? 'green' : 'amber');
+
+    // Dynamic commentary
+    const inWin = (cMaxSS <= C_TOX && cMinSS >= C_THER);
+    const swingMsg = inWin
+      ? '稳态峰谷均落在绿色治疗窗（10–25 mg/L）内，安全有效。'
+      : cMaxSS > C_TOX
+        ? '⚠️ 稳态峰值已冲破中毒上限（> 25 mg/L）！可减小每次剂量或把每日总量拆成更短间隔 τ 以缩小峰谷波动。'
+        : '⚠️ 稳态谷值跌破最低有效浓度（< 10 mg/L）！可缩短给药间隔 τ 或提高维持剂量。';
+    const ldMsg = useLD
+      ? `已开启<strong>负荷剂量（LD = Css × Vd / F ≈ ${ldFormula.toFixed(0)} mg）</strong>：第 0 时刻即跳过漫长爬坡期直接达到目标稳态！`
+      : `当前<strong>未给负荷剂量</strong>：必须等待 <strong>4–5 × t½（${h4}–${h5} h，约 ${d4}–${d5} 天）</strong> 才能达到 94–97% 稳态。`;
+    const cmpMsg = show2x
+      ? ' 橙色 1.5× 剂量曲线清楚显示：<strong>加大剂量按比例抬高了 Css 高度，但到达 94–97% 稳态的时间依然严格等于 4–5 × t½！</strong>'
+      : '';
+
+    document.getElementById('ss-explain').innerHTML = `${ldMsg} ${swingMsg}${cmpMsg}`;
+  }
+
+  // 3 Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. 患者开始口服地高辛（t½ = 42 h），若不给负荷剂量，大约需要多少天才能达到稳态血药浓度（Css）？',
+      options: [
+        'A. 约 1–2 天（1 个 t½）',
+        'B. 约 7–9 天（4–5 × 42 h = 168–210 h）',
+        'C. 只要将维持剂量翻倍，达稳态时间就会缩短一半至 3.5–4.5 天',
+        'D. 取决于地高辛的表观分布容积 Vd，与 t½ 无关'
+      ],
+      ans: 1,
+      exp: '正确选 B（Specimen Paper 1 Q2F(i)）：达到稳态需要 4–5 个 t½（达到 93.8–96.9% Css），4 × 42 = 168 h = 7 天，5 × 42 = 210 h ≈ 8.75 ≈ 9 天。加大剂量或滴注速率只会按比例抬高 Css，绝不会缩短达稳态时间！'
+    },
+    {
+      stem: '2. 计算临床给药方案时，负荷剂量（LD）与维持剂量（MD）各自取决于哪个核心 PK 参数？口服给药时如何处理 F 与 S？',
+      options: [
+        'A. LD 取决于 CL，MD 取决于 Vd；口服时两者均乘以 F × S',
+        'B. LD 取决于 t½，MD 取决于 Vd；口服不需要考虑生物利用度 F',
+        'C. LD 取决于 Vd（LD = C_target × Vd），MD 取决于 CL（MD = C_target × CL）；口服制剂两者均须除以 F × S',
+        'D. LD 和 MD 都只取决于 CL，且 MD 直接等于每次给药剂量无需乘间隔 τ'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch04 §11）：口诀「先装满（Vd → LD），再补漏（CL → MD）」。口服时只有 F × S 比例进入体循环，因此两者都要除以 F × S；且 MD 算出的是速率（mg/h），必须乘以给药间隔 τ 才得到每次给药量。'
+    },
+    {
+      stem: '3. 某药每日总剂量保持 200 mg 不变，从「每日 1 次每次 200 mg」改为「每日 2 次每次 100 mg」。这一改动会带来什么结果？',
+      options: [
+        'A. 平均稳态浓度 Css 与达稳态时间均不变，但两次给药间的峰谷浓度波动幅度减小',
+        'B. 平均稳态浓度 Css 减半，达稳态时间缩短一半',
+        'C. 峰谷波动幅度增大，更容易超出治疗窗中毒',
+        'D. 只有改变总每日剂量才会减小峰谷波动'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch04 §12）：在每日总给药速率相同的前提下，更小剂量、更短给药间隔既不改变平均 Css（Css = 速率/CL），也不改变达稳态时间（只由 t½ 决定），但能显著缩小峰谷波动，帮助短 t½ 药物留在治疗窗内。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  applyPreset('std');
+  renderQuiz();
+</script>
+</body>
+</html>

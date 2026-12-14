@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>06 商品二因素、劳动二重性与价值规律波动</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --primary: #991b1b;
+    --primary-soft: #fef2f2;
+    --c1: #b91c1c; --c1-soft: #fef2f2;
+    --c2: #1d4ed8; --c2-soft: #eff6ff;
+    --c3: #0f766e; --c3-soft: #f0fdfa;
+    --c4: #b45309; --c4-soft: #fffbeb;
+    --c5: #6d28d9; --c5-soft: #f5f3ff;
+    --green: #15803d; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #881337 56%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+  }
+  .tab-btn strong { font-size: 14.5px; }
+  .tab-btn small { font-size: 12px; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #7f1d1d;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+  .slider-group {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--c1); background: var(--c1-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--c1-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: 1fr; }
+  }
+  .stat-card {
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    text-align: center;
+  }
+  .stat-card .lbl { font-size: 12px; color: var(--muted); }
+  .stat-card .num { font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .stat-card .sub { font-size: 11.5px; color: var(--primary); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">马克思主义基本原理（2023 年版） · 第四章第一节 · 互动课件</div>
+    <h1>商品二因素、劳动二重性与价值规律波动</h1>
+    <p class="subtitle">点击联动关系图破除“两种独立劳动”陷阱，滑动社会必要劳动时间与供求关系实时看价格围绕价值波动</p>
+  </header>
+
+  <!-- Module 1 -->
+  <section class="card">
+    <h2 class="section-title">模块一：商品二因素 ↔ 劳动二重性 ↔ 私有制基本矛盾 <span class="pill">点击任意色块联动</span></h2>
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 540 355" role="img" aria-label="商品二因素与劳动二重性联动图">
+          <defs>
+            <marker id="a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#b91c1c"/>
+            </marker>
+            <marker id="a-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#b45309"/>
+            </marker>
+          </defs>
+
+          <!-- Top: Commodity -->
+          <rect x="170" y="10" width="200" height="36" rx="18" fill="#1e293b"/>
+          <text x="270" y="33" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">商品二因素（矛盾统一体）</text>
+
+          <!-- Natural track: Use value <-> Concrete labor -->
+          <g id="g-natural" class="hotspot" onclick="selectTrack('natural')">
+            <rect x="24" y="66" width="218" height="74" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="133" y="90" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">使用价值（有用性）</text>
+            <text x="133" y="110" font-size="11.5" fill="#334155" text-anchor="middle">自然属性 · 社会财富物质内容</text>
+            <text x="133" y="128" font-size="11" fill="#0f766e" text-anchor="middle">价值的物质承担者</text>
+
+            <path d="M 133 176 L 133 144" stroke="#0f766e" stroke-width="3" marker-end="url(#a-teal)"/>
+            <text x="184" y="164" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">创造</text>
+
+            <rect x="24" y="178" width="218" height="74" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="133" y="202" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">具体劳动（具体形式）</text>
+            <text x="133" y="222" font-size="11.5" fill="#334155" text-anchor="middle">劳动的自然属性 · 人与自然关系</text>
+            <text x="133" y="240" font-size="11" fill="#0f766e" text-anchor="middle">如裁缝缝衣、木匠做桌</text>
+          </g>
+
+          <!-- Social track: Value <-> Abstract labor -->
+          <g id="g-social" class="hotspot" onclick="selectTrack('social')">
+            <rect x="298" y="66" width="218" height="74" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+            <text x="407" y="90" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">价值（一般人类劳动）</text>
+            <text x="407" y="110" font-size="11.5" fill="#334155" text-anchor="middle">社会属性 · 商品特有属性</text>
+            <text x="407" y="128" font-size="11" fill="#991b1b" text-anchor="middle">凝结的无差别脑力体力耗费</text>
+
+            <path d="M 407 176 L 407 144" stroke="#b91c1c" stroke-width="3" marker-end="url(#a-red)"/>
+            <text x="458" y="164" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">形成</text>
+
+            <rect x="298" y="178" width="218" height="74" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+            <text x="407" y="202" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">抽象劳动（无差别耗费）</text>
+            <text x="407" y="222" font-size="11.5" fill="#334155" text-anchor="middle">劳动的社会属性 · 社会关系</text>
+            <text x="407" y="240" font-size="11" fill="#991b1b" text-anchor="middle">价值的唯一源泉</text>
+          </g>
+
+          <!-- Middle bridge: Unity of one labor process -->
+          <g id="g-unity" class="hotspot" onclick="selectTrack('unity')">
+            <rect x="246" y="192" width="48" height="46" rx="10" fill="#1e293b"/>
+            <text x="270" y="212" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">同一</text>
+            <text x="270" y="227" font-size="10.5" font-weight="800" fill="#fde68a" text-anchor="middle">过程</text>
+          </g>
+
+          <!-- Bottom root: Private vs Social labor -->
+          <g id="g-root" class="hotspot" onclick="selectTrack('root')">
+            <path d="M 270 282 L 270 256" stroke="#b45309" stroke-width="3" marker-end="url(#a-amber)"/>
+            <rect x="44" y="284" width="452" height="60" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2.4"/>
+            <text x="270" y="308" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">总根源：私人劳动和社会劳动的矛盾</text>
+            <text x="270" y="329" font-size="11.5" fill="#78350f" text-anchor="middle">以私有制为基础的商品经济的基本矛盾（决定上述两对矛盾的产生与解决）</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="panel" id="track-panel"></div>
+    </div>
+
+    <div class="chip-row" style="margin-top:12px;">
+      <button type="button" class="chip-btn active" data-tr="unity" onclick="selectTrack('unity')">★ 辨析核心：同一劳动过程两个方面</button>
+      <button type="button" class="chip-btn" data-tr="natural" onclick="selectTrack('natural')">自然线：具体劳动 → 使用价值</button>
+      <button type="button" class="chip-btn" data-tr="social" onclick="selectTrack('social')">社会线：抽象劳动 → 价值</button>
+      <button type="button" class="chip-btn" data-tr="root" onclick="selectTrack('root')">总根源：私人劳动与社会劳动</button>
+    </div>
+  </section>
+
+  <!-- Module 2 -->
+  <section class="card">
+    <h2 class="section-title">模块二：价值规律双滑块模拟器与劳动生产率实验室 <span class="pill pill-blue">价格围绕价值波动</span></h2>
+    <div class="grid-2">
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>滑块 1：社会必要劳动时间（决定价值中轴）</span>
+          <span class="slider-val" id="val-snlt">6 小时 → 价值 60 元</span>
+        </div>
+        <input type="range" id="sl-snlt" min="2" max="10" step="1" value="6" oninput="renderWave()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>滑块 2：市场供求关系（驱动实时价格偏离）</span>
+          <span class="slider-val" id="val-supply">供求平衡（0%）</span>
+        </div>
+        <input type="range" id="sl-supply" min="-40" max="40" step="5" value="0" oninput="renderWave()">
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 540 270" role="img" aria-label="价格围绕价值上下波动SVG图" id="wave-svg"></svg>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 6px; font-size:16px; color:#991b1b;">实时价格与价值规律判读</h3>
+        <div class="detail-block" id="wave-readout"></div>
+        <div class="quote-box">
+          <strong>必考辨析结论：</strong>价格背离价值<strong>绝不说明价值规律失效</strong>！相反，受供求关系变动影响，<strong>商品价格围绕商品价值自发波动，正是价值规律的表现形式</strong>；从较长时间来看，高于与低于价值的部分相抵，平均价格与价值相一致。
+        </div>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--line); margin:18px 0 14px;">
+    <h3 style="margin:0 0 8px; font-size:15.5px;">高频真题陷阱实验室：个别劳动生产率对比社会（部门）劳动生产率</h3>
+    <div class="chip-row">
+      <button type="button" class="chip-btn active" id="prod-base" onclick="setProd('base')">基准状态（1 小时产 1 件）</button>
+      <button type="button" class="chip-btn" id="prod-social" onclick="setProd('social')">全行业（社会）劳动生产率提高 2 倍</button>
+      <button type="button" class="chip-btn" id="prod-indiv" onclick="setProd('indiv')">仅甲企业（个别）劳动生产率提高 2 倍</button>
+    </div>
+    <div class="stat-grid" id="prod-stats"></div>
+    <div class="tip-bar" id="prod-explain"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道即时自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>马克思主义基本原理（2023 年版）第四章第一节互动课件 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const tracks = {
+    unity: {
+      border: '#1e293b',
+      title: '辨析核心：具体劳动和抽象劳动不是独立存在的两种劳动',
+      items: [
+        '<strong>历史地位</strong>：马克思创立的<strong>劳动二重性</strong>理论是“理解政治经济学的枢纽”。',
+        '<strong>统一性（驳斥题干）</strong>：具体劳动和抽象劳动不是各自独立存在的两种劳动或两次劳动，它们在时间上和空间上是统一的，是商品生产者的<strong>同一劳动过程不可分割的两个方面</strong>。',
+        '<strong>差别性</strong>：具体劳动反映人与自然的关系（自然属性），抽象劳动反映商品生产者的社会关系（社会属性）。'
+      ],
+      quote: '“任何一种生产商品的劳动，一方面是特殊的具体劳动，另一方面又是一般的抽象劳动，这就是劳动的二重性。”'
+    },
+    natural: {
+      border: '#0f766e',
+      title: '自然属性线：具体劳动 → 创造使用价值',
+      items: [
+        '<strong>使用价值</strong>：商品能满足人的某种需要的有用性，构成社会财富的物质内容，是<strong>价值的物质承担者</strong>。',
+        '<strong>具体劳动</strong>：生产一定使用价值的具体形式的劳动，反映人与自然的关系（自然属性）。',
+        '<strong>注意</strong>：没有使用价值的废品虽耗费劳动也没有价值；未经人类劳动加工的阳光、空气有使用价值但不是商品、没有价值。'
+      ],
+      quote: '“商品的使用价值和价值是相互排斥的，二者不可兼得。使用价值是价值的物质承担者，价值寓于使用价值之中。”'
+    },
+    social: {
+      border: '#b91c1c',
+      title: '社会属性线：抽象劳动 → 形成商品价值',
+      items: [
+        '<strong>价值</strong>：凝结在商品中的无差别的一般人类劳动，是商品特有的<strong>社会属性</strong>，本质上体现商品生产者之间相互交换劳动的社会关系。',
+        '<strong>抽象劳动</strong>：撇开一切具体形式的无差别的一般人类劳动（脑力和体力耗费），是形成价值的唯一源泉。',
+        '<strong>对立统一</strong>：生产者要想实现商品价值就必须让渡使用价值，消费者要想获得使用价值就必须支付价值，二者不可兼得。'
+      ],
+      quote: '“生产商品的具体劳动创造商品的使用价值，抽象劳动形成商品的价值。”'
+    },
+    root: {
+      border: '#b45309',
+      title: '总根源：私人劳动和社会劳动的矛盾',
+      items: [
+        '<strong>商品经济产生的两个条件</strong>：① 存在社会分工；② 生产资料和劳动产品属于不同的所有者。',
+        '<strong>基本矛盾定位</strong>：<strong>私人劳动和社会劳动的矛盾</strong>构成以私有制为基础的商品经济的基本矛盾，决定着商品经济的各种内在矛盾（使用价值与价值、具体劳动与抽象劳动）及其发展趋势。',
+        '<strong>区分陷阱</strong>：不要和资本主义基本矛盾（生产社会化与生产资料资本主义私人占有）混淆！后者是前者在资本主义制度下的进一步发展。'
+      ],
+      quote: '“私人劳动和社会劳动的矛盾构成私有制基础上商品经济的基本矛盾，这一矛盾贯穿商品经济发展过程的始终。”'
+    }
+  };
+
+  function selectTrack(tr) {
+    document.querySelectorAll('.chip-btn[data-tr]').forEach(b => b.classList.toggle('active', b.dataset.tr === tr));
+    ['natural', 'social', 'unity', 'root'].forEach(k => {
+      const el = document.getElementById('g-' + k);
+      if (el) el.classList.toggle('dimmed', tr !== 'unity' && k !== tr);
+    });
+    const t = tracks[tr];
+    const p = document.getElementById('track-panel');
+    p.style.borderColor = t.border;
+    p.innerHTML = `
+      <h3 style="margin:0 0 8px; font-size:16px; color:${t.border};">${t.title}</h3>
+      <div class="detail-block">
+        <h3>必记要点</h3>
+        <ul>${t.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+      <div class="quote-box"><strong>教材原句：</strong>${t.quote}</div>
+    `;
+  }
+
+  function renderWave() {
+    const snlt = Number(document.getElementById('sl-snlt').value);
+    const supply = Number(document.getElementById('sl-supply').value);
+    const baseVal = snlt * 10; // 10 yuan per hour
+    const curPrice = Math.round(baseVal * (1 + supply / 100));
+
+    document.getElementById('val-snlt').textContent = `${snlt} 小时 → 价值 ${baseVal} 元`;
+    let supTxt = '供求平衡（0%）';
+    if (supply > 0) supTxt = `供不应求（价格上浮 +${supply}%）`;
+    else if (supply < 0) supTxt = `供过于求（价格下浮 ${supply}%）`;
+    document.getElementById('val-supply').textContent = supTxt;
+
+    // Map value 0..140 yuan to SVG y 235..35
+    const yOf = val => 235 - (val / 140) * 200;
+    const yVal = yOf(baseVal);
+    const yCur = yOf(curPrice);
+
+    // Build wave path oscillating around yVal with current phase at right end
+    const pts = [];
+    const amp = Math.max(16, Math.abs(yCur - yVal));
+    for (let i = 0; i <= 40; i++) {
+      const x = 58 + (i / 40) * 430;
+      const t = (i / 40) * Math.PI * 3.5;
+      let y;
+      if (i === 40) {
+        y = yCur;
+      } else {
+        const wave = Math.sin(t) * Math.min(34, amp * 0.85 + 14);
+        const blend = i > 32 ? (i - 32) / 8 : 0;
+        y = (yVal - wave) * (1 - blend) + yCur * blend;
+      }
+      y = Math.max(24, Math.min(242, y));
+      pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+
+    const svg = document.getElementById('wave-svg');
+    svg.innerHTML = `
+      <line x1="56" y1="22" x2="56" y2="244" stroke="#64748b" stroke-width="2"/>
+      <line x1="56" y1="244" x2="512" y2="244" stroke="#64748b" stroke-width="2"/>
+      <text x="48" y="34" font-size="11" fill="#475569" text-anchor="end">价格</text>
+      <text x="508" y="261" font-size="11" fill="#475569" text-anchor="end">时间（长期拉平：均价 ≈ 价值）</text>
+
+      <!-- Value center line -->
+      <line x1="56" y1="${yVal.toFixed(1)}" x2="508" y2="${yVal.toFixed(1)}" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="8 5"/>
+      <rect x="64" y="${Math.max(18, yVal - 26).toFixed(1)}" width="154" height="22" rx="6" fill="#fee2e2"/>
+      <text x="141" y="${Math.max(33, yVal - 11).toFixed(1)}" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">价值中轴 = ${baseVal} 元（${snlt}h）</text>
+
+      <!-- Fluctuating price curve -->
+      <path d="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+
+      <!-- Current market price marker -->
+      <circle cx="488" cy="${yCur.toFixed(1)}" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2.5"/>
+      <rect x="386" y="${Math.max(20, Math.min(212, yCur - 30)).toFixed(1)}" width="122" height="24" rx="6" fill="#1d4ed8"/>
+      <text x="447" y="${Math.max(36, Math.min(228, yCur - 14)).toFixed(1)}" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">当前价格 ${curPrice} 元</text>
+    `;
+
+    const relation = supply > 0 ? '高于价值（卖方有利，吸引资本流入→供给增加→价格回落）'
+                   : supply < 0 ? '低于价值（卖方受损，资本流出→供给减少→价格回升）'
+                   : '与价值完全一致（等价交换平衡点）';
+    document.getElementById('wave-readout').innerHTML = `
+      <strong>价值中轴（社会必要劳动时间决定）：</strong>${baseVal} 元<br>
+      <strong>当前市场价格（受供求影响）：</strong><span style="color:#1d4ed8;font-weight:800;">${curPrice} 元</span><br>
+      <strong>动态机制：</strong>${relation}<br>
+      <strong>铁律提醒：</strong>价值决定价格，<strong>供求只能影响价格而不能决定商品价值量</strong>！
+    `;
+  }
+
+  const prodData = {
+    base: {
+      qty: '10 件 / 10h',
+      unit: '10 元 / 件',
+      total: '100 元',
+      uNote: '社会必要劳动时间 1 小时',
+      tNote: '基准价值总量',
+      exp: '<strong>基准状态：</strong>全行业平均每 1 小时生产 1 件商品，每件商品社会价值为 10 元；10 小时共生产 10 件，价值总量为 100 元。'
+    },
+    social: {
+      qty: '20 件 / 10h（↑ 翻倍）',
+      unit: '5 元 / 件（↓ 减半）',
+      total: '100 元（＝ 不变！）',
+      uNote: '与部门劳动生产率成反比',
+      tNote: '20 件 × 5 元 = 100 元',
+      exp: '<strong>【超级高频考坑】部门（社会）劳动生产率提高 2 倍：</strong>社会必要劳动时间缩短为 0.5 小时，单位商品价值量<strong>降低一半</strong>（反比），虽然商品数量（使用价值量）翻倍，但单位时间内创造的<strong>价值总量始终不变</strong>（仍为 100 元）！'
+    },
+    indiv: {
+      qty: '20 件 / 10h（↑ 翻倍）',
+      unit: '10 元 / 件（＝ 社会价值不变）',
+      total: '200 元（↑ 翻倍！）',
+      uNote: '仍按社会必要劳动时间出售',
+      tNote: '多赚 100 元超额剩余价值',
+      exp: '<strong>【对比破局】仅个别企业劳动生产率提高 2 倍：</strong>由于全行业社会必要劳动时间未变，商品仍按 10 元的社会价值出售；该企业单位时间产出翻倍，因此<strong>个别价值低于社会价值</strong>，获得的<strong>价值总量翻倍</strong>，赚取<strong>超额剩余价值</strong>！'
+    }
+  };
+
+  function setProd(mode) {
+    ['base', 'social', 'indiv'].forEach(k => document.getElementById('prod-' + k).classList.toggle('active', k === mode));
+    const d = prodData[mode];
+    document.getElementById('prod-stats').innerHTML = `
+      <div class="stat-card"><div class="lbl">单位时间商品数量（使用价值量）</div><div class="num">${d.qty}</div><div class="sub">产出变化</div></div>
+      <div class="stat-card"><div class="lbl">单位商品价值量</div><div class="num">${d.unit}</div><div class="sub">${d.uNote}</div></div>
+      <div class="stat-card"><div class="lbl">单位时间创造的价值总量</div><div class="num">${d.total}</div><div class="sub">${d.tNote}</div></div>
+    `;
+    document.getElementById('prod-explain').innerHTML = d.exp;
+  }
+
+  const questions = [
+    {
+      stem: '1. 马克思创立的、被称为“理解政治经济学的枢纽”的理论是（ ）。',
+      options: [
+        'A. 商品二因素理论',
+        'B. 劳动二重性理论',
+        'C. 剩余价值理论',
+        'D. 资本有机构成理论'
+      ],
+      ans: 1,
+      exp: '正确选 B。劳动二重性（具体劳动和抽象劳动）是同一劳动过程不可分割的两个方面，它科学阐明了商品二因素的来源，被称为“理解政治经济学的枢纽”。'
+    },
+    {
+      stem: '2. 当某生产部门的社会劳动生产率提高 1 倍时，同一劳动在单位时间内生产的商品数量、单位商品价值量和价值总量分别如何变化？（ ）',
+      options: [
+        'A. 数量增加 1 倍，单位价值量减少一半，价值总量不变',
+        'B. 数量增加 1 倍，单位价值量不变，价值总量增加 1 倍',
+        'C. 数量不变，单位价值量减少一半，价值总量减少一半',
+        'D. 数量增加 1 倍，单位价值量增加 1 倍，价值总量增加 1 倍'
+      ],
+      ans: 0,
+      exp: '正确选 A。单位商品价值量与社会（部门）劳动生产率成反比，因此部门劳动生产率翻倍时，数量翻倍、单件价值量减半，二者相乘后单位时间内创造的价值总量保持不变！'
+    },
+    {
+      stem: '3. 在私有制为基础的商品经济中，商品价格经常高于或低于商品价值。对此最准确的认识是（ ）。',
+      options: [
+        'A. 说明供求关系直接决定了商品的价值量',
+        'B. 说明等价交换原则在商品经济中已经失效',
+        'C. 价格围绕价值自发波动正是价值规律发生作用的表现形式',
+        'D. 说明具体劳动和抽象劳动可以脱离彼此独立存在'
+      ],
+      ans: 2,
+      exp: '正确选 C。价值量由社会必要劳动时间决定（A 错）；受供求影响，价格围绕价值自发波动恰恰是价值规律的表现形式，从较长时间看高于与低于价值的部分相抵，平均价格与价值相一致（B 错）。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  selectTrack('unity');
+  renderWave();
+  setProd('base');
+  renderQuiz();
+</script>
+</body>
+</html>

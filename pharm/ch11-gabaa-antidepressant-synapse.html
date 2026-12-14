@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch11 GABA-A 受体调节与抗抑郁药单胺突触 · GABA-A Modulation &amp; Antidepressant Synapse</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tab-btn small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn.active small { color: #1d4ed8; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.4px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.6px; color: var(--muted); }
+  .preset-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .preset-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .preset-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .preset-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .preset-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .toggle-row.on-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 13.8px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on-teal .switch { background: var(--teal); }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on-teal .switch::after,
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  .timeline-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    margin-bottom: 12px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1e3a8a;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #ffffff;
+    color: #1e3a8a;
+    border: 1px solid #93c5fd;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #bfdbfe;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+  .flow-dash { stroke-dasharray: 8 6; animation: dashMove 1.1s linear infinite; }
+  .flow-fast { stroke-dasharray: 6 5; animation: dashMove 0.55s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -28; } }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14.5px; font-weight: 800; margin-top: 2px; color: #1e3a8a; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; }
+  .stat-box.good .v { color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; }
+  .stat-box.warn .v { color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; }
+  .stat-box.bad .v  { color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.2px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch11 焦虑、失眠与抑郁用药 · 双模块互动课件</div>
+    <h1>GABA<sub>A</sub> 受体变构调节与抗抑郁药单胺突触</h1>
+    <p class="subtitle">Tab 1: GABA_A Pentamer (α/β/γ), BDZ Ceiling Safety, Flumazenil &amp; β-Carboline · Tab 2: SSRI 2–4w Autoreceptor Desensitisation, SNRI, TCA, MAOI &amp; Mirtazapine</p>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist" aria-label="双模块切换">
+    <button type="button" class="tab-btn active" id="tab-btn-1" role="tab" aria-selected="true" onclick="switchTab(1)">
+      <span>模块一：GABA<sub>A</sub> 五聚体与苯二氮䓬调节</span>
+      <small>α/β vs α/γ 位点 · 天花板安全性 · 拮抗/反向激动</small>
+    </button>
+    <button type="button" class="tab-btn" id="tab-btn-2" role="tab" aria-selected="false" onclick="switchTab(2)">
+      <span>模块二：单胺突触与 SSRI 延迟起效</span>
+      <small>5-HT₁A 自身受体 2–4 周脱敏 · 奶酪反应 · α₂ 阻断</small>
+    </button>
+  </div>
+
+  <!-- ==================== TAB 1: GABA-A ==================== -->
+  <div class="tab-panel active" id="panel-1">
+    <section class="card">
+      <h2 class="section-title">第一步：选择 GABA<sub>A</sub> 调节剂并切换内源性 GABA 开关 <span class="pill">五聚体 (α1)₂(β2)₂γ2</span></h2>
+
+      <div class="presets" role="group" aria-label="GABA-A 调节剂切换">
+        <button type="button" class="preset-btn active" id="ga-none" onclick="setGabaDrug('none')">
+          <span>① 仅内源性 GABA</span>
+          <small>正常生理 Cl⁻ 内流基线</small>
+        </button>
+        <button type="button" class="preset-btn" id="ga-bdz" onclick="setGabaDrug('bdz')">
+          <span>② 苯二氮䓬（地西泮）</span>
+          <small>α/γ 变构增强 → ↑开放频率</small>
+        </button>
+        <button type="button" class="preset-btn" id="ga-zdrug" onclick="setGabaDrug('zdrug')">
+          <span>③ Z 类药（唑吡坦）</span>
+          <small>不同位点 · 仅选 α1 催眠</small>
+        </button>
+        <button type="button" class="preset-btn" id="ga-fluma" onclick="setGabaDrug('fluma')">
+          <span>④ 氟马西尼 Flumazenil</span>
+          <small>竞争性拮抗剂（救过量）</small>
+        </button>
+        <button type="button" class="preset-btn" id="ga-bcarb" onclick="setGabaDrug('bcarb')">
+          <span>⑤ β-咔啉 β-Carboline</span>
+          <small>反向激动剂 → 致焦虑！</small>
+        </button>
+      </div>
+
+      <button type="button" class="toggle-row on-teal" id="tog-gaba" onclick="toggleEndoGaba()" aria-pressed="true">
+        <div class="toggle-label">
+          <strong>内源性 GABA 存在（Endogenous GABA Present）</strong>
+          <span>试着关闭此开关看苯二氮䓬：没有 GABA 时通道根本不开 → 解释天花板安全性（Ceiling Safety）！</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 820 365" role="img" aria-label="GABA-A 五聚体亚基结合位点与 Cl- 通道开放频率动态图">
+          <!-- Left: Pentamer Top-Down View -->
+          <rect x="10" y="10" width="380" height="345" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="200" y="34" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">GABA_A 五聚体俯视图：(α1)₂(β2)₂γ2</text>
+
+          <!-- 5 Subunits arranged in a pentagon around (200, 190), R=84 -->
+          <!-- Top: gamma2 (200, 106) -->
+          <circle cx="200" cy="108" r="36" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="200" y="106" font-size="15" font-weight="800" fill="#5b21b6" text-anchor="middle">γ2</text>
+          <text x="200" y="122" font-size="10" fill="#6d28d9" text-anchor="middle">变构侧</text>
+
+          <!-- Upper-right: alpha1 (280, 162) -->
+          <circle cx="278" cy="162" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="278" y="160" font-size="15" font-weight="800" fill="#1e3a8a" text-anchor="middle">α1</text>
+          <text x="278" y="176" font-size="10" fill="#1d4ed8" text-anchor="middle">催眠/抗惊</text>
+
+          <!-- Lower-right: beta2 (248, 252) -->
+          <circle cx="248" cy="252" r="36" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+          <text x="248" y="250" font-size="15" font-weight="800" fill="#115e59" text-anchor="middle">β2</text>
+          <text x="248" y="266" font-size="10" fill="#0f766e" text-anchor="middle">GABA 位点</text>
+
+          <!-- Lower-left: alpha (152, 252) -->
+          <circle cx="152" cy="252" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="152" y="250" font-size="15" font-weight="800" fill="#1e3a8a" text-anchor="middle">α1/α2</text>
+          <text x="152" y="266" font-size="10" fill="#1d4ed8" text-anchor="middle">α2=抗焦虑</text>
+
+          <!-- Upper-left: beta2 (122, 162) -->
+          <circle cx="122" cy="162" r="36" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+          <text x="122" y="160" font-size="15" font-weight="800" fill="#115e59" text-anchor="middle">β2</text>
+          <text x="122" y="176" font-size="10" fill="#0f766e" text-anchor="middle">GABA 位点</text>
+
+          <!-- Central Cl- Pore -->
+          <circle id="ga-pore" cx="200" cy="190" r="28" fill="#0d9488" stroke="#0f172a" stroke-width="2.5"/>
+          <text id="ga-pore-t1" x="200" y="187" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">Cl⁻</text>
+          <text id="ga-pore-t2" x="200" y="203" font-size="10" font-weight="700" fill="#ccfbf1" text-anchor="middle">正常内流</text>
+
+          <!-- Two GABA binding ligands at alpha/beta interfaces -->
+          <g id="ga-gaba-ligands">
+            <rect x="248" y="196" width="60" height="22" rx="11" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+            <text x="278" y="211" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">GABA</text>
+            <rect x="92" y="196" width="60" height="22" rx="11" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+            <text x="122" y="211" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">GABA</text>
+          </g>
+
+          <!-- BDZ / Modulator ligand at alpha/gamma interface -->
+          <g id="ga-mod-ligand" opacity="0">
+            <rect id="ga-mod-rect" x="216" y="114" width="88" height="24" rx="12" fill="#2563eb" stroke="#fff" stroke-width="1.8"/>
+            <text id="ga-mod-txt" x="260" y="130" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">BDZ (α/γ)</text>
+          </g>
+
+          <!-- Interface legend bottom of left panel -->
+          <text x="200" y="318" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">• GABA 结合位点：两个 α / β 界面（正构）</text>
+          <text x="200" y="338" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">• 苯二氮䓬位点：α / γ 界面（变构 · 自己不开门）</text>
+
+          <!-- Right: Cl- Opening Frequency Trace & Conformation -->
+          <rect x="404" y="10" width="406" height="345" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="422" y="34" font-size="14" font-weight="700" fill="#1e293b">Cl⁻ 通道开放频率示波图（Opening Frequency）</text>
+
+          <!-- Oscilloscope Box -->
+          <rect x="422" y="48" width="370" height="128" rx="10" fill="#0f172a"/>
+          <line x1="432" y1="78" x2="782" y2="78" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="432" y1="150" x2="782" y2="150" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="436" y="72" font-size="10" fill="#94a3b8">关闭 Closed</text>
+          <text x="436" y="166" font-size="10" fill="#38bdf8">开放 Open（Cl⁻ 内流 → 超极化抑制）</text>
+          <polyline id="ga-trace" points="" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+
+          <!-- Conformational Equilibrium & Safety Status -->
+          <rect id="ga-state-box" x="422" y="190" width="370" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text id="ga-st-t1" x="436" y="213" font-size="13.5" font-weight="800" fill="#1e3a8a">状态：仅内源性 GABA 生理开放</text>
+          <text id="ga-st-t2" x="436" y="234" font-size="12" fill="#334155">Cl⁻ 按基础频率内流，维持中枢抑制平衡</text>
+          <text id="ga-st-t3" x="436" y="253" font-size="11.5" font-weight="700" fill="#0f766e">开放频率：中（基线 1.0×）</text>
+
+          <!-- Subunit Selectivity Cheat Strip -->
+          <rect x="422" y="274" width="370" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="436" y="295" font-size="12" font-weight="700" fill="#1e293b">α 亚基分工必背（Ch11 §4 &amp; §9）：</text>
+          <text x="436" y="314" font-size="11.5" fill="#334155">• <strong>α1</strong>：催眠、抗惊厥、成瘾（唑吡坦只选 α1 → 不抗焦虑）</text>
+          <text x="436" y="332" font-size="11.5" fill="#334155">• <strong>α2</strong>：抗焦虑 · <strong>α2/α3/α5</strong>：肌松 · <strong>α1/α5</strong>：遗忘</text>
+        </svg>
+      </div>
+
+      <div class="explain-box" id="ga-explain"></div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2: ANTIDEPRESSANTS ==================== -->
+  <div class="tab-panel" id="panel-2">
+    <section class="card">
+      <h2 class="section-title">第一步：选择抗抑郁药类别 <span class="pill">单胺突触（5-HT 中缝核 / NA 蓝斑）</span></h2>
+
+      <div class="presets" role="group" aria-label="抗抑郁药切换">
+        <button type="button" class="preset-btn active" id="ad-ssri" onclick="setAD('ssri')">
+          <span>① SSRI（西酞普兰/舍曲林）</span>
+          <small>选阻 SERT · 看 2–4 周脱敏滑块！</small>
+        </button>
+        <button type="button" class="preset-btn" id="ad-snri" onclick="setAD('snri')">
+          <span>② SNRI（文拉法辛/度洛西汀）</span>
+          <small>双阻 SERT + NET</small>
+        </button>
+        <button type="button" class="preset-btn" id="ad-tca" onclick="setAD('tca')">
+          <span>③ TCA（阿米替林）</span>
+          <small>阻 NET/SERT + M/H₁ 毒性高</small>
+        </button>
+        <button type="button" class="preset-btn" id="ad-maoi" onclick="setAD('maoi')">
+          <span>④ 不可逆 MAOI（苯乙肼）</span>
+          <small>抑 MAO-A/B · 奶酪反应！</small>
+        </button>
+        <button type="button" class="preset-btn" id="ad-mirt" onclick="setAD('mirt')">
+          <span>⑤ 米氮平（Mirtazapine）</span>
+          <small>阻 α₂ 自身受体 &amp; 5-HT₂C</small>
+        </button>
+      </div>
+
+      <!-- SSRI Timeline Slider (Visible in SSRI mode) -->
+      <div class="timeline-box" id="ssri-timeline-box">
+        <div class="slider-head">
+          <span>SSRI 延迟起效时间轴（拖动看 5-HT₁A / 5-HT₁B 自身受体脱敏过程！）</span>
+          <span class="slider-val" id="ssri-wk-val">第 1 周（急性期 · 踩刹车）</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="sl-wk" min="0" max="4" step="1" value="1" oninput="renderAD()">
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#1e40af; font-weight:700;">
+          <span>第 0 周（未服药）</span>
+          <span>第 1 周（刹车负反馈）</span>
+          <span>第 2 周（开始脱敏）</span>
+          <span>第 3 周（负反馈减弱）</span>
+          <span>第 4 周（脱敏完成·见效！）</span>
+        </div>
+      </div>
+
+      <!-- MAOI Cheese Reaction Toggle (Visible in MAOI mode) -->
+      <button type="button" class="toggle-row" id="tog-cheese" style="display:none;" onclick="toggleCheese()" aria-pressed="false">
+        <div class="toggle-label">
+          <strong>🧀 模拟食用富含酪胺食物（陈年奶酪 / 酱油 / 酵母提取物）</strong>
+          <span>开启观察不可逆 MAOI 诱发的「奶酪反应（高血压危象）」——对比可逆 RIMA 吗氯贝胺不会发生！</span>
+        </div>
+        <div class="switch" aria-hidden="true"></div>
+      </button>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 820 385" role="img" aria-label="抗抑郁药在单胺突触的作用靶点与 SSRI 自身受体脱敏示意图">
+          <defs>
+            <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+
+          <!-- Presynaptic Neuron (Left, Soma + Terminal) -->
+          <rect x="12" y="14" width="410" height="356" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <text x="28" y="39" font-size="14" font-weight="700" fill="#9a3412">突触前单胺神经元（中缝核 5-HT / 蓝斑 NA）</text>
+
+          <!-- Somatodendritic 5-HT1A Autoreceptor (top left) -->
+          <rect id="ad-box-1a" x="28" y="54" width="174" height="68" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="115" y="76" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">胞体树突 5-HT₁A 自身受体</text>
+          <text id="ad-txt-1a" x="115" y="96" font-size="11.2" font-weight="700" fill="#b91c1c" text-anchor="middle">被激活！踩刹车抑制放电</text>
+          <text id="ad-txt-1a2" x="115" y="112" font-size="10.2" fill="#7f1d1d" text-anchor="middle">（Gi/Go 抑制性负反馈）</text>
+
+          <!-- Intracellular MAO-A -->
+          <rect id="ad-box-mao" x="28" y="142" width="174" height="64" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="115" y="165" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">线粒体 MAO-A / MAO-B</text>
+          <text id="ad-txt-mao" x="115" y="185" font-size="11" fill="#78350f" text-anchor="middle">正常降解胞内 5-HT / NA</text>
+
+          <!-- Presynaptic α2 & 5-HT1B autoreceptors -->
+          <rect id="ad-box-a2" x="28" y="226" width="174" height="64" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <text x="115" y="248" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">突触前 α₂ / 5-HT₁B 自身受体</text>
+          <text id="ad-txt-a2" x="115" y="268" font-size="11" fill="#475569" text-anchor="middle">负反馈抑制 NA / 5-HT 释放</text>
+
+          <!-- Firing rate indicator -->
+          <rect x="28" y="304" width="174" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="115" y="324" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">神经元放电与囊泡释放</text>
+          <text id="ad-firing-txt" x="115" y="344" font-size="13" font-weight="800" fill="#dc2626" text-anchor="middle">被负反馈压制（偏低）</text>
+
+          <!-- Reuptake Transporters on Presynaptic Membrane: SERT & NET -->
+          <rect id="ad-box-sert" x="358" y="66" width="76" height="54" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <text x="396" y="90" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">SERT</text>
+          <text id="ad-txt-sert" x="396" y="107" font-size="10.2" fill="#fee2e2" text-anchor="middle">⛔ 已阻断</text>
+
+          <rect id="ad-box-net" x="358" y="138" width="76" height="54" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="396" y="162" font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle">NET</text>
+          <text id="ad-txt-net" x="396" y="179" font-size="10.2" fill="#475569" text-anchor="middle">正常再摄取</text>
+
+          <!-- Vesicle release arrow -->
+          <line id="ad-rel-arr" x1="258" y1="252" x2="532" y2="252" stroke="#d97706" stroke-width="4" marker-end="url(#a-blue)" class="flow-dash"/>
+          <rect x="244" y="218" width="150" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+          <text id="ad-rel-lbl" x="319" y="234" font-size="11.2" font-weight="700" fill="#1d4ed8" text-anchor="middle">5-HT / NA 释放至间隙</text>
+
+          <!-- Cleft label & Cheese Crisis Warning Banner -->
+          <text x="488" y="38" font-size="12.5" font-weight="700" fill="#475569" text-anchor="middle">突触间隙</text>
+          <g id="ad-cheese-alert" opacity="0">
+            <rect x="434" y="54" width="114" height="92" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <text x="491" y="76" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">🧀 奶酪反应！</text>
+            <text x="491" y="96" font-size="10.5" fill="#fee2e2" text-anchor="middle">肠壁 MAO 失活</text>
+            <text x="491" y="113" font-size="10.5" fill="#fee2e2" text-anchor="middle">酪胺置换 NA</text>
+            <text x="491" y="132" font-size="11" font-weight="800" fill="#fef08a" text-anchor="middle">→ 高血压危象!</text>
+          </g>
+
+          <!-- Postsynaptic Neuron (Right) -->
+          <rect x="556" y="14" width="252" height="356" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+          <text x="682" y="39" font-size="14" font-weight="700" fill="#115e59" text-anchor="middle">突触后神经元（海马 / 皮层）</text>
+
+          <!-- Postsynaptic Receptors -->
+          <rect x="546" y="220" width="76" height="58" rx="10" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+          <text x="584" y="246" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">突触后</text>
+          <text x="584" y="264" font-size="10.5" fill="#ccfbf1" text-anchor="middle">5-HT / β</text>
+
+          <!-- Clinical Outcome Box -->
+          <rect id="ad-out-box" x="572" y="64" width="220" height="132" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text id="ad-out-t1" x="682" y="90" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">第 1 周：尚未起效！</text>
+          <text id="ad-out-t2" x="682" y="114" font-size="11.8" fill="#78350f" text-anchor="middle">SERT 已堵，但 5-HT₁A 刹车</text>
+          <text id="ad-out-t3" x="682" y="134" font-size="11.8" fill="#78350f" text-anchor="middle">抑制放电 → 症状可能暂加重</text>
+          <text id="ad-out-t4" x="682" y="160" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">医嘱：继续服药、勿停、防自杀</text>
+          <text id="ad-out-t5" x="682" y="182" font-size="10.8" fill="#64748b" text-anchor="middle">拖动上方滑块至第 3–4 周看转折</text>
+
+          <!-- Off-target / Safety Box -->
+          <rect id="ad-se-box" x="572" y="294" width="220" height="62" rx="10" fill="#ffffff" stroke="#99f6e4"/>
+          <text id="ad-se-t1" x="682" y="316" font-size="11.8" font-weight="700" fill="#0f766e" text-anchor="middle">安全性：一线首选（过量较安全）</text>
+          <text id="ad-se-t2" x="682" y="336" font-size="10.8" fill="#334155" text-anchor="middle">禁与圣约翰草合用（5-HT 综合征）</text>
+          <text id="ad-se-t3" x="682" y="351" font-size="10.5" fill="#475569" text-anchor="middle">至少服 6 月，4 周内渐停防电击感</text>
+        </svg>
+      </div>
+
+      <div class="explain-box" id="ad-explain"></div>
+    </section>
+  </div>
+
+  <!-- Step 4: Shared 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道核心考题（覆盖 GABA<sub>A</sub> 与抗抑郁药）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch11 互动课件 · 单文件离线可用 · 依据 2026 课件 L33–35 与 Specimen Paper 1 Q4C–D / Paper 2a MCQ5 制作</footer>
+</div>
+
+<script>
+  function switchTab(n) {
+    document.getElementById('tab-btn-1').classList.toggle('active', n === 1);
+    document.getElementById('tab-btn-2').classList.toggle('active', n === 2);
+    document.getElementById('tab-btn-1').setAttribute('aria-selected', String(n === 1));
+    document.getElementById('tab-btn-2').setAttribute('aria-selected', String(n === 2));
+    document.getElementById('panel-1').classList.toggle('active', n === 1);
+    document.getElementById('panel-2').classList.toggle('active', n === 2);
+  }
+
+  // ===== TAB 1: GABA-A =====
+  let gabaDrug = 'bdz';
+  let hasEndoGaba = true;
+
+  function setGabaDrug(d) {
+    gabaDrug = d;
+    const map = { none:'active', bdz:'active-teal', zdrug:'active', fluma:'active-purple', bcarb:'active-red' };
+    ['none','bdz','zdrug','fluma','bcarb'].forEach(k => {
+      document.getElementById('ga-' + k).className = 'preset-btn' + (k === d ? ' ' + map[k] : '');
+    });
+    renderGaba();
+  }
+
+  function toggleEndoGaba() {
+    hasEndoGaba = !hasEndoGaba;
+    const btn = document.getElementById('tog-gaba');
+    btn.classList.toggle('on-teal', hasEndoGaba);
+    btn.setAttribute('aria-pressed', String(hasEndoGaba));
+    renderGaba();
+  }
+
+  function buildSquareTrace(openCount) {
+    // x from 432 to 782 (width 350), closed y=84, open y=144
+    const x0 = 432, w = 350, yC = 84, yO = 144;
+    if (openCount <= 0) return `${x0},${yC} ${x0 + w},${yC}`;
+    const pts = [`${x0},${yC}`];
+    const slot = w / openCount;
+    const pulseW = Math.min(20, slot * 0.42);
+    for (let i = 0; i < openCount; i++) {
+      const sx = x0 + i * slot + (slot - pulseW) * 0.5;
+      pts.push(`${sx.toFixed(1)},${yC}`);
+      pts.push(`${sx.toFixed(1)},${yO}`);
+      pts.push(`${(sx + pulseW).toFixed(1)},${yO}`);
+      pts.push(`${(sx + pulseW).toFixed(1)},${yC}`);
+    }
+    pts.push(`${x0 + w},${yC}`);
+    return pts.join(' ');
+  }
+
+  function renderGaba() {
+    document.getElementById('ga-gaba-ligands').setAttribute('opacity', hasEndoGaba ? '1' : '0.12');
+    const modG = document.getElementById('ga-mod-ligand');
+    const modRect = document.getElementById('ga-mod-rect');
+    const modTxt = document.getElementById('ga-mod-txt');
+    const pore = document.getElementById('ga-pore');
+    const poreT1 = document.getElementById('ga-pore-t1');
+    const poreT2 = document.getElementById('ga-pore-t2');
+    const trace = document.getElementById('ga-trace');
+    const stBox = document.getElementById('ga-state-box');
+    const st1 = document.getElementById('ga-st-t1');
+    const st2 = document.getElementById('ga-st-t2');
+    const st3 = document.getElementById('ga-st-t3');
+    const exp = document.getElementById('ga-explain');
+
+    let opens = 0;
+    if (gabaDrug === 'none') {
+      modG.setAttribute('opacity', '0');
+      opens = hasEndoGaba ? 5 : 0;
+    } else if (gabaDrug === 'bdz') {
+      modG.setAttribute('opacity', '1');
+      modRect.setAttribute('fill', '#0d9488');
+      modTxt.textContent = 'BDZ (α/γ)';
+      opens = hasEndoGaba ? 12 : 0;
+    } else if (gabaDrug === 'zdrug') {
+      modG.setAttribute('opacity', '1');
+      modRect.setAttribute('fill', '#2563eb');
+      modTxt.textContent = 'Zolpidem α1';
+      opens = hasEndoGaba ? 10 : 0;
+    } else if (gabaDrug === 'fluma') {
+      modG.setAttribute('opacity', '1');
+      modRect.setAttribute('fill', '#7c3aed');
+      modTxt.textContent = 'Flumazenil';
+      opens = hasEndoGaba ? 5 : 0;
+    } else {
+      modG.setAttribute('opacity', '1');
+      modRect.setAttribute('fill', '#dc2626');
+      modTxt.textContent = 'β-Carboline';
+      opens = hasEndoGaba ? 1 : 0;
+    }
+
+    trace.setAttribute('points', buildSquareTrace(opens));
+
+    if (!hasEndoGaba) {
+      pore.setAttribute('fill', '#64748b'); poreT1.textContent = '关闭'; poreT2.textContent = '无 GABA 不开';
+      trace.setAttribute('stroke', '#94a3b8');
+      stBox.setAttribute('fill', '#fffbeb'); stBox.setAttribute('stroke', '#f59e0b');
+      st1.textContent = '关键机制：无内源性 GABA → 通道保持关闭！'; st1.setAttribute('fill', '#92400e');
+      st2.textContent = '苯二氮䓬只是正向变构调节剂，自己不能直接打开 Cl⁻ 孔道';
+      st3.textContent = '天花板安全性：单药过量多致长时间睡眠（合用酒精才呼吸抑制）'; st3.setAttribute('fill', '#b45309');
+      exp.innerHTML = '<strong>为什么苯二氮䓬单药过量比巴比妥类安全得多（Ceiling Safety）？</strong>因为苯二氮䓬结合在 α/γ 变构位点，<strong>自身无法打开 Cl⁻ 通道</strong>，只能放大内源性 GABA 的效应！因此受限于体内天然 GABA 释放量，单药过量通常仅引起长时间睡眠——但<strong>一旦与酒精合用则会产生严重呼吸抑制</strong>！';
+      return;
+    }
+
+    if (gabaDrug === 'none') {
+      pore.setAttribute('fill', '#0d9488'); poreT1.textContent = 'Cl⁻'; poreT2.textContent = '生理基线';
+      trace.setAttribute('stroke', '#38bdf8');
+      stBox.setAttribute('fill', '#f8fafc'); stBox.setAttribute('stroke', '#cbd5e1');
+      st1.textContent = '仅内源性 GABA（结合 α/β 界面）'; st1.setAttribute('fill', '#1e293b');
+      st2.textContent = '正常激活 Cl⁻ 内流，产生基础中枢抑制性突触后电位（IPSP）';
+      st3.textContent = '开放频率：基线（1.0×）'; st3.setAttribute('fill', '#0f766e');
+      exp.innerHTML = '<strong>内源性 GABA 基线：</strong>GABA<sub>A</sub> 是五聚体配体门控 Cl⁻ 通道（最常见 (α1)₂(β2)₂γ2）。两个 GABA 分子结合在 <strong>α/β 界面</strong>打开孔道，Cl⁻ 内流使神经元超极化。焦虑症常伴杏仁核 GABA 抑制不足。';
+    } else if (gabaDrug === 'bdz') {
+      pore.setAttribute('fill', '#0f766e'); poreT1.textContent = 'Cl⁻ ↑↑'; poreT2.textContent = '高频内流';
+      trace.setAttribute('stroke', '#2dd4bf');
+      stBox.setAttribute('fill', '#f0fdfa'); stBox.setAttribute('stroke', '#14b8a6');
+      st1.textContent = '苯二氮䓬（如地西泮）：正向变构增强！'; st1.setAttribute('fill', '#115e59');
+      st2.textContent = '结合 α/γ 界面 → 提高对 GABA 亲和力 → Cl⁻ 通道开放频率大增';
+      st3.textContent = '5 大效应：抗焦虑、催眠、肌松、抗惊厥、遗忘（限用 2–4 周！）'; st3.setAttribute('fill', '#0f766e');
+      exp.innerHTML = '<strong>苯二氮䓬（Diazepam、Lorazepam、Temazepam、Midazolam）：</strong>结合 α/γ 界面，把构象平衡推向活化态、提高对 GABA 的亲和力，从而显著提高 <strong>Cl⁻ 通道开放频率</strong>。注意按 t½ 选药（短效替马西泮催眠少宿醉，长效地西泮抗焦虑/抗惊厥），因耐受依赖与戒断仅限短期（2–4 周）使用并必须逐渐减停！';
+    } else if (gabaDrug === 'zdrug') {
+      pore.setAttribute('fill', '#2563eb'); poreT1.textContent = 'Cl⁻ ↑'; poreT2.textContent = '仅 α1 催眠';
+      trace.setAttribute('stroke', '#60a5fa');
+      stBox.setAttribute('fill', '#eff6ff'); stBox.setAttribute('stroke', '#60a5fa');
+      st1.textContent = 'Z 类药（Zolpidem / Zopiclone / Zaleplon）'; st1.setAttribute('fill', '#1e3a8a');
+      st2.textContent = '结构非苯二氮䓬，结合 GABA_A 另一位点且仅选择 α1 亚基';
+      st3.textContent = '只催眠，无抗焦虑作用！（抗焦虑需 α2 亚基）'; st3.setAttribute('fill', '#1d4ed8');
+      exp.innerHTML = '<strong>Z 类催眠药（唑吡坦、佐匹克隆、扎来普隆）：</strong>虽作用于 GABA<sub>A</sub>，但结构上<strong>不是苯二氮䓬</strong>、结合位点不同且<strong>只选择性作用于 α1 亚基</strong>——所以只有催眠作用而<strong>无抗焦虑作用</strong>。仍可能产生耐受依赖与停药反跳性失眠，故仅短期使用！';
+    } else if (gabaDrug === 'fluma') {
+      pore.setAttribute('fill', '#7c3aed'); poreT1.textContent = 'Cl⁻'; poreT2.textContent = '回归基线';
+      trace.setAttribute('stroke', '#a78bfa');
+      stBox.setAttribute('fill', '#f5f3ff'); stBox.setAttribute('stroke', '#a78bfa');
+      st1.textContent = '氟马西尼 Flumazenil（竞争性拮抗剂）'; st1.setAttribute('fill', '#5b21b6');
+      st2.textContent = '占据 α/γ 位点自身无效应，阻断苯二氮䓬增强作用';
+      st3.textContent = '临床用途：抢救苯二氮䓬过量（不影响内源性 GABA 本身）'; st3.setAttribute('fill', '#6d28d9');
+      exp.innerHTML = '<strong>氟马西尼（Flumazenil）：</strong>苯二氮䓬结合位点（α/γ）的<strong>竞争性拮抗剂</strong>，仅占位阻断而不改变受体构象平衡，专用于逆转苯二氮䓬过量中毒。';
+    } else {
+      pore.setAttribute('fill', '#dc2626'); poreT1.textContent = 'Cl⁻ ↓↓'; poreT2.textContent = '几乎不开';
+      trace.setAttribute('stroke', '#f87171');
+      stBox.setAttribute('fill', '#fef2f2'); stBox.setAttribute('stroke', '#f87171');
+      st1.textContent = 'β-咔啉 β-Carboline（反向激动剂）'; st1.setAttribute('fill', '#991b1b');
+      st2.textContent = '结合 α/γ 位点稳定失活构象 → 降低对 GABA 亲和力 → Cl⁻ 内流↓↓';
+      st3.textContent = '后果：抑制减弱 → 诱发/加重焦虑（anxiogenic，研究工具）'; st3.setAttribute('fill', '#b91c1c');
+      exp.innerHTML = '<strong>β-咔啉（β-Carboline，反向激动剂 Inverse Agonist）：</strong>同样结合在苯二氮䓬位点，但效果与地西泮完全相反——把 GABA<sub>A</sub> 受体推向失活构象、降低对 GABA 的亲和力，显著减少 Cl⁻ 开放频率而<strong>诱发严重焦虑（anxiogenic）</strong>。';
+    }
+  }
+
+  // ===== TAB 2: ANTIDEPRESSANTS =====
+  let adDrug = 'ssri';
+  let hasCheese = false;
+
+  function setAD(d) {
+    adDrug = d;
+    const map = { ssri:'active', snri:'active-teal', tca:'active-amber', maoi:'active-red', mirt:'active-purple' };
+    ['ssri','snri','tca','maoi','mirt'].forEach(k => {
+      document.getElementById('ad-' + k).className = 'preset-btn' + (k === d ? ' ' + map[k] : '');
+    });
+    document.getElementById('ssri-timeline-box').style.display = (d === 'ssri') ? 'block' : 'none';
+    document.getElementById('tog-cheese').style.display = (d === 'maoi') ? 'flex' : 'none';
+    if (d !== 'maoi') hasCheese = false;
+    renderAD();
+  }
+
+  function toggleCheese() {
+    hasCheese = !hasCheese;
+    const btn = document.getElementById('tog-cheese');
+    btn.classList.toggle('on-red', hasCheese);
+    btn.setAttribute('aria-pressed', String(hasCheese));
+    renderAD();
+  }
+
+  function renderAD() {
+    const wk = parseInt(document.getElementById('sl-wk').value, 10);
+    const box1a = document.getElementById('ad-box-1a');
+    const txt1a = document.getElementById('ad-txt-1a');
+    const boxMao = document.getElementById('ad-box-mao');
+    const txtMao = document.getElementById('ad-txt-mao');
+    const boxA2 = document.getElementById('ad-box-a2');
+    const txtA2 = document.getElementById('ad-txt-a2');
+    const boxSert = document.getElementById('ad-box-sert');
+    const txtSert = document.getElementById('ad-txt-sert');
+    const boxNet = document.getElementById('ad-box-net');
+    const txtNet = document.getElementById('ad-txt-net');
+    const firing = document.getElementById('ad-firing-txt');
+    const relArr = document.getElementById('ad-rel-arr');
+    const relLbl = document.getElementById('ad-rel-lbl');
+    const cheeseEl = document.getElementById('ad-cheese-alert');
+
+    const outBox = document.getElementById('ad-out-box');
+    const out1 = document.getElementById('ad-out-t1');
+    const out2 = document.getElementById('ad-out-t2');
+    const out3 = document.getElementById('ad-out-t3');
+    const out4 = document.getElementById('ad-out-t4');
+    const out5 = document.getElementById('ad-out-t5');
+
+    const se1 = document.getElementById('ad-se-t1');
+    const se2 = document.getElementById('ad-se-t2');
+    const se3 = document.getElementById('ad-se-t3');
+    const exp = document.getElementById('ad-explain');
+
+    // Reset defaults
+    cheeseEl.setAttribute('opacity', '0');
+    box1a.setAttribute('fill', '#f1f5f9'); box1a.setAttribute('stroke', '#64748b'); txt1a.textContent = '基线负反馈调节'; txt1a.setAttribute('fill', '#475569');
+    boxMao.setAttribute('fill', '#fef3c7'); boxMao.setAttribute('stroke', '#d97706'); txtMao.textContent = '正常降解胞内 5-HT / NA';
+    boxA2.setAttribute('fill', '#f1f5f9'); boxA2.setAttribute('stroke', '#64748b'); txtA2.textContent = '正常负反馈调节'; txtA2.setAttribute('fill', '#475569');
+    boxSert.setAttribute('fill', '#e2e8f0'); boxSert.setAttribute('stroke', '#64748b'); txtSert.textContent = '正常再摄取'; txtSert.setAttribute('fill', '#475569');
+    boxNet.setAttribute('fill', '#e2e8f0'); boxNet.setAttribute('stroke', '#64748b'); txtNet.textContent = '正常再摄取'; txtNet.setAttribute('fill', '#475569');
+
+    if (adDrug === 'ssri') {
+      const wkLabels = [
+        '第 0 周（抑郁基线 · 未服药）',
+        '第 1 周（急性期 · 自身受体踩刹车！）',
+        '第 2 周（过渡期 · 开始脱敏）',
+        '第 3 周（脱敏进行中 · 5-HT 回升）',
+        '第 4 周+（脱敏完成 · 抗抑郁起效！）'
+      ];
+      document.getElementById('ssri-wk-val').textContent = wkLabels[wk];
+
+      if (wk === 0) {
+        firing.textContent = '抑郁基线：5-HT 传递不足'; firing.setAttribute('fill', '#64748b');
+        relArr.setAttribute('stroke', '#94a3b8'); relArr.setAttribute('stroke-width', '2.5'); relArr.setAttribute('class', ''); relArr.setAttribute('marker-end', 'url(#a-gray)');
+        relLbl.textContent = '突触间隙 5-HT 功能性不足';
+        outBox.setAttribute('fill', '#f8fafc'); outBox.setAttribute('stroke', '#94a3b8');
+        out1.textContent = '未治疗基线（单胺理论）'; out1.setAttribute('fill', '#334155');
+        out2.textContent = '脑内 5-HT / NA 功能性不足';
+        out3.textContent = '（Schildkraut 1965）';
+        out4.textContent = '拖动滑块至第 1 → 4 周服 SSRI'; out4.setAttribute('fill', '#2563eb');
+        out5.textContent = '观察为何必须等 2–4 周才起效';
+        exp.innerHTML = '<strong>抑郁单胺基线（第 0 周）：</strong>单胺理论认为抑郁与脑内 NA 和 5-HT 功能性不足有关（另配合 BDNF 神经营养假说与 HPA 轴皮质醇升高）。向右拖动时间轴，观察服用 <strong>SSRI（如西酞普兰 citalopram、舍曲林 sertraline）</strong> 后第 1 周到第 4 周的剧烈转折！';
+      } else if (wk === 1) {
+        boxSert.setAttribute('fill', '#dc2626'); boxSert.setAttribute('stroke', '#7f1d1d'); txtSert.textContent = '⛔ 已阻断'; txtSert.setAttribute('fill', '#fee2e2');
+        box1a.setAttribute('fill', '#fee2e2'); box1a.setAttribute('stroke', '#dc2626'); txt1a.textContent = '⚠ 被过度激活！踩死刹车'; txt1a.setAttribute('fill', '#b91c1c');
+        boxA2.setAttribute('fill', '#fee2e2'); boxA2.setAttribute('stroke', '#dc2626'); txtA2.textContent = '⚠ 5-HT₁B 负反馈抑制释放'; txtA2.setAttribute('fill', '#b91c1c');
+        firing.textContent = '放电被负反馈压制（↓↓）'; firing.setAttribute('fill', '#dc2626');
+        relArr.setAttribute('stroke', '#d97706'); relArr.setAttribute('stroke-width', '3'); relArr.setAttribute('class', ''); relArr.setAttribute('marker-end', 'url(#a-gray)');
+        relLbl.textContent = '突触后 5-HT 尚未升高！';
+        outBox.setAttribute('fill', '#fffbeb'); outBox.setAttribute('stroke', '#f59e0b');
+        out1.textContent = '第 1 周：无效甚至短暂加重！'; out1.setAttribute('fill', '#92400e');
+        out2.textContent = '初期升高的 5-HT 激活 5-HT₁A/₁B';
+        out3.textContent = '自身受体产生负反馈 → 放电减少';
+        out4.textContent = '医嘱：继续服药、勿擅停、查自杀风险'; out4.setAttribute('fill', '#b91c1c');
+        out5.textContent = '（Specimen Paper 1 Q4D v–vi 必考）';
+        exp.innerHTML = '<strong>SSRI 第 1 周（为什么病人吃 1 周抱怨没效还更糟？）：</strong>虽然 SSRI 立刻阻断了 SERT，但初期升高的 5-HT 首先激活抑制性的<strong>胞体树突 5-HT₁A 与突触前 5-HT₁B 自身受体</strong>，踩下负反馈“刹车”抑制神经元放电！<strong>千万不能停药</strong>，应安抚继续服药并尽早复诊监测自杀风险。';
+      } else if (wk === 2) {
+        boxSert.setAttribute('fill', '#dc2626'); boxSert.setAttribute('stroke', '#7f1d1d'); txtSert.textContent = '⛔ 已阻断'; txtSert.setAttribute('fill', '#fee2e2');
+        box1a.setAttribute('fill', '#fef3c7'); box1a.setAttribute('stroke', '#d97706'); txt1a.textContent = '持续刺激 → 开始脱敏下调'; txt1a.setAttribute('fill', '#92400e');
+        firing.textContent = '放电逐步恢复中'; firing.setAttribute('fill', '#d97706');
+        relArr.setAttribute('stroke', '#2563eb'); relArr.setAttribute('stroke-width', '4.5'); relArr.setAttribute('class', 'flow-dash'); relArr.setAttribute('marker-end', 'url(#a-blue)');
+        relLbl.textContent = '突触间隙 5-HT 开始上升';
+        outBox.setAttribute('fill', '#eff6ff'); outBox.setAttribute('stroke', '#60a5fa');
+        out1.textContent = '第 2 周：自身受体开始脱敏'; out1.setAttribute('fill', '#1e3a8a');
+        out2.textContent = '负反馈刹车逐渐松开';
+        out3.textContent = '下游基因表达 / BDNF 开始适应';
+        out4.textContent = '继续坚持用药，即将迎来起效'; out4.setAttribute('fill', '#1d4ed8');
+        out5.textContent = '完整起效常需 2–4 周（总体 2–8 周）';
+        exp.innerHTML = '<strong>SSRI 第 2 周（适应性转折期）：</strong>持续 5-HT 刺激使 5-HT₁A / 5-HT₁B 自身受体开始发生<strong>脱敏与下调（desensitisation &amp; downregulation）</strong>，同时伴随第二信使、基因转录和神经营养因子 BDNF 的缓慢适应。';
+      } else {
+        boxSert.setAttribute('fill', '#dc2626'); boxSert.setAttribute('stroke', '#7f1d1d'); txtSert.textContent = '⛔ 持续阻断'; txtSert.setAttribute('fill', '#fee2e2');
+        box1a.setAttribute('fill', '#dcfce7'); box1a.setAttribute('stroke', '#16a34a'); txt1a.textContent = '✓ 已脱敏下调！刹车失灵'; txt1a.setAttribute('fill', '#166534');
+        boxA2.setAttribute('fill', '#dcfce7'); boxA2.setAttribute('stroke', '#16a34a'); txtA2.textContent = '✓ 5-HT₁B 脱敏 · 释放恢复'; txtA2.setAttribute('fill', '#166534');
+        firing.textContent = '✓ 放电完全恢复 + 阻断再摄取！'; firing.setAttribute('fill', '#16a34a');
+        relArr.setAttribute('stroke', '#0d9488'); relArr.setAttribute('stroke-width', '8'); relArr.setAttribute('class', 'flow-fast'); relArr.setAttribute('marker-end', 'url(#a-teal)');
+        relLbl.textContent = '突触间隙 5-HT 真正大幅升高 ↑↑';
+        outBox.setAttribute('fill', '#dcfce7'); outBox.setAttribute('stroke', '#22c55e');
+        out1.textContent = `✓ 第 ${wk} 周：抗抑郁疗效显现！`; out1.setAttribute('fill', '#166534');
+        out2.textContent = '5-HT₁A/₁B 自身受体脱敏下调';
+        out3.textContent = '负反馈解除 → 突触后 5-HT ↑↑';
+        out4.textContent = '起效后至少巩固 6 月（老人 12 月）'; out4.setAttribute('fill', '#15803d');
+        out5.textContent = '停药须 4 周内渐减，防头颈电击感';
+        exp.innerHTML = '<strong>SSRI 第 3–4 周（四步起效闭环完成）：</strong>① 阻断 SERT 抑制再摄取 → ② 初期激活抑制性 5-HT₁A（胞体树突）与 5-HT₁B（突触前）自身受体 → ③ 持续 <strong>2–4 周后脱敏下调</strong> → ④ 负反馈减弱，5-HT 传递真正升高、情绪改善！注意：<strong>氟西汀和帕罗西汀抑制 CYP2D6</strong>，不可与 TCA 合用。';
+      }
+      se1.textContent = '一线首选（过量较安全，无抗 M/H₁）';
+      se2.textContent = '氟西汀/帕罗西汀抑 CYP2D6（禁配 TCA）';
+      se3.textContent = '禁配圣约翰草（5-HT 综合征）；骤停电击感';
+
+    } else if (adDrug === 'snri') {
+      boxSert.setAttribute('fill', '#0d9488'); boxSert.setAttribute('stroke', '#115e59'); txtSert.textContent = '⛔ 已阻断'; txtSert.setAttribute('fill', '#ccfbf1');
+      boxNet.setAttribute('fill', '#0d9488'); boxNet.setAttribute('stroke', '#115e59'); txtNet.textContent = '⛔ 已阻断'; txtNet.setAttribute('fill', '#ccfbf1');
+      firing.textContent = '双重阻断 5-HT + NA 再摄取'; firing.setAttribute('fill', '#0f766e');
+      relArr.setAttribute('stroke', '#0d9488'); relArr.setAttribute('stroke-width', '7.5'); relArr.setAttribute('class', 'flow-fast'); relArr.setAttribute('marker-end', 'url(#a-teal)');
+      relLbl.textContent = '间隙 5-HT ↑ 且 NA ↑';
+      outBox.setAttribute('fill', '#f0fdfa'); outBox.setAttribute('stroke', '#14b8a6');
+      out1.textContent = 'SNRI（文拉法辛 / 度洛西汀）'; out1.setAttribute('fill', '#115e59');
+      out2.textContent = '同时阻断 SERT 与 NET 转运体';
+      out3.textContent = '升高突触间隙 5-HT 与 NA 双递质';
+      out4.textContent = '用于抑郁症及广泛性焦虑（GAD）'; out4.setAttribute('fill', '#0f766e');
+      out5.textContent = '仍需 2–8 周起效，4 周内渐停';
+      se1.textContent = '无 TCA 明显抗胆碱/心脏毒性';
+      se2.textContent = '不与圣约翰草合用（5-HT 综合征）';
+      se3.textContent = '至少疗程 6 个月，须 4 周渐停';
+      exp.innerHTML = '<strong>SNRI（Venlafaxine 文拉法辛、Duloxetine 度洛西汀）：</strong>同时抑制 5-HT（SERT）和 NA（NET）再摄取，兼治抑郁与焦虑；相比经典 TCA 避开了抗毒蕈碱与严重心脏毒性。';
+
+    } else if (adDrug === 'tca') {
+      boxSert.setAttribute('fill', '#d97706'); boxSert.setAttribute('stroke', '#92400e'); txtSert.textContent = '⛔ 阻断'; txtSert.setAttribute('fill', '#fef3c7');
+      boxNet.setAttribute('fill', '#d97706'); boxNet.setAttribute('stroke', '#92400e'); txtNet.textContent = '⛔ 强阻断'; txtNet.setAttribute('fill', '#fef3c7');
+      firing.textContent = '抑制 NA/5-HT 再摄取（伴多靶点副作用）'; firing.setAttribute('fill', '#b45309');
+      relArr.setAttribute('stroke', '#d97706'); relArr.setAttribute('stroke-width', '6.5'); relArr.setAttribute('class', 'flow-dash'); relArr.setAttribute('marker-end', 'url(#a-blue)');
+      relLbl.textContent = '间隙 NA ↑ / 5-HT ↑';
+      outBox.setAttribute('fill', '#fffbeb'); outBox.setAttribute('stroke', '#f59e0b');
+      out1.textContent = 'TCA（阿米替林 / 丙咪嗪）'; out1.setAttribute('fill', '#92400e');
+      out2.textContent = '活性代谢物 t½ 长易蓄积（如地昔帕明）';
+      out3.textContent = '⚠️ 抗毒蕈碱（口干/视糊/便秘）+ H₁ 镇静';
+      out4.textContent = '⚠️ 过量致严重心脏与中枢毒性！'; out4.setAttribute('fill', '#b91c1c');
+      out5.textContent = '改良 TCA 洛非帕明（lofepramine）更安全';
+      se1.textContent = '过量极危险（心脏/中枢毒性）';
+      se2.textContent = '禁配氟西汀/帕罗西汀（抑 CYP2D6 蓄积）';
+      se3.textContent = '禁配酒精/麻醉药（呼吸抑制）及降压药';
+      exp.innerHTML = '<strong>三环类抗抑郁药 TCA（Amitriptyline 阿米替林、Imipramine 丙咪嗪）：</strong>虽有效抑制 NA/5-HT 再摄取，但因<strong>抗毒蕈碱副作用（口干、视糊、便秘）、H₁ 阻断镇静、长 t½ 活性代谢物蓄积以及过量致命的心脏和中枢毒性</strong>，现已被 SSRI 取代为二线（亦可用于 Ch10 神经病理性疼痛）。';
+
+    } else if (adDrug === 'maoi') {
+      boxMao.setAttribute('fill', '#dc2626'); boxMao.setAttribute('stroke', '#7f1d1d'); txtMao.textContent = '⛔ 共价不可逆锁死 MAO!'; txtMao.setAttribute('fill', '#fee2e2');
+      firing.textContent = hasCheese ? '⚠ 外周 NA 被酪胺大量挤出！' : '胞内降解停止 → 囊泡 5-HT/NA 存量 ↑↑';
+      firing.setAttribute('fill', hasCheese ? '#dc2626' : '#0f766e');
+      relArr.setAttribute('stroke', hasCheese ? '#dc2626' : '#0d9488');
+      relArr.setAttribute('stroke-width', hasCheese ? '9' : '6.5');
+      relArr.setAttribute('class', 'flow-fast');
+      relArr.setAttribute('marker-end', hasCheese ? 'url(#a-red)' : 'url(#a-teal)');
+      relLbl.textContent = hasCheese ? '外周 NA 暴涌 → 血压飙升！' : '囊泡释放 NA / 5-HT 增多';
+      cheeseEl.setAttribute('opacity', hasCheese ? '1' : '0');
+
+      if (hasCheese) {
+        outBox.setAttribute('fill', '#fef2f2'); outBox.setAttribute('stroke', '#dc2626');
+        out1.textContent = '🚨 奶酪反应（高血压危象！）'; out1.setAttribute('fill', '#991b1b');
+        out2.textContent = '肠壁 MAO 被不可逆锁死 → 食物酪胺入血';
+        out3.textContent = '酪胺进入外周神经末梢置换出大量 NA';
+        out4.textContent = '→ 急性重度高血压危象（可致命！）'; out4.setAttribute('fill', '#dc2626');
+        out5.textContent = '对比：RIMA 吗氯贝胺可逆，不会发生！';
+      } else {
+        outBox.setAttribute('fill', '#fffbeb'); outBox.setAttribute('stroke', '#f59e0b');
+        out1.textContent = '不可逆 MAOI（苯乙肼 / 反苯环丙胺）'; out1.setAttribute('fill', '#92400e');
+        out2.textContent = 'MAO-A 优先降解 NA/5-HT（抗抑郁靶点）';
+        out3.textContent = 'A & B 型均降解多巴胺与酪胺';
+        out4.textContent = '点上方「🧀 奶酪反应」开关模拟危象！'; out4.setAttribute('fill', '#b91c1c');
+        out5.textContent = '可逆选择性 MAO-A：吗氯贝胺（RIMA）';
+      }
+      se1.textContent = '禁忌：陈年奶酪/酱油/豆腐/酵母/酸奶';
+      se2.textContent = '禁忌：麻黄碱等拟交感药（同诱高血压）';
+      se3.textContent = '其他：体位性低血压、体重增加、失眠';
+      exp.innerHTML = hasCheese
+        ? '<strong>🚨 奶酪反应（Cheese Reaction）机制：</strong>不可逆非选择性 MAOI（苯乙肼 phenelzine、异卡波肼、反苯环丙胺）锁死了肠壁 MAO，导致食物中的<strong>酪胺（tyramine）</strong>未经降解直接入血，进入外周交感神经末梢<strong>置换出大量去甲肾上腺素（NA）</strong>引发致命<strong>高血压危象</strong>！而<strong>吗氯贝胺（moclobemide，RIMA）</strong>因可逆结合，高浓度酪胺可竞争顶替它被降解，故<strong>不会引起奶酪反应</strong>。'
+        : '<strong>MAOI（单胺氧化酶抑制剂）：</strong>抑制神经元内 MAO 降解，升高 NA 和 5-HT（MAO-A 优先降解 NA/5-HT；MAO-B 抑制剂如司来吉兰用于帕金森）。打开上方「🧀 奶酪反应」开关看高危相互作用！';
+
+    } else {
+      boxA2.setAttribute('fill', '#7c3aed'); boxA2.setAttribute('stroke', '#4c1d95'); txtA2.textContent = '⛔ 阻断 α₂ 自身受体（松刹车！）'; txtA2.setAttribute('fill', '#ede9fe');
+      firing.textContent = '✓ 解除突触前负反馈 → NA & 5-HT 释放↑'; firing.setAttribute('fill', '#6d28d9');
+      relArr.setAttribute('stroke', '#7c3aed'); relArr.setAttribute('stroke-width', '7.5'); relArr.setAttribute('class', 'flow-fast'); relArr.setAttribute('marker-end', 'url(#a-blue)');
+      relLbl.textContent = '不堵转运体，直接促 NA/5-HT 释放！';
+      outBox.setAttribute('fill', '#f5f3ff'); outBox.setAttribute('stroke', '#8b5cf6');
+      out1.textContent = '米氮平 Mirtazapine（四环类）'; out1.setAttribute('fill', '#5b21b6');
+      out2.textContent = '① 拮抗突触前 α₂ 自身受体 → NA 释放↑';
+      out3.textContent = '② 拮抗 5-HT₂C 受体 → 间接 5-HT 释放↑';
+      out4.textContent = '属于「单胺受体拮抗剂」大类'; out4.setAttribute('fill', '#6d28d9');
+      out5.textContent = '同类另见曲唑酮（阻 5-HT₂A/₂C + 摄取）';
+      se1.textContent = '不抑制 SERT/NET，机制独特必考！';
+      se2.textContent = 'L35 必背 6 药之一（NaSSA）';
+      se3.textContent = '起效仍需 2–8 周，须 4 周内渐停';
+      exp.innerHTML = '<strong>米氮平（Mirtazapine，四环类 / 单胺受体拮抗剂）：</strong>不同于 SSRI/SNRI/TCA 阻断再摄取，米氮平通过<strong>拮抗突触前抑制性 α₂ 自身受体</strong>直接解除负反馈增加 NA 释放，并<strong>拮抗 5-HT₂C 受体</strong>间接增加 5-HT 释放！';
+    }
+  }
+
+  // ===== 3 SELF-TEST MCQs =====
+  const questions = [
+    {
+      stem: '1. 关于苯二氮䓬（如地西泮）、唑吡坦（zolpidem）、氟马西尼（flumazenil）与 β-咔啉在 GABA_A 受体上的作用，哪项完全正确？',
+      options: [
+        'A. 苯二氮䓬结合在 α/β 界面直接替代 GABA 打开 Cl⁻ 通道，因此单药过量极易致死',
+        'B. 苯二氮䓬结合 α/γ 界面变构提高对 GABA 亲和力（需内源性 GABA）；氟马西尼为竞争性拮抗剂；β-咔啉为致焦虑反向激动剂；唑吡坦只选 α1 故仅催眠不抗焦虑',
+        'C. 唑吡坦结构属于长效苯二氮䓬，主要作用于 α2 亚基抗焦虑',
+        'D. 氟马西尼是反向激动剂，通过增加 Cl⁻ 内流抢救苯二氮䓬戒断'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch11 §4–5、§9）：GABA 结合 α/β 界面，苯二氮䓬结合 α/γ 界面变构增强（天花板安全性，但合用酒精可致严重呼吸抑制）；氟马西尼竞争拮抗救过量；β-咔啉反向激动致焦虑；Z 类药只选 α1 催眠不抗焦虑。'
+    },
+    {
+      stem: '2. 抑郁患者服用西酞普兰（citalopram，SSRI）1 周后复诊抱怨“完全没效且感觉更糟”。最准确的分子机制解释与临床建议是？',
+      options: [
+        'A. 立即骤停西酞普兰，说明病人对所有 SSRI 先天耐药',
+        'B. 西酞普兰半衰期太短，需要一周内将剂量翻 4 倍',
+        'C. SSRI 初期升高的 5-HT 先激活抑制性胞体树突 5-HT₁A 与突触前 5-HT₁B 自身受体产生负反馈；须持续 2–4 周待其脱敏下调才见效，应建议继续服药、勿擅停并尽早复诊监测自杀风险',
+        'D. 西酞普兰抑制肠壁 MAO 诱发了奶酪反应'
+      ],
+      ans: 2,
+      exp: '正确选 C（Specimen Paper 1 Q4D v–vi 满分要点）：所有抗抑郁药均需 2–8 周适应性改变；SSRI 四步脱敏（阻 SERT → 激活 5-HT₁A/₁B 自身受体负反馈 → 2–4 周脱敏下调 → 负反馈减弱见效）；务必继续服药、不骤停、严密监测自杀风险。'
+    },
+    {
+      stem: '3. 对比不同抗抑郁药的机制与安全性，下列哪项叙述正确？',
+      options: [
+        'A. 可逆选择性 MAO-A 抑制剂吗氯贝胺（moclobemide）比苯乙肼更容易引起致命奶酪反应',
+        'B. 不可逆 MAOI 抑制肠壁 MAO 使食物酪胺入血置换 NA 引发奶酪反应（吗氯贝胺因可逆不会）；米氮平（mirtazapine）通过拮抗突触前 α₂ 自身受体与 5-HT₂C 增加 NA 与 5-HT 释放',
+        'C. 氟西汀和帕罗西汀应常规与阿米替林（TCA）联合以增强疗效',
+        'D. 抑郁缓解后 1 个月即可立刻停服 SSRI，无须逐步减量'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch11 §15、§17、§19–20）：不可逆 MAOI 致奶酪反应而 RIMA 吗氯贝胺不会；米氮平阻断 α₂ 与 5-HT₂C；氟西汀/帕罗西汀抑制 CYP2D6 禁配 TCA；抗抑郁药起效后至少服 6 个月（老人 12 个月）且须 4 周内渐停以防电击感等停药症状。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setGabaDrug('bdz');
+  setAD('ssri');
+  renderQuiz();
+</script>
+</body>
+</html>

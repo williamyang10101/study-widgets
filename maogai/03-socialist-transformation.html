@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>03 新民主主义五种经济成分与一化三改演进</title>
+<style>
+  :root {
+    --bg: #f8f7f5;
+    --card: #ffffff;
+    --ink: #1a202c;
+    --muted: #556275;
+    --line: #e2e4ea;
+    --primary: #b91c1c;
+    --primary-soft: #fef2f2;
+    --gold: #b45309;
+    --gold-soft: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(26, 32, 44, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 56%, #d97706 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.94); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-gold { background: #fef3c7; color: #92400e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #991b1b;
+    color: #fff;
+    border-color: #991b1b;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 { margin: 0 0 5px; font-size: 13.5px; color: #334155; }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1px dashed #d97706;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .slider-group {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--primary); background: var(--primary-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--primary-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) {
+    .tab-bar { grid-template-columns: 1fr; }
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tab-btn strong { display: block; font-size: 14.5px; color: var(--ink); }
+  .tab-btn small { font-size: 12px; color: var(--muted); }
+  .tab-btn.active { border-color: #b91c1c; background: #fef2f2; }
+
+  .step-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 720px) {
+    .step-cards { grid-template-columns: 1fr; }
+  }
+  .step-card {
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+  }
+  .step-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .step-card h4 { margin: 0 0 6px; font-size: 15px; }
+  .step-card p { margin: 0; font-size: 13px; color: #334155; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">毛泽东思想和中国特色社会主义理论体系概论（2023 年版） · 第三章 · 互动演进</div>
+    <h1>新民主主义五种经济成分与“一化三改”演进</h1>
+    <p class="subtitle">拖动 1949 → 1953 → 1956 历史滑块看五种经济成分如何归并，切换三大改造阶梯图一秒记牢“四马分肥”与“定股定息”</p>
+  </header>
+
+  <!-- Module 1: Transition Slider -->
+  <section class="card">
+    <h2 class="section-title">模块一：1949 → 1956 过渡时期经济成分演进滑块 <span class="pill">5 种成分 → 一化三改 → 社会主义基本制度确立</span></h2>
+    <div class="chip-row">
+      <button type="button" class="chip-btn active" id="st-0" onclick="setStage(0)">1949 建国初期：5 种经济成分（主要 3 种）</button>
+      <button type="button" class="chip-btn" id="st-1" onclick="setStage(1)">1953 总路线：“一化三改”鸟的主体与两翼</button>
+      <button type="button" class="chip-btn" id="st-2" onclick="setStage(2)">1956 改造完成：社会主义公有制确立</button>
+    </div>
+    <div class="slider-group">
+      <div class="slider-head">
+        <span>拖动历史演进阶段滑块</span>
+        <span class="slider-val" id="stage-val">阶段 1：1949–1952 新民主主义社会</span>
+      </div>
+      <input type="range" id="stage-slider" min="0" max="2" step="1" value="0" oninput="setStage(Number(this.value))">
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 540 315" role="img" aria-label="过渡时期经济成分与一化三改演化图" id="trans-svg"></svg>
+      </div>
+      <div class="panel" id="trans-panel"></div>
+    </div>
+  </section>
+
+  <!-- Module 2: Three Transformations Tabs -->
+  <section class="card">
+    <h2 class="section-title">模块二：三大改造演进三步曲交互图 <span class="pill pill-gold">农业 · 手工业 · 资本主义工商业</span></h2>
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" id="tr-agri" onclick="selectSector('agri')" role="tab" aria-selected="true">
+        <strong>一、农业社会主义改造</strong>
+        <small>互助组 → 初级社 → 高级社</small>
+      </button>
+      <button type="button" class="tab-btn" id="tr-hand" onclick="selectSector('hand')" role="tab" aria-selected="false">
+        <strong>二、手工业社会主义改造</strong>
+        <small>供销小组 → 供销合作社 → 生产合作社</small>
+      </button>
+      <button type="button" class="tab-btn" id="tr-cap" onclick="selectSector('cap')" role="tab" aria-selected="false">
+        <strong>三、资本主义工商业（和平赎买）</strong>
+        <small>加工订货 → 个别合营（四马分肥）→ 全行业（定股定息）</small>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 820 215" role="img" aria-label="三大改造三步演进阶梯图" id="sector-svg"></svg>
+    </div>
+
+    <div class="step-cards" id="sector-steps"></div>
+    <div class="tip-bar" id="sector-tip"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道即时自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>毛泽东思想和中国特色社会主义理论体系概论（2023 年版）第三章互动课件 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const stages = [
+    {
+      val: '阶段 1：1949–1952 建国初期（新民主主义社会）',
+      border: '#b91c1c',
+      title: '新民主主义社会：过渡性社会形态与 5 种经济成分',
+      points: [
+        '<strong>社会性质</strong>：不是一个独立的社会形态，而是由新民主主义向社会主义转变的<strong>过渡性社会形态</strong>。',
+        '<strong>5 种经济成分</strong>：① 社会主义性质的国营经济（领导地位）；② 半社会主义性质的合作社经济（过渡形式）；③ 农民和手工业者的个体经济；④ 私人资本主义经济；⑤ 国家资本主义经济（过渡形式）。',
+        '<strong>归结为 3 种主要经济成分</strong>：<strong>社会主义经济、个体经济、资本主义经济</strong>。',
+        '<strong>社会主要矛盾</strong>：随着土地改革基本完成，<strong>工人阶级和资产阶级的矛盾</strong>逐步成为我国社会的主要矛盾。'
+      ],
+      quote: '“半社会主义性质的合作社经济是个体经济向社会主义集体经济过渡的形式，国家资本主义经济是私人资本主义经济向社会主义国营经济过渡的形式。”',
+      svg: `
+        <text x="270" y="24" font-size="14" font-weight="800" fill="#1e293b" text-anchor="middle">1949 建国初期：5 种经济成分 → 归结为 3 种主要成分</text>
+        <rect x="20" y="42" width="230" height="44" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="135" y="61" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">① 社会主义性质的国营经济</text>
+        <text x="135" y="77" font-size="10.5" fill="#7f1d1d" text-anchor="middle">居于领导地位</text>
+
+        <rect x="20" y="96" width="230" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="135" y="115" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">② 半社会主义性质的合作社经济</text>
+        <text x="135" y="131" font-size="10.5" fill="#78350f" text-anchor="middle">过渡形式（个体 → 集体）</text>
+
+        <rect x="20" y="150" width="230" height="44" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="135" y="169" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">③ 农民和手工业者的个体经济</text>
+        <text x="135" y="185" font-size="10.5" fill="#115e59" text-anchor="middle">比重最大 · 十字路口</text>
+
+        <rect x="20" y="204" width="230" height="44" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="135" y="223" font-size="12.5" font-weight="800" fill="#1e40af" text-anchor="middle">④ 私人资本主义经济</text>
+        <text x="135" y="239" font-size="10.5" fill="#1e3a8a" text-anchor="middle">民族资产阶级两面性</text>
+
+        <rect x="20" y="258" width="230" height="44" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="135" y="277" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">⑤ 国家资本主义经济</text>
+        <text x="135" y="293" font-size="10.5" fill="#4c1d95" text-anchor="middle">过渡形式（私资 → 国营）</text>
+
+        <path d="M 258 64 L 312 84" stroke="#b91c1c" stroke-width="2.5"/>
+        <path d="M 258 118 L 312 162" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M 258 172 L 312 172" stroke="#0f766e" stroke-width="2.5"/>
+        <path d="M 258 226 L 312 246" stroke="#1d4ed8" stroke-width="2.5"/>
+        <path d="M 258 280 L 312 256" stroke="#6d28d9" stroke-width="2" stroke-dasharray="4 3"/>
+
+        <rect x="316" y="54" width="204" height="62" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.2"/>
+        <text x="418" y="80" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">主要成分 1：社会主义经济</text>
+        <text x="418" y="100" font-size="11" fill="#7f1d1d" text-anchor="middle">对应：工人阶级（领导力量）</text>
+
+        <rect x="316" y="138" width="204" height="62" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="418" y="164" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">主要成分 2：个体经济</text>
+        <text x="418" y="184" font-size="11" fill="#115e59" text-anchor="middle">对应：农民与小资产阶级</text>
+
+        <rect x="316" y="222" width="204" height="62" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="418" y="248" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">主要成分 3：资本主义经济</text>
+        <text x="418" y="268" font-size="11" fill="#1e3a8a" text-anchor="middle">对应：民族资产阶级</text>
+      `
+    },
+    {
+      val: '阶段 2：1953 党在过渡时期的总路线（“一化三改”）',
+      border: '#b45309',
+      title: '过渡时期总路线：“一化”是主体，“三改”是两翼',
+      points: [
+        '<strong>时间起止（高频坑）</strong>：从<strong>中华人民共和国成立（1949）</strong>到<strong>社会主义改造基本完成（1956）</strong>，绝不是从 1953 年才开始！',
+        '<strong>“一化”是主体</strong>：逐步实现国家的<strong>社会主义工业化</strong>（发展生产力）。',
+        '<strong>“三改”是两翼</strong>：逐步实现国家对个体农业、手工业和资本主义工商业的<strong>社会主义改造</strong>（变革生产关系）。',
+        '<strong>实质</strong>：建设与改造同时并举，体现了<strong>解放生产力与发展生产力、变革生产关系与发展生产力的有机统一</strong>。'
+      ],
+      quote: '“它们之间相互联系，不可分离，可以比喻为鸟的‘主体’和‘两翼’。其中，‘一化’是‘主体’，‘三改’是‘两翼’，两者相辅相成、相互促进。”',
+      svg: `
+        <text x="270" y="26" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">1953 过渡时期总路线：鸟的“主体”与“两翼”</text>
+        <!-- Left wing -->
+        <path d="M 190 155 C 120 96, 48 92, 22 140 C 56 178, 126 198, 190 185 Z" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.4"/>
+        <text x="106" y="140" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">左翼：农业与手工业</text>
+        <text x="106" y="160" font-size="11" fill="#115e59" text-anchor="middle">个体私有 → 集体公有</text>
+        <!-- Right wing -->
+        <path d="M 350 155 C 420 96, 492 92, 518 140 C 484 178, 414 198, 350 185 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>
+        <text x="434" y="140" font-size="12.5" font-weight="800" fill="#1e40af" text-anchor="middle">右翼：资本主义工商业</text>
+        <text x="434" y="160" font-size="11" fill="#1e3a8a" text-anchor="middle">和平赎买 → 全民公有</text>
+        <!-- Body -->
+        <ellipse cx="270" cy="168" rx="84" ry="54" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+        <text x="270" y="156" font-size="14.5" font-weight="800" fill="#991b1b" text-anchor="middle">主体：“一化”</text>
+        <text x="270" y="177" font-size="12.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">社会主义工业化</text>
+        <text x="270" y="196" font-size="10.5" fill="#991b1b" text-anchor="middle">（发展生产力）</text>
+        <!-- Bottom unity box -->
+        <rect x="44" y="246" width="452" height="52" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="270" y="268" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">建设与改造同时并举 · 相辅相成、相互促进</text>
+        <text x="270" y="287" font-size="11.5" fill="#78350f" text-anchor="middle">解放生产力与发展生产力、变革生产关系与发展生产力的有机统一</text>
+      `
+    },
+    {
+      val: '阶段 3：1956 年底三大改造基本完成（确立社会主义基本制度）',
+      border: '#15803d',
+      title: '1956 年底：公有制成为经济基础，确立社会主义基本制度',
+      points: [
+        '<strong>经济结构巨变</strong>：农业、手工业个体所有制基本转变为<strong>劳动群众集体所有制</strong>；资本主义私有制基本转变为<strong>国家所有即全民所有制</strong>（社会主义公有制占绝对主体，加上极少量个体/公私合营过渡残余）。',
+        '<strong>历史标志</strong>：标志着中国历史上长达数千年的<strong>阶级剥削制度的结束</strong>和<strong>社会主义基本制度的确立</strong>，进入社会主义初级阶段！',
+        '<strong>政治制度配套</strong>：1954 年宪法确立根本政治制度（人民代表大会制度）与基本政治制度（多党合作和政治协商制度、民族区域自治制度）。',
+        '<strong>重大意义</strong>：中国历史上<strong>最深刻最伟大的社会变革</strong>，为当代中国一切发展进步奠定了<strong>根本政治前提和制度基础</strong>。'
+      ],
+      quote: '“1956年底，我国对农业、手工业和资本主义工商业的社会主义改造基本完成……社会主义公有制已成为我国社会的经济基础，标志着社会主义基本制度的确立。”',
+      svg: `
+        <text x="270" y="26" font-size="14" font-weight="800" fill="#15803d" text-anchor="middle">1956 年底：三大改造完成后的经济基础结构</text>
+        <!-- Large public ownership block -->
+        <rect x="30" y="48" width="480" height="162" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>
+        <text x="270" y="74" font-size="14" font-weight="800" fill="#14532d" text-anchor="middle">社会主义公有制已成为我国社会的经济基础（占绝对主导）</text>
+
+        <rect x="52" y="92" width="206" height="98" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="155" y="122" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">① 全民所有制（国营经济）</text>
+        <text x="155" y="144" font-size="11.5" fill="#7f1d1d" text-anchor="middle">原国营经济 +</text>
+        <text x="155" y="164" font-size="11.5" fill="#7f1d1d" text-anchor="middle">全行业公私合营（资本主义改造）</text>
+
+        <rect x="282" y="92" width="206" height="98" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+        <text x="385" y="122" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">② 劳动群众集体所有制</text>
+        <text x="385" y="144" font-size="11.5" fill="#115e59" text-anchor="middle">高级农业生产合作社 +</text>
+        <text x="385" y="164" font-size="11.5" fill="#115e59" text-anchor="middle">手工业生产合作社</text>
+
+        <rect x="30" y="226" width="480" height="68" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="270" y="252" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">③ 极少量个体经济残余（剥削制度已彻底结束）</text>
+        <text x="270" y="276" font-size="11.5" fill="#78350f" text-anchor="middle">1949 建国 ≠ 社会主义确立；1956 底三大改造完成才标志着社会主义基本制度确立！</text>
+      `
+    }
+  ];
+
+  function setStage(idx) {
+    document.getElementById('stage-slider').value = idx;
+    [0, 1, 2].forEach(k => document.getElementById('st-' + k).classList.toggle('active', k === idx));
+    const s = stages[idx];
+    document.getElementById('stage-val').textContent = s.val;
+    document.getElementById('trans-svg').innerHTML = s.svg;
+    const p = document.getElementById('trans-panel');
+    p.style.borderColor = s.border;
+    p.innerHTML = `
+      <h3 style="margin:0 0 8px; font-size:16px; color:${s.border};">${s.title}</h3>
+      <div class="detail-block">
+        <h3>核心考点</h3>
+        <ul>${s.points.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+      <div class="quote-box"><strong>教材原句：</strong>${s.quote}</div>
+    `;
+  }
+
+  const sectors = {
+    agri: {
+      svg: `
+        <defs><marker id="m-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker></defs>
+        <text x="410" y="26" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">农业社会主义改造：循序渐进三步曲</text>
+        <rect x="24" y="122" width="218" height="72" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="133" y="150" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">第一步：互助组</text>
+        <text x="133" y="174" font-size="12" fill="#115e59" text-anchor="middle">社会主义萌芽性质</text>
+
+        <path d="M 244 150 L 296 122" stroke="#0f766e" stroke-width="3" marker-end="url(#m-ag)"/>
+
+        <rect x="300" y="84" width="220" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="410" y="112" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">第二步：初级农业生产合作社</text>
+        <text x="410" y="136" font-size="12" fill="#78350f" text-anchor="middle">半社会主义性质（土地入股分红）</text>
+
+        <path d="M 522 114 L 574 86" stroke="#0f766e" stroke-width="3" marker-end="url(#m-ag)"/>
+
+        <rect x="578" y="46" width="218" height="76" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.4"/>
+        <text x="687" y="75" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">第三步：高级农业生产合作社</text>
+        <text x="687" y="99" font-size="12" fill="#7f1d1d" text-anchor="middle">完全社会主义性质（按劳分配）</text>
+      `,
+      steps: [
+        { tag: '萌芽性质', bg: '#ccfbf1', col: '#0f766e', title: '① 互助组', desc: '土地、耕畜等生产资料仍归农民个人所有，实行共同劳动、换工互助，具有社会主义萌芽性质。' },
+        { tag: '半社会主义性质', bg: '#fef3c7', col: '#92400e', title: '② 初级农业生产合作社', desc: '特点是“土地入股、统一经营”，实行按劳分配与土地入股分红相结合，具有半社会主义性质。' },
+        { tag: '完全社会主义性质', bg: '#fee2e2', col: '#991b1b', title: '③ 高级农业生产合作社', desc: '生产资料归集体所有，取消土地报酬，实行完全的按劳分配，具有完全社会主义性质。' }
+      ],
+      tip: '<strong>农业改造原则与阶级政策：</strong>遵循<strong>自愿互利、典型示范、国家帮助</strong>的原则；阶级政策是<strong>依靠贫下中农，发展互助合作，由逐步限制到最后消灭富农剥削</strong>。'
+    },
+    hand: {
+      svg: `
+        <defs><marker id="m-hd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker></defs>
+        <text x="410" y="26" font-size="15" font-weight="800" fill="#1e40af" text-anchor="middle">手工业社会主义改造：由供销到生产三步曲</text>
+        <rect x="24" y="122" width="218" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="133" y="150" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">第一步：手工业供销小组</text>
+        <text x="133" y="174" font-size="12" fill="#1e3a8a" text-anchor="middle">社会主义萌芽性质</text>
+
+        <path d="M 244 150 L 296 122" stroke="#1d4ed8" stroke-width="3" marker-end="url(#m-hd)"/>
+
+        <rect x="300" y="84" width="220" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="410" y="112" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">第二步：手工业供销合作社</text>
+        <text x="410" y="136" font-size="12" fill="#78350f" text-anchor="middle">半社会主义性质</text>
+
+        <path d="M 522 114 L 574 86" stroke="#1d4ed8" stroke-width="3" marker-end="url(#m-hd)"/>
+
+        <rect x="578" y="46" width="218" height="76" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.4"/>
+        <text x="687" y="75" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">第三步：手工业生产合作社</text>
+        <text x="687" y="99" font-size="12" fill="#7f1d1d" text-anchor="middle">社会主义性质集体经济组织</text>
+      `,
+      steps: [
+        { tag: '萌芽性质', bg: '#dbeafe', col: '#1e40af', title: '① 手工业供销小组', desc: '由国营商业或供销合作社供给原料、包销产品，生产资料仍归手工业者私有，具有社会主义萌芽性质。' },
+        { tag: '半社会主义性质', bg: '#fef3c7', col: '#92400e', title: '② 手工业供销合作社', desc: '从供销方面组织起来，逐步积累公共积累、添置公有生产工具，具有半社会主义性质。' },
+        { tag: '社会主义性质', bg: '#fee2e2', col: '#991b1b', title: '③ 手工业生产合作社', desc: '生产资料归集体所有，实行统一经营、按劳分配，成为社会主义性质的集体经济组织。' }
+      ],
+      tip: '<strong>手工业改造记忆口诀：</strong>与农业三步的性质完全平行——<strong>萌芽 → 半社会主义 → 社会主义</strong>，名称按“<strong>供销小组 → 供销合作社 → 生产合作社</strong>”由流通深入到生产！'
+    },
+    cap: {
+      svg: `
+        <defs><marker id="m-cp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#b91c1c"/></marker></defs>
+        <text x="410" y="24" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">资本主义工商业和平赎买三步曲（含“四马分肥”图解）</text>
+
+        <rect x="18" y="54" width="186" height="126" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="111" y="78" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">① 初级形式国家资本主义</text>
+        <text x="111" y="100" font-size="11.5" fill="#334155" text-anchor="middle">委托加工 · 计划订货</text>
+        <text x="111" y="118" font-size="11.5" fill="#334155" text-anchor="middle">统购包销 · 经销代销</text>
+        <text x="111" y="144" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">性质：具有社会主义因素</text>
+        <text x="111" y="164" font-size="11" fill="#b45309" text-anchor="middle">利润：实行“四马分肥”</text>
+
+        <path d="M 206 116 L 236 116" stroke="#b91c1c" stroke-width="3" marker-end="url(#m-cp)"/>
+
+        <rect x="240" y="42" width="320" height="154" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.4"/>
+        <text x="400" y="66" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">② 个别企业公私合营（半社会主义性质）</text>
+        <text x="400" y="84" font-size="11.5" fill="#78350f" text-anchor="middle">公方居领导地位 · 利润仍实行“四马分肥”</text>
+        <!-- Four horses diagram -->
+        <rect x="254" y="96" width="140" height="38" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+        <text x="324" y="119" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">1. 国家所得税</text>
+        <rect x="406" y="96" width="140" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="476" y="119" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">2. 企业公积金</text>
+        <rect x="254" y="144" width="140" height="38" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="324" y="167" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">3. 工人福利费</text>
+        <rect x="406" y="144" width="140" height="38" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="476" y="167" font-size="11.5" font-weight="800" fill="#6d28d9" text-anchor="middle">4. 资方红利（约1/4）</text>
+
+        <path d="M 562 116 L 592 116" stroke="#b91c1c" stroke-width="3" marker-end="url(#m-cp)"/>
+
+        <rect x="596" y="54" width="206" height="126" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.4"/>
+        <text x="699" y="78" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">③ 全行业公私合营</text>
+        <text x="699" y="102" font-size="11.5" fill="#7f1d1d" text-anchor="middle">清产核资 · 定股定息</text>
+        <text x="699" y="120" font-size="11.5" fill="#7f1d1d" text-anchor="middle">（年息 5% · 不再四马分肥）</text>
+        <text x="699" y="146" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">性质：基本上成为</text>
+        <text x="699" y="164" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">社会主义国营性质企业</text>
+      `,
+      steps: [
+        { tag: '具有社会主义因素', bg: '#dbeafe', col: '#1e40af', title: '① 初级形式国家资本主义', desc: '工业实行委托加工、计划订货、统购包销，商业实行委托经销、代销；企业利润实行“四马分肥”，剥削受到限制。' },
+        { tag: '半社会主义性质', bg: '#fef3c7', col: '#92400e', title: '② 个别企业的公私合营', desc: '国家派公方代表入企居领导地位，利润仍实行“四马分肥”（国家所得税、企业公积金、工人福利费、资方红利约占 1/4）。' },
+        { tag: '基本为社会主义国营性质', bg: '#fee2e2', col: '#991b1b', title: '③ 全行业的公私合营', desc: '1956 年高潮，清产核资、实行“定股定息”（按股拿固定年息，不再实行四马分肥），企业生产关系发生根本变化。' }
+      ],
+      tip: '<strong>★ 大题与选择双杀提醒：</strong>① “四马分肥”只在前两步（初级形式 &amp; 个别公私合营）实行，到了<strong>全行业公私合营改行“定股定息”</strong>！② 社会主义改造三条历史经验：坚持工业化建设与改造同时并举；采取积极引导、逐步过渡的方式；用和平方法进行改造。'
+    }
+  };
+
+  function selectSector(sec) {
+    ['agri', 'hand', 'cap'].forEach(k => {
+      const act = k === sec;
+      const el = document.getElementById('tr-' + k);
+      el.classList.toggle('active', act);
+      el.setAttribute('aria-selected', String(act));
+    });
+    const s = sectors[sec];
+    document.getElementById('sector-svg').innerHTML = s.svg;
+    document.getElementById('sector-steps').innerHTML = s.steps.map(st => `
+      <div class="step-card">
+        <span class="tag" style="background:${st.bg}; color:${st.col};">${st.tag}</span>
+        <h4>${st.title}</h4>
+        <p>${st.desc}</p>
+      </div>
+    `).join('');
+    document.getElementById('sector-tip').innerHTML = s.tip;
+  }
+
+  const questions = [
+    {
+      stem: '1. 在新民主主义社会的五种经济成分中，属于过渡形式的两种经济成分分别是（ ）。',
+      options: [
+        'A. 国营经济和个体经济',
+        'B. 合作社经济和国家资本主义经济',
+        'C. 私人资本主义经济和个体经济',
+        'D. 国营经济和国家资本主义经济'
+      ],
+      ans: 1,
+      exp: '正确选 B。半社会主义性质的合作社经济（个体→集体）和国家资本主义经济（私资→国营）是两种过渡形式；归结起来，主要的经济成分是三种：社会主义经济、个体经济、资本主义经济。'
+    },
+    {
+      stem: '2. 党在过渡时期的总路线被概括为“一化三改”，形象地比喻为鸟的“主体”和“两翼”。关于这条总路线，表述正确的是（ ）。',
+      options: [
+        'A. 过渡时期是从 1953 年提出总路线到 1956 年改造基本完成',
+        'B. “三改”是鸟的主体，“一化”是鸟的两翼',
+        'C. “一化”是主体（社会主义工业化），“三改”是两翼（三大改造），建设与改造同时并举',
+        'D. 1949 年新中国成立标志着社会主义基本制度在中国确立'
+      ],
+      ans: 2,
+      exp: '正确选 C。过渡时期起止是 1949 年新中国成立到 1956 年底三大改造基本完成（A 错）；“一化”是主体、“三改”是两翼（B 颠倒）；1956 年底三大改造基本完成才标志社会主义基本制度确立（D 错）。'
+    },
+    {
+      stem: '3. 在对资本主义工商业实行社会主义改造的过程中，“四马分肥”具体包括哪四个方面？全行业公私合营后改行什么分配方式？（ ）',
+      options: [
+        'A. 国家所得税、企业公积金、工人福利费、资方红利；全行业合营后改行“定股定息”',
+        'B. 国家所得税、企业公积金、银行利息、资方红利；全行业合营后继续“四马分肥”',
+        'C. 土地分红、企业公积金、工人福利费、资方红利；全行业合营后改行“按劳分配”',
+        'D. 国家所得税、地方税收、工人福利费、资方红利；全行业合营后改行“定股定息”'
+      ],
+      ans: 0,
+      exp: '正确选 A。“四马分肥”是国家所得税、企业公积金、工人福利费、资方红利（约占 1/4），实行于初级形式国家资本主义和个别企业公私合营阶段；进入全行业公私合营后，国家实行清产核资、“定股定息”。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  setStage(0);
+  selectSector('cap');
+  renderQuiz();
+</script>
+</body>
+</html>

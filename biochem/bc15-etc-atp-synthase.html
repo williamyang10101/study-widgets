@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC15 电子传递链质子泵与 ATP 合酶旋转催化 · Electron Transport Chain &amp; ATP Synthase</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --slate: #475569;
+    --slate-soft: #f1f5f9;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active small { color: #0f766e; }
+  .preset-btn.active-blue {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active-blue small { color: #1d4ed8; }
+  .preset-btn.active-red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .preset-btn.active-red small { color: #b91c1c; }
+  .preset-btn.active-amber {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+  .preset-btn.active-amber small { color: #b45309; }
+  .preset-btn.active-purple {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .preset-btn.active-purple small { color: #6d28d9; }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    width: 100%;
+  }
+  .toggle-row.on { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 14px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on .switch { background: var(--teal); }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on .switch::after,
+  .toggle-row.on-purple .switch::after,
+  .toggle-row.on-amber .switch::after,
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .slider-sub { font-size: 12px; color: var(--muted); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  .dual-svg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-wide { min-width: 600px; }
+  .flow-dash {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.1s linear infinite;
+  }
+  .flow-slow {
+    stroke-dasharray: 6 8;
+    animation: dashMove 2.6s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13px; }
+  .bar-track {
+    height: 16px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .warn-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .danger-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .data-table th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+  .data-table tr.hi td { background: var(--teal-soft); font-weight: 700; color: #115e59; }
+  .table-wrap { overflow-x: auto; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  .action-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    background: var(--teal);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .action-btn:active { opacity: 0.85; }
+  .action-btn.sec {
+    background: #fff;
+    color: var(--teal);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; }
+  .rotor-panel { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC15 氧化磷酸化 · 互动课件</div>
+    <h1>电子传递链质子泵（4-0-4-2）与 ATP 合酶旋转催化 + 抑制剂/解偶联实验室</h1>
+    <p class="subtitle">Electron Transport Chain (Complexes I–IV, Ubiquinone, Cytochrome c), Rotary ATP Synthase (L–T–O) &amp; Inhibitors vs Uncouplers</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：选择电子供体，并投加抑制剂 / 解偶联剂 <span class="pill">实时看耗氧 vs ATP 合成</span></h2>
+    <div class="presets" role="group" aria-label="电子供体选择">
+      <button type="button" class="preset-btn active" id="don-both" onclick="setDonor('both')">
+        <span>① NADH + FADH₂ 同时供电子</span>
+        <small>NADH = 10 H⁺ (2.5 ATP) · FADH₂ = 6 H⁺ (1.5 ATP)</small>
+      </button>
+      <button type="button" class="preset-btn" id="don-nadh" onclick="setDonor('nadh')">
+        <span>② 仅 NADH（经复合体 I 入口）</span>
+        <small>经 I (4) → III (4) → IV (2) = 10 H⁺ ÷ 4 = 2.5 ATP</small>
+      </button>
+      <button type="button" class="preset-btn" id="don-fadh" onclick="setDonor('fadh')">
+        <span>③ 仅 FADH₂（经复合体 II 入口）</span>
+        <small>跳过 I！经 II (0) → III (4) → IV (2) = 6 H⁺ ÷ 4 = 1.5 ATP</small>
+      </button>
+    </div>
+
+    <div style="font-size:13.5px;font-weight:700;margin:8px 0 4px;">抑制剂 / 解偶联剂实验室（Inhibitor &amp; Uncoupler Lab）：</div>
+    <div class="lab-grid" role="group" aria-label="呼吸链抑制剂与解偶联剂">
+      <button type="button" class="preset-btn active" id="ag-none" onclick="setAgent('none')">
+        <span>正常偶联呼吸</span><small>Normal coupled state</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-rot" onclick="setAgent('rotenone')">
+        <span>鱼藤酮 Rotenone</span><small>阻断复合体 I</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-anti" onclick="setAgent('antimycin')">
+        <span>抗霉素 A Antimycin A</span><small>阻断复合体 III</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-cn" onclick="setAgent('cyanide')">
+        <span>氰化物 / CO Cyanide</span><small>阻断复合体 IV</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-oli" onclick="setAgent('oligomycin')">
+        <span>寡霉素 Oligomycin</span><small>堵死 ATP synthase Fo</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-dnp" onclick="setAgent('dnp')">
+        <span>2,4-dinitrophenol</span><small>化学解偶联剂（产高热）</small>
+      </button>
+      <button type="button" class="preset-btn" id="ag-ucp" onclick="setAgent('thermogenin')">
+        <span>产热蛋白 Thermogenin</span><small>棕色脂肪生理性解偶联</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第二步：线粒体内膜质子泵与 ATP 合酶实时示意图</h2>
+    <div class="svg-box">
+      <svg class="svg-wide" viewBox="0 0 880 410" role="img" aria-label="线粒体内膜电子传递链四个复合体、泛醌、细胞色素c与ATP合酶质子泵图">
+        <defs>
+          <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+          <marker id="arr-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#16a34a"/></marker>
+          <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#d97706"/></marker>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
+        </defs>
+
+        <!-- Intermembrane space -->
+        <rect x="8" y="8" width="864" height="110" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="22" y="30" font-size="13.5" font-weight="700" fill="#991b1b">线粒体膜间隙 Intermembrane Space（正电 + · pH 7.0 · 高 [H⁺]）</text>
+        <text id="lbl-pmf" x="856" y="30" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="end">质子动力 Proton-motive force：高 ↑</text>
+
+        <!-- Inner mitochondrial membrane -->
+        <rect x="8" y="124" width="864" height="122" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="20" y="144" font-size="11" font-weight="700" fill="#475569">线粒体内膜 Inner Mitochondrial Membrane（对 H⁺ 高度不通透）</text>
+
+        <!-- Mitochondrial matrix -->
+        <rect x="8" y="252" width="864" height="150" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="22" y="388" font-size="13.5" font-weight="700" fill="#115e59">线粒体基质 Mitochondrial Matrix（负电 − · pH 7.8 · 低 [H⁺]）</text>
+
+        <!-- Complex I -->
+        <rect id="cx-1" x="34" y="114" width="96" height="148" rx="12" fill="#0d9488"/>
+        <text x="82" y="162" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">复合体 I</text>
+        <text x="82" y="181" font-size="10" fill="#ccfbf1" text-anchor="middle">NADH</text>
+        <text x="82" y="194" font-size="10" fill="#ccfbf1" text-anchor="middle">dehydrogenase</text>
+        <text x="82" y="220" font-size="12" font-weight="700" fill="#fef08a" text-anchor="middle">泵 4 H⁺</text>
+
+        <!-- Complex II (does NOT span membrane fully, 0 H+) -->
+        <rect id="cx-2" x="150" y="182" width="92" height="80" rx="10" fill="#7c3aed"/>
+        <text x="196" y="206" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">复合体 II</text>
+        <text x="196" y="222" font-size="9.5" fill="#ede9fe" text-anchor="middle">succinate</text>
+        <text x="196" y="234" font-size="9.5" fill="#ede9fe" text-anchor="middle">dehydrogenase</text>
+        <text x="196" y="252" font-size="11" font-weight="700" fill="#fde047" text-anchor="middle">0 H⁺（不泵）</text>
+
+        <!-- Ubiquinone Q -->
+        <circle id="node-q" cx="272" cy="186" r="24" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="272" y="183" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Q</text>
+        <text x="272" y="197" font-size="8.5" fill="#fef3c7" text-anchor="middle">ubiquinone</text>
+
+        <!-- Complex III -->
+        <rect id="cx-3" x="316" y="114" width="96" height="148" rx="12" fill="#0d9488"/>
+        <text x="364" y="162" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">复合体 III</text>
+        <text x="364" y="181" font-size="10" fill="#ccfbf1" text-anchor="middle">cytochrome bc1</text>
+        <text x="364" y="194" font-size="10" fill="#ccfbf1" text-anchor="middle">complex</text>
+        <text x="364" y="220" font-size="12" font-weight="700" fill="#fef08a" text-anchor="middle">泵 4 H⁺</text>
+
+        <!-- Cytochrome c in IMS -->
+        <circle id="node-cytc" cx="446" cy="108" r="24" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+        <text x="446" y="103" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">cytochrome c</text>
+        <text x="446" y="117" font-size="8" fill="#fce7f3" text-anchor="middle">膜间隙载体</text>
+
+        <!-- Complex IV -->
+        <rect id="cx-4" x="482" y="114" width="104" height="148" rx="12" fill="#0d9488"/>
+        <text x="534" y="160" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">复合体 IV</text>
+        <text x="534" y="179" font-size="9.5" fill="#ccfbf1" text-anchor="middle">cytochrome c</text>
+        <text x="534" y="192" font-size="9.5" fill="#ccfbf1" text-anchor="middle">oxidase</text>
+        <text x="534" y="220" font-size="12" font-weight="700" fill="#fef08a" text-anchor="middle">泵 2 H⁺</text>
+
+        <!-- Uncoupler Leak Channel (hidden unless uncoupler active) -->
+        <g id="leak-channel" opacity="0">
+          <rect x="606" y="122" width="38" height="126" rx="8" fill="#f97316" stroke="#fff" stroke-width="2"/>
+          <text x="625" y="178" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">H⁺</text>
+          <text x="625" y="194" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">漏回</text>
+          <text x="625" y="210" font-size="9.5" fill="#ffedd5" text-anchor="middle">产热!</text>
+          <line x1="625" y1="68" x2="625" y2="302" stroke="#ea580c" stroke-width="5" class="flow-dash" marker-end="url(#arr-o)"/>
+        </g>
+
+        <!-- ATP Synthase Fo + F1 -->
+        <rect id="node-fo" x="664" y="122" width="76" height="124" rx="10" fill="#2563eb"/>
+        <text x="702" y="174" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Fo 质子通道</text>
+        <text x="702" y="192" font-size="10" fill="#dbeafe" text-anchor="middle">c 环旋转马达</text>
+        <text x="702" y="210" font-size="11" font-weight="700" fill="#fef08a" text-anchor="middle">3 H⁺ / ATP</text>
+
+        <ellipse id="node-f1" cx="702" cy="306" rx="54" ry="38" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+        <text x="702" y="298" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">F1 (α₃β₃γ)</text>
+        <text id="lbl-f1-state" x="702" y="316" font-size="10.5" fill="#dbeafe" text-anchor="middle">L-T-O 结合变化</text>
+        <text id="lbl-atp-out" x="702" y="362" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">ADP + Pi → ATP！</text>
+
+        <!-- ADP/ATP/Pi Transport (+1 H+) -->
+        <rect x="768" y="138" width="84" height="92" rx="10" fill="#475569"/>
+        <text x="810" y="168" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ADP/ATP/Pi</text>
+        <text x="810" y="185" font-size="10" fill="#e2e8f0" text-anchor="middle">转运体</text>
+        <text x="810" y="206" font-size="11" font-weight="700" fill="#fde047" text-anchor="middle">+1 H⁺</text>
+        <text x="810" y="222" font-size="9.5" fill="#cbd5e1" text-anchor="middle">合计 4 H⁺/ATP</text>
+
+        <!-- Proton Pumping Arrows (Matrix -> IMS) -->
+        <line id="hp-1" x1="82" y1="280" x2="82" y2="62" stroke="#dc2626" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-h)"/>
+        <line id="hp-3" x1="364" y1="280" x2="364" y2="62" stroke="#dc2626" stroke-width="4.5" class="flow-dash" marker-end="url(#arr-h)"/>
+        <line id="hp-4" x1="534" y1="280" x2="534" y2="62" stroke="#dc2626" stroke-width="4" class="flow-dash" marker-end="url(#arr-h)"/>
+        <line id="hp-syn" x1="702" y1="68" x2="702" y2="262" stroke="#16a34a" stroke-width="5" class="flow-dash" marker-end="url(#arr-g)"/>
+
+        <!-- Electron path -->
+        <path id="ep-1" d="M 82 320 L 82 262 M 130 186 L 246 186" fill="none" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-e)"/>
+        <path id="ep-2" d="M 196 320 L 196 262 M 242 208 L 254 198" fill="none" stroke="#7c3aed" stroke-width="4" class="flow-dash" marker-end="url(#arr-e)"/>
+        <path id="ep-3" d="M 296 186 L 316 186 M 412 140 L 426 122" fill="none" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-e)"/>
+        <path id="ep-4" d="M 466 122 L 484 140 M 534 262 L 534 318" fill="none" stroke="#2563eb" stroke-width="4" class="flow-dash" marker-end="url(#arr-e)"/>
+
+        <!-- Substrates & O2 -->
+        <text x="82" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">NADH → NAD⁺</text>
+        <text x="196" y="340" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">FADH₂ → FAD</text>
+        <text id="lbl-o2" x="534" y="340" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">½ O₂ + 2 H⁺ → H₂O</text>
+
+        <!-- Block X mark (positioned dynamically) -->
+        <g id="block-x" opacity="0">
+          <circle cx="82" cy="186" r="24" fill="#dc2626" stroke="#fff" stroke-width="3"/>
+          <text x="82" y="194" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">✕</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- F1 Binding Change Mechanism Stepper -->
+    <div class="rotor-panel">
+      <div style="flex:1;min-width:220px;">
+        <strong>ATP 合酶 F1 结合变化旋转马达（Binding-Change Mechanism）：</strong>
+        <div id="rotor-desc" style="font-size:13.5px;color:#334155;margin-top:4px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="pill" id="rotor-beta1">β1: Open (O) 释放 ATP</span>
+        <span class="pill" id="rotor-beta2" style="background:#eff6ff;color:#1d4ed8;">β2: Loose (L) 结合 ADP+Pi</span>
+        <span class="pill" id="rotor-beta3" style="background:#fef2f2;color:#b91c1c;">β3: Tight (T) 合成 ATP</span>
+        <button type="button" class="action-btn" onclick="stepRotor()">旋转 γ 轴 120° ↻</button>
+      </div>
+    </div>
+
+    <!-- Live Bars: O2 vs PMF vs ATP vs Heat -->
+    <div class="bars" style="margin-top:14px;">
+      <div class="bar-item">
+        <div class="bar-head"><span>耗氧速率（O₂ Consumption at Complex IV）</span><span class="val" id="v-o2">100%（正常）</span></div>
+        <div class="bar-track"><div class="bar-fill" id="b-o2" style="width:72%;background:#2563eb;"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>跨膜质子动力（Proton-Motive Force, ΔpH + ΔΨ）</span><span class="val" id="v-pmf">正常高梯差</span></div>
+        <div class="bar-track"><div class="bar-fill" id="b-pmf" style="width:78%;background:#dc2626;"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>ATP 合成速率（ATP Synthesis via ATP Synthase）</span><span class="val" id="v-atp">高产（NADH 2.5 / FADH₂ 1.5）</span></div>
+        <div class="bar-track"><div class="bar-fill" id="b-atp" style="width:82%;background:#16a34a;"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>产热量（Heat Dissipation）</span><span class="val" id="v-heat">基础低产热</span></div>
+        <div class="bar-track"><div class="bar-fill" id="b-heat" style="width:20%;background:#d97706;"></div></div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explain-box"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第三步：2.5 与 1.5 ATP 推导公式与必背对比</h2>
+    <div class="key-terms">
+      <div class="term-card"><b>4 H⁺ per ATP 公式</b>合成 1 分子 ATP 经 ATP synthase 需 <strong>3 H⁺</strong>（按 9 个 c 亚基 ÷ 3），再加 ADP/ATP/Pi 跨内膜转运消耗 <strong>1 H⁺</strong> = <strong>4 H⁺ / ATP</strong>。</div>
+      <div class="term-card"><b>NADH = 2.5 ATP vs FADH₂ = 1.5 ATP</b>NADH 经复合体 I (4) + III (4) + IV (2) = <strong>10 H⁺ ÷ 4 = 2.5 ATP</strong>；FADH₂ 进复合体 II (0) + III (4) + IV (2) = <strong>6 H⁺ ÷ 4 = 1.5 ATP</strong>。</div>
+      <div class="term-card"><b>抑制剂 vs 解偶联剂本质区别</b>抑制剂（rotenone、antimycin A、cyanide、oligomycin）让<strong>耗氧与 ATP 同时下降</strong>；解偶联剂（2,4-dinitrophenol、thermogenin）让<strong>耗氧暴增、ATP 暴跌、能量全变热</strong>！</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小测（3 题） <span class="pill">即时解析</span></h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+  <footer>SNU213 生物化学 · BC15 互动课件 · 离线单文件 HTML（支持 iPad / 手机 Safari 触控）</footer>
+</div>
+<script>
+
+  let donor = 'both';
+  let agent = 'none';
+  let rotorStep = 0;
+
+  function setDonor(d) {
+    donor = d;
+    ['both', 'nadh', 'fadh'].forEach(k => {
+      document.getElementById('don-' + k).className = 'preset-btn' + (k === d ? ' active' : '');
+    });
+    renderAll();
+  }
+
+  function setAgent(a) {
+    agent = a;
+    const ids = { none: 'ag-none', rotenone: 'ag-rot', antimycin: 'ag-anti', cyanide: 'ag-cn', oligomycin: 'ag-oli', dnp: 'ag-dnp', thermogenin: 'ag-ucp' };
+    Object.keys(ids).forEach(k => {
+      const cls = (k === a) ? (k === 'none' ? ' active' : (k === 'dnp' || k === 'thermogenin') ? ' active-amber' : ' active-red') : '';
+      document.getElementById(ids[k]).className = 'preset-btn' + cls;
+    });
+    renderAll();
+  }
+
+  function stepRotor() {
+    rotorStep = (rotorStep + 1) % 3;
+    renderRotor();
+  }
+
+  function renderRotor() {
+    const states = [
+      { label: 'Open (O) 释放已合成 ATP', bg: '#f0fdfa', col: '#0f766e' },
+      { label: 'Loose (L) 松散结合 ADP + Pi', bg: '#eff6ff', col: '#1d4ed8' },
+      { label: 'Tight (T) 紧密挤压合成 ATP', bg: '#fef2f2', col: '#b91c1c' }
+    ];
+    for (let i = 0; i < 3; i++) {
+      const st = states[(i + rotorStep) % 3];
+      const el = document.getElementById('rotor-beta' + (i + 1));
+      el.textContent = `β${i + 1}: ${st.label}`;
+      el.style.background = st.bg;
+      el.style.color = st.col;
+    }
+    const deg = rotorStep * 120;
+    document.getElementById('rotor-desc').innerHTML = `当前 γ 中央轴转角 <strong>${deg}°</strong>（每转 120° 迫使 3 个 β 亚基同步切换 O → L → T，每转满 360° 释放 <strong>3 个 ATP</strong>；质子动力主要用来把紧锁在 T 态的 ATP 撬松到 O 态释放！）。`;
+  }
+
+  function setFlow(id, on, color, marker) {
+    const el = document.getElementById(id);
+    el.setAttribute('stroke', on ? color : '#94a3b8');
+    el.setAttribute('stroke-width', on ? '4.5' : '2');
+    el.setAttribute('class', on ? 'flow-dash' : '');
+    if (marker) el.setAttribute('marker-end', `url(#${on ? marker : 'arr-m'})`);
+  }
+
+  function renderAll() {
+    const useI = (donor === 'both' || donor === 'nadh');
+    const useII = (donor === 'both' || donor === 'fadh');
+
+    let e1 = useI, e2 = useII, e3 = true, e4 = true, syn = true, leak = false;
+    let bx = null, by = 186;
+    let o2 = 74, pmf = 78, atp = 80, heat = 20;
+    let tO2 = '正常运转', tPmf = '稳定高梯差', tAtp = '高效合成', tHeat = '基础产热';
+    let exp = '';
+
+    if (agent === 'none') {
+      if (donor === 'nadh') { o2 = 72; atp = 84; tAtp = '2.5 ATP / NADH（10 H⁺ ÷ 4）'; }
+      else if (donor === 'fadh') { o2 = 72; atp = 52; tAtp = '1.5 ATP / FADH₂（6 H⁺ ÷ 4，绕过 I）'; }
+      else { o2 = 76; atp = 82; tAtp = 'NADH 2.5 ATP · FADH₂ 1.5 ATP'; }
+      exp = '<strong>正常偶联呼吸（Coupled oxidative phosphorylation）：</strong>电子沿自由能阶梯从 NADH（复合体 I）和 FADH₂（复合体 II）流经 <strong>ubiquinone</strong>、复合体 III、<strong>cytochrome c</strong>、复合体 IV 最终还原 O₂ 为 H₂O。复合体 I/III/IV 按 <strong>4-0-4-2</strong> 泵出 H⁺ 建立质子动力（proton-motive force），驱动 <strong>ATP synthase</strong> 旋转合成 ATP。';
+    } else if (agent === 'rotenone') {
+      e1 = false; bx = 82;
+      if (donor === 'nadh') {
+        e3 = false; e4 = false; syn = false;
+        o2 = 6; pmf = 8; atp = 5; heat = 8;
+        tO2 = '几乎归零（仅用 NADH 时整链停摆）'; tPmf = '崩溃'; tAtp = '停止';
+        exp = '<strong>鱼藤酮（Rotenone）阻断复合体 I：</strong>当前仅供应 NADH，电子完全进不去呼吸链，耗氧与 ATP 合成全部归零！请切换上方为<strong>「仅 FADH₂」或「同时供电子」</strong>看看奇妙变化！';
+      } else {
+        o2 = 46; pmf = 50; atp = 44; heat = 18;
+        tO2 = '部分维持（靠 FADH₂ 走复合体 II 绕过！）'; tPmf = '下降（只剩 6 H⁺）'; tAtp = '部分保留（1.5 ATP / FADH₂）';
+        exp = '<strong>鱼藤酮（Rotenone）阻断复合体 I（经典考点！）：</strong>NADH 入口被堵死，但 <strong>FADH₂ 从复合体 II（succinate dehydrogenase）进入 ubiquinone</strong>，完美绕过复合体 I，仍能经复合体 III 和 IV 泵出 6 H⁺ 继续产 1.5 ATP！';
+      }
+    } else if (agent === 'antimycin') {
+      e1 = false; e2 = false; e3 = false; e4 = false; syn = false; bx = 364;
+      o2 = 5; pmf = 8; atp = 5; heat = 8;
+      tO2 = '骤停（上游全堵）'; tPmf = '耗散归零'; tAtp = '骤停';
+      exp = '<strong>抗霉素 A（Antimycin A）阻断复合体 III（cytochrome bc1 complex）：</strong>无论 NADH 还是 FADH₂，电子全都在 <strong>ubiquinone → 复合体 III</strong> 处被堵死，下游 cytochrome c 与复合体 IV 断流，耗氧与 ATP 合成同时停止！';
+    } else if (agent === 'cyanide') {
+      e1 = false; e2 = false; e3 = false; e4 = false; syn = false; bx = 534;
+      o2 = 3; pmf = 5; atp = 4; heat = 6;
+      tO2 = '彻底归零（O₂ 无法被还原）'; tPmf = '彻底崩溃'; tAtp = '彻底停止（致命！）';
+      exp = '<strong>氰化物（Cyanide, CN⁻）与一氧化碳（Carbon monoxide）阻断复合体 IV（cytochrome c oxidase）：</strong>死死霸占血红素-铜氧结合中心，电子无法交给 O₂，全链瘫痪、质子动力归零、氧化磷酸化停摆，耗氧量最高的脑和心肌迅速衰竭。';
+    } else if (agent === 'oligomycin') {
+      e1 = false; e2 = false; e3 = false; e4 = false; syn = false; bx = 702;
+      o2 = 14; pmf = 96; atp = 4; heat = 10;
+      tO2 = '大幅下降（高质子梯度反压刹车！）'; tPmf = '极高堆积 ↑↑↑（回不去！）'; tAtp = 'Fo 通道堵死 → 归零';
+      exp = '<strong>寡霉素（Oligomycin）堵死 ATP synthase 的 Fo 质子通道（Fo 的 o 就来自 oligomycin！）：</strong>H⁺ 无法流回基质，ATP 合成立刻归零；更关键的是膜间隙 H⁺ 越堆越高（<strong>质子动力飙升</strong>），产生巨大反压使复合体 I/III/IV 泵不动 H⁺，<strong>耗氧速率也跟着大幅下降</strong>（偶联呼吸控制）！';
+    } else if (agent === 'dnp') {
+      leak = true; syn = false;
+      o2 = 98; pmf = 12; atp = 8; heat = 98;
+      tO2 = '暴增至极限 ↑↑↑（失去反压疯狂烧燃料！）'; tPmf = '被迅速漏空 ↓'; tAtp = '暴跌（H⁺ 绕过 ATP 合酶）'; tHeat = '致命高热 ↑↑↑';
+      exp = '<strong>2,4-dinitrophenol（化学解偶联剂 Uncoupler）：</strong>脂溶性弱酸像小渡船一样直接把 H⁺ 带回基质，彻底绕过 ATP synthase！结果质子动力被消耗殆尽（<strong>ATP 合成暴跌</strong>），但同时撤掉了反压，电子传递链全速空转（<strong>耗氧速率飙升</strong>），所有氧化自由能直接变成<strong>高热</strong>（曾被非法用作减肥药导致致命高热）！';
+    } else if (agent === 'thermogenin') {
+      leak = true; syn = false;
+      o2 = 94; pmf = 18; atp = 14; heat = 95;
+      tO2 = '大幅升高 ↑↑（高速氧化脂肪酸）'; tPmf = '经产热蛋白温和分流'; tAtp = '低（优先产热）'; tHeat = '生理性非战栗产热 ↑↑↑';
+      exp = '<strong>产热蛋白（Thermogenin / uncoupling protein 1）：</strong>棕色脂肪组织（brown adipose tissue）线粒体内膜上的天然解偶联通道，在新生儿与冬眠动物中让 H⁺ 绕过 ATP synthase 回流，把脂肪酸氧化的能量直接转化为<strong>温暖体温（非战栗产热）</strong>！';
+    }
+
+    setFlow('ep-1', e1, '#2563eb', 'arr-e');
+    setFlow('ep-2', e2, '#7c3aed', 'arr-e');
+    setFlow('ep-3', e3 && (e1 || e2), '#2563eb', 'arr-e');
+    setFlow('ep-4', e4 && (e1 || e2), '#2563eb', 'arr-e');
+
+    setFlow('hp-1', e1, '#dc2626', 'arr-h');
+    setFlow('hp-3', e3 && (e1 || e2), '#dc2626', 'arr-h');
+    setFlow('hp-4', e4 && (e1 || e2), '#dc2626', 'arr-h');
+    setFlow('hp-syn', syn && (e1 || e2), '#16a34a', 'arr-g');
+
+    document.getElementById('leak-channel').setAttribute('opacity', leak ? '1' : '0');
+    const blockG = document.getElementById('block-x');
+    if (bx !== null) {
+      blockG.setAttribute('opacity', '1');
+      blockG.setAttribute('transform', `translate(${bx - 82}, 0)`);
+    } else {
+      blockG.setAttribute('opacity', '0');
+    }
+
+    document.getElementById('lbl-pmf').textContent = `质子动力 Proton-motive force：${tPmf}`;
+    document.getElementById('lbl-atp-out').textContent = syn ? 'ADP + Pi → ATP！' : 'ATP 合成大幅受阻 ✕';
+    document.getElementById('lbl-atp-out').setAttribute('fill', syn ? '#15803d' : '#b91c1c');
+
+    document.getElementById('b-o2').style.width = o2 + '%'; document.getElementById('v-o2').textContent = tO2;
+    document.getElementById('b-pmf').style.width = pmf + '%'; document.getElementById('v-pmf').textContent = tPmf;
+    document.getElementById('b-atp').style.width = atp + '%'; document.getElementById('v-atp').textContent = tAtp;
+    document.getElementById('b-heat').style.width = heat + '%'; document.getElementById('v-heat').textContent = tHeat;
+    document.getElementById('explain-box').innerHTML = exp;
+  }
+
+  const questions = [
+    {
+      stem: '1. 为什么在氧化磷酸化中，1 分子 NADH 产出 2.5 ATP，而 1 分子 FADH₂ 只产出 1.5 ATP？',
+      options: [
+        'A. FADH₂ 释放的电子从复合体 II（succinate dehydrogenase，不泵 H⁺）进入 ubiquinone，跳过复合体 I，仅经 III (4) 和 IV (2) 泵出 6 H⁺（6 ÷ 4 = 1.5 ATP），而 NADH 泵出 10 H⁺（10 ÷ 4 = 2.5 ATP）',
+        'B. 复合体 II 每次向基质反向漏回 4 个 H⁺',
+        'C. 每个 ATP 只需要 3 个 H⁺，且不需要转运体消耗质子',
+        'D. FADH₂ 直接把电子交给 cytochrome c，跳过复合体 III'
+      ],
+      ans: 0,
+      exp: '复合体 I/II/III/IV 泵质子数口诀 4-0-4-2；每合成并运出 1 个 ATP 共需 4 H⁺（3 经 ATP synthase + 1 经 ADP/ATP/Pi 转运）。NADH = 10/4 = 2.5 ATP；FADH₂ 绕过 I = 6/4 = 1.5 ATP。'
+    },
+    {
+      stem: '2. 向正在正常呼吸的线粒体悬浮液中加入解偶联剂 2,4-dinitrophenol 后，耗氧速率、ATP 合成与产热如何变化？',
+      options: [
+        'A. 耗氧下降、ATP 合成下降、产热下降',
+        'B. 耗氧大幅上升、ATP 合成大幅下降、产热大幅上升',
+        'C. 耗氧不变、ATP 合成上升、产热下降',
+        'D. 耗氧归零、质子动力飙升、ATP 合成归零'
+      ],
+      ans: 1,
+      exp: '解偶联剂把 H⁺ 直接漏回基质，瓦解质子动力使 ATP 合成暴跌，但同时解除了质子梯度反压，电子传递和耗氧全速运转，自由能全部以热能散发（区分寡霉素：寡霉素使耗氧和 ATP 双降）。'
+    },
+    {
+      stem: '3. 若向同时含有 NADH 和琥珀酸（产生 FADH₂）的线粒体中加入鱼藤酮（rotenone，阻断复合体 I），会出现什么现象？',
+      options: [
+        'A. 电子传递彻底停止，耗氧归零',
+        'B. NADH 的氧化被阻断，但琥珀酸（FADH₂）仍可经复合体 II → ubiquinone → III → cytochrome c → IV 继续传递电子并泵出 6 H⁺',
+        'C. ATP synthase 直接反向水解 ATP 生成 O₂',
+        'D. 复合体 IV 被直接不可逆失活'
+      ],
+      ans: 1,
+      exp: '复合体 I 与复合体 II 是两条平行入口，都汇入膜内移动载体 ubiquinone！所以堵住 I 后，走 II 的 FADH₂ 仍能继续驱动 III、IV 泵 6 H⁺ 产 1.5 ATP。'
+    }
+  ];
+
+  renderRotor();
+  renderAll();
+
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>

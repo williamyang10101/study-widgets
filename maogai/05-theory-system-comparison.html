@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>05 邓小平理论、“三个代表”与科学发展观对比矩阵</title>
+<style>
+  :root {
+    --bg: #f8f7f5;
+    --card: #ffffff;
+    --ink: #1a202c;
+    --muted: #556275;
+    --line: #e2e4ea;
+    --primary: #b91c1c;
+    --primary-soft: #fef2f2;
+    --gold: #b45309;
+    --gold-soft: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(26, 32, 44, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 56%, #d97706 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.94); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .pill-gold { background: #fef3c7; color: #92400e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active {
+    background: #991b1b;
+    color: #fff;
+    border-color: #991b1b;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .hotspot { cursor: pointer; transition: opacity 0.18s ease; }
+  .dimmed { opacity: 0.34; }
+  .panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.8px;
+  }
+  .detail-block h3 { margin: 0 0 5px; font-size: 13.5px; color: #334155; }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .quote-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #b91c1c;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .tip-bar {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1px dashed #d97706;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .slider-group {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slider-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: #b91c1c;
+    cursor: pointer;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--primary); background: var(--primary-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--primary-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .matrix-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.matrix {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  table.matrix th, table.matrix td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+  table.matrix th:last-child, table.matrix td:last-child { border-right: none; }
+  table.matrix tr:last-child td { border-bottom: none; }
+  table.matrix thead th {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  th.col-dim { background: #1e293b; width: 15%; }
+  th.col-deng { background: #991b1b; width: 28.3%; }
+  th.col-jiang { background: #1d4ed8; width: 28.3%; }
+  th.col-hu { background: #0f766e; width: 28.4%; }
+  td.dim-cell {
+    font-weight: 800;
+    background: #f8fafc;
+    color: #1e293b;
+  }
+  tr.row-hi td {
+    background: #fffbeb;
+  }
+  tr.row-hi td.dim-cell {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  tr.row-hide {
+    display: none;
+  }
+
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .flip-card {
+    min-height: 112px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .flip-card .fq { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .flip-card .fhint { font-size: 12px; color: var(--muted); }
+  .flip-card.open {
+    border-color: #b91c1c;
+    background: #fef2f2;
+  }
+  .flip-card .fa {
+    font-size: 13px;
+    color: #7f1d1d;
+    display: none;
+    line-height: 1.55;
+  }
+  .flip-card.open .fa { display: block; }
+  .flip-card.open .fhint { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">毛泽东思想和中国特色社会主义理论体系概论（2023 年版） · 第五至八章 · 横向总对比</div>
+    <h1>邓小平理论、“三个代表”与科学发展观对比矩阵</h1>
+    <p class="subtitle">一键切换「时代课题 / 写入党章会议 / 核心关键词易混陷阱」，彻底消灭三代理论张冠李戴失分点</p>
+  </header>
+
+  <!-- Step 1: Flash-Filter + Comparison Matrix -->
+  <section class="card">
+    <h2 class="section-title">第一步：一键速滤对比矩阵 <span class="pill">开篇之作 · 跨世纪发展 · 新世纪新阶段新发展</span></h2>
+    <div class="chip-row" role="tablist" aria-label="对比维度筛选">
+      <button type="button" class="chip-btn active" id="mf-all" onclick="setMatrixFilter('all')" role="tab" aria-selected="true">全部展开（完整三柱矩阵）</button>
+      <button type="button" class="chip-btn" id="mf-topic" onclick="setMatrixFilter('topic')" role="tab" aria-selected="false">① 回答的时代课题</button>
+      <button type="button" class="chip-btn" id="mf-party" onclick="setMatrixFilter('party')" role="tab" aria-selected="false">② 写入党章与宪法会议</button>
+      <button type="button" class="chip-btn" id="mf-trap" onclick="setMatrixFilter('trap')" role="tab" aria-selected="false">③ 核心关键词易混陷阱</button>
+    </div>
+
+    <!-- Visual Timeline Bar -->
+    <div class="svg-box" style="margin-bottom:12px;">
+      <svg viewBox="0 0 860 92" role="img" aria-label="三大理论体系写入党章时间轴">
+        <line x1="36" y1="42" x2="824" y2="42" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="90" cy="42" r="10" fill="#991b1b"/><text x="90" y="24" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">1978 十一届三中</text><text x="90" y="72" font-size="11" fill="#475569" text-anchor="middle">伟大转折</text>
+        <circle cx="240" cy="42" r="10" fill="#991b1b"/><text x="240" y="24" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">1997 十五大</text><text x="240" y="72" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">邓小平理论入党章</text>
+        <circle cx="430" cy="42" r="10" fill="#1d4ed8"/><text x="430" y="24" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">2002 十六大</text><text x="430" y="72" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">“三个代表”入党章</text>
+        <circle cx="615" cy="42" r="10" fill="#0f766e"/><text x="615" y="24" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">2007 十七大</text><text x="615" y="72" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">科学发展观入党章+提体系</text>
+        <circle cx="782" cy="42" r="10" fill="#0f766e"/><text x="782" y="24" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">2012 十八大</text><text x="782" y="72" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">确立长期坚持指导思想</text>
+      </svg>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="col-dim">对比维度</th>
+            <th class="col-deng">邓小平理论（第六章）</th>
+            <th class="col-jiang">“三个代表”重要思想（第七章）</th>
+            <th class="col-hu">科学发展观（第八章）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="topic">
+            <td class="dim-cell">回答的时代课题</td>
+            <td><strong>首要的基本的理论问题：</strong><br><strong style="color:#991b1b;">什么是社会主义、怎样建设社会主义</strong></td>
+            <td>进一步回答什么是社会主义、怎样建设社会主义；创造性回答：<br><strong style="color:#1e40af;">建设什么样的党、怎样建设党</strong></td>
+            <td>进一步回答前两大问题；创造性回答新形势下：<br><strong style="color:#0f766e;">实现什么样的发展、怎样发展</strong></td>
+          </tr>
+          <tr data-cat="party">
+            <td class="dim-cell">历史定位与体系坐标</td>
+            <td>十一届三中全会后创立；中国特色社会主义理论体系的<strong>开篇之作</strong>。</td>
+            <td>十三届四中全会后形成；推动中国特色社会主义理论体系的<strong>跨世纪发展</strong>。</td>
+            <td>十六大后形成；实现中国特色社会主义理论体系在<strong>新世纪新阶段的新发展</strong>。</td>
+          </tr>
+          <tr data-cat="party">
+            <td class="dim-cell">关键节点与写入党章/宪法</td>
+            <td>1982 十二大提出主题 → 1987 十三大轮廓形成 → 1992 南方谈话成熟 → <strong>1997 党的十五大写入党章</strong>（1999 载入宪法）。</td>
+            <td>2000.2 广东考察首全面阐述 → 2001 七一讲话 → 2002.5 党校讲话 → <strong>2002 党的十六大确立为指导思想并写入党章</strong>（2004 载入宪法）。</td>
+            <td>2003 十六届三中全会文件首提 → 2004 形成 → <strong>2007 党的十七大写入党章</strong>（并提出“中国特色社会主义理论体系”概念）→ <strong>2012 党的十八大确立为长期坚持指导思想</strong>（2018 载入宪法）。</td>
+          </tr>
+          <tr data-cat="trap">
+            <td class="dim-cell">精髓 / 根本要求 / 集中概括</td>
+            <td><strong>精髓：</strong><strong>解放思想、实事求是</strong>。<br>（区别于毛泽东思想精髓“实事求是”）</td>
+            <td><strong>贯彻根本要求（12 字三连击）：</strong><br><strong>关键在坚持与时俱进</strong>，<br><strong>核心在坚持党的先进性</strong>，<br><strong>本质在坚持执政为民</strong>。</td>
+            <td><strong>集中概括四定位：</strong><br>第一要义是<strong>发展</strong>；<br>核心立场是<strong>以人为本</strong>；<br>基本要求是<strong>全面协调可持续</strong>；<br>根本方法是<strong>统筹兼顾</strong>。</td>
+          </tr>
+          <tr data-cat="trap">
+            <td class="dim-cell">核心标志性内涵（大题高频）</td>
+            <td><strong>社会主义本质：</strong>解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。<br><strong>初级阶段基本路线：</strong>一个中心（经济建设·兴国之要）、两个基本点（四项基本原则·立国之本；改革开放·强国之路）。</td>
+            <td><strong>三大代表：</strong>先进生产力发展要求、先进文化前进方向、最广大人民根本利益（立党之本、执政之基、力量之源）。<br><strong>第一要务：</strong>发展是党执政兴国的第一要务。<br><strong>改革发展稳定：</strong>改革是动力、发展是目的、稳定是前提；结合点是不断改善人民生活。</td>
+            <td><strong>以人为本“三个一致性”：</strong>尊重社会发展规律与尊重人民历史主体地位、为崇高理想奋斗与为最广大人民谋利益、完成党的工作与实现人民利益（发展为了人民、依靠人民、成果由人民共享）。<br><strong>“五个统筹”：</strong>城乡、区域、经济社会、人与自然和谐、国内发展和对外开放。</td>
+          </tr>
+          <tr data-cat="trap">
+            <td class="dim-cell">经济与社会治理特色考点</td>
+            <td><strong>社会主义市场经济理论：</strong>计划和市场都是经济手段，不具有社会制度属性；“三步走”战略；“三个有利于”标准。</td>
+            <td><strong>“两个毫不动摇”：</strong>巩固和发展公有制经济 + 鼓励、支持和引导非公有制经济发展；政治文明“三统一”（党的领导、人民当家作主、依法治国）。</td>
+            <td>以科学发展为主题、以<strong>加快转变经济发展方式为主线</strong>；和谐社会 24 字总要求；生态文明（两型社会，节约优先、保护优先、自然恢复为主）；最鲜明精神实质：<strong>解放思想、实事求是、与时俱进、求真务实</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-bar" id="filter-banner">
+      <strong>总体系红线提醒：</strong>中国特色社会主义理论体系包括<strong>邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想</strong>（<strong>不包含毛泽东思想</strong>，但与马列主义、毛泽东思想一脉相承又与时俱进！）。
+    </div>
+  </section>
+
+  <!-- Step 2: Interactive Flashcards for Confusion Traps -->
+  <section class="card">
+    <h2 class="section-title">第二步：易混陷阱互动翻牌测（点卡片翻看精准答案） <span class="pill pill-teal">考前 1 分钟速过</span></h2>
+    <div class="flip-grid" id="flip-grid"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道即时自测题（点击选项立看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>毛泽东思想和中国特色社会主义理论体系概论（2023 年版）第五至八章对比课件 · 单文件离线可用</footer>
+</div>
+
+<script>
+  const filterNotes = {
+    all: '<strong>总体系红线提醒：</strong>中国特色社会主义理论体系包括<strong>邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想</strong>（<strong>不包含毛泽东思想</strong>，但与马列主义、毛泽东思想一脉相承又与时俱进！）。',
+    topic: '<strong>时代课题秒杀口诀：</strong>邓小平问“<strong>社会主义</strong>”（什么是、怎样建设）；“三个代表”问“<strong>党</strong>”（建设什么样的党、怎样建设党）；科学发展观问“<strong>发展</strong>”（实现什么样的发展、怎样发展）！',
+    party: '<strong>入党章会议秒杀口诀：</strong><strong>十五大邓、十六大三、十七大科（入党章+提理论体系）、十八大科（确立长期坚持指导思想）</strong>——十七大和十八大对科学发展观的定位最容易考混！',
+    trap: '<strong>关键词互换排雷：</strong>① 三个代表：<strong>关键</strong>与时俱进、<strong>核心</strong>党的先进性、<strong>本质</strong>执政为民（绝不互换）；② 科学发展观：<strong>第一要义</strong>发展、<strong>核心立场</strong>以人为本、<strong>基本要求</strong>全面协调可持续、<strong>根本方法</strong>统筹兼顾（四词绝不串位）！'
+  };
+
+  function setMatrixFilter(mode) {
+    ['all', 'topic', 'party', 'trap'].forEach(k => {
+      const act = k === mode;
+      const el = document.getElementById('mf-' + k);
+      el.classList.toggle('active', act);
+      el.setAttribute('aria-selected', String(act));
+    });
+    document.querySelectorAll('table.matrix tbody tr').forEach(tr => {
+      const cat = tr.dataset.cat;
+      if (mode === 'all') {
+        tr.classList.remove('row-hide', 'row-hi');
+      } else {
+        const match = cat === mode;
+        tr.classList.toggle('row-hide', !match);
+        tr.classList.toggle('row-hi', match);
+      }
+    });
+    document.getElementById('filter-banner').innerHTML = filterNotes[mode];
+  }
+
+  const flips = [
+    {
+      q: '陷阱 1：党章写入时间——科学发展观是哪次大会写入党章、哪次大会确立为长期坚持指导思想？',
+      a: '<strong>2007 年党的十七大</strong>把科学发展观写入党章（并提出“中国特色社会主义理论体系”概念）；<strong>2012 年党的十八大</strong>进一步确立为党必须长期坚持的指导思想！'
+    },
+    {
+      q: '陷阱 2：精髓与精神实质——毛泽东思想、邓小平理论、科学发展观怎么区分？',
+      a: '毛泽东思想精髓：<strong>实事求是</strong>；邓小平理论精髓：<strong>解放思想、实事求是</strong>；科学发展观最鲜明精神实质：<strong>解放思想、实事求是、与时俱进、求真务实</strong>。'
+    },
+    {
+      q: '陷阱 3：“三个代表”的“关键 / 核心 / 本质”分别是什么？',
+      a: '<strong>关键</strong>在坚持与时俱进，<strong>核心</strong>在坚持党的先进性，<strong>本质</strong>在坚持执政为民（题库判断题常把“关键”与“核心”对调挖坑！）。'
+    },
+    {
+      q: '陷阱 4：改革、发展、稳定三者的定位与重要结合点是什么？',
+      a: '<strong>改革是动力，发展是目的，稳定是前提</strong>；处理三者关系的重要结合点是<strong>不断改善人民生活</strong>。'
+    },
+    {
+      q: '陷阱 5：以人为本的“三个一致性”具体是哪三个？',
+      a: '① 尊重社会发展规律和尊重人民历史主体地位的一致性；② 为崇高理想奋斗和为最广大人民谋利益的一致性；③ 完成党的各项工作和实现人民利益的一致性。'
+    },
+    {
+      q: '陷阱 6：统筹兼顾的“五个统筹”是哪五个方面？',
+      a: '① 统筹<strong>城乡</strong>发展；② 统筹<strong>区域</strong>发展；③ 统筹<strong>经济社会</strong>发展；④ 统筹<strong>人与自然和谐</strong>发展；⑤ 统筹<strong>国内发展和对外开放</strong>。'
+    }
+  ];
+
+  function renderFlips() {
+    const box = document.getElementById('flip-grid');
+    box.innerHTML = '';
+    flips.forEach((f, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flip-card';
+      btn.innerHTML = `<div class="fq">${f.q}</div><div class="fhint">点此翻开答案 →</div><div class="fa">${f.a}</div>`;
+      btn.onclick = () => btn.classList.toggle('open');
+      box.appendChild(btn);
+    });
+  }
+
+  const questions = [
+    {
+      stem: '1. 邓小平理论、“三个代表”重要思想和科学发展观创造性回答的时代课题依次分别是（ ）。',
+      options: [
+        'A. 什么是社会主义、怎样建设社会主义；建设什么样的党、怎样建设党；实现什么样的发展、怎样发展',
+        'B. 建设什么样的党、怎样建设党；什么是社会主义、怎样建设社会主义；实现什么样的发展、怎样发展',
+        'C. 什么是社会主义、怎样建设社会主义；实现什么样的发展、怎样发展；建设什么样的党、怎样建设党',
+        'D. 实现什么样的发展、怎样发展；建设什么样的党、怎样建设党；什么是社会主义、怎样建设社会主义'
+      ],
+      ans: 0,
+      exp: '正确选 A。邓小平理论首要基本问题是“什么是社会主义、怎样建设社会主义”；“三个代表”重要思想创造性回答“建设什么样的党、怎样建设党”；科学发展观创造性回答新形势下“实现什么样的发展、怎样发展”。'
+    },
+    {
+      stem: '2. 贯彻“三个代表”重要思想的根本要求是（ ）。',
+      options: [
+        'A. 关键在坚持党的先进性，核心在坚持与时俱进，本质在坚持执政为民',
+        'B. 关键在坚持与时俱进，核心在坚持党的先进性，本质在坚持执政为民',
+        'C. 关键在坚持执政为民，核心在坚持与时俱进，本质在坚持党的先进性',
+        'D. 关键在坚持实事求是，核心在坚持发展第一要务，本质在坚持以人为本'
+      ],
+      ans: 1,
+      exp: '正确选 B。务必背死顺序：关键在坚持与时俱进，核心在坚持党的先进性，本质在坚持执政为民（A 项把“关键”和“核心”对调，是最经典考坑！）。'
+    },
+    {
+      stem: '3. 关于科学发展观的集中概括，下列四项对应完全正确的是（ ）。',
+      options: [
+        'A. 第一要义是以人为本，核心立场是发展，基本要求是统筹兼顾，根本方法是全面协调可持续',
+        'B. 第一要义是发展，核心立场是全面协调可持续，基本要求是以人为本，根本方法是统筹兼顾',
+        'C. 第一要义是发展，核心立场是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾',
+        'D. 第一要义是改革创新，核心立场是以人为本，基本要求是全面协调可持续，根本方法是依法治国'
+      ],
+      ans: 2,
+      exp: '正确选 C。科学发展观第一要义是推动经济社会发展，核心立场是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾（五个统筹）。'
+    }
+  ];
+
+  
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+
+  renderFlips();
+  renderQuiz();
+</script>
+</body>
+</html>

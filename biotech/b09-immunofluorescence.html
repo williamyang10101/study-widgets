@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B09 直接与间接免疫荧光及多色光谱配置 · Immunofluorescence &amp; Spectra</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+
+  .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .mode-btn {
+    min-height: 54px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .mode-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .mode-btn.active { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .mode-btn.active small { color: #6d28d9; }
+
+  .matcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    margin-bottom: 14px;
+  }
+  .matcher-col label { display: block; font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .chip-btn.active-blue { border-color: #2563eb; background: #2563eb; color: #fff; }
+  .chip-btn.active-green { border-color: #16a34a; background: #16a34a; color: #fff; }
+  .chip-btn.active-amber { border-color: #ca8a04; background: #ca8a04; color: #fff; }
+  .chip-btn.active-red { border-color: #dc2626; background: #dc2626; color: #fff; }
+  .chip-btn.active-teal { border-color: #0d9488; background: #0d9488; color: #fff; }
+
+  .svg-box { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #0f172a; padding: 8px; }
+  .svg-box.light { background: #fcfdff; }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat-box { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .stat-box .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+
+  .explain-box { margin-top: 12px; padding: 13px 16px; border-radius: 12px; background: var(--blue-soft); border-left: 4px solid var(--blue); font-size: 13.8px; }
+  .explain-box.bad { background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d; }
+  .explain-box.warn { background: var(--amber-soft); border-left-color: var(--amber); color: #78350f; }
+  .explain-box.good { background: var(--green-soft); border-left-color: var(--green); color: #14532d; }
+
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .cmp-table th, .cmp-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .cmp-table th { background: #f1f5f9; font-weight: 700; color: #1e3a8a; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; transition: all 0.15s ease; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B09 显微成像 · 互动课件</div>
+    <h1>直接与间接免疫荧光（IF）及多色光谱配置模拟</h1>
+    <p class="subtitle">Direct vs Indirect Immunofluorescence Signal Amplification · Host-Species Matching Rules · DAPI / FITC / YFP / TRITC Spectra, Stokes Shift &amp; Live-Cell GFP vs Fixed-Cell IF/IHC</p>
+  </header>
+
+  <!-- PART 1: DIRECT VS INDIRECT IF & HOST-SPECIES MATCHING -->
+  <section class="card">
+    <h2 class="section-title">第一部分：直接 IF vs 间接 IF 与宿主物种配对器 <span class="pill">信号放大 + 物种防踩坑</span></h2>
+
+    <div class="btn-row">
+      <button type="button" class="mode-btn" id="if-direct" onclick="setIfMode('direct')">
+        ① 直接免疫荧光（Direct IF / DFA）
+        <small>荧光团直接标在一抗上 · 1 步快但无信号放大</small>
+      </button>
+      <button type="button" class="mode-btn active" id="if-indirect" onclick="setIfMode('indirect')">
+        ② 间接免疫荧光（Indirect IF / IFA）
+        <small>未标记一抗 + 多个荧光二抗结合 → 信号显著放大！</small>
+      </button>
+    </div>
+
+    <div class="matcher-grid">
+      <div class="matcher-col">
+        <label>① 样本来源物种 (Tissue / Cell Source)</label>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active" id="sp-t-mouse" onclick="setTissue('mouse')">小鼠组织 (Mouse)</button>
+          <button type="button" class="chip-btn" id="sp-t-human" onclick="setTissue('human')">人源细胞 (Human)</button>
+        </div>
+      </div>
+      <div class="matcher-col">
+        <label>② 一抗宿主物种 (Primary Ab Host)</label>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active" id="sp-p-rabbit" onclick="setPrimary('rabbit')">兔抗目标 (Rabbit 1°)</button>
+          <button type="button" class="chip-btn" id="sp-p-mouse" onclick="setPrimary('mouse')">鼠抗目标 (Mouse 1°)</button>
+        </div>
+      </div>
+      <div class="matcher-col" id="sec-col">
+        <label>③ 荧光二抗靶物种 (Secondary Ab · 间接法)</label>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active" id="sp-s-rabbit" onclick="setSecondary('rabbit')">羊抗兔-FITC</button>
+          <button type="button" class="chip-btn" id="sp-s-mouse" onclick="setSecondary('mouse')">羊抗鼠-FITC</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="if-svg" viewBox="0 0 880 350" aria-label="直接与间接免疫荧光结合与物种配对示意图"></svg>
+    </div>
+
+    <div class="summary-grid" id="if-stats"></div>
+    <div class="explain-box" id="if-explain"></div>
+  </section>
+
+  <!-- PART 2: FLUORESCENCE SPECTRUM PLOTTER & BLEED-THROUGH -->
+  <section class="card">
+    <h2 class="section-title">第二部分：多色激发 / 发射光谱配置与串色预警 <span class="pill">Stokes 位移 · 滤光片 · 共定位</span></h2>
+    <p style="margin:0 0 10px;font-size:13.8px;color:var(--muted)">
+      点选下方荧光团组合（尝试经典的 <b>DAPI + FITC + TRITC</b> 三色配置，再试试把 <b>YFP</b> 或 <b>EGFP</b> 与 <b>FITC</b> 同时打开触发串色警报！）：
+    </p>
+    <div class="chip-row" style="margin-bottom:12px;">
+      <button type="button" class="chip-btn active-blue" id="fl-dapi" onclick="toggleFluor('dapi')">DAPI（核 DNA · Ex 359 / Em 461 nm）</button>
+      <button type="button" class="chip-btn active-green" id="fl-fitc" onclick="toggleFluor('fitc')">FITC（绿 · Ex 495 / Em 519 nm）</button>
+      <button type="button" class="chip-btn" id="fl-yfp" onclick="toggleFluor('yfp')">YFP（黄绿 · Ex 516 / Em 529 nm）</button>
+      <button type="button" class="chip-btn active-red" id="fl-tritc" onclick="toggleFluor('tritc')">TRITC（红 · Ex 550 / Em 573 nm）</button>
+      <button type="button" class="chip-btn" id="fl-gfp" onclick="toggleFluor('gfp')">EGFP（活细胞蛋白标签 · Ex 488 / Em 509 nm）</button>
+    </div>
+
+    <div class="svg-box light">
+      <svg id="spec-svg" viewBox="0 0 880 340" aria-label="多色荧光激发与发射光谱曲线与串色检测图"></svg>
+    </div>
+
+    <div class="explain-box" id="spec-explain"></div>
+  </section>
+
+  <!-- PART 3: LIVE-CELL GFP VS FIXED-CELL IF VS IHC -->
+  <section class="card">
+    <h2 class="section-title">第三部分：活细胞 GFP vs 固定细胞 IF vs 组织切片 IHC 速查 <span class="pill">大题选技术必考</span></h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>对比维度</th><th>免疫组化 (IHC)</th><th>免疫荧光 (IF)</th><th>荧光蛋白标签 (GFP / Live-Cell)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>识别方式</b></td><td>特异性抗体</td><td>特异性抗体</td><td><b>基因融合表达（不用抗体！）</b></td></tr>
+        <tr><td><b>显像标记</b></td><td>酶（HRP / AP）+ 显色底物（DAB 棕色）</td><td>荧光团（FITC / Alexa / TRITC）</td><td>内源发光蛋白（水母 GFP / mCherry）</td></tr>
+        <tr><td><b>样本状态</b></td><td>固定组织切片（死细胞，FFPE/冰冻）</td><td>固定细胞或组织（死细胞）</td><td><b>活细胞！支持延时动态成像 (Time-lapse)</b></td></tr>
+        <tr><td><b>复染 / 封片</b></td><td>苏木精（Hematoxylin，显色核染）</td><td><b>DAPI（荧光核染）</b>+ <b>抗淬灭封片剂</b>防光漂白</td><td>无需固定与透化，可连续追踪蛋白迁移</td></tr>
+        <tr><td><b>多色 / 共定位</b></td><td>较难</td><td><b>极佳</b>（如 γH2AX + 53BP1 + DAPI；注意共定位 ≠ 物理结合，物理互作需 IP！）</td><td>极佳（多种荧光蛋白基因融合）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0">考前自测（3 道高频真题风格 MCQ）<span class="pill">即时判卷与解析</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 Biotechnology Interactive Study Widget · B09 Immunofluorescence, Host-Species Matching &amp; Multiplex Spectra · Offline Standalone HTML</footer>
+</div>
+
+<script>
+  let ifMode = 'indirect';
+  let tissue = 'mouse';
+  let primaryHost = 'rabbit';
+  let secondaryTarget = 'rabbit';
+
+  const activeFluors = { dapi: true, fitc: true, yfp: false, tritc: true, gfp: false };
+
+  const FLUORS = {
+    dapi:  { name: 'DAPI',  ex: 359, em: 461, color: '#2563eb', fill: 'rgba(37,99,235,0.18)',  sigmaEx: 24, sigmaEm: 30, note: '直接结合核 DNA（不结合微管！）' },
+    gfp:   { name: 'EGFP',  ex: 488, em: 509, color: '#0d9488', fill: 'rgba(13,148,136,0.18)', sigmaEx: 18, sigmaEm: 19, note: '水母基因融合活细胞蛋白标签' },
+    fitc:  { name: 'FITC',  ex: 495, em: 519, color: '#16a34a', fill: 'rgba(22,163,74,0.18)',  sigmaEx: 19, sigmaEm: 20, note: '488 nm 蓝激光激发，Stokes 位移 24 nm' },
+    yfp:   { name: 'YFP',   ex: 516, em: 529, color: '#ca8a04', fill: 'rgba(202,138,4,0.18)',  sigmaEx: 18, sigmaEm: 19, note: '与 FITC/GFP 发射峰极近，易串色！' },
+    tritc: { name: 'TRITC', ex: 550, em: 573, color: '#dc2626', fill: 'rgba(220,38,38,0.18)',  sigmaEx: 20, sigmaEm: 22, note: '红色通道，与 DAPI/FITC 完美分离' }
+  };
+
+  function setIfMode(m) {
+    ifMode = m;
+    document.getElementById('if-direct').className = 'mode-btn' + (m === 'direct' ? ' active' : '');
+    document.getElementById('if-indirect').className = 'mode-btn' + (m === 'indirect' ? ' active' : '');
+    document.getElementById('sec-col').style.opacity = m === 'indirect' ? '1' : '0.45';
+    renderIF();
+  }
+  function setTissue(t) {
+    tissue = t;
+    document.getElementById('sp-t-mouse').className = 'chip-btn' + (t === 'mouse' ? ' active' : '');
+    document.getElementById('sp-t-human').className = 'chip-btn' + (t === 'human' ? ' active' : '');
+    renderIF();
+  }
+  function setPrimary(p) {
+    primaryHost = p;
+    document.getElementById('sp-p-rabbit').className = 'chip-btn' + (p === 'rabbit' ? ' active' : '');
+    document.getElementById('sp-p-mouse').className = 'chip-btn' + (p === 'mouse' ? ' active' : '');
+    renderIF();
+  }
+  function setSecondary(s) {
+    secondaryTarget = s;
+    document.getElementById('sp-s-rabbit').className = 'chip-btn' + (s === 'rabbit' ? ' active' : '');
+    document.getElementById('sp-s-mouse').className = 'chip-btn' + (s === 'mouse' ? ' active' : '');
+    renderIF();
+  }
+
+  function toggleFluor(k) {
+    activeFluors[k] = !activeFluors[k];
+    const clsMap = { dapi: 'active-blue', fitc: 'active-green', yfp: 'active-amber', tritc: 'active-red', gfp: 'active-teal' };
+    document.getElementById('fl-' + k).className = 'chip-btn' + (activeFluors[k] ? ' ' + clsMap[k] : '');
+    renderSpectra();
+  }
+
+  function starFluor(x, y, glow) {
+    return `<circle cx="${x}" cy="${y}" r="${glow ? 13 : 9}" fill="#22c55e" opacity="0.28"/>
+      <circle cx="${x}" cy="${y}" r="6" fill="#4ade80" stroke="#bbf7d0" stroke-width="1.5"/>`;
+  }
+
+  function renderIF() {
+    const svg = document.getElementById('if-svg');
+    const stats = document.getElementById('if-stats');
+    const exp = document.getElementById('if-explain');
+
+    // Evaluate host matching status
+    let status = 'ok'; // ok, mismatch, mouse_on_mouse
+    let signalLevel = ifMode === 'direct' ? '1×（基础）' : '4×（显著放大！）';
+    let bgLevel = '低（干净黑底）';
+
+    if (ifMode === 'indirect') {
+      if (primaryHost !== secondaryTarget) {
+        status = 'mismatch';
+        signalLevel = '0（无信号！）';
+      } else if (tissue === 'mouse' && primaryHost === 'mouse' && secondaryTarget === 'mouse') {
+        status = 'mouse_on_mouse';
+        signalLevel = '目标信号被淹没';
+        bgLevel = '极高非特异背景！（Mouse-on-Mouse）';
+      }
+    }
+
+    // Left molecular binding schematic + Right simulated darkfield fluorescence microscope view
+    let bindSvg = '';
+    const agX = 225, agY = 258;
+    // Cell membrane & Target Antigen
+    bindSvg += `<path d="M55 278 Q225 256 395 278 L395 322 L55 322 Z" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <text x="225" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">${tissue === 'mouse' ? '小鼠组织细胞表面（含内源性小鼠 IgG！）' : '人源固定细胞表面'}</text>
+      <circle cx="${agX}" cy="${agY}" r="16" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
+      <text x="${agX}" y="${agY + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">抗原</text>`;
+
+    // Endogenous mouse IgG if mouse tissue
+    if (tissue === 'mouse') {
+      bindSvg += `<g stroke="#64748b" stroke-width="2.6" fill="none">
+        <line x1="115" y1="265" x2="115" y2="246"/><line x1="115" y1="246" x2="105" y2="234"/><line x1="115" y1="246" x2="125" y2="234"/>
+        <line x1="335" y1="265" x2="335" y2="246"/><line x1="335" y1="246" x2="325" y2="234"/><line x1="335" y1="246" x2="345" y2="234"/>
+      </g>
+      <text x="115" y="226" text-anchor="middle" font-size="9.5" fill="#94a3b8">内源鼠IgG</text>
+      <text x="335" y="226" text-anchor="middle" font-size="9.5" fill="#94a3b8">内源鼠IgG</text>`;
+    }
+
+    // Primary Antibody (Y opening downward onto Antigen)
+    const pColor = primaryHost === 'rabbit' ? '#38bdf8' : '#f59e0b';
+    const pTxt = primaryHost === 'rabbit' ? '兔 1° Ab' : '鼠 1° Ab';
+    bindSvg += `<g stroke="${pColor}" stroke-width="4" stroke-linecap="round" fill="none">
+      <line x1="${agX}" y1="168" x2="${agX}" y2="210"/>
+      <line x1="${agX}" y1="210" x2="${agX - 18}" y2="240"/>
+      <line x1="${agX}" y1="210" x2="${agX + 18}" y2="240"/>
+    </g>
+    <text x="${agX}" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="${pColor}">${pTxt}</text>`;
+
+    if (ifMode === 'direct') {
+      bindSvg += starFluor(agX, 168, false);
+      bindSvg += `<text x="225" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4ade80">直接法：1 个一抗仅带 1 处荧光团（无信号放大）</text>`;
+    } else {
+      // Indirect IF
+      if (status === 'mismatch') {
+        bindSvg += `<g opacity="0.55" stroke="#a855f7" stroke-width="3" fill="none">
+          <line x1="320" y1="100" x2="320" y2="128"/><line x1="320" y1="128" x2="308" y2="146"/><line x1="320" y1="128" x2="332" y2="146"/>
+        </g>
+        ${starFluor(320, 96, false)}
+        <text x="225" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#f87171">✕ 物种不匹配！羊抗${secondaryTarget === 'rabbit' ? '兔' : '鼠'}二抗不认${primaryHost === 'rabbit' ? '兔' : '鼠'}以外的一抗，全被洗走！</text>`;
+      } else {
+        // 3 polyclonal secondary Abs binding to primary Fc stem -> signal amplification!
+        const secPos = [
+          { sx: agX - 58, sy: 120, tx: agX - 4, ty: 186 },
+          { sx: agX,      sy: 96,  tx: agX,     ty: 168 },
+          { sx: agX + 58, sy: 120, tx: agX + 4, ty: 186 }
+        ];
+        secPos.forEach(p => {
+          bindSvg += `<line x1="${p.sx}" y1="${p.sy}" x2="${p.tx}" y2="${p.ty}" stroke="#a855f7" stroke-width="3.2"/>
+            ${starFluor(p.sx, p.sy, true)}`;
+        });
+        bindSvg += `<text x="225" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4ade80">多个荧光二抗结合同一一抗 Fc → 荧光信号放大 3–5×！</text>`;
+
+        if (status === 'mouse_on_mouse') {
+          // Anti-mouse 2nd Ab ALSO binds endogenous mouse IgG -> massive nonspecific glow!
+          bindSvg += `<line x1="115" y1="184" x2="115" y2="236" stroke="#f87171" stroke-width="3"/>${starFluor(115, 180, true)}
+            <line x1="335" y1="184" x2="335" y2="236" stroke="#f87171" stroke-width="3"/>${starFluor(335, 180, true)}
+            <text x="225" y="136" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">⚠ 羊抗鼠二抗同时粘上组织内源鼠 IgG → 全场假阳性背景！</text>`;
+        }
+      }
+    }
+
+    // Right simulated fluorescence microscopy image (dark background + DAPI nuclei + FITC target foci)
+    let scopeSvg = '';
+    const bgGlow = status === 'mouse_on_mouse' ? 'rgba(34,197,94,0.34)' : '#020617';
+    const fociOp = status === 'mismatch' ? 0 : (ifMode === 'direct' ? 0.45 : 0.96);
+    const fociR = ifMode === 'direct' ? 4 : 6.5;
+
+    scopeSvg += `
+      <rect x="470" y="54" width="370" height="248" rx="14" fill="${bgGlow}" stroke="#475569" stroke-width="2"/>
+      <text x="655" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e2e8f0">荧光显微镜黑底成像预览（DAPI 核 + FITC 目标）</text>
+      <!-- Cell 1 -->
+      <ellipse cx="585" cy="176" rx="68" ry="54" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <ellipse cx="585" cy="176" rx="34" ry="26" fill="#1d4ed8" opacity="0.72"/>
+      <!-- Cell 2 -->
+      <ellipse cx="732" cy="192" rx="62" ry="48" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <ellipse cx="732" cy="192" rx="30" ry="24" fill="#1d4ed8" opacity="0.72"/>
+      <!-- Target green dots -->
+      ${fociOp > 0 ? `
+        <circle cx="574" cy="168" r="${fociR}" fill="#4ade80" opacity="${fociOp}"/>
+        <circle cx="598" cy="180" r="${fociR}" fill="#4ade80" opacity="${fociOp}"/>
+        <circle cx="582" cy="188" r="${fociR}" fill="#4ade80" opacity="${fociOp}"/>
+        <circle cx="722" cy="184" r="${fociR}" fill="#4ade80" opacity="${fociOp}"/>
+        <circle cx="744" cy="198" r="${fociR}" fill="#4ade80" opacity="${fociOp}"/>
+      ` : ''}
+      ${status === 'mouse_on_mouse' ? `
+        <circle cx="510" cy="96" r="14" fill="#4ade80" opacity="0.35"/>
+        <circle cx="660" cy="112" r="18" fill="#4ade80" opacity="0.32"/>
+        <circle cx="790" cy="118" r="15" fill="#4ade80" opacity="0.35"/>
+        <circle cx="520" cy="260" r="16" fill="#4ade80" opacity="0.34"/>
+        <text x="655" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">背景一片绿雾：分不清真信号与内源鼠 IgG！</text>
+      ` : (status === 'mismatch'
+        ? `<text x="655" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#f87171">只有蓝色 DAPI 细胞核，绿色目标信号 = 0！</text>`
+        : `<text x="655" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">${ifMode === 'direct' ? '信号偏暗（直接法 1:1 结合，适合高表达抗原）' : '黑底亮绿点清晰（间接法信号放大，适合低丰度抗原！）'}</text>`)}
+    `;
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="350" fill="#0f172a"/>
+      <text x="225" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e2e8f0">${ifMode === 'direct' ? '直接免疫荧光 (Direct IF · DFA)' : '间接免疫荧光 (Indirect IF · IFA)'}</text>
+      ${bindSvg}
+      ${scopeSvg}
+      <text x="440" y="338" text-anchor="middle" font-size="11.5" fill="#94a3b8">抗淬灭封片剂 (Antifade mounting medium) 减缓光漂白；IF 不用酶，无需 H₂O₂ 封闭内源过氧化物酶</text>
+    `;
+
+    stats.innerHTML = `
+      <div class="stat-box ${status === 'ok' ? 'good' : 'bad'}"><div class="k">宿主物种匹配检查</div><div class="v">${status === 'ok' ? '✓ 配对规范' : (status === 'mismatch' ? '✕ 物种不匹配' : '⚠ 鼠上用鼠高背景！')}</div><div class="s">${ifMode === 'direct' ? '直接法无需二抗' : `一抗(${primaryHost}) + 二抗(anti-${secondaryTarget})`}</div></div>
+      <div class="stat-box info"><div class="k">信号强度与灵敏度</div><div class="v">${signalLevel}</div><div class="s">间接法：1 个一抗结合多个多克隆荧光二抗</div></div>
+      <div class="stat-box ${status === 'mouse_on_mouse' ? 'warn' : 'good'}"><div class="k">非特异背景水平</div><div class="v">${bgLevel}</div><div class="s">双色共定位间接法时，两个一抗必须来自不同物种！</div></div>
+    `;
+
+    if (status === 'mouse_on_mouse') {
+      exp.className = 'explain-box warn';
+      exp.innerHTML = `<strong>经典宿主避坑（Mouse-on-Mouse 问题）：</strong>在<b>小鼠组织</b>上使用<b>小鼠一抗</b> + <b>抗小鼠二抗</b>时，抗小鼠二抗不仅结合一抗，还会疯狂结合组织里本来就存在的内源性小鼠 IgG，造成满屏非特异绿色背景！<b>正确改法：</b>小鼠组织改用<b>兔一抗 + 羊抗兔二抗</b>（避开与样本同物种的一抗）。`;
+    } else if (status === 'mismatch') {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>二抗物种配错（无信号）：</strong>间接免疫荧光的铁律是「<b>二抗必须针对一抗的宿主物种</b>」（例如兔一抗必须配抗兔二抗，如 Goat anti-Rabbit）。当前一抗来自 ${primaryHost === 'rabbit' ? '兔' : '小鼠'}，而二抗只认 ${secondaryTarget === 'rabbit' ? '兔' : '小鼠'} IgG，洗涤后全部冲走导致零信号！`;
+    } else {
+      exp.className = 'explain-box good';
+      exp.innerHTML = ifMode === 'direct'
+        ? `<strong>直接 IF (DFA) 特点：</strong>荧光团直接共价连在一抗上，少一步孵育、速度快、不易交叉反应，但<b>没有信号放大</b>，适合高表达抗原（或在同物种组织上绕开二抗问题）。`
+        : `<strong>间接 IF (IFA) 黄金组合：</strong>未标记一抗识别目标抗原，多个荧光标记的多克隆二抗结合在同一一抗的 Fc 段上，大幅<b>放大荧光信号</b>！注意：若在同一张片子上做双蛋白共定位（如 γH2AX + 53BP1），两个一抗必须来自<b>不同宿主物种</b>（如鼠抗 γH2AX + 兔抗 53BP1），防止二抗交叉识别。`;
+    }
+  }
+
+  function renderSpectra() {
+    const svg = document.getElementById('spec-svg');
+    const exp = document.getElementById('spec-explain');
+
+    // Wavelength axis: 300 nm to 700 nm -> x: 70 to 830
+    const x0 = 70, y0 = 262, w = 760, h = 195;
+    const wlToX = wl => x0 + ((wl - 300) / 400) * w;
+
+    // Rainbow bar along bottom axis
+    const activeKeys = Object.keys(activeFluors).filter(k => activeFluors[k]);
+    let curvesSvg = '';
+
+    activeKeys.forEach(k => {
+      const f = FLUORS[k];
+      const exPts = [], emPts = [];
+      for (let wl = 300; wl <= 700; wl += 3) {
+        const x = wlToX(wl);
+        const yEx = y0 - h * 0.85 * Math.exp(-Math.pow((wl - f.ex) / f.sigmaEx, 2));
+        const yEm = y0 - h * 0.92 * Math.exp(-Math.pow((wl - f.em) / f.sigmaEm, 2));
+        exPts.push(`${x.toFixed(1)},${yEx.toFixed(1)}`);
+        emPts.push(`${x.toFixed(1)},${yEm.toFixed(1)}`);
+      }
+      const emPoly = `${x0},${y0} ` + emPts.join(' ') + ` ${x0+w},${y0}`;
+      const exX = wlToX(f.ex), emX = wlToX(f.em);
+      const stokes = f.em - f.ex;
+      curvesSvg += `
+        <polygon points="${emPoly}" fill="${f.fill}"/>
+        <polyline points="${exPts.join(' ')}" fill="none" stroke="${f.color}" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
+        <polyline points="${emPts.join(' ')}" fill="none" stroke="${f.color}" stroke-width="3.2"/>
+        <line x1="${exX}" y1="${y0 - h*0.86}" x2="${emX}" y2="${y0 - h*0.86}" stroke="${f.color}" stroke-width="2"/>
+        <text x="${emX}" y="${y0 - h*0.95 - 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${f.color}">${f.name} (Δ${stokes}nm)</text>
+      `;
+    });
+
+    // Check spectral bleed-through / crosstalk pairs (emission peaks within 25 nm!)
+    const conflicts = [];
+    for (let i = 0; i < activeKeys.length; i++) {
+      for (let j = i + 1; j < activeKeys.length; j++) {
+        const a = FLUORS[activeKeys[i]], b = FLUORS[activeKeys[j]];
+        const emDiff = Math.abs(a.em - b.em);
+        const crossEx = Math.abs(a.em - b.ex) < 20 || Math.abs(b.em - a.ex) < 20;
+        if (emDiff < 26 || crossEx) {
+          conflicts.push(`${a.name} (Em ${a.em}nm) 与 ${b.name} (Em ${b.em}nm) 发射光谱严重重叠（仅差 ${emDiff} nm）`);
+        }
+      }
+    }
+
+    // Wavelength ticks
+    let ticksSvg = '';
+    for (let wl = 350; wl <= 650; wl += 50) {
+      const tx = wlToX(wl);
+      ticksSvg += `<line x1="${tx}" y1="${y0}" x2="${tx}" y2="${y0 + 6}" stroke="#334155" stroke-width="1.5"/>
+        <text x="${tx}" y="${y0 + 20}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${wl} nm</text>`;
+    }
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="340" fill="#fcfdff"/>
+      <text x="450" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">荧光激发光谱（虚线）vs 发射光谱（实线阴影）· 波长越长能量越低</text>
+      <defs>
+        <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6d28d9"/>
+          <stop offset="25%" stop-color="#2563eb"/>
+          <stop offset="48%" stop-color="#16a34a"/>
+          <stop offset="65%" stop-color="#eab308"/>
+          <stop offset="82%" stop-color="#dc2626"/>
+          <stop offset="100%" stop-color="#7f1d1d"/>
+        </linearGradient>
+      </defs>
+      <rect x="${x0}" y="${y0 - h}" width="${w}" height="${h}" fill="#fff" stroke="#dbe3ef" stroke-width="1.2"/>
+      ${curvesSvg}
+      <rect x="${x0}" y="${y0}" width="${w}" height="6" fill="url(#rainbow)"/>
+      <line x1="${x0}" y1="${y0 - h}" x2="${x0}" y2="${y0}" stroke="#334155" stroke-width="2"/>
+      ${ticksSvg}
+      <text x="${x0 + w/2}" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">波长 Wavelength (nm) · 虚线 = 激发峰 (Excitation) · 实线 = 发射峰 (Emission)</text>
+      <text x="34" y="${y0 - h/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 34 ${y0 - h/2})">相对荧光强度</text>
+      <text x="450" y="328" text-anchor="middle" font-size="12.5" font-weight="800" fill="${conflicts.length ? '#dc2626' : '#0f766e'}">${activeKeys.length === 0 ? '请至少勾选 1 种荧光团查看光谱' : (conflicts.length ? '🚨 串色 / 光谱溢出预警 (Bleed-through / Crosstalk Alert)！' : '✓ 当前多色配置光谱分离良好，滤光片可清晰分通道拍摄并合并（Merge）！')}</text>
+    `;
+
+    if (conflicts.length > 0) {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>🚨 检测到荧光串色 / 光谱重叠（Bleed-through / Crosstalk）：</strong>${conflicts.join('；')}！滤光片将无法区分发射光来自哪个目标（甚至一个荧光团的发射光落入另一个的激发谱引起意外激发）。<b>解决：</b>改选发射峰间距足够大的经典组合（如 <b>DAPI 461 nm + FITC 519 nm + TRITC 573 nm</b>）。`;
+    } else {
+      exp.className = 'explain-box';
+      exp.innerHTML = `<strong>Stokes 位移与荧光显微镜光路（四大组件、两组滤光片）：</strong>荧光团吸收<b>短波长（高能量）</b>激发光后，损失部分能量，发出<b>长波长（低能量）</b>荧光，两峰之差即 <b>Stokes 位移</b>（如 FITC 519 − 495 = 24 nm）。正是靠 Stokes 位移，荧光显微镜用<b>光源 → ① 激发滤光片 → 二向色镜（反射激发光、透射发射光）→ ② 发射滤光片</b>把激发光挡掉，只让彩色荧光进入目镜/相机！`;
+    }
+  }
+
+  // ===== Quiz =====
+  const questions = [
+    {
+      stem: '1. 关于直接免疫荧光（DFA）与间接免疫荧光（IFA）以及宿主物种选择，下列哪项表述完全正确？',
+      options: [
+        'A. 间接免疫荧光中，一抗和二抗都必须偶联荧光团，所以信号更强',
+        'B. 在小鼠组织切片上做间接 IF 时，选用「小鼠一抗 + 荧光抗小鼠二抗」最容易获得低背景干净图像',
+        'C. 间接 IF 用未标记一抗 + 多个荧光标记多克隆二抗结合以放大信号；小鼠组织应避免用鼠一抗（宜用兔一抗 + 抗兔二抗），且双色共定位时两个一抗应来自不同宿主物种',
+        'D. 免疫荧光需要像 IHC 一样加 H₂O₂ 封闭内源过氧化物酶并加 DAB 显色底物'
+      ],
+      ans: 2,
+      exp: '正确选 C：间接 IF 是一抗不标记、二抗带荧光团，多个二抗结合一个一抗实现信号放大；小鼠组织用鼠一抗+抗鼠二抗会引发 Mouse-on-Mouse 高背景；双色间接 IF 的两个一抗必须来自不同物种以防二抗交叉反应；IF 不用酶，不需要 H₂O₂ 或显色底物。'
+    },
+    {
+      stem: '2. 关于荧光显微镜的光路部件、荧光染料与防淬灭措施，下列哪项正确？',
+      options: [
+        'A. 荧光显微镜包含三组滤光片，滤光片的主要功能是把标本图像放大 400 倍',
+        'B. DAPI 是直接结合 DNA 的蓝色荧光核染剂（不是微管），荧光团发射波长比激发波长更长（能量更低），使用抗淬灭封片剂可减轻光漂白',
+        'C. 苏木精（Hematoxylin）是免疫荧光最常用的核复染剂',
+        'D. 只要两种蛋白在荧光共定位合并图（Merge）上呈黄色重叠，就足以证明两者存在直接物理结合'
+      ],
+      ans: 1,
+      exp: '正确选 B：荧光显微镜是「两组」滤光片（激发+发射）加一面二向色镜，负责波长选择而非放大；DAPI 结合 DNA 染核（染肌动蛋白的是 phalloidin）；苏木精用于显色 IHC；共定位只说明空间位置相近，证明直接物理互作需用免疫共沉淀（Co-IP）。'
+    },
+    {
+      stem: '3. 研究者想在「活细胞」中实时追踪目标蛋白从胞质转位到细胞核的动态过程，且希望连续延时拍摄（time-lapse）。应选择哪种技术？',
+      options: [
+        'A. 免疫组化（IHC）+ DAB 显色',
+        'B. 间接免疫荧光（IFA）+ 抗淬灭封片',
+        'C. 荧光蛋白标签（如用重组 DNA 技术将 GFP 基因融合到目标蛋白基因上，细胞自行表达，无需抗体与固定）',
+        'D. Southern blot 杂交'
+      ],
+      ans: 2,
+      exp: '正确选 C：IHC 和 IF 都需要固定（细胞已死亡），只能拍单一时间点快照。GFP 等荧光蛋白标签通过基因融合由活细胞自己表达，不用抗体、不用固定透化，因此是活细胞延时成像（live-cell time-lapse imaging）的唯一首选。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderIF();
+  renderSpectra();
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B04 SYBR Green 熔解曲线与 TaqMan 探针对比 · SYBR Melt Curve vs TaqMan FRET Probe</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #15803d 0%, #0d9488 50%, #7c3aed 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .choice-btn {
+    min-height: 52px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .choice-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .choice-btn.active-green { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .choice-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #4c1d95; }
+  .choice-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+  .slider-box {
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    margin-bottom: 12px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .val-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: var(--purple);
+    cursor: pointer;
+  }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #14532d; }
+  .explain-box.warn { background: var(--red-soft); border-left-color: var(--red); }
+  .explain-box.warn strong { color: #991b1b; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+  }
+  table.cmp th { background: #f1f5f9; font-weight: 700; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B04 荧光化学与特异性 · 互动课件</div>
+    <h1>SYBR Green I 熔解曲线 vs TaqMan 水解探针（5′→3′ 外切酶 &amp; FRET）</h1>
+    <p class="subtitle">Side-by-Side Mechanism (Intercalation vs TaqMan FRET Cleavage) &amp; Interactive −dF/dT Melt Curve Diagnostics</p>
+  </header>
+
+  <!-- Part 1: Side-by-side Mechanism Animation -->
+  <section class="card">
+    <h2 class="section-title">第一步：同屏对比 SYBR Green I 与 TaqMan 探针的发光机制 <span class="pill">点击切换反应阶段</span></h2>
+
+    <div class="btn-row" role="group" aria-label="qPCR 发光阶段选择">
+      <button type="button" class="choice-btn active-green" id="st-anneal" onclick="setMechStage('anneal')">
+        <span>① 退火期 Annealing</span>
+        <small>模板单链 · 探针完整（FRET 淬灭）</small>
+      </button>
+      <button type="button" class="choice-btn" id="st-extend" onclick="setMechStage('extend')">
+        <span>② 延伸期 Extension</span>
+        <small>SYBR 嵌入 dsDNA · Taq 5′→3′ 切开探针！</small>
+      </button>
+      <button type="button" class="choice-btn" id="st-dimer" onclick="setMechStage('dimer')">
+        <span>③ 出现引物二聚体！</span>
+        <small>看看谁出假阳性、谁保持黑暗</small>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="mech-svg" viewBox="0 0 840 315" role="img" aria-label="SYBR Green I 嵌入机制与 TaqMan 探针 FRET 切割机制并排对比图"></svg>
+    </div>
+
+    <div class="explain-box" id="mech-explain"></div>
+  </section>
+
+  <!-- Part 2: Interactive Melt Curve (-dF/dT) Plotter -->
+  <section class="card">
+    <h2 class="section-title">第二步：SYBR Green 熔解曲线（−dF/dT）互动判读仪 <span class="pill">切换产物类型 · 拖动温度</span></h2>
+
+    <div class="btn-row" role="group" aria-label="熔解曲线典型场景">
+      <button type="button" class="choice-btn active-purple" id="mc-clean" onclick="setMeltCase('clean')">
+        <span>✓ 纯净单一靶产物</span>
+        <small>单一锐峰（Tₘ = 82 °C）</small>
+      </button>
+      <button type="button" class="choice-btn" id="mc-dimer" onclick="setMeltCase('dimer')">
+        <span>✕ NTC 引物二聚体峰</span>
+        <small>低温小峰（Tₘ = 72 °C）</small>
+      </button>
+      <button type="button" class="choice-btn" id="mc-dual" onclick="setMeltCase('dual')">
+        <span>⚠ 双峰（靶 + 非特异）</span>
+        <small>82 °C 靶峰 + 76.5 °C 非特异峰</small>
+      </button>
+      <button type="button" class="choice-btn" id="mc-all" onclick="setMeltCase('all')">
+        <span>✕ 靶 + 非特异 + 二聚体</span>
+        <small>三峰混杂（须优化退火/引物）</small>
+      </button>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head">
+        <span>升温探针温度 Temperature Scrubber（PCR 最后一个循环结束后逐步升温）</span>
+        <span class="val-pill" id="temp-val">82.0 °C</span>
+      </div>
+      <input type="range" id="sl-temp" min="62" max="94" step="0.5" value="82" oninput="renderMelt()" aria-label="熔解曲线温度">
+    </div>
+
+    <div class="svg-box">
+      <svg id="melt-svg" viewBox="0 0 840 310" role="img" aria-label="SYBR Green 原始熔解曲线与导数熔解曲线 -dF/dT 联动图"></svg>
+    </div>
+
+    <div class="explain-box" id="melt-explain"></div>
+
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th>SYBR Green I（染料法 Dye）</th>
+          <th>TaqMan（水解探针 Hydrolysis Probe）</th>
+          <th>分子信标 Molecular Beacon（拓展）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>发光机制</strong></td>
+          <td>嵌入任意 dsDNA 后荧光增强</td>
+          <td>Taq <strong>5′→3′ 外切酶</strong>切碎探针，5′ R 与 3′ Q 永久分离</td>
+          <td>杂交靶序列后发夹打开，R 与 Q 可逆分离（不切割）</td>
+        </tr>
+        <tr>
+          <td><strong>特异性</strong></td>
+          <td>非特异（引物二聚体也发光）</td>
+          <td>高特异性（双引物 + 内部互补探针）</td>
+          <td>高特异性（单碱基错配即可分辨）</td>
+        </tr>
+        <tr>
+          <td><strong>多重检测 Multiplex</strong></td>
+          <td>单色（通常 1 管 1 靶）</td>
+          <td><strong>支持一管多色</strong>（不同荧光团 R）</td>
+          <td>支持一管多色</td>
+        </tr>
+        <tr>
+          <td><strong>熔解曲线要求</strong></td>
+          <td><strong>必须做</strong>（末循环后检查单峰）</td>
+          <td>不需要（探针杂交自带特异性）</td>
+          <td>不需要</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Step 3: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第三步：3 道小测（点选项即看中英解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 生物技术 · B04 SYBR vs TaqMan 互动课件 · 纯离线单文件 · 适配 iPad Safari</footer>
+</div>
+
+<script>
+  let mechStage = 'anneal';
+  let meltCase = 'clean';
+
+  function setMechStage(st) {
+    mechStage = st;
+    document.getElementById('st-anneal').className = 'choice-btn' + (st === 'anneal' ? ' active-green' : '');
+    document.getElementById('st-extend').className = 'choice-btn' + (st === 'extend' ? ' active-purple' : '');
+    document.getElementById('st-dimer').className = 'choice-btn' + (st === 'dimer' ? ' active-red' : '');
+    renderMech();
+  }
+
+  function setMeltCase(mc) {
+    meltCase = mc;
+    ['clean', 'dimer', 'dual', 'all'].forEach(k => {
+      document.getElementById('mc-' + k).className = 'choice-btn' + (k === mc ? ' active-purple' : '');
+    });
+    if (mc === 'dimer') document.getElementById('sl-temp').value = 72;
+    else if (mc === 'clean') document.getElementById('sl-temp').value = 82;
+    else if (mc === 'dual') document.getElementById('sl-temp').value = 76.5;
+    renderMelt();
+  }
+
+  function renderMech() {
+    const svg = document.getElementById('mech-svg');
+    let left = `
+      <!-- Left Box: SYBR Green I -->
+      <rect x="10" y="10" width="402" height="295" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+      <rect x="22" y="22" width="166" height="24" rx="12" fill="#dcfce7"/>
+      <text x="105" y="38" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">SYBR Green I 染料法</text>
+      <text x="398" y="38" font-size="11.5" font-weight="700" fill="#52607a" text-anchor="end">只认双链 · 不认序列</text>
+    `;
+
+    let right = `
+      <!-- Right Box: TaqMan Probe -->
+      <rect x="428" y="10" width="402" height="295" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.8"/>
+      <rect x="440" y="22" width="198" height="24" rx="12" fill="#f5f3ff"/>
+      <text x="539" y="38" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">TaqMan 水解探针（FRET）</text>
+      <text x="816" y="38" font-size="11.5" font-weight="700" fill="#52607a" text-anchor="end">双引物 + 内部特异探针</text>
+    `;
+
+    if (mechStage === 'anneal') {
+      // SYBR anneal: ssDNA + primer + unbound dim SYBR dots
+      left += `
+        <line x1="36" y1="150" x2="386" y2="150" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <text x="24" y="154" font-size="11" font-weight="700" fill="#334155">3′</text>
+        <text x="392" y="154" font-size="11" font-weight="700" fill="#334155">5′</text>
+        <line x1="48" y1="136" x2="112" y2="136" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+        <text x="80" y="124" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">未标记引物</text>
+        <!-- Free dim SYBR molecules -->
+        <circle cx="170" cy="86" r="8" fill="#cbd5e1" stroke="#94a3b8"/>
+        <circle cx="245" cy="96" r="8" fill="#cbd5e1" stroke="#94a3b8"/>
+        <circle cx="310" cy="82" r="8" fill="#cbd5e1" stroke="#94a3b8"/>
+        <circle cx="215" cy="200" r="8" fill="#cbd5e1" stroke="#94a3b8"/>
+        <text x="211" y="248" font-size="12.5" font-weight="800" fill="#64748b" text-anchor="middle">游离 SYBR 染料：几乎无荧光（暗）</text>
+        <text x="211" y="272" font-size="11.5" fill="#475569" text-anchor="middle">此时模板为单链，染料尚未大量嵌入</text>
+      `;
+
+      // TaqMan anneal: ssDNA + primer + intact probe (5'R ... 3'Q) FRET quenched
+      right += `
+        <line x1="454" y1="150" x2="804" y2="150" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <line x1="466" y1="136" x2="526" y2="136" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+        <!-- Intact TaqMan probe -->
+        <line x1="595" y1="136" x2="735" y2="136" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="595" cy="136" r="13" fill="#22c55e" stroke="#166534" stroke-width="2" opacity="0.45"/>
+        <text x="595" y="140" font-size="11" font-weight="900" fill="#14532d" text-anchor="middle">R</text>
+        <text x="595" y="114" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">5′ 报告基团</text>
+
+        <circle cx="735" cy="136" r="13" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+        <text x="735" y="140" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">Q</text>
+        <text x="735" y="114" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">3′ 淬灭基团</text>
+
+        <!-- FRET energy transfer arc -->
+        <path d="M 609 124 Q 665 78 721 124" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="665" y="92" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">FRET 能量转移（距离近 → 淬灭！）</text>
+
+        <text x="629" y="248" font-size="12.5" font-weight="800" fill="#64748b" text-anchor="middle">完整探针结合靶序列：R 被 Q 淬灭（暗）</text>
+        <text x="629" y="272" font-size="11.5" fill="#475569" text-anchor="middle">FRET 效率与距离成反比（&lt;2 nm 几乎完全淬灭）</text>
+      `;
+    } else if (mechStage === 'extend') {
+      // SYBR extend: dsDNA formed + bright green intercalated dots
+      left += `
+        <line x1="36" y1="154" x2="386" y2="154" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <line x1="48" y1="132" x2="380" y2="132" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+        ${[90, 145, 200, 255, 310, 355].map(x => `
+          <circle cx="${x}" cy="143" r="13" fill="#4ade80" opacity="0.32"/>
+          <circle cx="${x}" cy="143" r="7" fill="#16a34a" stroke="#dcfce7" stroke-width="1.5"/>
+        `).join('')}
+        <rect x="86" y="220" width="250" height="58" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="211" y="244" font-size="13" font-weight="800" fill="#14532d" text-anchor="middle">✨ 荧光显著增强！</text>
+        <text x="211" y="264" font-size="11.5" fill="#166534" text-anchor="middle">SYBR 嵌入新合成的 dsDNA 碱基间发光</text>
+      `;
+
+      // TaqMan extend: Taq cleaves probe 5'->3', R floats free and glows bright!
+      right += `
+        <line x1="454" y1="154" x2="804" y2="154" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <line x1="466" y1="132" x2="660" y2="132" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+        <!-- Taq Enzyme -->
+        <ellipse cx="662" cy="134" rx="28" ry="18" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="662" y="138" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">Taq 5′→3′</text>
+        <!-- Cleaved R floating up and glowing -->
+        <circle cx="575" cy="76" r="24" fill="#4ade80" opacity="0.38"/>
+        <circle cx="575" cy="76" r="14" fill="#16a34a" stroke="#dcfce7" stroke-width="2"/>
+        <text x="575" y="80" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">R ✨</text>
+        <text x="684" y="80" font-size="11" font-weight="800" fill="#15803d">R 与 Q 彻底分开 → 亮！</text>
+        <!-- Remaining probe fragment + Q -->
+        <line x1="696" y1="132" x2="745" y2="132" stroke="#a78bfa" stroke-width="4" stroke-dasharray="4 3"/>
+        <circle cx="755" cy="132" r="12" fill="#334155"/>
+        <text x="755" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">Q</text>
+
+        <rect x="492" y="220" width="276" height="58" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+        <text x="630" y="244" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">✨ 水解切断 → 特异荧光累积！</text>
+        <text x="630" y="264" font-size="11.5" fill="#5b21b6" text-anchor="middle">每合成 1 份靶产物切掉 1 分子探针（不可逆）</text>
+      `;
+    } else {
+      // Primer Dimer scenario!
+      left += `
+        <text x="211" y="76" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">无目标模板，仅出现短引物二聚体（~40 bp dsDNA）</text>
+        <line x1="120" y1="132" x2="296" y2="132" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        <line x1="120" y1="152" x2="296" y2="152" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        ${[145, 190, 235, 275].map(x => `
+          <circle cx="${x}" cy="142" r="13" fill="#4ade80" opacity="0.38"/>
+          <circle cx="${x}" cy="142" r="7" fill="#16a34a"/>
+        `).join('')}
+        <rect x="52" y="208" width="318" height="72" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="211" y="234" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">✕ 假阳性荧光！（SYBR 照样发光）</text>
+        <text x="211" y="255" font-size="11.5" fill="#7f1d1d" text-anchor="middle">SYBR 分不清靶产物与二聚体 → 必须跑熔解曲线！</text>
+      `;
+
+      right += `
+        <text x="629" y="76" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">同样存在短引物二聚体（不含探针互补序列）</text>
+        <line x1="540" y1="142" x2="716" y2="142" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        <line x1="540" y1="158" x2="716" y2="158" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        <!-- Unbound intact probe floating above -->
+        <line x1="560" y1="100" x2="690" y2="100" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="560" cy="100" r="10" fill="#94a3b8"/>
+        <text x="560" y="103.5" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">R</text>
+        <circle cx="690" cy="100" r="10" fill="#334155"/>
+        <text x="690" y="103.5" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Q</text>
+        <text x="748" y="104" font-size="10.5" font-weight="700" fill="#64748b">找不到靶序列</text>
+
+        <rect x="470" y="208" width="318" height="72" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+        <text x="629" y="234" font-size="13.5" font-weight="800" fill="#14532d" text-anchor="middle">✓ 保持黑暗！免疫引物二聚体干扰</text>
+        <text x="629" y="255" font-size="11.5" fill="#166534" text-anchor="middle">探针不退火、不被切 → 仅检测真正靶序列</text>
+      `;
+    }
+
+    svg.innerHTML = left + right;
+
+    const expEl = document.getElementById('mech-explain');
+    if (mechStage === 'dimer') {
+      expEl.className = 'explain-box warn';
+      expEl.innerHTML = '<strong>为什么临床诊断偏爱 TaqMan？</strong>因为 <strong>SYBR Green I</strong> 嵌入<strong>任何双链 DNA</strong>，引物二聚体和非特异扩增都会发出假荧光信号，事后必须跑熔解曲线验明正身；而 <strong>TaqMan</strong> 探针只结合内部靶序列，引物二聚体里没有探针靶位，探针不被切割、保持淬灭，天然免疫二聚体干扰，还能用不同颜色报告基团实现<strong>一管多重检测（multiplex）</strong>！';
+    } else if (mechStage === 'extend') {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = '<strong>TaqMan 水解核心考点：</strong>Taq 聚合酶虽然没有 3′→5′ 校对活性，但它拥有 <strong>5′→3′ 外切酶活性（5′–3′ exonuclease activity）</strong>！延伸遇到已退火的探针时将其从 5′ 端切碎，打破 <strong>5′ 报告基团（R）</strong> 与 <strong>3′ 淬灭基团（Q）</strong> 的共价连接 → R 与 Q 距离拉开 → 解除 FRET 淬灭 → 荧光强度与新合成的靶产物严格成正比！';
+    } else {
+      expEl.className = 'explain-box';
+      expEl.innerHTML = '<strong>退火阶段与 FRET 原理：</strong>FRET（荧光共振能量转移）是供体将激发能直接传给近距离受体的过程，<strong>转移效率与距离成反比</strong>。完整 TaqMan 探针中 R 与 Q 挨得很近，激发能被 Q 吸收不发光（淬灭）；同时单链模板上尚未形成大量双链，游离 SYBR 染料荧光也极弱。';
+    }
+  }
+
+  // Melt Curve Math: sigmoid F(T) = sum w_i / (1 + exp((T - Tm_i)/k_i)), derivative -dF/dT
+  const meltModels = {
+    clean: [{ name: '特异靶产物', tm: 82.0, w: 1.0, k: 0.9, col: '#16a34a' }],
+    dimer: [{ name: '引物二聚体 (NTC)', tm: 72.0, w: 0.85, k: 1.15, col: '#dc2626' }],
+    dual:  [
+      { name: '非特异副产物', tm: 76.5, w: 0.42, k: 1.05, col: '#d97706' },
+      { name: '特异靶产物',   tm: 82.0, w: 0.58, k: 0.9,  col: '#16a34a' }
+    ],
+    all: [
+      { name: '引物二聚体', tm: 72.0, w: 0.28, k: 1.1, col: '#dc2626' },
+      { name: '非特异产物', tm: 76.5, w: 0.27, k: 1.0, col: '#d97706' },
+      { name: '特异靶产物', tm: 82.0, w: 0.45, k: 0.9, col: '#16a34a' }
+    ]
+  };
+
+  function evalMelt(T, comps) {
+    let F = 0, dF = 0;
+    comps.forEach(c => {
+      const z = (T - c.tm) / c.k;
+      const e = Math.exp(z);
+      const s = 1 / (1 + e);
+      F += c.w * s;
+      // -d/dT [ 1/(1+exp((T-Tm)/k)) ] = (1/k) * s * (1 - s)
+      dF += c.w * (1 / c.k) * s * (1 - s);
+    });
+    return { F, dF };
+  }
+
+  function renderMelt() {
+    const Tcur = Number(document.getElementById('sl-temp').value);
+    document.getElementById('temp-val').textContent = Tcur.toFixed(1) + ' °C';
+
+    const comps = meltModels[meltCase];
+    const svg = document.getElementById('melt-svg');
+
+    // Left plot: Raw Fluorescence F vs T (x: 56..400, y: 46..258)
+    // Right plot: Derivative -dF/dT vs T (x: 470..816, y: 46..258)
+    const lx0 = 56, lx1 = 400, ly0 = 46, ly1 = 258;
+    const rx0 = 470, rx1 = 816, ry0 = 46, ry1 = 258;
+    const xL = T => lx0 + ((T - 62) / 32) * (lx1 - lx0);
+    const yL = F => ly1 - Math.min(1.05, F) * (ly1 - ly0);
+    const xR = T => rx0 + ((T - 62) / 32) * (rx1 - rx0);
+    const yR = dF => ry1 - Math.min(0.32, dF) / 0.32 * (ry1 - ry0);
+
+    const ptsF = [], ptsD = [];
+    for (let T = 62; T <= 94; T += 0.4) {
+      const v = evalMelt(T, comps);
+      ptsF.push(`${xL(T).toFixed(1)},${yL(v.F).toFixed(1)}`);
+      ptsD.push(`${xR(T).toFixed(1)},${yR(v.dF).toFixed(1)}`);
+    }
+
+    const cur = evalMelt(Tcur, comps);
+    const dsPct = Math.round((cur.F / comps.reduce((a, b) => a + b.w, 0)) * 100);
+
+    let html = `
+      <!-- Left: Raw Melt Curve -->
+      <rect x="8" y="8" width="406" height="294" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="22" y="30" font-size="13" font-weight="700" fill="#172033">原始熔解曲线（F vs T：解链时 SYBR 脱落 → 荧光下降）</text>
+      <line x1="${lx0}" y1="${ly0}" x2="${lx0}" y2="${ly1}" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="${lx0}" y1="${ly1}" x2="${lx1}" y2="${ly1}" stroke="#64748b" stroke-width="1.5"/>
+      <text x="${(lx0+lx1)/2}" y="290" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">温度 Temperature (°C)</text>
+      <text x="19" y="154" font-size="10.5" font-weight="700" fill="#334155" transform="rotate(-90 19 154)" text-anchor="middle">归一化荧光 F</text>
+      <line x1="${lx0}" y1="${yL(0.5)}" x2="${lx1}" y2="${yL(0.5)}" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+      <text x="${lx0 - 5}" y="${yL(0.5) + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">50%</text>
+      <text x="${lx0 - 5}" y="${yL(1.0) + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">100%</text>
+      <text x="${lx0 - 5}" y="${ly1 + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">0%</text>
+
+      <!-- Right: Derivative -dF/dT -->
+      <rect x="424" y="8" width="408" height="294" rx="12" fill="#ffffff" stroke="#dbe3ef"/>
+      <text x="438" y="30" font-size="13" font-weight="700" fill="#172033">导数熔解曲线（−dF/dT vs T：每个峰尖 = 一种产物 Tₘ）</text>
+      <line x1="${rx0}" y1="${ry0}" x2="${rx0}" y2="${ry1}" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#64748b" stroke-width="1.5"/>
+      <text x="${(rx0+rx1)/2}" y="290" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">温度 Temperature (°C)</text>
+      <text x="438" y="154" font-size="10.5" font-weight="700" fill="#334155" transform="rotate(-90 438 154)" text-anchor="middle">−dF / dT（下降速率）</text>
+    `;
+
+    [65, 70, 75, 80, 85, 90].forEach(t => {
+      html += `
+        <text x="${xL(t)}" y="${ly1 + 14}" font-size="9.5" fill="#64748b" text-anchor="middle">${t}°</text>
+        <text x="${xR(t)}" y="${ry1 + 14}" font-size="9.5" fill="#64748b" text-anchor="middle">${t}°</text>
+        <line x1="${xR(t)}" y1="${ry0}" x2="${xR(t)}" y2="${ry1}" stroke="#f1f5f9"/>
+      `;
+    });
+
+    // Curves
+    const strokeCol = meltCase === 'clean' ? '#16a34a' : (meltCase === 'dimer' ? '#dc2626' : '#7c3aed');
+    html += `<polyline points="${ptsF.join(' ')}" fill="none" stroke="${strokeCol}" stroke-width="3.2"/>`;
+    html += `<polyline points="${ptsD.join(' ')}" fill="none" stroke="${strokeCol}" stroke-width="3.2"/>`;
+
+    // Peak annotations on derivative plot
+    comps.forEach(c => {
+      const pv = evalMelt(c.tm, comps);
+      const px = xR(c.tm);
+      const py = yR(pv.dF);
+      html += `
+        <line x1="${px}" y1="${py}" x2="${px}" y2="${ry1}" stroke="${c.col}" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle cx="${px}" cy="${py}" r="4.5" fill="${c.col}"/>
+        <text x="${px}" y="${Math.max(54, py - 9)}" font-size="10" font-weight="800" fill="${c.col}" text-anchor="middle">${c.name} ${c.tm}°C</text>
+      `;
+    });
+
+    // Interactive scrubber line on both plots
+    const scxL = xL(Tcur), scyL = yL(cur.F);
+    const scxR = xR(Tcur), scyR = yR(cur.dF);
+    html += `
+      <line x1="${scxL}" y1="${ly0}" x2="${scxL}" y2="${ly1}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="${scxL}" cy="${scyL}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+      <rect x="${Math.min(285, Math.max(62, scxL - 48))}" y="52" width="114" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="${Math.min(342, Math.max(119, scxL + 9))}" y="66" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">${Tcur.toFixed(1)}°C · 剩余双链 ${dsPct}%</text>
+
+      <line x1="${scxR}" y1="${ry0}" x2="${scxR}" y2="${ry1}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="${scxR}" cy="${scyR}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+    `;
+
+    svg.innerHTML = html;
+
+    const mExp = document.getElementById('melt-explain');
+    if (meltCase === 'clean') {
+      mExp.className = 'explain-box';
+      mExp.innerHTML = '<strong>✓ 理想单峰（Tₘ = 82.0 °C）：</strong>导数熔解曲线仅有一个锐利单峰，证明管中只扩增出<strong>一种特异靶产物</strong>，无引物二聚体、无脱靶副产物，本孔 Cₜ 值完全可信！';
+    } else if (meltCase === 'dimer') {
+      mExp.className = 'explain-box warn';
+      mExp.innerHTML = '<strong>✕ NTC 引物二聚体峰（Tₘ = 72.0 °C）：</strong>引物二聚体片段短、氢键少、稳定性差，因此在<strong>较低温度（约 72 °C）</strong>即提前解链出峰（出现在导数图左侧）。若样品孔也出现该峰，定量 Cₜ 会被拉偏！';
+    } else if (meltCase === 'dual') {
+      mExp.className = 'explain-box warn';
+      mExp.innerHTML = '<strong>⚠ 双峰警报（82.0 °C 靶峰 + 76.5 °C 非特异峰）：</strong>左侧多出一个低温肩峰/杂峰，说明引物发生了脱靶结合（non-specific annealing），产生了错配或较短副产物。需提高退火温度或重新设计引物！';
+    } else {
+      mExp.className = 'explain-box warn';
+      mExp.innerHTML = '<strong>✕ 三峰混杂（72 °C 二聚体 + 76.5 °C 脱靶 + 82 °C 靶标）：</strong>SYBR 荧光把三者混在一起计数，此时的 Cₜ 绝对不能用来定量！注意：熔解曲线是在 <strong>PCR 最后一个循环之后</strong> 做的，不是反应前用来测退火温度的！';
+    }
+  }
+
+  // Self-test Quiz (3 MCQs)
+  const questions = [
+    {
+      stem: '1. 在使用 SYBR Green I 进行 qPCR 时，扩增结束后运行熔解曲线分析（melting curve analysis）的主要目的是什么？',
+      options: [
+        'A. 在 PCR 开始前确定最佳引物退火温度',
+        'B. 替代标准曲线直接算出模板的绝对拷贝数',
+        'C. 检验扩增产物的特异性（区分单一特异产物与低温解链的引物二聚体/非特异产物）',
+        'D. 激活 Taq 聚合酶的 5′→3′ 外切酶活性'
+      ],
+      ans: 2,
+      exp: '正确选 C（PE1 MCQ 1 原题）：SYBR Green I 结合所有 dsDNA，不具序列特异性；因此在最后一个循环之后逐步升温做熔解曲线——单峰 = 单一特异产物，低温杂峰 = 引物二聚体或非特异扩增。'
+    },
+    {
+      stem: '2. TaqMan 水解探针（hydrolysis probe）在 qPCR 扩增过程中荧光随产物增加而变亮的直接机制是？',
+      options: [
+        'A. 探针随机嵌入任何双链 DNA 的小沟中发光',
+        'B. Taq 聚合酶在延伸时发挥 5′→3′ 外切酶活性从 5′ 端降解已退火的探针，使 5′ 报告基团（R）与 3′ 淬灭基团（Q）永久分离，解除 FRET 淬灭',
+        'C. 探针与模板杂交后仅打开发夹而不被切断，降温后可恢复淬灭',
+        'D. Taq 聚合酶的 3′→5′ 校对活性将淬灭基团切除'
+      ],
+      ans: 1,
+      exp: '正确选 B（样卷 2 Q2B 原题）：TaqMan 探针 5′ 带报告基团 R、3′ 带淬灭基团 Q，被 Taq 的 5′→3′ 外切酶水解切断后 R 与 Q 分开而发光。注意：选项 C 描述的是分子信标（molecular beacon），且 Taq 没有 3′→5′ 校对活性！'
+    },
+    {
+      stem: '3. 如果需要在同一支 qPCR 反应管中同时定量目的基因和内参管家基因（多重检测 multiplex qPCR），应当选择哪种荧光策略？',
+      options: [
+        'A. 使用单一 SYBR Green I 染料即可在同一荧光通道同时区分两者',
+        'B. 使用分别标记不同发射波长报告荧光团（R）的两条靶特异 TaqMan 探针（或分子信标）',
+        'C. 必须在 PCR 全部循环结束后再分别加入不同探针',
+        'D. 只能用普通终点 RT-PCR，qPCR 不支持多重检测'
+      ],
+      ans: 1,
+      exp: '正确选 B（B04 课件 p54 染料 vs 探针表）：SYBR 只能单色检测所有 dsDNA；探针法序列特异，给不同靶标探针标上不同颜色的荧光团，配合滤光片即可实现一管多色多重 qPCR！且探针必须在扩增前加入。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderMech();
+  renderMelt();
+  renderQuiz();
+</script>
+</body>
+</html>

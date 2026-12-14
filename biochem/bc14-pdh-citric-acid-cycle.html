@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC14 丙酮酸脱氢酶复合体与三羧酸循环产能账本 · Pyruvate Dehydrogenase Complex &amp; Citric Acid Cycle</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --slate: #475569;
+    --slate-soft: #f1f5f9;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active small { color: #0f766e; }
+  .preset-btn.active-blue {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active-blue small { color: #1d4ed8; }
+  .preset-btn.active-red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .preset-btn.active-red small { color: #b91c1c; }
+  .preset-btn.active-amber {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+  .preset-btn.active-amber small { color: #b45309; }
+  .preset-btn.active-purple {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .preset-btn.active-purple small { color: #6d28d9; }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    width: 100%;
+  }
+  .toggle-row.on { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle-row.on-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .toggle-row.on-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 14px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on .switch { background: var(--teal); }
+  .toggle-row.on-purple .switch { background: var(--purple); }
+  .toggle-row.on-amber .switch { background: var(--amber); }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on .switch::after,
+  .toggle-row.on-purple .switch::after,
+  .toggle-row.on-amber .switch::after,
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .slider-box {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .slider-sub { font-size: 12px; color: var(--muted); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  .dual-svg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-wide { min-width: 600px; }
+  .flow-dash {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.1s linear infinite;
+  }
+  .flow-slow {
+    stroke-dasharray: 6 8;
+    animation: dashMove 2.6s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13px; }
+  .bar-track {
+    height: 16px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+  .stat-box.teal { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+  .warn-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .danger-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .data-table th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+  .data-table tr.hi td { background: var(--teal-soft); font-weight: 700; color: #115e59; }
+  .table-wrap { overflow-x: auto; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.5px;
+  }
+  .term-card b { color: #0f766e; display: block; margin-bottom: 3px; }
+
+  .action-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    background: var(--teal);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .action-btn:active { opacity: 0.85; }
+  .action-btn.sec {
+    background: #fff;
+    color: var(--teal);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .step-node { cursor: pointer; transition: transform 0.12s ease; }
+  .cof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 10px; }
+  .cof-btn { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; min-height: 62px; }
+  .cof-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+  .cof-btn strong { display: block; font-size: 13.5px; color: var(--ink); }
+  .cof-btn span { font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC14 丙酮酸脱氢酶复合体与三羧酸循环 · 互动课件</div>
+    <h1>丙酮酸脱氢酶复合体（E1/E2/E3）与三羧酸循环 10 ATP 产能账本</h1>
+    <p class="subtitle">Pyruvate Dehydrogenase Complex (5 Cofactors &amp; Kinase/Phosphatase) + Interactive 8-Step Citric Acid Cycle &amp; Anaplerosis</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：丙酮酸脱氢酶复合体（Pyruvate Dehydrogenase Complex）开关与 5 辅因子 <span class="pill">线粒体基质 · 不可逆</span></h2>
+    <div class="presets">
+      <button type="button" class="preset-btn active" id="pdh-on" onclick="setEnergy('low')">
+        <span>① 低能荷 · ADP &amp; Pyruvate ↑</span>
+        <small>抑制 pyruvate dehydrogenase kinase → E1 去磷酸化开启 ON</small>
+      </button>
+      <button type="button" class="preset-btn" id="pdh-off" onclick="setEnergy('high')">
+        <span>② 高能荷 · ATP / NADH / Acetyl-CoA ↑</span>
+        <small>pyruvate dehydrogenase kinase 磷酸化 E1 → 复合体关闭 OFF</small>
+      </button>
+      <button type="button" class="preset-btn" id="pdh-ana" onclick="toggleAnaplerotic()">
+        <span>③ 回补反应开关（Anaplerosis）</span>
+        <small>pyruvate carboxylase (biotin) 补充 oxaloacetate</small>
+      </button>
+    </div>
+
+    <div class="cof-grid" role="group" aria-label="E1 E2 E3 组分与辅因子">
+      <button type="button" class="cof-btn active" id="cof-e1" onclick="selectComp('e1')">
+        <strong>E1 · pyruvate dehydrogenase component</strong>
+        <span>辅基：thiamine pyrophosphate（维生素 B₁）· 脱羧限速</span>
+      </button>
+      <button type="button" class="cof-btn" id="cof-e2" onclick="selectComp('e2')">
+        <strong>E2 · dihydrolipoyl transacetylase</strong>
+        <span>辅基：lipoamide（硫辛酰胺摆臂）· 转移乙酰基给 CoA</span>
+      </button>
+      <button type="button" class="cof-btn" id="cof-e3" onclick="selectComp('e3')">
+        <strong>E3 · dihydrolipoyl dehydrogenase</strong>
+        <span>辅基：FAD（维生素 B₂）· 氧化再生硫辛酰胺 → 传给 NAD⁺</span>
+      </button>
+      <button type="button" class="cof-btn" id="cof-co" onclick="selectComp('co')">
+        <strong>辅底物：CoA + NAD⁺（共 5 辅因子）</strong>
+        <span>CoA（维生素 B₅ 泛酸）· NAD⁺（维生素 B₃ 烟酸）· 无 biotin！</span>
+      </button>
+    </div>
+    <div class="explain-box" id="pdh-detail"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第二步：点选三羧酸循环 8 步圆环（Citric Acid Cycle） <span class="pill">点击圆环任意步骤看详情</span></h2>
+    <div class="svg-box">
+      <svg class="svg-wide" viewBox="0 0 860 490" role="img" aria-label="丙酮酸脱氢酶复合体入口与三羧酸循环8步交互图">
+        <defs>
+          <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0d9488"/></marker>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+          <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker>
+        </defs>
+
+        <!-- Entry: Pyruvate -> Acetyl-CoA -->
+        <rect x="20" y="14" width="160" height="40" rx="10" fill="#1e3a8a"/>
+        <text x="100" y="39" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">丙酮酸 Pyruvate (3C)</text>
+
+        <line id="edge-pdh" x1="180" y1="34" x2="310" y2="34" stroke="#0d9488" stroke-width="5" class="flow-dash" marker-end="url(#arr-t)"/>
+        <text id="lbl-pdh-stat" x="245" y="24" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">丙酮酸脱氢酶开启 (+1 NADH, CO₂)</text>
+        <text x="245" y="52" font-size="10" fill="#475569" text-anchor="middle">不可逆（E1/E2/E3）</text>
+
+        <rect x="316" y="14" width="176" height="40" rx="10" fill="#0d9488"/>
+        <text x="404" y="39" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Acetyl-CoA (2C)</text>
+
+        <!-- Anaplerotic arrow Pyruvate -> Oxaloacetate -->
+        <path id="edge-ana" d="M 100 54 L 100 130 L 210 130" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr-p)"/>
+        <text id="lbl-ana" x="108" y="102" font-size="10.5" font-weight="700" fill="#64748b">回补：pyruvate carboxylase</text>
+        <text x="108" y="117" font-size="9.5" fill="#64748b">(+CO₂, +ATP, biotin → 补 4C)</text>
+
+        <!-- Entry into Citrate -->
+        <path d="M 404 54 L 404 102 L 456 124" fill="none" stroke="#0d9488" stroke-width="3.5" marker-end="url(#arr-t)"/>
+
+        <!-- Circular ring guide -->
+        <circle cx="385" cy="275" r="146" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 5"/>
+
+        <!-- Center summary -->
+        <circle cx="385" cy="275" r="78" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+        <text x="385" y="253" font-size="13.5" font-weight="700" fill="#115e59" text-anchor="middle">三羧酸循环每圈</text>
+        <text x="385" y="273" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">3 NADH · 1 FADH₂</text>
+        <text x="385" y="291" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">1 GTP(ATP) · 2 CO₂</text>
+        <text x="385" y="311" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="middle">= 10 ATP / acetyl-CoA</text>
+
+        <!-- 8 Metabolite Nodes on the ring -->
+        <g class="step-node" onclick="selectStep(1)">
+          <rect id="n-oaa" x="216" y="112" width="136" height="38" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="284" y="130" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">草酰乙酸 Oxaloacetate</text>
+          <text x="284" y="144" font-size="10" fill="#475569" text-anchor="middle">4C · 第1步缩合入口</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(1)">
+          <rect id="n-cit" x="452" y="112" width="128" height="38" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="516" y="130" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">柠檬酸 Citrate</text>
+          <text x="516" y="144" font-size="10" fill="#475569" text-anchor="middle">6C · 可出胞质造脂</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(2)">
+          <rect id="n-iso" x="506" y="198" width="130" height="38" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="571" y="216" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">异柠檬酸 Isocitrate</text>
+          <text x="571" y="230" font-size="10" fill="#475569" text-anchor="middle">6C · 步② aconitase</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(3)">
+          <rect id="n-akg" x="502" y="294" width="146" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="575" y="313" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">α-酮戊二酸 α-ketoglutarate</text>
+          <text x="575" y="329" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="middle">5C · 步③ 调控点 ★ NADH+CO₂</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(4)">
+          <rect id="n-scoa" x="412" y="392" width="154" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="489" y="411" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">琥珀酰辅酶A Succinyl-CoA</text>
+          <text x="489" y="427" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="middle">4C · 步④ 调控点 ★ NADH+CO₂</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(5)">
+          <rect id="n-suc" x="228" y="392" width="144" height="44" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="300" y="411" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">琥珀酸 Succinate</text>
+          <text x="300" y="427" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">4C · 步⑤ 唯一直接产 GTP/ATP</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(6)">
+          <rect id="n-fum" x="136" y="298" width="138" height="42" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="205" y="317" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="middle">延胡索酸 Fumarate</text>
+          <text x="205" y="332" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">4C · 步⑥ 产 FADH₂ (复合体II)</text>
+        </g>
+
+        <g class="step-node" onclick="selectStep(7)">
+          <rect id="n-mal" x="140" y="202" width="136" height="42" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="208" y="220" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">苹果酸 Malate</text>
+          <text x="208" y="235" font-size="10" fill="#15803d" text-anchor="middle">4C · 步⑦ +H₂O → 步⑧ NADH</text>
+        </g>
+
+        <!-- Step 8 clickable tag -->
+        <g class="step-node" onclick="selectStep(8)">
+          <rect x="200" y="158" width="112" height="28" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="256" y="176" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">步⑧ 产第3个 NADH</text>
+        </g>
+
+        <!-- Right side step inspector card inside SVG -->
+        <rect x="662" y="14" width="186" height="462" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="674" y="38" font-size="13" font-weight="700" fill="#1e293b">循环调控总览</text>
+        <text x="674" y="58" font-size="11" fill="#475569">当前能荷状态：</text>
+        <text id="svg-en-stat" x="674" y="78" font-size="12.5" font-weight="700" fill="#0f766e">低能荷：高速运转 ↑</text>
+
+        <rect x="674" y="96" width="162" height="106" rx="9" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="684" y="116" font-size="11.5" font-weight="700" fill="#991b1b">三大不可逆调控点</text>
+        <text x="684" y="136" font-size="10" fill="#7f1d1d">① pyruvate dehydrogenase</text>
+        <text x="684" y="154" font-size="10.5" fill="#7f1d1d">② isocitrate</text>
+        <text x="694" y="167" font-size="10.5" fill="#7f1d1d">dehydrogenase</text>
+        <text x="684" y="185" font-size="10.5" fill="#7f1d1d">③ α-ketoglutarate</text>
+        <text x="694" y="198" font-size="10.5" fill="#7f1d1d">dehydrogenase</text>
+
+        <rect x="674" y="216" width="162" height="118" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="684" y="236" font-size="11.5" font-weight="700" fill="#1e3a8a">高能荷刹车 ⊖</text>
+        <text x="684" y="255" font-size="10.5" fill="#1e40af">• ATP ↑ · NADH ↑</text>
+        <text x="684" y="272" font-size="10.5" fill="#1e40af">• acetyl-CoA (刹入口酶)</text>
+        <text x="684" y="289" font-size="10.5" fill="#1e40af">• succinyl-CoA (刹 步④)</text>
+        <text x="684" y="311" font-size="11.5" font-weight="700" fill="#15803d">低能荷油门 ⊕</text>
+        <text x="684" y="327" font-size="10.5" fill="#166534">• ADP ↑ (开入口酶 &amp; 步③)</text>
+
+        <rect x="674" y="346" width="162" height="118" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+        <text x="684" y="366" font-size="11.5" font-weight="700" fill="#92400e">两用途径外供原料</text>
+        <text x="684" y="385" font-size="10.5" fill="#78350f">• citrate → 脂肪酸/胆固醇</text>
+        <text x="684" y="403" font-size="10.5" fill="#78350f">• α-ketoglutarate → 氨基酸</text>
+        <text x="684" y="421" font-size="10.5" fill="#78350f">• succinyl-CoA → 血红素</text>
+        <text x="684" y="439" font-size="10.5" fill="#78350f">• oxaloacetate → 天冬氨酸</text>
+        <text x="692" y="454" font-size="10.5" fill="#78350f">与糖异生</text>
+      </svg>
+    </div>
+
+    <div class="explain-box" id="step-detail"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第三步：实时产能账本切换器 <span class="pill">按 1 NADH = 2.5 ATP · 1 FADH₂ = 1.5 ATP</span></h2>
+    <div class="presets">
+      <button type="button" class="preset-btn active" id="led-acoa" onclick="setLedger('acoa')">
+        <span>1 分子 Acetyl-CoA 进三羧酸循环</span>
+        <small>3 NADH + 1 FADH₂ + 1 GTP = 10 ATP</small>
+      </button>
+      <button type="button" class="preset-btn" id="led-pyr" onclick="setLedger('pyr')">
+        <span>1 分子 Pyruvate（脱氢复合体 + 三羧酸循环）</span>
+        <small>4 NADH + 1 FADH₂ + 1 GTP = 12.5 ATP</small>
+      </button>
+      <button type="button" class="preset-btn" id="led-glu" onclick="setLedger('glu')">
+        <span>1 分子 Glucose 的 2 个 Pyruvate（线粒体段）</span>
+        <small>8 NADH + 2 FADH₂ + 2 GTP = 25 ATP（+ 糖酵解 ≈ 30–32 ATP）</small>
+      </button>
+    </div>
+    <div class="summary-grid">
+      <div class="stat-box teal"><div class="k">NADH 产出（× 2.5 ATP）</div><div class="v" id="lg-nadh">3 NADH → 7.5 ATP</div></div>
+      <div class="stat-box info"><div class="k">FADH₂ 产出（× 1.5 ATP）</div><div class="v" id="lg-fadh">1 FADH₂ → 1.5 ATP</div></div>
+      <div class="stat-box warn"><div class="k">底物水平磷酸化 GTP/ATP</div><div class="v" id="lg-gtp">1 GTP → 1.0 ATP</div></div>
+      <div class="stat-box good"><div class="k">合计 ATP（另放 CO₂）</div><div class="v" id="lg-tot">10.0 ATP（放 2 CO₂）</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小测（3 题） <span class="pill">即时解析</span></h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+  <footer>SNU213 生物化学 · BC14 互动课件 · 离线单文件 HTML（支持 iPad / 手机 Safari 触控）</footer>
+</div>
+<script>
+
+  let energyState = 'low';
+  let showAna = false;
+
+  const compInfo = {
+    e1: '<strong>E1 — pyruvate dehydrogenase component（丙酮酸脱氢酶组分）：</strong>辅基为 <strong>thiamine pyrophosphate</strong>（来自维生素 B₁ 硫胺素），负责丙酮酸氧化脱羧（放出 CO₂，限速步）。缺维生素 B₁ 引发脚气病（beriberi），神经系统能量衰竭！可逆磷酸化开关就装在 E1 上。',
+    e2: '<strong>E2 — dihydrolipoyl transacetylase（二氢硫辛酰转乙酰基酶）：</strong>辅基为 <strong>lipoamide</strong>（硫辛酰胺长摆臂），从 E1 接过乙酰基后将其转移给 <strong>CoA</strong> 生成 <strong>acetyl-CoA</strong>，自身变为还原态二氢硫辛酰胺。',
+    e3: '<strong>E3 — dihydrolipoyl dehydrogenase（二氢硫辛酰脱氢酶）：</strong>辅基为 <strong>FAD</strong>（来自维生素 B₂ 核黄素），负责把 E2 上还原态二氢硫辛酰胺重新氧化复原，再把高能电子交给 <strong>NAD⁺</strong> 生成 <strong>NADH</strong>。',
+    co: '<strong>全部 5 个辅因子（Five Cofactors）：</strong>3 个酶结合辅基（thiamine pyrophosphate、lipoamide、FAD）+ 2 个游离辅底物（CoA、NAD⁺）。<strong>注意易错：</strong>pyruvate dehydrogenase complex <strong>不含 biotin</strong>！biotin 是回补酶 pyruvate carboxylase 的辅基。'
+  };
+
+  const stepsData = {
+    1: { title: '第 1 步 · citrate synthase（柠檬酸合酶）', txt: 'oxaloacetate (4C) + acetyl-CoA (2C) + H₂O → citrate (6C) + CoA。循环的缩合入口，不可逆放能。' },
+    2: { title: '第 2 步 · aconitase（顺乌头酸酶）', txt: 'citrate (6C) ⇌ isocitrate (6C)。经顺乌头酸中间体把羟基从叔醇位置挪到仲醇位置，方便下一步氧化脱羧。' },
+    3: { title: '第 3 步 ★ 关键调控点 · isocitrate dehydrogenase（异柠檬酸脱氢酶）', txt: 'isocitrate (6C) → α-ketoglutarate (5C) + CO₂ + NADH。循环第 1 次氧化脱羧；受 ATP、NADH 抑制，受 ADP 激活！' },
+    4: { title: '第 4 步 ★ 关键调控点 · α-ketoglutarate dehydrogenase complex（α-酮戊二酸脱氢酶复合体）', txt: 'α-ketoglutarate (5C) + CoA → succinyl-CoA (4C) + CO₂ + NADH。机制与 pyruvate dehydrogenase complex 极相似（同样需 5 辅因子）；受 ATP、NADH、succinyl-CoA 抑制！' },
+    5: { title: '第 5 步 ★ 唯一底物水平磷酸化 · succinyl-CoA synthetase（琥珀酰 CoA 合成酶）', txt: 'succinyl-CoA (4C) + GDP/ADP + Pi → succinate (4C) + GTP/ATP + CoA。循环中唯一直接产出 GTP/ATP、不产高能电子的一步！' },
+    6: { title: '第 6 步 · succinate dehydrogenase（琥珀酸脱氢酶 = 电子传递链复合体 II）', txt: 'succinate (4C) + FAD → fumarate (4C) + FADH₂。直接嵌在线粒体内膜上，是三羧酸循环与呼吸链的物理连接点！' },
+    7: { title: '第 7 步 · fumarase（延胡索酸酶）', txt: 'fumarate (4C) + H₂O ⇌ malate (4C)。立体专一性加水生成 L-malate。' },
+    8: { title: '第 8 步 · malate dehydrogenase（苹果酸脱氢酶）', txt: 'malate (4C) + NAD⁺ ⇌ oxaloacetate (4C) + NADH + H⁺。产出每圈第 3 个 NADH，再生四碳接收器 oxaloacetate 开始下一圈！' }
+  };
+
+  function selectComp(k) {
+    ['e1', 'e2', 'e3', 'co'].forEach(x => {
+      document.getElementById('cof-' + x).className = 'cof-btn' + (x === k ? ' active' : '');
+    });
+    document.getElementById('pdh-detail').innerHTML = compInfo[k];
+  }
+
+  function setEnergy(st) {
+    energyState = st;
+    document.getElementById('pdh-on').className = 'preset-btn' + (st === 'low' ? ' active' : '');
+    document.getElementById('pdh-off').className = 'preset-btn' + (st === 'high' ? ' active-red' : '');
+    const edge = document.getElementById('edge-pdh');
+    const lbl = document.getElementById('lbl-pdh-stat');
+    const svgStat = document.getElementById('svg-en-stat');
+    if (st === 'low') {
+      edge.setAttribute('stroke', '#0d9488'); edge.setAttribute('stroke-width', '5'); edge.setAttribute('class', 'flow-dash');
+      lbl.textContent = '丙酮酸脱氢酶开启 (+1 NADH, CO₂)'; lbl.setAttribute('fill', '#0f766e');
+      svgStat.textContent = '低能荷：高速运转 ↑'; svgStat.setAttribute('fill', '#0f766e');
+    } else {
+      edge.setAttribute('stroke', '#dc2626'); edge.setAttribute('stroke-width', '2.5'); edge.setAttribute('class', '');
+      lbl.textContent = '丙酮酸脱氢酶磷酸化关闭 ✕'; lbl.setAttribute('fill', '#b91c1c');
+      svgStat.textContent = '高能荷：三处刹车减速 ↓'; svgStat.setAttribute('fill', '#b91c1c');
+    }
+  }
+
+  function toggleAnaplerotic() {
+    showAna = !showAna;
+    document.getElementById('pdh-ana').className = 'preset-btn' + (showAna ? ' active-purple' : '');
+    const edge = document.getElementById('edge-ana');
+    const lbl = document.getElementById('lbl-ana');
+    edge.setAttribute('stroke', showAna ? '#7c3aed' : '#94a3b8');
+    edge.setAttribute('stroke-width', showAna ? '5' : '2.5');
+    edge.setAttribute('class', showAna ? 'flow-dash' : '');
+    lbl.setAttribute('fill', showAna ? '#6d28d9' : '#64748b');
+    if (showAna) {
+      document.getElementById('step-detail').innerHTML = '<strong>回补反应（Anaplerotic reaction）：</strong>当 citrate、α-ketoglutarate、succinyl-CoA 或 oxaloacetate 被抽走去合成生物分子时，必须靠 <strong>pyruvate carboxylase</strong>（需 biotin 辅基、消耗 ATP、被 acetyl-CoA 激活）把丙酮酸羧化成 <strong>oxaloacetate</strong> 补满四碳接收器！注意：acetyl-CoA 进 2 碳出 2 CO₂，<strong>不能</strong>净补充循环中间物。';
+    }
+  }
+
+  function selectStep(n) {
+    const s = stepsData[n];
+    document.getElementById('step-detail').innerHTML = `<strong>${s.title}：</strong>${s.txt}`;
+  }
+
+  function setLedger(k) {
+    ['acoa', 'pyr', 'glu'].forEach(x => {
+      document.getElementById('led-' + x).className = 'preset-btn' + (x === k ? ' active' : '');
+    });
+    if (k === 'acoa') {
+      document.getElementById('lg-nadh').textContent = '3 NADH → 7.5 ATP';
+      document.getElementById('lg-fadh').textContent = '1 FADH₂ → 1.5 ATP';
+      document.getElementById('lg-gtp').textContent = '1 GTP → 1.0 ATP';
+      document.getElementById('lg-tot').textContent = '10.0 ATP（放 2 CO₂）';
+    } else if (k === 'pyr') {
+      document.getElementById('lg-nadh').textContent = '4 NADH (1+3) → 10.0 ATP';
+      document.getElementById('lg-fadh').textContent = '1 FADH₂ → 1.5 ATP';
+      document.getElementById('lg-gtp').textContent = '1 GTP → 1.0 ATP';
+      document.getElementById('lg-tot').textContent = '12.5 ATP（放 3 CO₂）';
+    } else {
+      document.getElementById('lg-nadh').textContent = '8 NADH (2+6) → 20.0 ATP';
+      document.getElementById('lg-fadh').textContent = '2 FADH₂ → 3.0 ATP';
+      document.getElementById('lg-gtp').textContent = '2 GTP → 2.0 ATP';
+      document.getElementById('lg-tot').textContent = '25.0 ATP（放 6 CO₂；加糖酵解总 ≈ 30–32）';
+    }
+  }
+
+  const questions = [
+    {
+      stem: '1. 关于 pyruvate dehydrogenase complex 三个酶组分（E1、E2、E3）及其辅基对应，完全正确的一项是？',
+      options: [
+        'A. E1 带 biotin，E2 带 FAD，E3 带 thiamine pyrophosphate',
+        'B. E1 (pyruvate dehydrogenase component) 带 thiamine pyrophosphate；E2 (dihydrolipoyl transacetylase) 带 lipoamide；E3 (dihydrolipoyl dehydrogenase) 带 FAD',
+        'C. E1 带 lipoamide，E2 带 thiamine pyrophosphate，E3 带 CoA',
+        'D. E1 带 NAD⁺，E2 带 biotin，E3 带 lipoamide'
+      ],
+      ans: 1,
+      exp: '必背得分点！E1 脱羧靠 thiamine pyrophosphate（B₁），E2 搬乙酰基靠 lipoamide，E3 氧化再生硫辛酰胺靠 FAD（B₂）；再加上辅底物 CoA 和 NAD⁺ 共 5 个辅因子，不含 biotin。'
+    },
+    {
+      stem: '2. 下列哪一个分子会通过抑制 pyruvate dehydrogenase kinase 而激活 pyruvate dehydrogenase complex？',
+      options: [
+        'A. ATP',
+        'B. NADH',
+        'C. acetyl-CoA',
+        'D. ADP（以及 pyruvate）'
+      ],
+      ans: 3,
+      exp: 'ATP、NADH、acetyl-CoA 代表高能荷，会抑制 pyruvate dehydrogenase complex（并激活激酶给 E1 挂磷酸关停）；相反，低能荷信号 ADP 和底物 pyruvate 会抑制激酶，使 E1 保持去磷酸化开启状态。'
+    },
+    {
+      stem: '3. 1 分子 acetyl-CoA 在三羧酸循环（citric acid cycle）完整氧化一圈，连同氧化磷酸化一共净产出多少 ATP（按 1 NADH = 2.5 ATP，1 FADH₂ = 1.5 ATP）？',
+      options: [
+        'A. 10 ATP（3 NADH + 1 FADH₂ + 1 GTP）',
+        'B. 12.5 ATP（4 NADH + 1 FADH₂ + 1 GTP）',
+        'C. 12 ATP（3 NADH × 3 + 1 FADH₂ × 2 + 1 GTP）',
+        'D. 7.5 ATP（3 NADH）'
+      ],
+      ans: 0,
+      exp: '每圈三羧酸循环：3 NADH (第 3、4、8 步) × 2.5 = 7.5；1 FADH₂ (第 6 步) × 1.5 = 1.5；1 GTP (第 5 步) = 1；合计 10 ATP。12.5 ATP 是 1 分子 pyruvate（含 pyruvate dehydrogenase complex 那 1 个 NADH）的总产。'
+    }
+  ];
+
+  selectComp('e1');
+  selectStep(3);
+  setEnergy('low');
+  setLedger('acoa');
+
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>

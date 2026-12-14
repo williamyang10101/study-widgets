@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>B08 ELISA 四种格式与侧流层析排错 · ELISA &amp; Lateral Flow Simulator</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .btn-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .fmt-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .fmt-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .fmt-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .fmt-btn.active small { color: #1d4ed8; }
+  .fmt-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .fmt-btn.active-red small { color: #b91c1c; }
+  .fmt-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .fmt-btn.active-teal small { color: #0f766e; }
+
+  .ctrl-panel {
+    padding: 13px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    margin-bottom: 14px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+  .val-badge {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+  }
+  input[type="range"] { width: 100%; height: 36px; accent-color: var(--blue); cursor: pointer; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip-btn {
+    min-height: 44px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .chip-btn.active-bad { border-color: var(--red); background: var(--red); color: #fff; }
+  .chip-btn.active-teal { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .stat-box .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 13.8px;
+  }
+  .explain-box.bad { background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d; }
+  .explain-box.teal { background: var(--teal-soft); border-left-color: var(--teal); color: #134e4a; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; transition: all 0.15s ease; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU205 生物技术 · B08 抗体与免疫测定 · 互动课件</div>
+    <h1>ELISA 四种格式、排错情景与侧流层析（LFA）模拟</h1>
+    <p class="subtitle">Direct / Indirect / Sandwich (2 Distinct Epitopes) / Competitive (Inverse Curve) ELISA · Troubleshooting · Lateral Flow Strip &amp; High-Dose Hook Effect</p>
+  </header>
+
+  <!-- SECTION 1: ELISA 4 FORMATS + TROUBLESHOOTING -->
+  <section class="card">
+    <h2 class="section-title">第一部分：ELISA 四种格式与实时标准曲线 <span class="pill">切换格式 + 拖动样本浓度 + 注入故障</span></h2>
+
+    <div class="btn-grid-4">
+      <button type="button" class="fmt-btn" id="ef-direct" onclick="setElisaFmt('direct')">
+        ① 直接法 Direct ELISA
+        <small>孔包抗原 + 酶标一抗 · 快速检查</small>
+      </button>
+      <button type="button" class="fmt-btn" id="ef-indirect" onclick="setElisaFmt('indirect')">
+        ② 间接法 Indirect ELISA
+        <small>孔包抗原 → 测血清抗体（HIV 筛查）</small>
+      </button>
+      <button type="button" class="fmt-btn active" id="ef-sandwich" onclick="setElisaFmt('sandwich')">
+        ③ 夹心法 Sandwich ELISA
+        <small>双抗体认不同表位 → 测大抗原（高特异）</small>
+      </button>
+      <button type="button" class="fmt-btn" id="ef-competitive" onclick="setElisaFmt('competitive')">
+        ④ 竞争法 Competitive ELISA
+        <small>测小分子/激素 · 信号与浓度成反比！</small>
+      </button>
+    </div>
+
+    <div class="ctrl-panel">
+      <div class="slider-head">
+        <strong>待测样本目标浓度（观察微孔显色深浅与标准曲线方向）</strong>
+        <span class="val-badge" id="lbl-conc">60 ng/mL</span>
+      </div>
+      <input type="range" id="sl-conc" min="0" max="100" step="5" value="60" oninput="renderElisa()">
+
+      <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px;">排错实验台（Troubleshooting Scenarios）：</div>
+      <div class="chip-row" style="margin-bottom:0">
+        <button type="button" class="chip-btn active" id="tr-ok" onclick="setTrouble('ok')">✓ 正常规范操作</button>
+        <button type="button" class="chip-btn" id="tr-samemab" onclick="setTrouble('samemab')">✕ 夹心法捕/检用同一单抗 (Same mAb)</button>
+        <button type="button" class="chip-btn" id="tr-noblock" onclick="setTrouble('noblock')">✕ 漏掉封闭或洗涤 (No Blocking/Wash)</button>
+        <button type="button" class="chip-btn" id="tr-wrongsp" onclick="setTrouble('wrongsp')">✕ 二抗物种配错 (Wrong Species 2° Ab)</button>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg id="elisa-svg" viewBox="0 0 880 390" aria-label="ELISA 微孔反应结构与标准曲线交互模拟图"></svg>
+    </div>
+
+    <div class="summary-grid" id="elisa-stats"></div>
+    <div class="explain-box" id="elisa-explain"></div>
+  </section>
+
+  <!-- SECTION 2: LATERAL FLOW ASSAY (LFA) -->
+  <section class="card">
+    <h2 class="section-title">第二部分：侧流层析试纸（LFA）与钩状效应模拟 <span class="pill">毛细作用 · 5 大部件 · 判读排错</span></h2>
+
+    <div class="chip-row">
+      <button type="button" class="chip-btn active-teal" id="lf-sand" onclick="setLfaMode('sandwich')">非竞争夹心法 LFA（验孕 hCG / 新冠抗原 · T 线出现 = 阳性）</button>
+      <button type="button" class="chip-btn" id="lf-comp" onclick="setLfaMode('competitive')">竞争/抑制法 LFA（毒品/毒素小分子 · T 线消失 = 阳性！）</button>
+    </div>
+
+    <div class="btn-grid-4">
+      <button type="button" class="fmt-btn active-teal" id="ls-pos" onclick="setLfaScene('pos')">
+        ① 正常阳性 (Positive)
+        <small>样本含目标分析物，质控线正常</small>
+      </button>
+      <button type="button" class="fmt-btn" id="ls-neg" onclick="setLfaScene('neg')">
+        ② 正常阴性 (Negative)
+        <small>样本不含目标（或低于检测限）</small>
+      </button>
+      <button type="button" class="fmt-btn" id="ls-inv" onclick="setLfaScene('inv')">
+        ③ 无效结果 (Invalid)
+        <small>缺少质控线 C（未流过或试剂失效）</small>
+      </button>
+      <button type="button" class="fmt-btn" id="ls-hook" onclick="setLfaScene('hook')">
+        ④ 高剂量钩状效应 (Hook Effect)
+        <small>超高浓度抗原饱和两侧抗体 → 假阴性！</small>
+      </button>
+    </div>
+
+    <div class="svg-box">
+      <svg id="lfa-svg" viewBox="0 0 880 330" aria-label="侧流层析 LFA 试纸条结构与显色结果模拟图"></svg>
+    </div>
+
+    <div class="summary-grid" id="lfa-stats"></div>
+    <div class="explain-box teal" id="lfa-explain"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0">考前自测（3 道高频真题风格 MCQ）<span class="pill">即时判卷与解析</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU205 Biotechnology Interactive Study Widget · B08 ELISA Formats &amp; Lateral Flow Assay Troubleshooting · Offline Standalone HTML</footer>
+</div>
+
+<script>
+  let elisaFmt = 'sandwich';
+  let trouble = 'ok';
+  let lfaMode = 'sandwich';
+  let lfaScene = 'pos';
+
+  function setElisaFmt(f) {
+    elisaFmt = f;
+    ['direct', 'indirect', 'sandwich', 'competitive'].forEach(k => {
+      document.getElementById('ef-' + k).className = 'fmt-btn' + (k === f ? (k === 'competitive' ? ' active-red' : ' active') : '');
+    });
+    // Auto-reset incompatible fault if user switches formats
+    renderElisa();
+  }
+
+  function setTrouble(t) {
+    trouble = t;
+    ['ok', 'samemab', 'noblock', 'wrongsp'].forEach(k => {
+      const btn = document.getElementById('tr-' + k);
+      btn.className = 'chip-btn' + (k === t ? (k === 'ok' ? ' active' : ' active-bad') : '');
+    });
+    if (t === 'samemab' && elisaFmt !== 'sandwich') setElisaFmt('sandwich');
+    if (t === 'wrongsp' && elisaFmt !== 'indirect') setElisaFmt('indirect');
+    renderElisa();
+  }
+
+  function setLfaMode(m) {
+    lfaMode = m;
+    document.getElementById('lf-sand').className = 'chip-btn' + (m === 'sandwich' ? ' active-teal' : '');
+    document.getElementById('lf-comp').className = 'chip-btn' + (m === 'competitive' ? ' active-teal' : '');
+    renderLfa();
+  }
+
+  function setLfaScene(s) {
+    lfaScene = s;
+    ['pos', 'neg', 'inv', 'hook'].forEach(k => {
+      const btn = document.getElementById('ls-' + k);
+      btn.className = 'fmt-btn' + (k === s ? (k === 'inv' || k === 'hook' ? ' active-red' : ' active-teal') : '');
+    });
+    renderLfa();
+  }
+
+  // Helper: draw Y-shaped antibody SVG
+  function drawY(x, y, color, flip, label) {
+    const dir = flip ? 1 : -1; // -1 opens upward, +1 opens downward
+    const armY = y + dir * 24;
+    const stemY = y - dir * 18;
+    let out = `<g stroke="${color}" stroke-width="3.5" stroke-linecap="round" fill="none">
+      <line x1="${x}" y1="${stemY}" x2="${x}" y2="${y}"/>
+      <line x1="${x}" y1="${y}" x2="${x - 14}" y2="${armY}"/>
+      <line x1="${x}" y1="${y}" x2="${x + 14}" y2="${armY}"/>
+    </g>`;
+    if (label) {
+      out += `<circle cx="${x}" cy="${stemY - dir * 10}" r="11" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+        <text x="${x}" y="${stemY - dir * 10 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">E</text>`;
+    }
+    return out;
+  }
+
+  function renderElisa() {
+    const conc = parseInt(document.getElementById('sl-conc').value, 10);
+    document.getElementById('lbl-conc').textContent = `${conc} ng/mL`;
+
+    const svg = document.getElementById('elisa-svg');
+    const stats = document.getElementById('elisa-stats');
+    const exp = document.getElementById('elisa-explain');
+
+    // Compute Absorbance (OD 450 nm) from 0.05 to 2.2
+    let od = 0.08;
+    const isInverse = (elisaFmt === 'competitive');
+    if (trouble === 'ok') {
+      od = isInverse
+        ? 0.12 + 2.05 * Math.exp(-conc / 38)
+        : 0.08 + 2.1 * (conc / (conc + 28));
+    } else if (trouble === 'samemab') {
+      od = 0.07; // epitope already occupied -> no signal!
+    } else if (trouble === 'noblock') {
+      od = 1.95 + 0.15 * (conc / 100); // high nonspecific background even at 0!
+    } else if (trouble === 'wrongsp') {
+      od = 0.06; // 2nd Ab cannot recognize 1st Ab Fc -> no signal!
+    }
+
+    // Well liquid colour intensity (yellow TMB+stop acid)
+    const intensity = Math.min(1, Math.max(0.04, (od - 0.05) / 2.15));
+    const liquidColor = `rgba(245, 158, 11, ${(0.08 + intensity * 0.72).toFixed(2)})`;
+
+    // Build molecular stack inside left well (well bottom at y=312, x center 195)
+    let molSvg = '';
+    const xs = [125, 195, 265];
+    const boundCount = Math.round((conc / 100) * 3); // 0..3 sample molecules shown
+
+    if (elisaFmt === 'direct') {
+      xs.forEach((x, i) => {
+        if (i < Math.max(1, boundCount)) {
+          molSvg += `<circle cx="${x}" cy="296" r="11" fill="#dc2626"/>`;
+          if (conc > 0 && i < boundCount) {
+            molSvg += drawY(x, 264, '#2563eb', true, true);
+          }
+        }
+      });
+    } else if (elisaFmt === 'indirect') {
+      xs.forEach((x, i) => {
+        // Coated antigen always on bottom
+        molSvg += `<circle cx="${x}" cy="298" r="11" fill="#dc2626"/>`;
+        if (i < boundCount) {
+          // Patient unlabelled 1st Ab
+          molSvg += drawY(x, 264, '#0d9488', true, false);
+          // Enzyme-labelled 2nd Ab (unless wrong species!)
+          if (trouble !== 'wrongsp') {
+            molSvg += drawY(x, 214, '#7c3aed', true, true);
+          } else {
+            molSvg += `<g opacity="0.45">${drawY(x + 18, 150, '#dc2626', true, true)}</g>
+              <text x="${x + 18}" y="196" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">物种不匹配!</text>`;
+          }
+        }
+      });
+    } else if (elisaFmt === 'sandwich') {
+      xs.forEach((x, i) => {
+        // Coated capture Ab opening upward
+        molSvg += drawY(x, 286, '#2563eb', false, false);
+        if (i < boundCount) {
+          // Sample large antigen with 2 distinct epitopes (bottom & top)
+          molSvg += `<ellipse cx="${x}" cy="252" rx="18" ry="12" fill="#dc2626"/>
+            <circle cx="${x}" cy="262" r="4" fill="#fef08a"/>
+            <circle cx="${x}" cy="242" r="4" fill="#bbf7d0"/>`;
+          if (trouble !== 'samemab') {
+            // Detection Ab binding distinct top epitope
+            molSvg += drawY(x, 212, '#0d9488', true, true);
+          } else {
+            // Same mAb blocked!
+            molSvg += `<g opacity="0.45">${drawY(x + 12, 148, '#2563eb', true, true)}</g>
+              <text x="${x}" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">同一表位被占!</text>`;
+          }
+        }
+      });
+    } else {
+      // Competitive ELISA: coated Ab (limiting 3 sites); sample Ag (green) competes with enzyme-labelled Ag (red+E)
+      xs.forEach((x, i) => {
+        molSvg += drawY(x, 286, '#2563eb', false, false);
+        if (i < boundCount) {
+          // Sample unlabelled antigen wins site!
+          molSvg += `<rect x="${x - 12}" y="246" width="24" height="16" rx="5" fill="#16a34a"/>
+            <text x="${x}" y="257" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">样本</text>`;
+        } else {
+          // Added enzyme-labelled competitor wins site -> produces colour!
+          molSvg += `<rect x="${x - 12}" y="246" width="24" height="16" rx="5" fill="#dc2626"/>
+            <circle cx="${x}" cy="230" r="11" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+            <text x="${x}" y="234" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">E</text>`;
+        }
+      });
+    }
+
+    // If missing blocking/wash, show non-specific stuck enzyme antibodies on well walls!
+    if (trouble === 'noblock') {
+      molSvg += `<g>
+        <circle cx="88" cy="240" r="10" fill="#f59e0b" stroke="#dc2626" stroke-width="2"/><text x="88" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">E</text>
+        <circle cx="302" cy="220" r="10" fill="#f59e0b" stroke="#dc2626" stroke-width="2"/><text x="302" y="224" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">E</text>
+        <circle cx="158" cy="300" r="9" fill="#f59e0b" stroke="#dc2626" stroke-width="2"/><text x="158" y="304" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">E</text>
+        <circle cx="232" cy="300" r="9" fill="#f59e0b" stroke="#dc2626" stroke-width="2"/><text x="232" y="304" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">E</text>
+        <text x="195" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">⚠ 未封闭/未洗净：酶标抗体非特异粘满孔壁！</text>
+      </g>`;
+    }
+
+    // Standard Curve SVG (right side: x 420..835, y 75..310)
+    const cx0 = 435, cy0 = 305, cw = 390, ch = 225;
+    const curvePts = [];
+    for (let c = 0; c <= 100; c += 5) {
+      let yv;
+      if (trouble === 'ok') {
+        yv = isInverse ? (0.12 + 2.05 * Math.exp(-c / 38)) : (0.08 + 2.1 * (c / (c + 28)));
+      } else if (trouble === 'noblock') {
+        yv = 1.95 + 0.15 * (c / 100);
+      } else {
+        yv = 0.07;
+      }
+      const px = cx0 + (c / 100) * cw;
+      const py = cy0 - (yv / 2.4) * ch;
+      curvePts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+    }
+    const dotX = cx0 + (conc / 100) * cw;
+    const dotY = cy0 - (od / 2.4) * ch;
+
+    const fmtTitle = {
+      direct: '直接法 Direct ELISA（孔包抗原）',
+      indirect: '间接法 Indirect ELISA（孔包抗原 · 测抗体）',
+      sandwich: '夹心法 Sandwich ELISA（孔包捕获抗体 · 测大抗原）',
+      competitive: '竞争法 Competitive ELISA（限位抗体 · 反比曲线）'
+    }[elisaFmt];
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="390" fill="#fcfdff"/>
+      <!-- Left Well -->
+      <text x="195" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">${fmtTitle}</text>
+      <text x="195" y="48" text-anchor="middle" font-size="11.5" fill="#52607a">底物加酶 (E = HRP/AP) 显色，加终止液防饱和读 OD₄₅₀</text>
+      <!-- Well liquid -->
+      <rect x="74" y="100" width="242" height="216" rx="10" fill="${liquidColor}"/>
+      <!-- Well U-walls -->
+      <path d="M74 88 L74 308 Q74 318 86 318 L304 318 Q316 318 316 308 L316 88" fill="none" stroke="#475569" stroke-width="4"/>
+      ${molSvg}
+      <text x="195" y="346" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">当前微孔读数：OD₄₅₀ = ${od.toFixed(2)}</text>
+      <text x="195" y="366" text-anchor="middle" font-size="11.5" fill="#52607a">（固相包被物永远不带标记；每步之间均需洗涤）</text>
+
+      <!-- Right Standard Curve -->
+      <text x="630" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">定量标准曲线（吸光度 OD₄₅₀ vs 浓度）</text>
+      <rect x="${cx0}" y="${cy0 - ch}" width="${cw}" height="${ch}" fill="#fff" stroke="#dbe3ef" stroke-width="1.2"/>
+      <polyline points="${curvePts.join(' ')}" fill="none" stroke="${trouble !== 'ok' ? '#dc2626' : (isInverse ? '#d97706' : '#2563eb')}" stroke-width="3.5"/>
+      <line x1="${dotX}" y1="${cy0}" x2="${dotX}" y2="${dotY}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="${cx0}" y1="${dotY}" x2="${dotX}" y2="${dotY}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="${dotX}" cy="${dotY}" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+      <text x="${Math.min(770, Math.max(470, dotX))}" y="${Math.max(96, dotY - 14)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">OD = ${od.toFixed(2)}</text>
+      <line x1="${cx0}" y1="${cy0}" x2="${cx0 + cw}" y2="${cy0}" stroke="#334155" stroke-width="2"/>
+      <line x1="${cx0}" y1="${cy0 - ch}" x2="${cx0}" y2="${cy0}" stroke="#334155" stroke-width="2"/>
+      <text x="${cx0 + cw/2}" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">目标分析物浓度 (0 → 100 ng/mL)</text>
+      <text x="405" y="${cy0 - ch/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 405 ${cy0 - ch/2})">吸光度 (OD₄₅₀)</text>
+      <text x="630" y="366" text-anchor="middle" font-size="12" font-weight="800" fill="${trouble !== 'ok' ? '#dc2626' : (isInverse ? '#b45309' : '#0f766e')}">${trouble !== 'ok' ? '⚠ 故障状态：标准曲线失效，结果不可信！' : (isInverse ? '↘ 竞争法唯一反比曲线：样本浓度越高，显色越浅！' : '↗ 正比曲线：样本浓度越高，显色越深（查标准曲线定量）')}</text>
+    `;
+
+    const meta = {
+      direct: { coat: '未标记抗原', target: '样本抗原（或快速检）', label: '酶标一抗（1 个抗体）', rel: '正比（无二抗放大）' },
+      indirect: { coat: '未标记抗原', target: '病人血清抗体（如抗 HIV）', label: '酶标二抗（如羊抗人）', rel: '正比（多二抗放大信号）' },
+      sandwich: { coat: '未标记捕获抗体', target: '大抗原（含 ≥2 不同表位）', label: '酶标检测抗体（间接夹心需 3 抗体）', rel: '正比（双表位极高特异）' },
+      competitive: { coat: '限量未标记抗体', target: '小分子 / 激素（仅 1 表位）', label: '外加酶标竞争抗原', rel: '反比！（信号越弱浓度越高）' }
+    }[elisaFmt];
+
+    stats.innerHTML = `
+      <div class="stat-box info"><div class="k">孔底包被物（必未标记）</div><div class="v">${meta.coat}</div><div class="s">检测对象：${meta.target}</div></div>
+      <div class="stat-box info"><div class="k">酶标记连在哪？</div><div class="v">${meta.label}</div><div class="s">样本本身永远不提前做标记</div></div>
+      <div class="stat-box ${trouble !== 'ok' ? 'bad' : (isInverse ? 'warn' : 'good')}"><div class="k">信号与浓度关系</div><div class="v">${trouble !== 'ok' ? '故障失效' : meta.rel}</div><div class="s">加终止液（酸）防止底物耗尽饱和</div></div>
+    `;
+
+    if (trouble === 'samemab') {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>排错① 夹心法捕/检用了同一单抗（Same mAb）：</strong>单克隆抗体只识别单一表位！捕获抗体一旦占领该表位，酶标检测抗体就完全结合不上（空间竞争），导致全板出现<b>假阴性（OD 接近基线）</b>。解决：必须选用识别抗原<b>两个不同表位（two distinct epitopes）</b>的配对抗体！`;
+    } else if (trouble === 'noblock') {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>排错② 漏掉封闭或洗涤（Missing Blocking / Washing）：</strong>微孔板塑料表面空位未被封闭蛋白（如 BSA/脱脂奶）占满，或游离酶标抗体未洗净，导致酶直接非特异粘附在孔壁上——即使 0 浓度空白孔也强烈显色，出现<b>高背景 / 假阳性</b>！`;
+    } else if (trouble === 'wrongsp') {
+      exp.className = 'explain-box bad';
+      exp.innerHTML = `<strong>排错③ 二抗宿主物种配错（Wrong Host-Species 2° Ab）：</strong>例如病人血清一抗是人 IgG（或兔一抗），却误加了「抗小鼠二抗」；二抗无法识别一抗的 Fc 段而被洗走，整板<b>无信号（假阴性）</b>。二抗必须「抗一抗的宿主物种」（如羊抗人 IgG）。`;
+    } else {
+      exp.className = 'explain-box';
+      exp.innerHTML = elisaFmt === 'competitive'
+        ? `<strong>竞争法隐藏条件（老师课上必问）：</strong>板上包被的抗体结合位点必须<b>限量（刚好不够同时容纳两者）</b>，样本未标记小分子抗原才和外加酶标竞争物抢位点！若抗体位点过多，大家都坐得下，就没有竞争、测不出浓度。`
+        : `<strong>ELISA 核心答题点：</strong>与 Western blot 相比，ELISA 在<b>微孔板</b>里做、无凝胶分离、<b>高通量定量</b>（靠同板梯度稀释标准品画标准曲线）。筛查大量献血者（HIV/HBsAg）必选 ELISA 而非 WB，但感染<b>窗口期</b>抗体未产生，需配 RT-qPCR 互补！`;
+    }
+  }
+
+  // ===== Render Section 2: Lateral Flow Assay (LFA) =====
+  function renderLfa() {
+    const svg = document.getElementById('lfa-svg');
+    const stats = document.getElementById('lfa-stats');
+    const exp = document.getElementById('lfa-explain');
+
+    // Determine visible Test Line (T) and Control Line (C)
+    let showC = true, showT = false, faintT = false;
+    let verdict = '', vCls = 'good', desc = '';
+
+    if (lfaScene === 'inv') {
+      showC = false; showT = false;
+      verdict = '无效结果 (INVALID · 需重测)'; vCls = 'bad';
+      desc = '质控线 C 未出现！说明样本未通过毛细作用流经检测区，或结合垫试剂已失效。无论 T 线有没有，只要没有 C 线就一律判无效！';
+    } else if (lfaScene === 'hook') {
+      showC = true; showT = false; faintT = true;
+      verdict = lfaMode === 'sandwich' ? '假阴性风险！(高剂量钩状效应)' : '竞争法不受夹心钩状效应干扰（强阳性无线）';
+      vCls = lfaMode === 'sandwich' ? 'bad' : 'warn';
+      desc = lfaMode === 'sandwich'
+        ? '高剂量钩状效应（High-Dose Hook Effect）：样本抗原极度过量时，游离抗原分别饱和了结合垫的「金标检测抗体」和 T 线的「固定捕获抗体」，反而无法形成「捕获抗体–抗原–金标抗体」三明治复合物 → T 线极淡或消失，酿成假阴性！解决：稀释样本重测。'
+        : '竞争法中，高浓度样本分析物本来就应该彻底占满金标抗体、抑制 T 线显色（无线 = 阳性），因此不像夹心法那样产生钩状效应假阴性。';
+    } else if (lfaScene === 'pos') {
+      showC = true;
+      showT = (lfaMode === 'sandwich');
+      verdict = lfaMode === 'sandwich' ? '阳性 (POSITIVE · 双线 C+ T+)' : '阳性 (POSITIVE · 仅 C 线，T 线被抑制消失！)';
+      vCls = 'good';
+      desc = lfaMode === 'sandwich'
+        ? '夹心法 LFA（如验孕 hCG / 新冠抗原）：样本分析物被结合垫的金标检测抗体带走，在 T 线被固定捕获抗体「夹住」形成彩色线；多余金标抗体继续流至 C 线被抗物种抗体捕获，双线均显色 = 阳性。'
+        : '竞争/抑制法 LFA（如毒品/毒素小分子）：T 线上固定的是分析物类似物。阳性样本中高浓度目标分子先占满了金标抗体，使其到达 T 线时已无空位结合 → T 线消失（仅出 C 线）= 阳性！';
+    } else {
+      // Negative
+      showC = true;
+      showT = (lfaMode === 'competitive');
+      verdict = lfaMode === 'sandwich' ? '阴性 (NEGATIVE · 仅 C 线)' : '阴性 (NEGATIVE · 双线 C+ T+)';
+      vCls = 'info';
+      desc = lfaMode === 'sandwich'
+        ? '夹心法 LFA：样本不含分析物（或低于肉眼检测限），金标抗体无法被 T 线捕获，直接流过并在 C 线被抗物种抗体截留 → 仅出现 C 线 = 阴性。'
+        : '竞争/抑制法 LFA：样本不含目标毒素，结合垫里的金标抗体空着结合位点流到 T 线，全部结合在 T 线固定抗原上显色 → C、T 双线俱全 = 阴性！';
+    }
+
+    const tOpacity = showT ? 0.95 : (faintT && lfaMode === 'sandwich' ? 0.14 : 0);
+    const cOpacity = showC ? 0.95 : 0;
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="880" height="330" fill="#fcfdff"/>
+      <!-- Flow arrow -->
+      <text x="440" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">毛细作用驱动方向（Capillary Action） ――――――――――――――►</text>
+
+      <!-- Backing Card -->
+      <rect x="34" y="180" width="812" height="18" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+      <text x="440" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">塑料背衬卡 Backing Card（支撑所有部件）</text>
+
+      <!-- 1. Sample Pad -->
+      <rect x="44" y="96" width="135" height="84" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="111" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">① 样品垫</text>
+      <text x="111" y="150" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Sample Pad</text>
+      <text x="111" y="166" text-anchor="middle" font-size="10" fill="#334155">滴加液样/缓冲</text>
+
+      <!-- 2. Conjugate Pad -->
+      <rect x="179" y="102" width="145" height="78" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="251" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">② 结合垫</text>
+      <text x="251" y="147" text-anchor="middle" font-size="10.5" fill="#b45309">Conjugate Pad</text>
+      <text x="251" y="164" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350f">金纳米颗粒标检测抗体</text>
+      <!-- Gold nanoparticles -->
+      <circle cx="212" cy="112" r="4" fill="#dc2626"/><circle cx="232" cy="112" r="4" fill="#dc2626"/><circle cx="272" cy="112" r="4" fill="#dc2626"/><circle cx="292" cy="112" r="4" fill="#dc2626"/>
+
+      <!-- 3. Nitrocellulose Membrane -->
+      <rect x="324" y="106" width="356" height="74" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <text x="502" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">③ 硝酸纤维素膜 Nitrocellulose Membrane（读数视窗）</text>
+
+      <!-- Test Line T -->
+      <rect x="424" y="130" width="14" height="50" rx="2" fill="#dc2626" opacity="${tOpacity}"/>
+      <rect x="424" y="130" width="14" height="50" rx="2" fill="none" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+      <text x="431" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">检测线 T</text>
+      <text x="431" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">${lfaMode === 'sandwich' ? '固定捕获抗体' : '固定抗原类似物'}</text>
+
+      <!-- Control Line C -->
+      <rect x="574" y="130" width="14" height="50" rx="2" fill="#16a34a" opacity="${cOpacity}"/>
+      <rect x="574" y="130" width="14" height="50" rx="2" fill="none" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+      <text x="581" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">质控线 C</text>
+      <text x="581" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">抗物种抗体(必在 T 后!)</text>
+
+      <!-- 4. Absorbent Pad -->
+      <rect x="680" y="96" width="156" height="84" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+      <text x="758" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">④ 吸水垫</text>
+      <text x="758" y="150" text-anchor="middle" font-size="10.5" fill="#475569">Absorbent Pad</text>
+      <text x="758" y="166" text-anchor="middle" font-size="10" fill="#475569">吸余液维持流动</text>
+
+      <!-- Verdict Banner -->
+      <rect x="44" y="244" width="792" height="66" rx="12" fill="${vCls === 'bad' ? '#fef2f2' : (vCls === 'good' ? '#f0fdf4' : '#eff6ff')}" stroke="${vCls === 'bad' ? '#fca5a5' : (vCls === 'good' ? '#86efac' : '#93c5fd')}" stroke-width="1.8"/>
+      <text x="440" y="272" text-anchor="middle" font-size="16" font-weight="800" fill="${vCls === 'bad' ? '#991b1b' : (vCls === 'good' ? '#166534' : '#1e3a8a')}">判读结果：${verdict}</text>
+      <text x="440" y="295" text-anchor="middle" font-size="12" fill="#334155">口诀：Control line validates（质控线管有效），Test line answers（检测线答有无），Format sets the logic（格式定正反）</text>
+    `;
+
+    stats.innerHTML = `
+      <div class="stat-box ${showC ? 'good' : 'bad'}"><div class="k">质控线 C (Control Line)</div><div class="v">${showC ? '显色 ✓ 有效' : '缺失 ✕ 无效！'}</div><div class="s">必须在 T 线之后，才能证明液体流过了 T 线</div></div>
+      <div class="stat-box ${vCls}"><div class="k">检测线 T (Test Line)</div><div class="v">${showT ? '清晰显色' : (faintT && lfaMode === 'sandwich' ? '极淡/消失（钩状假阴性）' : '无显色')}</div><div class="s">${lfaMode === 'sandwich' ? '夹心法：有线 = 阳性' : '竞争法：无线 = 阳性'}</div></div>
+      <div class="stat-box info"><div class="k">考场高频考点</div><div class="v">结合垫存金标检测抗体</div><div class="s">定性/半定量 POCT 初筛，定量需用 ELISA，确诊需 PCR</div></div>
+    `;
+    exp.className = 'explain-box ' + (vCls === 'bad' ? 'bad' : 'teal');
+    exp.innerHTML = `<strong>LFA 机制解析：</strong>${desc}`;
+  }
+
+  // ===== Quiz =====
+  const questions = [
+    {
+      stem: '1. 关于 ELISA 的四种常见格式，下列配对（固相包被物 · 检测对象 · 信号方向）完全正确的一项是？',
+      options: [
+        'A. 间接 ELISA：孔上包被捕获抗体，检测血清抗原，信号与浓度成反比',
+        'B. 夹心 ELISA：孔上包被未标记捕获抗体，与识别不同表位的酶标检测抗体共同夹住大抗原，信号与浓度成正比',
+        'C. 竞争 ELISA：孔上包被酶标抗原，检测大分子蛋白，信号与浓度成正比',
+        'D. 间接夹心 ELISA 只需要 1 个酶标一抗即可完成检测'
+      ],
+      ans: 1,
+      exp: '正确选 B：夹心 ELISA 孔上包被未标记捕获抗体，检测抗体带酶标记且必须识别抗原上的不同表位，信号与抗原量成正比（间接夹心需 3 个抗体）。间接 ELISA 孔上包被抗原测抗体（正比）；竞争 ELISA 唯一信号成反比（适合小分子/激素）。'
+    },
+    {
+      stem: '2. 某同学做夹心 ELISA 检测细胞因子时，整块微孔板（含高浓度阳性标准品）全部没有显色。排查发现捕获抗体与酶标检测抗体误用了同一种单克隆抗体（same mAb）。根本原因是？',
+      options: [
+        'A. 单克隆抗体亲和力太弱，无法吸附在塑料孔底',
+        'B. 同一种单抗只识别同一个表位，捕获抗体占领该表位后，检测抗体无法再结合（表位竞争），导致假阴性',
+        'C. 忘记加终止液导致颜色瞬间褪光',
+        'D. 封闭液把样本里的目标抗原全部消化掉了'
+      ],
+      ans: 1,
+      exp: '正确选 B：单克隆抗体（mAb）只针对单一表位（single epitope）。夹心 ELISA 必须使用识别同一抗原上两个不同表位（two distinct epitopes）的配对抗体，否则捕获抗体占住位点后检测抗体无处结合，结果全盘假阴性。'
+    },
+    {
+      stem: '3. 关于侧流免疫层析（LFA）试纸条的部件、格式与结果判读，下列哪项正确？',
+      options: [
+        'A. 胶体金标记的检测抗体最初储存在「样品垫」里',
+        'B. 只要检测线 T 清晰显色，即使质控线 C 没有出现也可以放心判读为阳性',
+        'C. 在竞争（抑制）法 LFA（如毒品/毒素检测）中，质控线 C 显色而检测线 T 消失代表阳性；且极高抗原浓度在夹心法中可能引发高剂量钩状效应假阴性',
+        'D. 侧流层析通过外加电场驱动，可提供与 ELISA 相同精度的绝对定量数据'
+      ],
+      ans: 2,
+      exp: '正确选 C：LFA 靠毛细作用驱动（定性/半定量 POCT）；金标检测抗体最初在「结合垫（conjugate pad）」；无质控线 C 一律判无效；竞争法 LFA 阳性表现为 T 线被抑制消失；夹心法遇超高浓度抗原时游离抗原同时饱和两侧抗体，导致高剂量钩状效应假阴性。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderElisa();
+  renderLfa();
+  renderQuiz();
+</script>
+</body>
+</html>

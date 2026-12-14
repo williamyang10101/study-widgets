@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch10 阿片受体镇痛与局麻药使用依赖性阻滞 · Opioid Analgesia &amp; Local Anaesthetics</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #7c3aed 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tab-btn small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn.active small { color: #1d4ed8; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.6px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 11.8px; color: var(--muted); }
+  .preset-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .preset-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .preset-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .preset-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fafcff;
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .range-wrap { min-height: 44px; display: flex; align-items: center; }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+
+  .quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .mini-btn {
+    min-height: 38px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mini-btn:active { background: var(--blue-soft); }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+  .flow-dash { stroke-dasharray: 8 6; animation: dashMove 1.1s linear infinite; }
+  .flow-fast { stroke-dasharray: 6 5; animation: dashMove 0.55s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -28; } }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14.5px; font-weight: 800; margin-top: 2px; color: #1e3a8a; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; }
+  .stat-box.good .v { color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; }
+  .stat-box.warn .v { color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; }
+  .stat-box.bad .v  { color: #991b1b; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.2px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 3px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch10 镇痛药与局部麻醉药 · 双模块互动课件</div>
+    <h1>阿片受体镇痛（Gi/Go）与局麻药使用依赖性阻滞</h1>
+    <p class="subtitle">Tab 1: Opioid μ-Receptor (↓cAMP, ↑K⁺ Efflux, ↓Ca²⁺ Influx &amp; Naloxone) · Tab 2: Local Anaesthetic pKa/pH &amp; Use-Dependent S6 Na⁺ Block</p>
+  </header>
+
+  <!-- Module Tabs -->
+  <div class="tabs" role="tablist" aria-label="双模块切换">
+    <button type="button" class="tab-btn active" id="tab-btn-1" role="tab" aria-selected="true" onclick="switchTab(1)">
+      <span>模块一：阿片 μ 受体与纳洛酮逆转</span>
+      <small>Gi/Go 突触前后双抑制 · 3 个止痛部位</small>
+    </button>
+    <button type="button" class="tab-btn" id="tab-btn-2" role="tab" aria-selected="false" onclick="switchTab(2)">
+      <span>模块二：局麻药 pKa/pH 与使用依赖性阻滞</span>
+      <small>不带电过膜 → 带电胞内堵 S6 · 感染酸组织失效</small>
+    </button>
+  </div>
+
+  <!-- ==================== TAB 1: OPIOID ==================== -->
+  <div class="tab-panel active" id="panel-1">
+    <section class="card">
+      <h2 class="section-title">第一步：切换阿片给药状态 <span class="pill">脊髓背角胶状质（SG）痛觉突触</span></h2>
+      <div class="presets" role="group" aria-label="阿片状态切换">
+        <button type="button" class="preset-btn active-red" id="op-none" onclick="setOpioid('none')">
+          <span>① 无药（痛觉正常上传）</span>
+          <small>N 型 Ca²⁺ 开放 → 谷氨酸 &amp; P 物质释放</small>
+        </button>
+        <button type="button" class="preset-btn" id="op-morphine" onclick="setOpioid('morphine')">
+          <span>② 吗啡 / 可待因（激动 μ 受体）</span>
+          <small>Gi/Go：↓cAMP · ↑K⁺ 外流 · ↓Ca²⁺ 内流</small>
+        </button>
+        <button type="button" class="preset-btn" id="op-naloxone" onclick="setOpioid('naloxone')">
+          <span>③ + 纳洛酮（Naloxone 竞争逆转）</span>
+          <small>抢救阿片过量呼吸抑制（短 t½ 需复给）</small>
+        </button>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 820 385" role="img" aria-label="阿片 μ 受体在脊髓背角突触前后的 Gi/Go 信号与纳洛酮逆转示意图">
+          <defs>
+            <marker id="o-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="o-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="o-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="o-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+
+          <!-- Top 3-site strip -->
+          <rect x="10" y="8" width="800" height="50" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="24" y="29" font-size="12.5" font-weight="700" fill="#1e293b">阿片类三处镇痛部位（P1 Q4A iii 必答）：</text>
+          <rect x="278" y="16" width="166" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="361" y="37" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">① 中脑 PAG（下行抑制↑）</text>
+          <rect x="454" y="16" width="180" height="34" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="544" y="37" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">② 脊髓背角 SG（下图突触）</text>
+          <rect x="644" y="16" width="156" height="34" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+          <text x="722" y="37" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="middle">③ 外周末梢（抑动作电位）</text>
+
+          <!-- Presynaptic Terminal (Left) -->
+          <rect x="14" y="72" width="330" height="298" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <text x="30" y="98" font-size="14" font-weight="700" fill="#9a3412">突触前：一级伤害性传入末梢（Aδ / C 纤维）</text>
+
+          <!-- Presynaptic N-type Ca2+ channel -->
+          <rect id="op-ca-box" x="282" y="114" width="70" height="44" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+          <text x="317" y="133" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">N 型 Ca²⁺</text>
+          <text id="op-ca-txt" x="317" y="149" font-size="10.5" fill="#fee2e2" text-anchor="middle">开放内流</text>
+          <line id="op-ca-arr" x1="364" y1="136" x2="250" y2="136" stroke="#dc2626" stroke-width="4" marker-end="url(#o-red)" class="flow-dash"/>
+
+          <!-- Presynaptic mu-receptor -->
+          <rect id="op-pre-mu" x="282" y="218" width="70" height="52" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="317" y="241" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">μ 受体</text>
+          <text x="317" y="258" font-size="10.5" fill="#475569" text-anchor="middle">Gi / Go</text>
+
+          <!-- Presynaptic intracellular cascade box -->
+          <rect id="op-pre-sig" x="28" y="210" width="234" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text id="op-pre-l1" x="42" y="233" font-size="12" font-weight="700" fill="#475569">• 腺苷酸环化酶：正常（cAMP 正常）</text>
+          <text id="op-pre-l2" x="42" y="256" font-size="12" font-weight="700" fill="#475569">• N 型 Ca²⁺ 通道：开放 → Ca²⁺ 内流</text>
+          <text id="op-pre-l3" x="42" y="279" font-size="12" font-weight="700" fill="#b91c1c">• 囊泡释放：大量谷氨酸 + P 物质！</text>
+          <text x="42" y="298" font-size="10.8" fill="#64748b">（另：激活 MAPK/ERK 通路）</text>
+
+          <!-- Vesicles & Neurotransmitter Release across Cleft -->
+          <text x="412" y="96" font-size="12.5" font-weight="700" fill="#475569" text-anchor="middle">突触间隙</text>
+          <g id="op-nt-flow">
+            <line id="op-nt-arr1" x1="348" y1="184" x2="472" y2="184" stroke="#dc2626" stroke-width="6" marker-end="url(#o-red)" class="flow-dash"/>
+            <rect x="356" y="156" width="112" height="22" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+            <text id="op-nt-lbl" x="412" y="171" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">谷氨酸 / P 物质 ↑</text>
+          </g>
+
+          <!-- Naloxone badge in cleft (hidden unless naloxone) -->
+          <g id="op-nal-badge" opacity="0">
+            <rect x="352" y="268" width="122" height="44" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+            <text x="413" y="287" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">⛔ 纳洛酮拮抗</text>
+            <text x="413" y="303" font-size="10.5" fill="#ede9fe" text-anchor="middle">挤走吗啡 · 逆转抑制</text>
+          </g>
+
+          <!-- Postsynaptic Neuron (Right) -->
+          <rect x="478" y="72" width="328" height="298" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+          <text x="494" y="98" font-size="14" font-weight="700" fill="#115e59">突触后：背角二级传递神经元</text>
+
+          <!-- AMPA / NMDA / NK1 receptors -->
+          <rect x="468" y="158" width="76" height="46" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+          <text x="506" y="178" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">AMPA/NMDA</text>
+          <text x="506" y="194" font-size="10.5" fill="#b91c1c" text-anchor="middle">&amp; NK₁ 受体</text>
+
+          <!-- Postsynaptic mu-receptor -->
+          <rect id="op-post-mu" x="468" y="220" width="70" height="52" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="503" y="243" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">μ 受体</text>
+          <text x="503" y="260" font-size="10.5" fill="#475569" text-anchor="middle">Gi / Go</text>
+
+          <!-- Postsynaptic K+ channel -->
+          <rect id="op-k-box" x="468" y="294" width="74" height="44" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="505" y="313" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">K⁺ 通道</text>
+          <text id="op-k-txt" x="505" y="329" font-size="10.5" fill="#475569" text-anchor="middle">静息态</text>
+          <line id="op-k-arr" x1="566" y1="316" x2="444" y2="316" stroke="#94a3b8" stroke-width="2" marker-end="url(#o-gray)"/>
+
+          <!-- Postsynaptic Output Status Box -->
+          <rect id="op-out-box" x="562" y="126" width="228" height="148" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>
+          <text id="op-out-t1" x="676" y="152" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">痛觉信号强烈上传！</text>
+          <text id="op-out-t2" x="676" y="178" font-size="12" fill="#7f1d1d" text-anchor="middle">膜电位去极化 → 动作电位高频发放</text>
+          <text id="op-out-t3" x="676" y="200" font-size="12" fill="#7f1d1d" text-anchor="middle">经丘脑传至大脑皮层产生剧痛</text>
+          <line id="op-up-arr" x1="590" y1="236" x2="762" y2="236" stroke="#dc2626" stroke-width="6" marker-end="url(#o-red)" class="flow-fast"/>
+          <text id="op-out-t4" x="676" y="260" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">上传丘脑 / 皮层 → 疼痛知觉</text>
+
+          <rect x="562" y="294" width="228" height="58" rx="10" fill="#ffffff" stroke="#99f6e4"/>
+          <text x="676" y="316" font-size="11.8" font-weight="700" fill="#0f766e" text-anchor="middle">Go βγ 亚基 → 打开 K⁺ 通道</text>
+          <text x="676" y="335" font-size="11" fill="#334155" text-anchor="middle">K⁺ 外流 → 细胞膜超极化（难兴奋）</text>
+        </svg>
+      </div>
+
+      <div class="explain-box" id="op-explain"></div>
+
+      <div class="key-terms">
+        <div class="term-card">
+          <b>μ / δ / κ 三亚型分工与不耐受考点</b>
+          • <strong>μ (MOP)</strong>：主镇痛、呼吸抑制（过量致死原因）、欣快、身体依赖、缩瞳、<strong>便秘（唯一不产生耐受！）</strong>；<br>
+          • <strong>δ (DOP)</strong>：镇痛但可致惊厥；<strong>κ (KOP)</strong>：脊髓镇痛 + 烦躁（dysphoria）+ 镇静，无呼吸抑制。
+        </div>
+        <div class="term-card">
+          <b>纳洛酮（Naloxone）两条高频陷阱</b>
+          ① 纳洛酮<strong>半衰期短于多数阿片</strong>，药效过后残留阿片可再次占位引起呼吸抑制复发，故常需<strong>重复给药</strong>；<br>
+          ② <strong>丁丙诺啡（buprenorphine）</strong>为高亲和力部分激动剂，其呼吸抑制<strong>不能被纳洛酮逆转</strong>！
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2: LOCAL ANAESTHETIC ==================== -->
+  <div class="tab-panel" id="panel-2">
+    <section class="card">
+      <h2 class="section-title">第一步：选局麻药、调组织 pH 与神经放电频率 <span class="pill">弱碱 pKa 8–9 · 使用依赖性阻滞</span></h2>
+
+      <div class="presets" role="group" aria-label="局麻药预设">
+        <button type="button" class="preset-btn active" id="la-lido" onclick="setLA('lido')">
+          <span>利多卡因 Lidocaine（酰胺类）</span>
+          <small>pKa = 7.9 · 最常用 · 较稳定</small>
+        </button>
+        <button type="button" class="preset-btn" id="la-bupi" onclick="setLA('bupi')">
+          <span>布比卡因 Bupivacaine（酰胺类）</span>
+          <small>pKa = 8.1 · 长效硬膜外麻醉</small>
+        </button>
+        <button type="button" class="preset-btn" id="la-proc" onclick="setLA('proc')">
+          <span>普鲁卡因 Procaine（酯类）</span>
+          <small>pKa = 8.9 · 血浆/肝酯酶水解</small>
+        </button>
+      </div>
+
+      <div class="slider-grid">
+        <div>
+          <div class="slider-head">
+            <span>局部组织 pH（对比正常 vs 感染酸性组织）</span>
+            <span class="slider-val" id="la-ph-val">pH 7.40（正常）</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-laph" min="5.6" max="7.8" step="0.1" value="7.4" oninput="renderLA()">
+          </div>
+          <div class="quick-row">
+            <button type="button" class="mini-btn" onclick="setTissuePH(7.4)">正常组织 pH 7.4</button>
+            <button type="button" class="mini-btn" onclick="setTissuePH(6.0)">感染发炎脓肿 pH 6.0</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="slider-head">
+            <span>神经动作电位放电频率（Use-Dependence）</span>
+            <span class="slider-val" id="la-hz-val">20 Hz（中高频痛觉）</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="sl-lahz" min="1" max="50" step="1" value="20" oninput="renderLA()">
+          </div>
+          <div class="quick-row">
+            <button type="button" class="mini-btn" onclick="setFreq(2)">静息神经 2 Hz</button>
+            <button type="button" class="mini-btn" onclick="setFreq(45)">剧痛高频放电 45 Hz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 820 375" role="img" aria-label="局麻药弱碱电离穿膜并在胞内侧阻断开放态电压门控 Na+ 通道 S6 螺旋示意图">
+          <defs>
+            <marker id="la-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="la-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="la-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+
+          <!-- Extracellular Zone (Top) -->
+          <rect x="10" y="8" width="800" height="122" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="26" y="32" font-size="14" font-weight="700" fill="#1e3a8a">细胞外组织液（Extracellular Fluid · 注射部位）</text>
+          <text id="svg-la-eq" x="794" y="32" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="end">B + H⁺ ⇌ BH⁺（pKa = 7.9, pH = 7.4）</text>
+
+          <!-- Extracellular B vs BH+ Bars -->
+          <text x="26" y="62" font-size="12.5" font-weight="700" fill="#0f766e">不带电脂溶性形式 B（唯一能自由穿过细胞膜）：</text>
+          <rect x="330" y="48" width="210" height="20" rx="10" fill="#e2e8f0"/>
+          <rect id="bar-la-b" x="330" y="48" width="50" height="20" rx="10" fill="#0d9488"/>
+          <text id="txt-la-b" x="550" y="63" font-size="13" font-weight="800" fill="#0f766e">24.0%</text>
+
+          <text x="26" y="96" font-size="12.5" font-weight="700" fill="#b91c1c">带正电水溶性形式 BH⁺（被脂质双分子层挡在门外）：</text>
+          <rect x="330" y="82" width="210" height="20" rx="10" fill="#e2e8f0"/>
+          <rect id="bar-la-bh" x="330" y="82" width="160" height="20" rx="10" fill="#dc2626"/>
+          <text id="txt-la-bh" x="550" y="97" font-size="13" font-weight="800" fill="#b91c1c">76.0%</text>
+
+          <!-- Membrane (Middle) -->
+          <rect x="10" y="138" width="800" height="86" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="26" y="185" font-size="13" font-weight="700" fill="#92400e">神经轴突磷脂双分子层膜</text>
+
+          <!-- Uncharged B crossing membrane -->
+          <line id="arr-b-cross" x1="252" y1="108" x2="252" y2="250" stroke="#0d9488" stroke-width="6" marker-end="url(#la-teal)" class="flow-dash"/>
+          <rect x="184" y="156" width="136" height="44" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8"/>
+          <text x="252" y="175" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">① 不带电 B 穿膜</text>
+          <text id="lbl-b-flux" x="252" y="192" font-size="10.8" fill="#115e59" text-anchor="middle">穿膜量：充足</text>
+
+          <!-- Voltage-gated Na+ Channel (4 Domains, S5-S6 pore) -->
+          <g transform="translate(520, 122)">
+            <rect x="0" y="0" width="76" height="118" rx="12" fill="#1e3a8a" stroke="#1e293b" stroke-width="2"/>
+            <rect x="134" y="0" width="76" height="118" rx="12" fill="#1e3a8a" stroke="#1e293b" stroke-width="2"/>
+            <text x="38" y="48" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">结构域</text>
+            <text x="38" y="65" font-size="10.5" fill="#bfdbfe" text-anchor="middle">S5–S6</text>
+            <text x="172" y="48" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">4 Domains</text>
+            <text x="172" y="65" font-size="10.5" fill="#bfdbfe" text-anchor="middle">S5–S6 孔道</text>
+
+            <!-- Pore interior -->
+            <rect x="76" y="4" width="58" height="110" fill="#ffffff"/>
+            <!-- Na+ flow arrow (blocked when blockScore high) -->
+            <line id="arr-na-in" x1="105" y1="8" x2="105" y2="112" stroke="#2563eb" stroke-width="4" marker-end="url(#la-blue)"/>
+            <text x="105" y="24" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">Na⁺</text>
+
+            <!-- Intracellular S6 plug (BH+) -->
+            <g id="la-s6-plug" opacity="0.85">
+              <rect x="81" y="54" width="48" height="46" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+              <text x="105" y="75" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">BH⁺</text>
+              <text x="105" y="91" font-size="9.5" fill="#fee2e2" text-anchor="middle">堵住 S6</text>
+            </g>
+          </g>
+
+          <!-- Intracellular Zone (Bottom) -->
+          <rect x="10" y="232" width="800" height="134" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="26" y="256" font-size="14" font-weight="700" fill="#166534">神经细胞内质（Cytosol · pH ~7.1）</text>
+
+          <rect x="174" y="266" width="166" height="58" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.8"/>
+          <text x="257" y="289" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">② 胞内再质子化</text>
+          <text x="257" y="309" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">B + H⁺ → 带电 BH⁺</text>
+
+          <!-- Curved arrow from cytosol BH+ into open Na+ pore -->
+          <path id="arr-bh-plug" d="M 340 296 Q 485 332 620 248" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#la-red)" class="flow-dash"/>
+          <rect x="366" y="294" width="194" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="463" y="313" font-size="11.8" font-weight="700" fill="#991b1b" text-anchor="middle">③ 趁通道开放从内侧进入</text>
+          <text id="lbl-use-dep" x="463" y="329" font-size="10.8" fill="#b91c1c" text-anchor="middle">高频放电 → 开放越频 → 阻断越快</text>
+
+          <!-- Block meter on bottom right -->
+          <rect x="610" y="266" width="184" height="82" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="702" y="288" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">综合 Na⁺ 通道阻断效果</text>
+          <text id="svg-block-pct" x="702" y="318" font-size="22" font-weight="800" fill="#16a34a" text-anchor="middle">78%</text>
+          <text id="svg-block-lbl" x="702" y="338" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">麻醉起效快且充分</text>
+        </svg>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box" id="st-la-b">
+          <div class="k">胞外不带电穿膜比例（B）</div>
+          <div class="v" id="v-la-b">24.0%</div>
+        </div>
+        <div class="stat-box" id="st-la-bh">
+          <div class="k">胞外带电被拒比例（BH⁺）</div>
+          <div class="v" id="v-la-bh">76.0%</div>
+        </div>
+        <div class="stat-box" id="st-la-eff">
+          <div class="k">综合阻断效率（穿膜 × 使用依赖）</div>
+          <div class="v" id="v-la-eff">高（78%）</div>
+        </div>
+      </div>
+
+      <div class="explain-box" id="la-explain"></div>
+
+      <div class="key-terms">
+        <div class="term-card">
+          <b>阻断顺序与加肾上腺素铁律（Ch10 §26 &amp; §28）</b>
+          • 细纤维先被阻断：<strong>痛觉（Aδ、C）先于触觉（Aβ）和运动（Aα）消失</strong>；<br>
+          • 合用<strong>肾上腺素</strong>缩血管延长局麻时间，但<strong>手指/脚趾等肢端禁用</strong>（防缺血坏死）。
+        </div>
+        <div class="term-card">
+          <b>酯类 vs 酰胺类 &amp; 全身毒性（Ch10 §27–28）</b>
+          • 酯类（procaine、cocaine）：血浆/肝酯酶水解；酰胺类（lidocaine、bupivacaine）：更稳定；<br>
+          • 全身扩散阻断<strong>心脏与中枢 Na⁺ 通道</strong> → 惊厥、心血管衰竭、呼吸衰竭。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Step 4: Shared 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道核心考题（覆盖阿片与局麻双模块）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch10 互动课件 · 单文件离线可用 · 依据 2026 课件 L30–32 与 Specimen Paper 1 Q4A–B 制作</footer>
+</div>
+
+<script>
+  function switchTab(n) {
+    document.getElementById('tab-btn-1').classList.toggle('active', n === 1);
+    document.getElementById('tab-btn-2').classList.toggle('active', n === 2);
+    document.getElementById('tab-btn-1').setAttribute('aria-selected', String(n === 1));
+    document.getElementById('tab-btn-2').setAttribute('aria-selected', String(n === 2));
+    document.getElementById('panel-1').classList.toggle('active', n === 1);
+    document.getElementById('panel-2').classList.toggle('active', n === 2);
+  }
+
+  // ===== TAB 1: OPIOID =====
+  function setOpioid(mode) {
+    document.getElementById('op-none').className = 'preset-btn' + (mode === 'none' ? ' active-red' : '');
+    document.getElementById('op-morphine').className = 'preset-btn' + (mode === 'morphine' ? ' active-teal' : '');
+    document.getElementById('op-naloxone').className = 'preset-btn' + (mode === 'naloxone' ? ' active-purple' : '');
+
+    const caBox = document.getElementById('op-ca-box');
+    const caTxt = document.getElementById('op-ca-txt');
+    const caArr = document.getElementById('op-ca-arr');
+    const preMu = document.getElementById('op-pre-mu');
+    const postMu = document.getElementById('op-post-mu');
+    const kBox = document.getElementById('op-k-box');
+    const kTxt = document.getElementById('op-k-txt');
+    const kArr = document.getElementById('op-k-arr');
+    const ntArr = document.getElementById('op-nt-arr1');
+    const ntLbl = document.getElementById('op-nt-lbl');
+    const nalBadge = document.getElementById('op-nal-badge');
+
+    const preL1 = document.getElementById('op-pre-l1');
+    const preL2 = document.getElementById('op-pre-l2');
+    const preL3 = document.getElementById('op-pre-l3');
+
+    const outBox = document.getElementById('op-out-box');
+    const outT1 = document.getElementById('op-out-t1');
+    const outT2 = document.getElementById('op-out-t2');
+    const outT3 = document.getElementById('op-out-t3');
+    const outT4 = document.getElementById('op-out-t4');
+    const upArr = document.getElementById('op-up-arr');
+    const exp = document.getElementById('op-explain');
+
+    if (mode === 'none') {
+      caBox.setAttribute('fill', '#ef4444'); caTxt.textContent = '开放内流';
+      caArr.setAttribute('stroke', '#dc2626'); caArr.setAttribute('stroke-width', '4'); caArr.setAttribute('class', 'flow-dash'); caArr.setAttribute('marker-end', 'url(#o-red)');
+      preMu.setAttribute('fill', '#e2e8f0'); postMu.setAttribute('fill', '#e2e8f0');
+      kBox.setAttribute('fill', '#e2e8f0'); kTxt.textContent = '静息态';
+      kArr.setAttribute('stroke', '#94a3b8'); kArr.setAttribute('stroke-width', '2'); kArr.setAttribute('class', ''); kArr.setAttribute('marker-end', 'url(#o-gray)');
+      ntArr.setAttribute('stroke', '#dc2626'); ntArr.setAttribute('stroke-width', '6'); ntArr.setAttribute('class', 'flow-dash'); ntArr.setAttribute('marker-end', 'url(#o-red)');
+      ntLbl.textContent = '谷氨酸 / P 物质 ↑↑'; ntLbl.setAttribute('fill', '#b91c1c');
+      nalBadge.setAttribute('opacity', '0');
+
+      preL1.textContent = '• 腺苷酸环化酶：正常（cAMP 正常）'; preL1.setAttribute('fill', '#475569');
+      preL2.textContent = '• N 型 Ca²⁺ 通道：开放 → Ca²⁺ 内流'; preL2.setAttribute('fill', '#b91c1c');
+      preL3.textContent = '• 囊泡释放：大量谷氨酸 + P 物质！'; preL3.setAttribute('fill', '#b91c1c');
+
+      outBox.setAttribute('fill', '#fee2e2'); outBox.setAttribute('stroke', '#f87171');
+      outT1.textContent = '痛觉信号强烈上传！'; outT1.setAttribute('fill', '#991b1b');
+      outT2.textContent = '去极化 → 动作电位高频发放'; outT2.setAttribute('fill', '#7f1d1d');
+      outT3.textContent = '经丘脑传至大脑皮层产生痛觉'; outT3.setAttribute('fill', '#7f1d1d');
+      upArr.setAttribute('stroke', '#dc2626'); upArr.setAttribute('stroke-width', '6'); upArr.setAttribute('class', 'flow-fast'); upArr.setAttribute('marker-end', 'url(#o-red)');
+      outT4.textContent = '上传丘脑 / 皮层 → 疼痛知觉'; outT4.setAttribute('fill', '#991b1b');
+
+      exp.innerHTML = '<strong>无药基线状态：</strong>外周伤害性刺激经 Aδ/C 纤维传至脊髓背角胶状质（SG），电压门控 <strong>N 型 Ca²⁺ 通道开放</strong>促使突触前释放大量<strong>谷氨酸（作用于 AMPA/NMDA）和 P 物质（作用于 NK₁）</strong>，激活二级神经元将痛觉上传至丘脑和大脑皮层。';
+
+    } else if (mode === 'morphine') {
+      caBox.setAttribute('fill', '#94a3b8'); caTxt.textContent = '被抑制关闭';
+      caArr.setAttribute('stroke', '#94a3b8'); caArr.setAttribute('stroke-width', '2'); caArr.setAttribute('class', ''); caArr.setAttribute('marker-end', 'url(#o-gray)');
+      preMu.setAttribute('fill', '#99f6e4'); postMu.setAttribute('fill', '#99f6e4');
+      kBox.setAttribute('fill', '#0d9488'); kTxt.textContent = '打开 K⁺ 外流！';
+      kArr.setAttribute('stroke', '#0d9488'); kArr.setAttribute('stroke-width', '5'); kArr.setAttribute('class', 'flow-dash'); kArr.setAttribute('marker-end', 'url(#o-teal)');
+      ntArr.setAttribute('stroke', '#94a3b8'); ntArr.setAttribute('stroke-width', '2'); ntArr.setAttribute('class', ''); ntArr.setAttribute('marker-end', 'url(#o-gray)');
+      ntLbl.textContent = '递质释放大幅减少 ↓'; ntLbl.setAttribute('fill', '#0f766e');
+      nalBadge.setAttribute('opacity', '0');
+
+      preL1.textContent = '• Gi 抑制腺苷酸环化酶 → cAMP ↓↓'; preL1.setAttribute('fill', '#0f766e');
+      preL2.textContent = '• 抑制电压门控 N 型 Ca²⁺ 通道 → Ca²⁺ 内流 ↓'; preL2.setAttribute('fill', '#0f766e');
+      preL3.textContent = '• 突触前抑制：谷氨酸 & P 物质释放 ↓↓'; preL3.setAttribute('fill', '#0f766e');
+
+      outBox.setAttribute('fill', '#dcfce7'); outBox.setAttribute('stroke', '#22c55e');
+      outT1.textContent = '✓ 痛觉传递被双重阻断！'; outT1.setAttribute('fill', '#166534');
+      outT2.textContent = '突触后 Go βγ 打开 K⁺ 通道 → K⁺ 外流'; outT2.setAttribute('fill', '#14532d');
+      outT3.textContent = '神经元超极化（hyperpolarised）难兴奋'; outT3.setAttribute('fill', '#14532d');
+      upArr.setAttribute('stroke', '#94a3b8'); upArr.setAttribute('stroke-width', '2'); upArr.setAttribute('class', ''); upArr.setAttribute('marker-end', 'url(#o-gray)');
+      outT4.textContent = '上传抑制 + PAG 下行抑制增强 = 强效镇痛'; outT4.setAttribute('fill', '#15803d');
+
+      exp.innerHTML = '<strong>吗啡 / 可待因（CYP2D6 → 吗啡）激活 μ 受体（Gi/Go）：</strong>① 经 Gi 抑腺苷酸环化酶使 <strong>cAMP ↓</strong>；② 突触前抑制 <strong>N 型 Ca²⁺ 通道</strong>减少谷氨酸与 P 物质释放；③ 突触后经 Go βγ 打开 <strong>K⁺ 通道（K⁺ 外流）</strong>使痛觉神经元<strong>超极化</strong>。同时激动中脑 <strong>PAG</strong> 增强下行抑制并抑制外周神经末梢动作电位！';
+
+    } else {
+      caBox.setAttribute('fill', '#ef4444'); caTxt.textContent = '恢复开放';
+      caArr.setAttribute('stroke', '#dc2626'); caArr.setAttribute('stroke-width', '4'); caArr.setAttribute('class', 'flow-dash'); caArr.setAttribute('marker-end', 'url(#o-red)');
+      preMu.setAttribute('fill', '#ddd6fe'); postMu.setAttribute('fill', '#ddd6fe');
+      kBox.setAttribute('fill', '#e2e8f0'); kTxt.textContent = '恢复关闭';
+      kArr.setAttribute('stroke', '#94a3b8'); kArr.setAttribute('stroke-width', '2'); kArr.setAttribute('class', ''); kArr.setAttribute('marker-end', 'url(#o-gray)');
+      ntArr.setAttribute('stroke', '#dc2626'); ntArr.setAttribute('stroke-width', '5'); ntArr.setAttribute('class', 'flow-dash'); ntArr.setAttribute('marker-end', 'url(#o-red)');
+      ntLbl.textContent = '谷氨酸 / P 物质恢复'; ntLbl.setAttribute('fill', '#b91c1c');
+      nalBadge.setAttribute('opacity', '1');
+
+      preL1.textContent = '• 纳洛酮竞争占据 μ 受体（自身无内在活性）'; preL1.setAttribute('fill', '#5b21b6');
+      preL2.textContent = '• N 型 Ca²⁺ 抑制解除 → 神经递质恢复释放'; preL2.setAttribute('fill', '#5b21b6');
+      preL3.textContent = '• 迅速逆转呼吸抑制（但也撤销镇痛！）'; preL3.setAttribute('fill', '#b91c1c');
+
+      outBox.setAttribute('fill', '#f5f3ff'); outBox.setAttribute('stroke', '#a78bfa');
+      outT1.textContent = '⚡ 纳洛酮快速逆转阿片过量！'; outT1.setAttribute('fill', '#5b21b6');
+      outT2.textContent = '呼吸中枢抑制迅速解除，挽救生命'; outT2.setAttribute('fill', '#4c1d95');
+      outT3.textContent = '注意：对海洛因成瘾者可诱发剧烈戒断！'; outT3.setAttribute('fill', '#7f1d1d');
+      upArr.setAttribute('stroke', '#2563eb'); upArr.setAttribute('stroke-width', '4'); upArr.setAttribute('class', 'flow-dash'); upArr.setAttribute('marker-end', 'url(#o-blue)');
+      outT4.textContent = '纳洛酮半衰期短 → 需密切观察并重复给药'; outT4.setAttribute('fill', '#5b21b6');
+
+      exp.innerHTML = '<strong>+ 纳洛酮（Naloxone，μ/δ/κ 竞争性拮抗剂）：</strong>单用几乎无作用，但在阿片过量时可迅速将吗啡/海洛因从 μ 受体上置换下来，<strong>快速逆转致命的呼吸抑制</strong>（亦救治母亲分娩用阿片致新生儿呼吸抑制）。切记：<strong>半衰期短需重复给药</strong>，且<strong>不能逆转丁丙诺啡</strong>引起的呼吸抑制！';
+    }
+  }
+
+  // ===== TAB 2: LOCAL ANAESTHETIC =====
+  let laDrug = { key: 'lido', name: '利多卡因 Lidocaine（酰胺类）', pka: 7.9 };
+  const LA_DRUGS = {
+    lido: { key: 'lido', name: '利多卡因 Lidocaine（酰胺类）', pka: 7.9 },
+    bupi: { key: 'bupi', name: '布比卡因 Bupivacaine（酰胺类）', pka: 8.1 },
+    proc: { key: 'proc', name: '普鲁卡因 Procaine（酯类）', pka: 8.9 }
+  };
+
+  function setLA(key) {
+    laDrug = LA_DRUGS[key];
+    ['lido','bupi','proc'].forEach(k => {
+      document.getElementById('la-' + k).classList.toggle('active', k === key);
+    });
+    renderLA();
+  }
+  function setTissuePH(ph) {
+    document.getElementById('sl-laph').value = ph;
+    renderLA();
+  }
+  function setFreq(hz) {
+    document.getElementById('sl-lahz').value = hz;
+    renderLA();
+  }
+
+  function renderLA() {
+    const pH = parseFloat(document.getElementById('sl-laph').value);
+    const hz = parseInt(document.getElementById('sl-lahz').value, 10);
+    const pKa = laDrug.pka;
+
+    // Weak base Henderson-Hasselbalch: [BH+]/[B] = 10^(pKa - pH)
+    const ratio = Math.pow(10, pKa - pH);
+    const pctB = 100 / (1 + ratio);
+    const pctBH = 100 - pctB;
+
+    const phTag = pH <= 6.5 ? '（感染/炎症酸性！）' : pH >= 7.2 ? '（正常生理）' : '（轻度偏酸）';
+    const hzTag = hz <= 6 ? '（静息低频）' : hz >= 25 ? '（剧痛高频放电）' : '（中频放电）';
+
+    document.getElementById('la-ph-val').textContent = `pH ${pH.toFixed(1)} ${phTag}`;
+    document.getElementById('la-hz-val').textContent = `${hz} Hz ${hzTag}`;
+    document.getElementById('svg-la-eq').textContent = `${laDrug.name.split(' ')[0]}：B + H⁺ ⇌ BH⁺（pKa = ${pKa.toFixed(1)}, pH = ${pH.toFixed(1)}）`;
+
+    // Bars
+    document.getElementById('bar-la-b').setAttribute('width', String(Math.max(4, Math.round(pctB * 2.1))));
+    document.getElementById('bar-la-bh').setAttribute('width', String(Math.max(4, Math.round(pctBH * 2.1))));
+    document.getElementById('txt-la-b').textContent = `${pctB.toFixed(1)}%`;
+    document.getElementById('txt-la-bh').textContent = `${pctBH.toFixed(1)}%`;
+
+    // Effective block model combining membrane penetration (saturating function of %B) and use-dependence (open channel frequency)
+    const entryFactor = Math.min(1, pctB / 18); // ~1.0 at >=18% unionised
+    const useFactor = 0.25 + 0.75 * Math.min(1, hz / 35);
+    const blockPct = Math.round(Math.min(98, entryFactor * useFactor * 100));
+
+    // SVG visual updates
+    const bCross = document.getElementById('arr-b-cross');
+    bCross.setAttribute('stroke-width', String(Math.max(1.5, Math.min(9, pctB / 3.5))));
+    document.getElementById('lbl-b-flux').textContent = pctB < 3 ? '穿膜极少（酸性困在外！）' : pctB < 12 ? '穿膜较慢' : '穿膜充足 ✓';
+
+    const plug = document.getElementById('la-s6-plug');
+    plug.setAttribute('opacity', String(Math.max(0.15, blockPct / 100)));
+    const naIn = document.getElementById('arr-na-in');
+    naIn.setAttribute('opacity', String(Math.max(0.12, 1 - blockPct / 105)));
+    const bhPlug = document.getElementById('arr-bh-plug');
+    bhPlug.setAttribute('stroke-width', String(Math.max(1.5, blockPct / 16)));
+    bhPlug.setAttribute('class', hz >= 25 ? 'flow-fast' : 'flow-dash');
+
+    document.getElementById('lbl-use-dep').textContent =
+      hz >= 25 ? `高频 ${hz} Hz → 开放极频繁 → 阻断极快！` :
+      hz <= 6  ? `低频 ${hz} Hz → 通道常闭 → 阻断缓慢` :
+                 `中频 ${hz} Hz → 随通道开放逐步阻断`;
+
+    const bPctEl = document.getElementById('svg-block-pct');
+    const bLblEl = document.getElementById('svg-block-lbl');
+    bPctEl.textContent = `${blockPct}%`;
+    if (blockPct >= 65) {
+      bPctEl.setAttribute('fill', '#16a34a'); bLblEl.setAttribute('fill', '#166534'); bLblEl.textContent = '✓ 有效阻断痛觉传导';
+    } else if (blockPct >= 35) {
+      bPctEl.setAttribute('fill', '#d97706'); bLblEl.setAttribute('fill', '#92400e'); bLblEl.textContent = '⚠ 阻断不完全 / 起效慢';
+    } else {
+      bPctEl.setAttribute('fill', '#dc2626'); bLblEl.setAttribute('fill', '#991b1b'); bLblEl.textContent = '✕ 局麻极差 / 容易失效！';
+    }
+
+    document.getElementById('v-la-b').textContent = `${pctB.toFixed(1)}%`;
+    document.getElementById('v-la-bh').textContent = `${pctBH.toFixed(1)}%`;
+    document.getElementById('v-la-eff').textContent = `${blockPct}%（${blockPct >= 65 ? '充分' : blockPct >= 35 ? '偏弱' : '失效风险'}）`;
+    document.getElementById('st-la-eff').className = 'stat-box ' + (blockPct >= 65 ? 'good' : blockPct >= 35 ? 'warn' : 'bad');
+
+    let msg = `<strong>${laDrug.name}（pKa = ${pKa.toFixed(1)}）在 pH ${pH.toFixed(1)}、放电 ${hz} Hz 下：</strong>`;
+    if (pH <= 6.5) {
+      msg += `感染/炎症组织偏酸（H⁺ 多），弱碱局麻药在胞外高达 <strong>${pctBH.toFixed(1)}%</strong> 变成带正电的 BH⁺，仅 <strong>${pctB.toFixed(1)}%</strong> 是能穿膜的不带电形式 B → 药物进不了细胞内，因此<strong>感染酸性组织中局麻药极易失效</strong>！`;
+    } else if (hz <= 6) {
+      msg += `虽然有 <strong>${pctB.toFixed(1)}%</strong> 的不带电 B 能穿膜并在胞内变成 BH⁺，但神经几乎处于静息状态（仅 ${hz} Hz），Na⁺ 通道很少打开，带电 BH⁺ 难以从内侧进入孔道结合 S6——试着拉高放电频率体验<strong>使用依赖性阻断（use-dependent block）</strong>！`;
+    } else {
+      msg += `胞外 <strong>${pctB.toFixed(1)}%</strong> 的不带电 B 穿过细胞膜，在胞质重新质子化为带正电 <strong>BH⁺</strong>，趁高频放电（${hz} Hz）导致电压门控 Na⁺ 通道反复开放时，从<strong>细胞内侧进入并结合 S6 螺旋</strong>堵住孔道，迅速阻断动作电位（优先阻断细 Aδ/C 痛觉纤维）。`;
+    }
+    document.getElementById('la-explain').innerHTML = msg;
+  }
+
+  // ===== 3 SELF-TEST MCQs =====
+  const questions = [
+    {
+      stem: '1. 阿片类（如吗啡、可待因经 CYP2D6 转化的吗啡）激活 Gi/Go 偶联的 μ 受体后，产生哪组核心细胞信号来阻断痛觉传递？',
+      options: [
+        'A. 升高 cAMP、打开 N 型 Ca²⁺ 通道促谷氨酸释放、关闭 K⁺ 通道使神经元去极化',
+        'B. 抑制腺苷酸环化酶使 cAMP ↓、经 Go βγ 打开 K⁺ 通道（突触后超极化）、抑制 N 型 Ca²⁺ 通道（突触前减少谷氨酸和 P 物质释放）',
+        'C. 直接竞争性阻断突触后 AMPA 与 NMDA 谷氨酸受体',
+        'D. 不可逆抑制环氧合酶 COX-1 和 COX-2 减少外周前列腺素合成'
+      ],
+      ans: 1,
+      exp: '正确选 B（Specimen Paper 1 Q4A iii）：阿片受体偶联 Gi/Go——记口诀「cAMP 降、K⁺ 开门超极化、Ca²⁺ 关门少放递质」，并在 PAG（下行抑制）、脊髓背角胶状质（SG）和外周末梢三处止痛。'
+    },
+    {
+      stem: '2. 为什么局部麻醉药（如利多卡因 pKa ≈ 7.9）在感染化脓的酸性组织中往往麻醉效果很差，且表现出「使用依赖性阻断（use-dependent block）」？',
+      options: [
+        'A. 局麻药是弱酸，在酸性组织中全部变成不带电形式直接挥发失效',
+        'B. 局麻药是弱碱，必须以不带电形式（B）穿膜、在胞内以带电形式（BH⁺）从内侧结合开放态 Na⁺ 通道的 S6；酸性环境使胞外 BH⁺ 过多难穿膜，而高频放电使通道反复开放故更易被阻断',
+        'C. 局麻药直接从细胞外侧不可逆堵塞静息状态的粗大 Aα 运动纤维',
+        'D. 酸性组织激活血浆酯酶，迅速水解所有酰胺类局麻药'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch10 §26–27）：弱碱局麻药「不带电过安检，进门再充电」——感染酸性环境令胞外绝大部分变成带电 BH⁺ 无法穿膜；进胞质后带电 BH⁺ 只在通道开放时从内口结合 S6，因此放电越频繁（如痛觉细纤维 Aδ/C）越快被阻断。'
+    },
+    {
+      stem: '3. 关于阿片类药物不良反应与纳洛酮抢救的临床要点，下列哪一项完全正确？',
+      options: [
+        'A. 长期使用吗啡对所有副作用都会产生耐受，包括便秘',
+        'B. 纳洛酮半衰期极长，过量抢救只需单次给药且能迅速逆转丁丙诺啡的呼吸抑制',
+        'C. 阿片类的便秘（止泻作用）不会产生耐受；纳洛酮半衰期短可能需要重复给药，且不能逆转丁丙诺啡引起的呼吸抑制',
+        'D. 局麻药加肾上腺素特别推荐用于手指末端小手术，以增强麻醉安全性'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch10 §20、§22、§23、§28）：① 阿片唯独止泻/便秘不产生耐受（P1 Q4B 考点）；② 纳洛酮半衰期比多数阿片短常需重复给药，且不能逆转部分激动剂丁丙诺啡的呼吸抑制；③ 肾上腺素禁用于手指等肢端以防缺血坏死。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setOpioid('none');
+  renderLA();
+  renderQuiz();
+</script>
+</body>
+</html>
