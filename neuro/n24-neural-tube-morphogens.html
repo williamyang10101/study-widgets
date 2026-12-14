@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N24 神经管背腹轴与形态发生素梯度 · Neural Tube &amp; Morphogen Gradients</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --bmp: #e11d48; --bmp-soft: #fff1f2;
+    --shh: #7c3aed; --shh-soft: #f5f3ff;
+    --mn: #2563eb; --mn-soft: #eff6ff;
+    --inter: #0d9488; --inter-soft: #f0fdfa;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #be123c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+
+  /* Mini Context Strip (3 Axes Overview) */
+  .axes-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) {
+    .axes-strip { grid-template-columns: 1fr; }
+  }
+  .axis-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .axis-box strong { display: block; font-size: 13.8px; margin-bottom: 3px; color: var(--ink); }
+  .axis-box.focus {
+    background: var(--shh-soft);
+    border-color: #c4b5fd;
+  }
+  .axis-box.focus strong { color: #5b21b6; }
+
+  /* 4 Experiment Mode Big Buttons */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) {
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .exp-grid { grid-template-columns: 1fr; }
+  }
+  .exp-btn {
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .exp-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .exp-btn strong { font-size: 14px; line-height: 1.3; }
+  .exp-btn small { font-size: 11.5px; color: var(--muted); }
+
+  .exp-btn[data-exp="normal"] .tag { background: var(--mn-soft); color: var(--mn); }
+  .exp-btn[data-exp="remove_noto"] .tag { background: var(--bmp-soft); color: var(--bmp); }
+  .exp-btn[data-exp="ectopic"] .tag { background: var(--shh-soft); color: var(--shh); }
+  .exp-btn[data-exp="block_bmp"] .tag { background: var(--inter-soft); color: var(--inter); }
+
+  .exp-btn.active[data-exp="normal"] { border-color: var(--mn); background: var(--mn-soft); }
+  .exp-btn.active[data-exp="remove_noto"] { border-color: var(--bmp); background: var(--bmp-soft); }
+  .exp-btn.active[data-exp="ectopic"] { border-color: var(--shh); background: var(--shh-soft); }
+  .exp-btn.active[data-exp="block_bmp"] { border-color: var(--inter); background: var(--inter-soft); }
+
+  /* Shh Slider Control Bar */
+  .slider-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .slider-left {
+    flex: 1 1 280px;
+  }
+  .slider-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .slider-label { font-size: 14px; font-weight: 700; color: #4c1d95; }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--shh);
+    color: #fff;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: #7c3aed;
+    cursor: pointer;
+  }
+  .step-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .step-btn {
+    min-height: 44px;
+    min-width: 66px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Main Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .pulse { animation: pulseAnim 1.6s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Detail Panel */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--mn);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .tf-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tf-chip {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: 12.2px;
+    background: #f8fafc;
+  }
+  .tf-chip strong { display: block; font-size: 12.8px; }
+  .tf-chip.on-bmp { background: var(--bmp-soft); border-color: #fda4af; color: #9f1239; }
+  .tf-chip.on-inter { background: var(--inter-soft); border-color: #5eead4; color: #0f766e; }
+  .tf-chip.on-mn { background: var(--mn-soft); border-color: #93c5fd; color: #1d4ed8; }
+  .tf-chip.on-shh { background: var(--shh-soft); border-color: #c4b5fd; color: #5b21b6; }
+  .tf-chip.off { opacity: 0.45; text-decoration: line-through; }
+
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.5px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--mn);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--bmp); background: var(--bmp-soft); color: #881337; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--bmp-soft); color: #881337; border: 1px solid #fecdd3; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · N24 从神经板到脑和脊髓 · 互动课件</div>
+    <h1>神经管背腹轴与形态发生素梯度实验台</h1>
+    <p class="subtitle">Neural Tube Dorsoventral Patterning &amp; Morphogen Gradients — 顶板 BMP/Wnt vs 底板/脊索 Shh 双向梯度 + 脊索切除/异位移植模拟</p>
+  </header>
+
+  <!-- Context Strip: Linking Induction, A-P axis, D-V axis -->
+  <section class="card" style="padding:14px 16px;">
+    <div class="axes-strip">
+      <div class="axis-box">
+        <strong>① 神经诱导（Neural Induction）</strong>
+        脊索分泌 <strong>Noggin / Chordin</strong> 抑制外胚层 BMP → 诱导外胚层形成<strong>神经板 → 神经管</strong>（前→脑，后→脊髓，神经嵴→PNS）。
+      </div>
+      <div class="axis-box">
+        <strong>② 前后轴（A–P Axis）</strong>
+        后脑分为 8 个<strong>菱脑节（Rhombomeres r1–r8）</strong>；<strong>Hox 基因共线性组合编码（Hox code）</strong>与 RA 决定各节脑神经身份。
+      </div>
+      <div class="axis-box focus">
+        <strong>③ 背腹轴（D–V Axis · 本实验台核心）</strong>
+        顶板 <strong>BMP / Wnt</strong>（背）与底板/脊索 <strong>Shh</strong>（腹）双向梯度 → 调控转录因子 → 划分祖细胞区 → <strong>背侧感觉 / 腹侧运动</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Experiment Bench -->
+  <section class="card">
+    <h2 class="section-title">第一步：选择经典发育操控实验 <span class="pill">点击切换 4 种操控模式</span></h2>
+    <div class="exp-grid" role="tablist" aria-label="神经管发育实验模式">
+      <button type="button" class="exp-btn active" data-exp="normal" onclick="setExpMode('normal')" role="tab" aria-selected="true">
+        <span class="tag">模式 ①</span>
+        <strong>正常发育</strong>
+        <small>Normal · BMP/Wnt 与 Shh 双向平衡</small>
+      </button>
+      <button type="button" class="exp-btn" data-exp="remove_noto" onclick="setExpMode('remove_noto')" role="tab" aria-selected="false">
+        <span class="tag">模式 ②</span>
+        <strong>切除脊索</strong>
+        <small>Remove Notochord → 失 Shh 背侧化</small>
+      </button>
+      <button type="button" class="exp-btn" data-exp="ectopic" onclick="setExpMode('ectopic')" role="tab" aria-selected="false">
+        <span class="tag">模式 ③</span>
+        <strong>背侧异位移植脊索</strong>
+        <small>Ectopic Notochord → 异位底板 + MN</small>
+      </button>
+      <button type="button" class="exp-btn" data-exp="block_bmp" onclick="setExpMode('block_bmp')" role="tab" aria-selected="false">
+        <span class="tag">模式 ④</span>
+        <strong>阻断背侧 BMP 信号</strong>
+        <small>Block BMP → 背侧感觉命运受阻</small>
+      </button>
+    </div>
+
+    <!-- Real-time Shh Slider -->
+    <div class="slider-card">
+      <div class="slider-left">
+        <div class="slider-top">
+          <span class="slider-label">实时调节腹侧 Shh 形态发生素浓度（Sonic hedgehog Concentration）</span>
+          <span class="slider-val" id="shh-val-label">100%</span>
+        </div>
+        <input type="range" id="shh-slider" min="0" max="150" step="5" value="100" oninput="onSliderInput(this.value)" aria-label="Shh 浓度滑块">
+      </div>
+      <div class="step-btns">
+        <button type="button" class="step-btn" onclick="nudgeShh(-25)">-25%</button>
+        <button type="button" class="step-btn" onclick="setExpMode('normal')">重置正常</button>
+        <button type="button" class="step-btn" onclick="nudgeShh(25)">+25%</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Hand-Crafted Neural Tube Cross-Section + Live Gradient Curves SVG -->
+      <div class="svg-box">
+        <svg id="nt-svg" viewBox="0 0 640 426" role="img" aria-label="神经管横切面与 BMP/Shh 形态发生素梯度动态示意图">
+          <defs>
+            <clipPath id="tube-clip">
+              <ellipse cx="192" cy="212" rx="98" ry="118"/>
+            </clipPath>
+            <marker id="ar-bmp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#e11d48"/>
+            </marker>
+            <marker id="ar-shh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/>
+            </marker>
+            <marker id="ar-mn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+
+          <!-- Background Regions -->
+          <rect x="6" y="6" width="372" height="414" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="1.5"/>
+          <rect x="386" y="6" width="248" height="414" rx="14" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1.5"/>
+
+          <!-- Titles -->
+          <text x="192" y="27" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">神经管横切面 Neural Tube Cross-Section</text>
+          <text x="510" y="27" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">形态发生素浓度梯度 Curves</text>
+
+          <!-- Surface Ectoderm (Top Dorsal) -->
+          <path d="M 38 48 Q 192 34 346 48 L 346 66 Q 192 52 38 66 Z" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.8"/>
+          <text x="192" y="57" font-size="10.5" font-weight="700" fill="#9f1239" text-anchor="middle">背侧表皮外胚层 Surface Ectoderm（BMP）</text>
+
+          <!-- BMP Downward Signal Arrows -->
+          <g id="bmp-arrows">
+            <path d="M 140 68 L 140 94" stroke="#e11d48" stroke-width="2.5" marker-end="url(#ar-bmp)"/>
+            <path d="M 244 68 L 244 94" stroke="#e11d48" stroke-width="2.5" marker-end="url(#ar-bmp)"/>
+            <text x="112" y="84" font-size="10" font-weight="800" fill="#be123c" text-anchor="end">BMP / Wnt ↓</text>
+          </g>
+
+          <!-- BMP Blocked Shield (Mode 4) -->
+          <g id="bmp-block-badge" style="display:none;">
+            <rect x="114" y="68" width="156" height="22" rx="11" fill="#0f766e"/>
+            <text x="192" y="83" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">✕ 背侧 BMP 信号被阻断</text>
+          </g>
+
+          <!-- Ectopic Dorsal Notochord (Mode 3) -->
+          <g id="ectopic-notochord" style="display:none;">
+            <circle cx="192" cy="74" r="19" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5" class="pulse"/>
+            <text x="192" y="72" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">异位脊索</text>
+            <text x="192" y="83" font-size="8.5" font-weight="700" fill="#ede9fe" text-anchor="middle">Shh ↓</text>
+            <path d="M 164 80 L 148 102" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar-shh)"/>
+            <path d="M 220 80 L 236 102" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar-shh)"/>
+          </g>
+
+          <!-- Neural Tube Domains (Clipped to Oval) -->
+          <g clip-path="url(#tube-clip)">
+            <!-- Base fill -->
+            <rect x="90" y="94" width="204" height="236" fill="#f1f5f9"/>
+            <!-- Normal/Slider dynamic bands (rendered by JS) -->
+            <rect id="band-dorsal" x="90" y="94" width="204" height="104" fill="#fecdd3"/>
+            <rect id="band-inter"  x="90" y="198" width="204" height="52" fill="#ccfbf1"/>
+            <rect id="band-mn"     x="90" y="250" width="204" height="50" fill="#bfdbfe"/>
+            <rect id="band-v3"     x="90" y="300" width="204" height="30" fill="#ddd6fe"/>
+
+            <!-- Ectopic dorsal bands (Mode 3 only) -->
+            <g id="ectopic-bands" style="display:none;">
+              <rect id="band-ec-fp" x="90" y="94" width="204" height="30" fill="#ddd6fe"/>
+              <rect id="band-ec-mn" x="90" y="124" width="204" height="48" fill="#bfdbfe"/>
+              <rect id="band-ec-mid" x="90" y="172" width="204" height="78" fill="#ccfbf1"/>
+            </g>
+
+            <!-- Roof Plate Cap (top midline) -->
+            <rect id="roof-plate-cap" x="164" y="92" width="56" height="34" rx="6" fill="#e11d48"/>
+            <!-- Floor Plate Cap (bottom midline) -->
+            <rect id="floor-plate-cap" x="164" y="298" width="56" height="34" rx="6" fill="#7c3aed"/>
+          </g>
+
+          <!-- Neural Tube Outer Border -->
+          <ellipse cx="192" cy="212" rx="98" ry="118" fill="none" stroke="#334155" stroke-width="3"/>
+
+          <!-- Inner Ventricular Lumen + VZ/MZ cue -->
+          <ellipse cx="192" cy="212" rx="22" ry="84" fill="#ffffff" stroke="#64748b" stroke-width="2.2"/>
+          <text x="192" y="208" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">管腔</text>
+          <text x="192" y="220" font-size="8.5" fill="#64748b" text-anchor="middle">Lumen</text>
+
+          <!-- Roof Plate & Floor Plate Labels -->
+          <text id="roof-label" x="192" y="113" font-size="10.2" font-weight="800" fill="#ffffff" text-anchor="middle">顶板 RP</text>
+          <text id="floor-label" x="192" y="317" font-size="10.2" font-weight="800" fill="#ffffff" text-anchor="middle">底板 FP</text>
+
+          <!-- Dorsal Sensory Neurons (Symbols + Callouts) -->
+          <g id="sensory-icons">
+            <circle cx="136" cy="148" r="6" fill="#e11d48"/>
+            <circle cx="248" cy="148" r="6" fill="#e11d48"/>
+            <text id="lbl-dorsal" x="30" y="146" font-size="10.5" font-weight="800" fill="#be123c">背侧感觉</text>
+            <text id="lbl-dorsal-sub" x="30" y="160" font-size="9.5" fill="#9f1239">dI1–dI6 (PAX7)</text>
+            <line x1="88" y1="150" x2="128" y2="150" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </g>
+
+          <!-- Intermediate Interneurons Label -->
+          <g id="inter-icons">
+            <text id="lbl-inter" x="30" y="216" font-size="10.5" font-weight="800" fill="#0f766e">中间神经元</text>
+            <text id="lbl-inter-sub" x="30" y="230" font-size="9.5" fill="#115e59">V0–V2 (DBX2)</text>
+          </g>
+
+          <!-- Ventral Motor Neurons + Exiting Axons (Dynamic Y position) -->
+          <g id="mn-icons">
+            <!-- Left MN cell + axon -->
+            <polygon id="mn-l" points="136,266 144,274 136,282 128,274" fill="#1d4ed8"/>
+            <path id="mn-axon-l" d="M 128 274 L 74 282" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ar-mn)"/>
+            <!-- Right MN cell + axon -->
+            <polygon id="mn-r" points="248,266 256,274 248,282 240,274" fill="#1d4ed8"/>
+            <path id="mn-axon-r" d="M 256 274 L 310 282" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ar-mn)"/>
+            <text id="lbl-mn" x="314" y="276" font-size="10.5" font-weight="800" fill="#1d4ed8">运动神经元</text>
+            <text id="lbl-mn-sub" x="314" y="290" font-size="9.5" fill="#1e40af">MN (OLIG2)</text>
+          </g>
+
+          <!-- Ectopic Dorsal Motor Neurons (Mode 3 only) -->
+          <g id="ec-mn-icons" style="display:none;">
+            <polygon points="136,140 144,148 136,156 128,148" fill="#1d4ed8" class="pulse"/>
+            <path d="M 128 148 L 76 140" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ar-mn)"/>
+            <polygon points="248,140 256,148 248,156 240,148" fill="#1d4ed8" class="pulse"/>
+            <path d="M 256 148 L 308 140" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ar-mn)"/>
+            <text x="312" y="138" font-size="10.5" font-weight="800" fill="#1d4ed8">异位 MN!</text>
+            <text x="312" y="152" font-size="9.5" fill="#4c1d95">背侧长出运动轴突</text>
+          </g>
+
+          <!-- Ventral Normal Notochord -->
+          <g id="ventral-notochord">
+            <circle cx="192" cy="368" r="24" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
+            <text x="192" y="366" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">脊索</text>
+            <text x="192" y="379" font-size="9" fill="#ede9fe" text-anchor="middle">Notochord</text>
+            <!-- Shh Upward Arrows -->
+            <path id="shh-ar-1" d="M 164 348 L 150 326" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar-shh)"/>
+            <path id="shh-ar-2" d="M 220 348 L 234 326" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar-shh)"/>
+            <text id="shh-ar-txt" x="242" y="348" font-size="10.5" font-weight="800" fill="#6d28d9">Shh ↑</text>
+          </g>
+
+          <!-- Removed Notochord Ghost (Mode 2) -->
+          <g id="removed-notochord" style="display:none;">
+            <circle cx="192" cy="368" r="24" fill="#f8fafc" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <text x="192" y="365" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">✕ 已切除</text>
+            <text x="192" y="379" font-size="9" fill="#991b1b" text-anchor="middle">无 Shh 来源</text>
+          </g>
+
+          <!-- VZ / MZ Legend Bottom Left -->
+          <text x="20" y="408" font-size="9.8" fill="#475569">注：内侧靠近管腔为脑室区 VZ（增殖干细胞），外侧为边缘区 MZ（分化神经元）</text>
+
+          <!-- RIGHT PANEL: LIVE MORPHOGEN GRADIENT GRAPH -->
+          <!-- Axes -->
+          <line x1="418" y1="94" x2="418" y2="330" stroke="#334155" stroke-width="2"/>
+          <line x1="418" y1="330" x2="616" y2="330" stroke="#334155" stroke-width="2"/>
+          <text x="404" y="102" font-size="10" font-weight="700" fill="#be123c" text-anchor="end">背</text>
+          <text x="404" y="114" font-size="9" fill="#be123c" text-anchor="end">D</text>
+          <text x="404" y="318" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="end">腹</text>
+          <text x="404" y="330" font-size="9" fill="#5b21b6" text-anchor="end">V</text>
+          <text x="518" y="348" font-size="10.2" font-weight="700" fill="#475569" text-anchor="middle">形态发生素浓度 Concentration →</text>
+
+          <!-- MN Threshold Vertical Guide -->
+          <line x1="482" y1="94" x2="482" y2="330" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 4"/>
+          <text x="482" y="88" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="middle">MN 诱导阈值</text>
+
+          <!-- Horizontal Reference Grid -->
+          <line x1="418" y1="153" x2="614" y2="153" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="418" y1="212" x2="614" y2="212" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="418" y1="271" x2="614" y2="271" stroke="#e2e8f0" stroke-width="1"/>
+
+          <!-- Dynamic Gradient Curves (updated by JS) -->
+          <path id="curve-bmp-fill" d="" fill="#e11d48" fill-opacity="0.12"/>
+          <path id="curve-bmp" d="" fill="none" stroke="#e11d48" stroke-width="3"/>
+
+          <path id="curve-shh-fill" d="" fill="#7c3aed" fill-opacity="0.15"/>
+          <path id="curve-shh" d="" fill="none" stroke="#7c3aed" stroke-width="3.2"/>
+
+          <!-- Curve Legend -->
+          <rect x="404" y="362" width="214" height="46" rx="10" fill="#ffffff" stroke="#dbe3ef"/>
+          <line x1="416" y1="378" x2="440" y2="378" stroke="#e11d48" stroke-width="3"/>
+          <text x="446" y="382" font-size="10.5" font-weight="700" fill="#9f1239">BMP / Wnt 梯度（顶板，背侧化）</text>
+          <line x1="416" y1="396" x2="440" y2="396" stroke="#7c3aed" stroke-width="3.2"/>
+          <text x="446" y="400" font-size="10.5" font-weight="700" fill="#5b21b6">Shh 梯度（脊索/底板，腹侧化）</text>
+        </svg>
+      </div>
+
+      <!-- Live Detail & Transcription Factor Cascade Panel -->
+      <div class="detail-panel" id="exp-detail"></div>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Developmental Transplantation Reasoning MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道经典发育实验推理题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU209 神经生物学 N24 互动课件 · 单文件离线可用 · 依据 T5a 神经管发育与背腹模式化核心考点制作</footer>
+</div>
+
+<script>
+  let expMode = 'normal';
+  let shhPct = 100;
+
+  const modeMeta = {
+    normal: {
+      badge: '模式 ① · Normal Development',
+      color: '#2563eb',
+      title: '正常背腹轴双向梯度平衡',
+      en: 'Opposing BMP/Wnt (dorsal) & Shh (ventral) gradients establish D–V domains',
+      mechanism: [
+        '<strong>双信号中心</strong>：背侧<strong>顶板（Roof plate）</strong>分泌 <strong>BMP / Wnt</strong>；腹侧<strong>脊索（Notochord）与底板（Floor plate）</strong>分泌 <strong>Sonic hedgehog（Shh）</strong>。',
+        '<strong>梯度 → 转录因子 → 祖细胞区</strong>：相反浓度梯度诱导或抑制不同转录因子（如背侧 <strong>PAX7</strong>、中间 <strong>DBX2</strong>、腹侧运动区 <strong>OLIG2 / Nkx6.1</strong>），划分出 <strong>6 个背侧感觉区（dI1–dI6）</strong>、腹侧中间区（V0–V3）及 <strong>1 个运动神经元区（MN）</strong>。',
+        '<strong>功能意义</strong>：确保脊髓<strong>背侧半 = 感觉神经元</strong>，<strong>腹侧半 = 运动神经元</strong>（位置决定功能）。'
+      ],
+      quote: 'Signalling gradients from the roof plate (BMP/Wnt) and floor plate/notochord (Shh) induce or repress transcription factors, forming progenitor zones that develop into dorsal sensory neurons, interneurons, and ventral motor neurons.'
+    },
+    remove_noto: {
+      badge: '模式 ② · Notochord Ablation',
+      color: '#e11d48',
+      title: '切除脊索：失去 Shh → 腹侧运动神经元消失、全管背侧化',
+      en: 'Removing the notochord eliminates ventral Shh → loss of floor plate & motor neurons (dorsalisation)',
+      mechanism: [
+        '<strong>实验操作</strong>：在神经管刚闭合前切除腹侧中线的<strong>脊索（Notochord）</strong>，切断 <strong>Shh</strong> 信号源。',
+        '<strong>核心表型</strong>：缺乏高浓度 Shh 诱导，<strong>底板（Floor plate）和腹侧运动神经元（MN）均无法形成</strong>（OLIG2 / Nkx6.1 表达丧失）。',
+        '<strong>命运转变</strong>：顶板 BMP/Wnt 信号不再受腹侧 Shh 拮抗，神经管呈现整体<strong>背侧化（Dorsalization）</strong>，腹侧细胞转而表达 PAX7 等背侧感觉神经元命运标志。'
+      ],
+      quote: 'Without the notochord (the primary ventral source of Shh), neither the floor plate nor ventral motor neurons are induced, and the neural tube becomes dorsalised under roof plate BMP/Wnt influence.'
+    },
+    ectopic: {
+      badge: '模式 ③ · Ectopic Dorsal Notochord Graft',
+      color: '#7c3aed',
+      title: '背侧异位移植脊索：诱导出第二个底板与异位运动神经元',
+      en: 'Transplanting a second notochord dorsally induces an ectopic floor plate & ectopic motor neurons',
+      mechanism: [
+        '<strong>实验操作</strong>：在发育中神经管的<strong>背侧紧邻处</strong>移植第二根脊索（或 Shh 缓释微珠）。',
+        '<strong>核心表型</strong>：背侧出现局部极高浓度 <strong>Shh</strong>，压倒原本的背侧 BMP/Wnt 身份，在背侧中线诱导出<strong>第二个异位底板（Ectopic floor plate）</strong>！',
+        '<strong>经典推理</strong>：在异位底板两侧的中等 Shh 浓度区，细胞激活 <strong>OLIG2</strong> 等腹侧转录因子，分化出<strong>异位运动神经元（Ectopic motor neurons）</strong>并伸出运动轴突，证明 <strong>Shh 对腹侧命运具有充分诱导作用</strong>！'
+      ],
+      quote: 'Grafting an ectopic notochord next to the dorsal neural tube creates a second dorsal source of Shh, inducing an ectopic floor plate flanked by ectopic motor neurons.'
+    },
+    block_bmp: {
+      badge: '模式 ④ · Dorsal BMP Blockade',
+      color: '#0d9488',
+      title: '阻断背侧 BMP 信号：背侧感觉神经元命运受阻',
+      en: 'Blocking roof plate BMP signalling impairs dorsal sensory progenitor specification',
+      mechanism: [
+        '<strong>实验操作</strong>：在背侧过表达 BMP 拮抗剂（如 <strong>Noggin / Chordin</strong>）或阻断顶板 BMP/TGF-β 受体信号。',
+        '<strong>核心表型</strong>：缺乏高浓度 BMP 诱导，<strong>背侧最上层的感觉中间神经元（dI1–dI3）命运受阻/严重缩减</strong>，PAX7 等背侧转录因子域明显萎缩。',
+        '<strong>双向平衡启示</strong>：背侧信号减弱使中间神经元与腹侧 Shh 依赖区相对向背侧扩张，说明正常脊髓分区依赖<strong>背侧 BMP 与腹侧 Shh 的精确相互拮抗</strong>。'
+      ],
+      quote: 'Blocking roof plate BMP signalling disrupts the induction of dorsal sensory interneuron progenitor zones, shifting intermediate and ventral identities dorsally.'
+    }
+  };
+
+  function setExpMode(mode) {
+    expMode = mode;
+    if (mode === 'normal') shhPct = 100;
+    else if (mode === 'remove_noto') shhPct = 0;
+    else if (mode === 'ectopic') shhPct = 100;
+    else if (mode === 'block_bmp') shhPct = 100;
+
+    document.getElementById('shh-slider').value = shhPct;
+    document.querySelectorAll('.exp-btn').forEach(btn => {
+      const act = btn.dataset.exp === mode;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+    renderScene();
+  }
+
+  function onSliderInput(val) {
+    shhPct = Number(val);
+    if (expMode === 'remove_noto' && shhPct > 0) {
+      expMode = 'normal';
+      document.querySelectorAll('.exp-btn').forEach(btn => {
+        const act = btn.dataset.exp === 'normal';
+        btn.classList.toggle('active', act);
+        btn.setAttribute('aria-selected', String(act));
+      });
+    } else if (expMode === 'normal' && shhPct === 0) {
+      expMode = 'remove_noto';
+      document.querySelectorAll('.exp-btn').forEach(btn => {
+        const act = btn.dataset.exp === 'remove_noto';
+        btn.classList.toggle('active', act);
+        btn.setAttribute('aria-selected', String(act));
+      });
+    }
+    renderScene();
+  }
+
+  function nudgeShh(delta) {
+    const next = Math.max(0, Math.min(150, shhPct + delta));
+    document.getElementById('shh-slider').value = next;
+    onSliderInput(next);
+  }
+
+  function renderScene() {
+    document.getElementById('shh-val-label').textContent = shhPct + '%';
+
+    const topY = 94;
+    const H = 236; // 94 to 330
+    const x0 = 418;
+    const maxW = 186;
+
+    const shhScale = shhPct / 100;
+    const bmpScale = (expMode === 'block_bmp') ? 0.08 : (expMode === 'ectopic' ? 0.35 : 1.0);
+
+    // Build BMP and Shh SVG curve paths (40 samples)
+    const steps = 40;
+    let bmpPath = '';
+    let shhPath = '';
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps; // 0 = dorsal (top), 1 = ventral (bottom)
+      const y = topY + t * H;
+      const bmpVal = bmpScale * Math.exp(-3.1 * t);
+      let shhVal = shhScale * Math.exp(-3.1 * (1 - t));
+      if (expMode === 'ectopic') {
+        shhVal = shhScale * (Math.exp(-3.4 * (1 - t)) + 0.92 * Math.exp(-3.4 * t));
+      }
+      const bx = x0 + Math.min(1.05, bmpVal) * (maxW * 0.72);
+      const sx = x0 + Math.min(1.05, shhVal / 1.45) * maxW;
+      bmpPath += (i === 0 ? `M ${bx.toFixed(1)} ${y.toFixed(1)}` : ` L ${bx.toFixed(1)} ${y.toFixed(1)}`);
+      shhPath += (i === 0 ? `M ${sx.toFixed(1)} ${y.toFixed(1)}` : ` L ${sx.toFixed(1)} ${y.toFixed(1)}`);
+    }
+    document.getElementById('curve-bmp').setAttribute('d', bmpPath);
+    document.getElementById('curve-bmp-fill').setAttribute('d', bmpPath + ` L ${x0} ${topY + H} L ${x0} ${topY} Z`);
+    document.getElementById('curve-shh').setAttribute('d', shhPath);
+    document.getElementById('curve-shh-fill').setAttribute('d', shhPath + ` L ${x0} ${topY + H} L ${x0} ${topY} Z`);
+
+    // Toggle structural badges/accessories
+    const isRemoved = (shhPct === 0);
+    const isEctopic = (expMode === 'ectopic');
+    const isBlockedBmp = (expMode === 'block_bmp');
+
+    document.getElementById('bmp-arrows').style.display = (!isBlockedBmp && !isEctopic) ? 'block' : 'none';
+    document.getElementById('bmp-block-badge').style.display = isBlockedBmp ? 'block' : 'none';
+    document.getElementById('ectopic-notochord').style.display = isEctopic ? 'block' : 'none';
+    document.getElementById('ventral-notochord').style.display = !isRemoved ? 'block' : 'none';
+    document.getElementById('removed-notochord').style.display = isRemoved ? 'block' : 'none';
+
+    const roofCap = document.getElementById('roof-plate-cap');
+    const roofLbl = document.getElementById('roof-label');
+    const floorCap = document.getElementById('floor-plate-cap');
+    const floorLbl = document.getElementById('floor-label');
+
+    // Compute domain heights
+    let hasFP = shhPct >= 55;
+    let hasMN = shhPct >= 25;
+    let hasDorsal = !isEctopic && !isBlockedBmp;
+
+    const ecBands = document.getElementById('ectopic-bands');
+    const ecMnIcons = document.getElementById('ec-mn-icons');
+    const sensoryIcons = document.getElementById('sensory-icons');
+    const interIcons = document.getElementById('inter-icons');
+    const mnIcons = document.getElementById('mn-icons');
+
+    if (isEctopic && shhPct >= 25) {
+      ecBands.style.display = 'block';
+      ecMnIcons.style.display = 'block';
+      sensoryIcons.style.display = 'none';
+      interIcons.style.display = 'block';
+      mnIcons.style.display = 'block';
+
+      // Roof plate converted to Ectopic Floor Plate!
+      roofCap.setAttribute('fill', '#7c3aed');
+      roofLbl.textContent = '异位底板 FP';
+      floorCap.setAttribute('fill', '#7c3aed');
+      floorLbl.textContent = '底板 FP';
+
+      const fpH = Math.round(22 + Math.min(shhPct, 140) * 0.12);
+      const mnH = Math.round(36 + Math.min(shhPct, 140) * 0.14);
+      document.getElementById('band-ec-fp').setAttribute('y', topY);
+      document.getElementById('band-ec-fp').setAttribute('height', fpH);
+      document.getElementById('band-ec-mn').setAttribute('y', topY + fpH);
+      document.getElementById('band-ec-mn').setAttribute('height', mnH);
+      const midY = topY + fpH + mnH;
+      const vMnY = topY + H - fpH - mnH;
+      document.getElementById('band-ec-mid').setAttribute('y', midY);
+      document.getElementById('band-ec-mid').setAttribute('height', Math.max(12, vMnY - midY));
+
+      document.getElementById('band-dorsal').setAttribute('height', 0);
+      document.getElementById('band-inter').setAttribute('height', 0);
+      document.getElementById('band-mn').setAttribute('y', vMnY);
+      document.getElementById('band-mn').setAttribute('height', mnH);
+      document.getElementById('band-v3').setAttribute('y', topY + H - fpH);
+      document.getElementById('band-v3').setAttribute('height', fpH);
+
+      positionMnIcons(vMnY + mnH / 2);
+      document.getElementById('lbl-inter').textContent = '被挤压中间区';
+      document.getElementById('lbl-inter-sub').textContent = '背腹双侧均腹侧化';
+    } else {
+      ecBands.style.display = 'none';
+      ecMnIcons.style.display = 'none';
+
+      // Roof plate appearance
+      roofCap.setAttribute('fill', isBlockedBmp ? '#94a3b8' : '#e11d48');
+      roofLbl.textContent = isBlockedBmp ? '顶板(阻断)' : '顶板 RP';
+
+      // Floor plate appearance
+      floorCap.setAttribute('fill', hasFP ? '#7c3aed' : '#fda4af');
+      floorLbl.textContent = hasFP ? '底板 FP' : '无底板';
+
+      // Calculate smooth vertical partitions
+      const v3H = hasFP ? Math.round(18 + (shhPct - 45) * 0.28) : 0;
+      const mnH = hasMN ? Math.round(28 + shhPct * 0.26) : 0;
+      let dorsalH;
+      if (isRemoved) {
+        dorsalH = 204; // full dorsalization!
+      } else if (isBlockedBmp) {
+        dorsalH = 26; // severely shrunk dorsal sensory
+      } else {
+        dorsalH = Math.max(36, Math.round(146 - shhPct * 0.44));
+      }
+      const interH = Math.max(16, H - dorsalH - mnH - v3H);
+      // Re-normalize to exact H
+      const total = dorsalH + interH + mnH + v3H;
+      const k = H / total;
+      const dH = dorsalH * k;
+      const iH = interH * k;
+      const mH = mnH * k;
+      const vH = v3H * k;
+
+      document.getElementById('band-dorsal').setAttribute('y', topY);
+      document.getElementById('band-dorsal').setAttribute('height', dH);
+      document.getElementById('band-inter').setAttribute('y', topY + dH);
+      document.getElementById('band-inter').setAttribute('height', iH);
+      document.getElementById('band-mn').setAttribute('y', topY + dH + iH);
+      document.getElementById('band-mn').setAttribute('height', mH);
+      document.getElementById('band-v3').setAttribute('y', topY + dH + iH + mH);
+      document.getElementById('band-v3').setAttribute('height', vH);
+
+      sensoryIcons.style.display = 'block';
+      document.getElementById('lbl-dorsal').textContent = isBlockedBmp ? '背侧感觉受阻' : (isRemoved ? '全管背侧化!' : '背侧感觉');
+      document.getElementById('lbl-dorsal-sub').textContent = isBlockedBmp ? 'dI1–dI3 显著缩减' : 'dI1–dI6 (PAX7)';
+
+      interIcons.style.display = 'block';
+      document.getElementById('lbl-inter').textContent = isBlockedBmp ? '中间区背侧扩张' : '中间神经元';
+      document.getElementById('lbl-inter-sub').textContent = 'V0–V2 (DBX2)';
+
+      if (hasMN) {
+        mnIcons.style.display = 'block';
+        positionMnIcons(topY + dH + iH + mH / 2);
+      } else {
+        mnIcons.style.display = 'none';
+      }
+    }
+
+    // Update Detail Panel & Live Transcription Factor Readout
+    const m = modeMeta[expMode];
+    const panel = document.getElementById('exp-detail');
+    panel.style.borderColor = m.color;
+
+    const dorsalStatus = (expMode === 'ectopic' && shhPct >= 25)
+      ? { cls: 'off', txt: '被背侧异位 Shh 抑制' }
+      : (isBlockedBmp ? { cls: 'off', txt: 'BMP 阻断 → 感觉区显著缩减' } : { cls: 'on-bmp', txt: isRemoved ? '扩张至全管（背侧化）' : '活跃 · 背侧感觉区 dI1–dI6' });
+
+    const interStatus = { cls: 'on-inter', txt: isBlockedBmp ? '向背侧明显扩张' : '活跃 · 中间神经元区 V0–V2' };
+    const mnStatus = (expMode === 'ectopic' && shhPct >= 25)
+      ? { cls: 'on-mn', txt: '背侧 + 腹侧双侧诱导 MN!' }
+      : (hasMN ? { cls: 'on-mn', txt: shhPct > 115 ? '向背侧扩张 · MN 区增大' : '活跃 · 腹侧运动神经元区 MN' } : { cls: 'off', txt: 'Shh 不足 → MN 完全消失' });
+    const fpStatus = (expMode === 'ectopic' && shhPct >= 25)
+      ? { cls: 'on-shh', txt: '诱导出第二个背侧异位底板!' }
+      : (hasFP ? { cls: 'on-shh', txt: '活跃 · 底板 + 腹侧 V3 区' } : { cls: 'off', txt: '无高浓度 Shh → 底板缺失' });
+
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${m.color}">${m.badge}</span>
+      <h3 class="detail-title">${m.title}</h3>
+      <p class="detail-en">${m.en}</p>
+
+      <div class="tf-strip">
+        <div class="tf-chip ${dorsalStatus.cls}">
+          <strong>PAX7（背侧感觉）</strong>
+          <span>${dorsalStatus.txt}</span>
+        </div>
+        <div class="tf-chip ${interStatus.cls}">
+          <strong>DBX2（中间神经元）</strong>
+          <span>${interStatus.txt}</span>
+        </div>
+        <div class="tf-chip ${mnStatus.cls}">
+          <strong>OLIG2 / Nkx6.1（MN）</strong>
+          <span>${mnStatus.txt}</span>
+        </div>
+        <div class="tf-chip ${fpStatus.cls}">
+          <strong>高 Shh（底板 / V3）</strong>
+          <span>${fpStatus.txt}</span>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h3>当前实验现象与机制解析</h3>
+        <ul>${m.mechanism.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>Exam Scoring Sentence (Q5d / Writing):</strong> ${m.quote}</div>
+    `;
+  }
+
+  function positionMnIcons(cy) {
+    const y = Math.max(150, Math.min(306, cy));
+    document.getElementById('mn-l').setAttribute('points', `136,${y-8} 144,${y} 136,${y+8} 128,${y}`);
+    document.getElementById('mn-axon-l').setAttribute('d', `M 128 ${y} L 74 ${y+8}`);
+    document.getElementById('mn-r').setAttribute('points', `248,${y-8} 256,${y} 248,${y+8} 240,${y}`);
+    document.getElementById('mn-axon-r').setAttribute('d', `M 256 ${y} L 310 ${y+8}`);
+    document.getElementById('lbl-mn').setAttribute('y', y + 2);
+    document.getElementById('lbl-mn-sub').setAttribute('y', y + 16);
+  }
+
+  // 3 Classic Developmental Experiment Reasoning MCQs
+  const questions = [
+    {
+      stem: '1. In a classic chick embryo experiment, a second notochord is grafted immediately adjacent to the DORSAL side of the developing neural tube. What is the most likely outcome in the dorsal neural tube?（在鸡胚发育中的神经管背侧紧邻处异位移植第二根脊索，背侧神经管最可能发生何种变化？）',
+      options: [
+        'A. Dorsal BMP/Wnt signalling increases, producing extra dorsal sensory interneurons only（仅增加背侧感觉中间神经元）',
+        'B. An ectopic floor plate and ectopic motor neurons are induced dorsally due to high local Shh（背侧局部高浓度 Shh 诱导出异位底板及异位运动神经元）',
+        'C. The entire neural tube fails to close and turns into surface ectoderm（神经管完全无法闭合而变成表皮）',
+        'D. Hox genes switch off, causing the spinal cord to turn into the prosencephalon（Hox 基因关闭使脊髓变成前脑泡）'
+      ],
+      ans: 1,
+      exp: '正确选 B：脊索分泌 <strong>Sonic hedgehog（Shh）</strong>，是腹侧身份的充分诱导信号。背侧异位移植脊索后，背侧产生局部高浓度 Shh 梯度，诱导出<strong>第二个异位底板（ectopic floor plate）</strong>及两侧的<strong>异位运动神经元（ectopic motor neurons）</strong>。'
+    },
+    {
+      stem: '2. If the notochord is surgically removed before floor plate induction (eliminating ventral Shh signalling), which phenotype is expected in the developing spinal cord?（若在底板诱导前手术切除脊索以消除腹侧 Shh 信号，发育中的脊髓最可能出现何种表型？）',
+      options: [
+        'A. Loss of floor plate and ventral motor neurons, accompanied by dorsalisation of the neural tube（底板与腹侧运动神经元消失，神经管整体背侧化）',
+        'B. Massive expansion of ventral motor neurons all the way to the roof plate（腹侧运动神经元大幅扩张至顶板）',
+        'C. Loss of dorsal sensory neurons while motor neurons remain completely normal（背侧感觉神经元消失而运动神经元完全正常）',
+        'D. Disappearance of rhombomeres in the hindbrain without affecting dorsoventral identity（仅后脑菱脑节消失，不影响背腹身份）'
+      ],
+      ans: 0,
+      exp: '正确选 A：脊索是腹侧 Shh 的初始来源；切除脊索后失去 Shh 诱导，无法激活 <strong>OLIG2 / Nkx6.1</strong> 等腹侧转录因子，导致<strong>底板和腹侧运动神经元（MN）均无法形成</strong>，神经管在顶板 BMP/Wnt 主导下发生<strong>背侧化（dorsalisation）</strong>。'
+    },
+    {
+      stem: '3. Which pairing accurately matches the neural tube axis, its key organising signals/genes, and its developmental outcome?（下列关于神经管轴向模式化机制与结局的配对，哪一项完全正确？）',
+      options: [
+        'A. Dorsoventral axis — Hox gene code in rhombomeres → dorsal motor neurons and ventral sensory neurons',
+        'B. Anteroposterior axis — roof plate BMP and floor plate Shh → three primary brain vesicles',
+        'C. Dorsoventral axis — roof plate BMP/Wnt & floor plate/notochord Shh → transcription factors → progenitor zones → dorsal sensory & ventral motor neurons',
+        'D. Neural crest — posterior neural tube lumen → forms the four brain ventricles containing CSF'
+      ],
+      ans: 2,
+      exp: '正确选 C（2022 Q5d 满分主线）：<strong>背腹轴（D–V axis）</strong>由顶板 BMP/Wnt 与底板/脊索 Shh 信号梯度诱导或抑制转录因子，划分出祖细胞区，发育为<strong>背侧感觉神经元、中间神经元与腹侧运动神经元</strong>；而 <strong>Hox 编码 + 菱脑节</strong>负责<strong>前后轴（A–P axis）</strong>，<strong>神经嵴</strong>形成外周神经系统（PNS），神经管管腔形成脑室。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setExpMode('normal');
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch09 胃酸分泌与 PPI / H₂ 拮抗剂 · Gastric Acid Secretion, PPIs &amp; H₂ Antagonists</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Controls */
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .preset-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active small { color: #1d4ed8; }
+  .preset-btn.active-teal {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active-teal small { color: #0f766e; }
+  .preset-btn.active-purple {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .preset-btn.active-purple small { color: #6d28d9; }
+  .preset-btn.active-amber {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+  .preset-btn.active-amber small { color: #b45309; }
+
+  .toggle-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafcff;
+    min-height: 56px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+  }
+  .toggle-row.on-red { border-color: var(--red); background: var(--red-soft); }
+  .toggle-label strong { display: block; font-size: 14px; color: var(--ink); }
+  .toggle-label span { font-size: 12px; color: var(--muted); }
+  .toggle-row.on-red .toggle-label strong { color: #991b1b; }
+  .toggle-row.on-red .toggle-label span { color: #7f1d1d; }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+  }
+  .toggle-row.on-red .switch { background: var(--red); }
+  .toggle-row.on-red .switch::after { transform: translateX(22px); }
+
+  /* SVG Diagram */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 600px; }
+  .flow-fast {
+    stroke-dasharray: 8 6;
+    animation: dashMove 1.0s linear infinite;
+  }
+  .flow-med {
+    stroke-dasharray: 7 7;
+    animation: dashMove 1.8s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -28; }
+  }
+
+  /* Pathway status strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .st-chip {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 12.5px;
+  }
+  .st-chip b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .st-chip.active-sig { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .st-chip.blocked-sig { background: var(--teal-soft); border-color: #99f6e4; color: #115e59; }
+  .st-chip.locked-sig { background: var(--purple-soft); border-color: #c4b5fd; color: #5b21b6; }
+  .st-chip.danger-sig { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .st-chip.safe-sig { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+
+  /* Bars */
+  .bars { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+  .bar-item { display: flex; flex-direction: column; gap: 5px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13px; text-align: right; }
+  .bar-track {
+    height: 18px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease, background 0.3s ease;
+  }
+  .bar-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* Summary Grid */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.bad  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .stat-box.purple { background: var(--purple-soft); border-color: #ddd6fe; color: #5b21b6; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  .nsaid-alert {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--red-soft);
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    font-size: 13.5px;
+    display: none;
+  }
+  .nsaid-alert.show { display: block; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.2px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 4px; font-size: 13.8px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch09 消化系统用药（9A）· 互动课件</div>
+    <h1>胃酸分泌与抑酸药：为什么 PPI 比 H₂ 拮抗剂更彻底？</h1>
+    <p class="subtitle">Parietal Cell Acid Secretion Pathways, H⁺/K⁺-ATPase (Proton Pump), H₂-Receptor Antagonists, PPIs &amp; Prostaglandin Protection</p>
+  </header>
+
+  <!-- Step 1: Interactive Controls -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换治疗方案 <span class="pill">点选下方大按钮对比</span></h2>
+
+    <div class="presets" role="group" aria-label="胃酸调节与抑酸方案">
+      <button type="button" class="preset-btn active" id="btn-none" onclick="setMode('none')">
+        <span>① 基础 / 餐后泌酸（无药）</span>
+        <small>Basal / Postprandial (No Drug)</small>
+      </button>
+      <button type="button" class="preset-btn" id="btn-h2" onclick="setMode('h2')">
+        <span>② + H₂ 受体拮抗剂（-tidine）</span>
+        <small>Ranitidine 雷尼替丁 / Cimetidine 西咪替丁</small>
+      </button>
+      <button type="button" class="preset-btn" id="btn-ppi" onclick="setMode('ppi')">
+        <span>③ + PPI 质子泵抑制剂（-prazole）</span>
+        <small>Omeprazole 奥美拉唑 / Lansoprazole 兰索拉唑</small>
+      </button>
+      <button type="button" class="preset-btn" id="btn-antacid" onclick="setMode('antacid')">
+        <span>④ + 抗酸药 / 藻酸盐</span>
+        <small>Antacids (中和酸) / Alginates (漂浮成筏)</small>
+      </button>
+    </div>
+
+    <button type="button" class="toggle-row" id="tog-nsaid" onclick="toggleNSAID()" aria-pressed="false">
+      <div class="toggle-label">
+        <strong>叠加模拟：非选择性 NSAIDs（抑制 COX-1 → 削弱 PGE₂ / PGI₂ 黏膜屏障）</strong>
+        <span>例：aspirin / ibuprofen / diclofenac —— 打开观察黏液-HCO₃⁻ 屏障受损与处理策略</span>
+      </div>
+      <div class="switch" aria-hidden="true"></div>
+    </button>
+  </section>
+
+  <!-- Step 2: SVG Diagram -->
+  <section class="card">
+    <h2 class="section-title">第二步：观察壁细胞三条刺激通路、质子泵与胃腔变化</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 860 445" role="img" aria-label="胃壁细胞泌酸三条刺激通路、前列腺素抑制与保护屏障、H+/K+-ATPase 质子泵及胃腔动态示意图">
+        <defs>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+          </marker>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+          </marker>
+          <marker id="t-bar-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 5 1 L 5 9" stroke="#16a34a" stroke-width="2.6"/>
+          </marker>
+          <marker id="t-bar-gray" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 5 1 L 5 9" stroke="#94a3b8" stroke-width="2.4"/>
+          </marker>
+        </defs>
+
+        <!-- Zone 1: Left (Neural & Endocrine Inputs / Blood Side) -->
+        <rect x="8" y="8" width="232" height="428" rx="14" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5"/>
+        <text x="20" y="31" font-size="13.5" font-weight="700" fill="#9a3412">刺激 / 调节信号（基底侧）</text>
+        <text x="20" y="47" font-size="11" fill="#c2410c">Basolateral / Blood &amp; Neural Side</text>
+
+        <!-- Zone 2: Center (Parietal Cell) -->
+        <rect x="252" y="8" width="352" height="428" rx="16" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2.2"/>
+        <text x="268" y="31" font-size="14" font-weight="700" fill="#0c4a6e">胃壁细胞（Parietal / Oxyntic Cell）</text>
+        <text x="268" y="47" font-size="11" fill="#0369a1">仅分布于胃底 &amp; 胃体 · 同时分泌 HCl 与内因子</text>
+
+        <!-- Zone 3: Right (Gastric Lumen) -->
+        <rect id="lumen-bg" x="616" y="8" width="236" height="428" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+        <text x="632" y="31" font-size="14" font-weight="700" fill="#991b1b">胃腔（Gastric Lumen）</text>
+        <text id="lumen-ph-text" x="632" y="48" font-size="11.5" font-weight="700" fill="#b91c1c">最大泌酸 pH &lt; 1 · 游离 H⁺ 极高</text>
+
+        <!-- ===== LEFT SIGNALS ===== -->
+        <!-- 1. Vagus / ACh -->
+        <rect x="20" y="64" width="194" height="54" rx="10" fill="#ffedd5" stroke="#fb923c" stroke-width="1.6"/>
+        <text x="117" y="86" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">① 迷走神经（Vagus）</text>
+        <text x="117" y="105" font-size="11.5" fill="#7c2d12" text-anchor="middle">释放乙酰胆碱 ACh</text>
+
+        <!-- 2. ECL / Histamine -->
+        <rect x="20" y="148" width="194" height="58" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="117" y="170" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">② ECL 细胞（肠嗜铬样）</text>
+        <text x="117" y="189" font-size="11.5" fill="#78350f" text-anchor="middle">旁分泌释放组胺 Histamine</text>
+
+        <!-- 3. G cell / Gastrin -->
+        <rect x="20" y="236" width="194" height="58" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/>
+        <text x="117" y="258" font-size="13" font-weight="700" fill="#9d174d" text-anchor="middle">③ G 细胞（仅在幽门窦）</text>
+        <text x="117" y="277" font-size="11.5" fill="#831843" text-anchor="middle">内分泌释放胃泌素 Gastrin</text>
+
+        <!-- Gastrin -> ECL indirect arrow -->
+        <path id="arr-g-ecl" d="M 62 236 L 62 209" stroke="#db2777" stroke-width="3" fill="none" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <text x="70" y="227" font-size="10.5" font-weight="700" fill="#9d174d">CCK₂R 促释组胺（主）</text>
+
+        <!-- 4. Prostaglandins PGE2 / PGI2 (COX-1) -->
+        <rect id="box-pg" x="20" y="316" width="194" height="66" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+        <text id="pg-title" x="117" y="337" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">🛡️ 前列腺素 PGE₂ / PGI₂</text>
+        <text id="pg-sub1" x="117" y="354" font-size="10.8" fill="#14532d" text-anchor="middle">COX-1 合成：EP₂/₃ 抑酸</text>
+        <text id="pg-sub2" x="117" y="370" font-size="10.8" fill="#14532d" text-anchor="middle">+ EP₁/₂/₄ 促 HCO₃⁻ 与黏液</text>
+
+        <!-- NSAID COX-1 Block badge (hidden by default) -->
+        <g id="badge-nsaid" opacity="0">
+          <rect x="26" y="302" width="182" height="24" rx="6" fill="#dc2626"/>
+          <text x="117" y="318" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">⛔ NSAIDs 抑制 COX-1！</text>
+        </g>
+
+        <!-- Somatostatin footer note -->
+        <rect x="20" y="392" width="194" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="117" y="407" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">D 细胞（幽门窦）：生长抑素 SST₂</text>
+        <text x="117" y="421" font-size="10" fill="#475569" text-anchor="middle">同步抑制 G 细胞、ECL 与壁细胞</text>
+
+        <!-- ===== RECEPTORS ON BASOLATERAL MEMBRANE ===== -->
+        <!-- M3 Receptor -->
+        <rect x="242" y="74" width="66" height="36" rx="8" fill="#fb923c" stroke="#c2410c" stroke-width="1.6"/>
+        <text x="275" y="90" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">M₃R</text>
+        <text x="275" y="103" font-size="10" fill="#fff7ed" text-anchor="middle">↑Ca²⁺</text>
+
+        <!-- H2 Receptor -->
+        <rect id="rec-h2" x="242" y="159" width="66" height="38" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+        <text x="275" y="176" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">H₂R</text>
+        <text x="275" y="190" font-size="10" fill="#fffbeb" text-anchor="middle">↑cAMP</text>
+
+        <!-- CCK2 Receptor -->
+        <rect x="242" y="247" width="66" height="36" rx="8" fill="#ec4899" stroke="#9d174d" stroke-width="1.6"/>
+        <text x="275" y="263" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">CCK₂R</text>
+        <text x="275" y="276" font-size="10" fill="#fdf2f8" text-anchor="middle">↑Ca²⁺</text>
+
+        <!-- EP2/3 Receptor -->
+        <rect id="rec-ep" x="242" y="332" width="66" height="34" rx="8" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
+        <text x="275" y="348" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">EP₂/₃</text>
+        <text x="275" y="361" font-size="9.5" fill="#dcfce7" text-anchor="middle">↓cAMP</text>
+
+        <!-- ===== ARROWS INTO RECEPTORS ===== -->
+        <line id="arr-ach-in" x1="214" y1="92" x2="239" y2="92" stroke="#ea580c" stroke-width="4" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <line id="arr-his-in" x1="214" y1="178" x2="239" y2="178" stroke="#ea580c" stroke-width="5" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <line id="arr-gas-in" x1="214" y1="265" x2="239" y2="265" stroke="#ea580c" stroke-width="3.5" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <line id="arr-pg-in" x1="214" y1="349" x2="239" y2="349" stroke="#16a34a" stroke-width="3" marker-end="url(#arr-green)"/>
+
+        <!-- H2 Antagonist Block Shield (hidden by default) -->
+        <g id="shield-h2" opacity="0">
+          <rect x="282" y="138" width="166" height="46" rx="10" fill="#0d9488" stroke="#0f766e" stroke-width="2"/>
+          <text x="365" y="158" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">⛔ H₂ 拮抗剂阻断 H₂R</text>
+          <text x="365" y="175" font-size="10.5" fill="#ccfbf1" text-anchor="middle">Ranitidine / Cimetidine</text>
+        </g>
+
+        <!-- ===== INTRACELLULAR SIGNALING TO PROTON PUMP ===== -->
+        <!-- M3 -> Pump -->
+        <path id="sig-m3" d="M 308 92 L 420 92 L 478 164" stroke="#ea580c" stroke-width="4" fill="none" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <rect x="322" y="69" width="102" height="20" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+        <text x="373" y="83" font-size="10.5" font-weight="700" fill="#9a3412" text-anchor="middle">↑Ca²⁺ 旁路刺激</text>
+
+        <!-- H2 -> cAMP -> PKA -> Pump -->
+        <path id="sig-h2" d="M 308 178 L 472 178" stroke="#ea580c" stroke-width="6" fill="none" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <rect id="box-camp" x="324" y="187" width="128" height="24" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+        <text id="txt-camp" x="388" y="203" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">↑cAMP → 激活 PKA</text>
+
+        <!-- CCK2 -> Pump -->
+        <path id="sig-cck2" d="M 308 265 L 420 265 L 478 196" stroke="#ea580c" stroke-width="3.5" fill="none" marker-end="url(#arr-orange)" class="flow-fast"/>
+        <rect x="322" y="270" width="106" height="20" rx="5" fill="#fdf2f8" stroke="#f9a8d4"/>
+        <text x="375" y="284" font-size="10.5" font-weight="700" fill="#9d174d" text-anchor="middle">↑Ca²⁺ 直接旁路</text>
+
+        <!-- EP2/3 inhibition line to cAMP -->
+        <path id="sig-ep" d="M 308 349 L 388 349 L 388 214" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5 4" fill="none" marker-end="url(#t-bar-green)"/>
+        <text id="txt-ep" x="394" y="344" font-size="10.5" font-weight="700" fill="#15803d">抑制 cAMP 泌酸</text>
+
+        <!-- Intracellular Carbonic Anhydrase & Cl- note -->
+        <rect x="272" y="374" width="312" height="50" rx="10" fill="#ffffff" stroke="#bae6fd"/>
+        <text x="428" y="394" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">碳酸酐酶：CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻</text>
+        <text x="428" y="413" font-size="10.8" fill="#334155" text-anchor="middle">HCO₃⁻ 从基底侧换 Cl⁻ 入血 · Cl⁻ 从顶端扩散入腔合成 HCl</text>
+
+        <!-- ===== FINAL COMMON PATHWAY: PROTON PUMP ===== -->
+        <rect id="box-pump" x="480" y="132" width="144" height="96" rx="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.2"/>
+        <text x="552" y="158" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">H⁺ / K⁺-ATPase</text>
+        <text x="552" y="177" font-size="12" font-weight="700" fill="#dbeafe" text-anchor="middle">质子泵（Proton Pump）</text>
+        <text x="552" y="197" font-size="10.8" fill="#bfdbfe" text-anchor="middle">所有刺激的最后共同通路</text>
+        <text id="txt-pump-status" x="552" y="216" font-size="11" font-weight="700" fill="#fef08a" text-anchor="middle">状态：全速泵出 H⁺</text>
+
+        <!-- PPI Covalent Lock Shield (hidden by default) -->
+        <g id="shield-ppi" opacity="0">
+          <rect x="464" y="236" width="174" height="58" rx="10" fill="#7c3aed" stroke="#5b21b6" stroke-width="2.2"/>
+          <text x="551" y="257" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">🔒 PPI 不可逆共价锁死</text>
+          <text x="551" y="273" font-size="10.5" fill="#ede9fe" text-anchor="middle">酸性分泌小管活化 → 彻底关闸</text>
+          <text x="551" y="287" font-size="10" fill="#ddd6fe" text-anchor="middle">需等合成新泵才恢复</text>
+        </g>
+
+        <!-- ===== LUMEN SIDE: H+ PUMP OUT & MUCUS BARRIER ===== -->
+        <!-- H+ out arrow -->
+        <line id="arr-h-out" x1="624" y1="168" x2="722" y2="168" stroke="#dc2626" stroke-width="9" marker-end="url(#arr-red)" class="flow-fast"/>
+        <text id="txt-h-flux" x="676" y="152" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">H⁺ 大量泵出</text>
+
+        <!-- K+ in arrow -->
+        <line id="arr-k-in" x1="712" y1="204" x2="629" y2="204" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        <text x="674" y="220" font-size="10.8" font-weight="600" fill="#1d4ed8" text-anchor="middle">换进 K⁺（耗 ATP）</text>
+
+        <!-- Lumen H+ Pool Box -->
+        <rect id="box-lumen-acid" x="728" y="114" width="112" height="122" rx="12" fill="#fee2e2" stroke="#f87171" stroke-width="1.8"/>
+        <text id="lumen-acid-title" x="784" y="140" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">胃腔 HCl</text>
+        <text id="lumen-acid-lvl" x="784" y="164" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">极强（100%）</text>
+        <text id="lumen-acid-sub1" x="784" y="188" font-size="11" fill="#7f1d1d" text-anchor="middle">H⁺ + Cl⁻ → HCl</text>
+        <text id="lumen-acid-sub2" x="784" y="207" font-size="10.5" fill="#7f1d1d" text-anchor="middle">激活胃蛋白酶原</text>
+        <text id="lumen-acid-sub3" x="784" y="224" font-size="10.5" fill="#7f1d1d" text-anchor="middle">易蚀食管 / 溃疡面</text>
+
+        <!-- Antacid / Alginate Raft overlay (hidden unless antacid mode) -->
+        <g id="layer-antacid" opacity="0">
+          <!-- Floating Raft at top of lumen -->
+          <rect x="630" y="64" width="210" height="38" rx="19" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 3"/>
+          <text x="735" y="81" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">🛶 藻酸盐漂浮「筏」（Alginate Raft）</text>
+          <text x="735" y="95" font-size="10" fill="#b45309" text-anchor="middle">不中和酸 · 物理挡住反流护食管</text>
+
+          <!-- Antacid Neutralisation pill -->
+          <rect x="634" y="246" width="204" height="44" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="736" y="264" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">⚗️ 抗酸药 Al(OH)₃ / Mg(OH)₂</text>
+          <text x="736" y="281" font-size="10.5" fill="#b45309" text-anchor="middle">直接中和已分泌 H⁺（不阻断泌酸泵）</text>
+        </g>
+
+        <!-- Mucus-Bicarbonate Mucosal Barrier at bottom of lumen -->
+        <rect id="box-barrier" x="628" y="310" width="212" height="114" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+        <text id="barrier-title" x="734" y="333" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">🛡️ 黏液-碳酸氢盐屏障（正常）</text>
+        <text id="barrier-sub1" x="734" y="352" font-size="11" fill="#14532d" text-anchor="middle">厚度 ~500 µm · 黏蛋白 + HCO₃⁻</text>
+        <text id="barrier-sub2" x="734" y="370" font-size="11" fill="#14532d" text-anchor="middle">腔面 pH 2 → 贴上皮面 pH 7</text>
+        <text id="barrier-sub3" x="734" y="390" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">依赖 PGE₂/PGI₂（EP₁/₂/₄）维持</text>
+        <text id="barrier-sub4" x="734" y="409" font-size="10.5" fill="#166534" text-anchor="middle">攻击（酸/酶）≤ 保护 → 黏膜完整</text>
+      </svg>
+    </div>
+
+    <!-- Live Pathway Status Strip -->
+    <div class="status-strip">
+      <div class="st-chip active-sig" id="chip-m3">
+        <b>① 迷走 ACh → M₃R</b>
+        <span id="chip-m3-txt">激活（↑Ca²⁺ 持续驱动）</span>
+      </div>
+      <div class="st-chip active-sig" id="chip-h2">
+        <b>② 组胺 → H₂R</b>
+        <span id="chip-h2-txt">激活（↑cAMP → PKA）</span>
+      </div>
+      <div class="st-chip active-sig" id="chip-cck2">
+        <b>③ 胃泌素 → CCK₂R</b>
+        <span id="chip-cck2-txt">激活（促 ECL + 直接 ↑Ca²⁺）</span>
+      </div>
+      <div class="st-chip active-sig" id="chip-pump">
+        <b>最终共同通路：质子泵</b>
+        <span id="chip-pump-txt">全速泵出 H⁺（无阻断）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: Bars & Clinical Comparison -->
+  <section class="card">
+    <h2 class="section-title">第三步：抑酸强度对比与临床区分要点</h2>
+
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-head">
+          <span>① 组胺 H₂R（cAMP–PKA）刺激驱动力</span>
+          <span class="val" id="val-his" style="color:#ea580c;">100%（完全激活）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-his" style="width:100%; background:#f97316;"></div></div>
+      </div>
+
+      <div class="bar-item">
+        <div class="bar-head">
+          <span>② 旁路刺激驱动力（ACh/M₃ + 胃泌素/CCK₂，↑Ca²⁺）</span>
+          <span class="val" id="val-bypass" style="color:#d97706;">100%（通路畅通）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-bypass" style="width:100%; background:#f59e0b;"></div></div>
+      </div>
+
+      <div class="bar-item">
+        <div class="bar-head">
+          <span>③ 管腔有效 H⁺ 分泌强度 / 游离酸负荷</span>
+          <span class="val" id="val-acid" style="color:#dc2626;">极高（基准 100%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-acid" style="width:96%; background:#dc2626;"></div></div>
+      </div>
+    </div>
+    <p class="bar-note">注：条形图用于直观对比「阻断单条上游受体（H₂）」vs「不可逆锁死最后共同通路（PPI）」vs「仅在胃腔中和/成筏（抗酸药/藻酸盐）」的机制差异。</p>
+
+    <div class="summary-grid">
+      <div class="stat-box" id="stat-target">
+        <div class="k">作用位点 / 药理机制</div>
+        <div class="v" id="v-target">无药物干预（生理三条通路协同）</div>
+      </div>
+      <div class="stat-box bad" id="stat-power">
+        <div class="k">抑酸强度与作用持久度</div>
+        <div class="v" id="v-power">强酸环境（最大泌酸 pH &lt; 1）</div>
+      </div>
+      <div class="stat-box" id="stat-cyp">
+        <div class="k">临床定位 &amp; 关键药物相互作用</div>
+        <div class="v" id="v-cyp">对照基线：GORD 首选 PPI，无效换 H₂</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explain-text">
+      <strong>基础 / 餐后泌酸（无药）：</strong>胃酸分泌像「三把钥匙开同一把锁」——迷走神经 <strong>ACh（M₃R）</strong>、ECL 细胞 <strong>组胺（H₂R）</strong> 与幽门窦 G 细胞 <strong>胃泌素（CCK₂R，主要促 ECL 释组胺并直接激动壁细胞）</strong> 共同汇聚到管腔侧 <strong>H⁺/K⁺-ATPase（质子泵）</strong>，将 H⁺ 主动泵入胃腔。
+    </div>
+
+    <div class="nsaid-alert" id="nsaid-alert">
+      <strong>⚠️ NSAIDs 致溃疡机制与处理（Ch09 §9.16）：</strong>非选择性 NSAIDs（如 aspirin、ibuprofen、diclofenac）同时抑制胃黏膜组成性表达的 <strong>COX-1</strong> → 保护性前列腺素 <strong>PGE₂ / PGI₂ 骤降</strong> → 黏液凝胶层与 HCO₃⁻ 分泌减少、抑酸刹车失灵，胃黏膜暴露于 HCl 与胃蛋白酶而形成溃疡！<br>
+      <strong>临床处理三选一：</strong>① 换用选择性 COX-2 抑制剂（<strong>-coxib</strong>：celecoxib、etoricoxib）；② 加用 <strong>PPI</strong>（如 omeprazole）；③ 两者并用。替代药：<strong>米索前列醇（misoprostol，PGE₁ 类似物）</strong>抑酸兼护黏膜，但易致<strong>腹绞痛与腹泻</strong>。
+    </div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>H₂ 拮抗剂核心区分（词根 -tidine）</b>
+        • 代表药：<strong>ranitidine（Zantac®）</strong>、<strong>cimetidine（Tagamet®）</strong>、famotidine。<br>
+        • <strong>西咪替丁（cimetidine）</strong>是强效 <strong>CYP450 抑制剂</strong>，禁与<strong>华法林、苯妥英、茶碱</strong>等窄治疗窗药物合用（升高血药浓度致中毒）；且西咪替丁较雷尼替丁更易出现抗雄激素等内分泌副作用。
+      </div>
+      <div class="term-card">
+        <b>PPI 核心机制与考点（词根 -prazole）</b>
+        • 代表药：<strong>omeprazole（Losec®）</strong>、esomeprazole、<strong>lansoprazole（Zoton®）</strong>、pantoprazole。<br>
+        • 在壁细胞<strong>酸性分泌小管</strong>转为活性形式，<strong>不可逆共价抑制 H⁺/K⁺-ATPase</strong>；抑酸最强最持久（须等合成新泵恢复）；<strong>GORD 一线首选</strong>；抑制 <strong>CYP2C9 与 CYP2C19</strong>。
+      </div>
+      <div class="term-card">
+        <b>胃腔局部药与黏膜加固剂</b>
+        • <strong>抗酸药（Al(OH)₃、Mg(OH)₂）</strong>：直接中和已分泌胃酸；<strong>藻酸盐（alginates）</strong>：不中和酸，在胃内容物表面形成漂浮「筏」挡反流。<br>
+        • <strong>硫糖铝（sucralfate）</strong>：Al(OH)₃ + 硫酸化蔗糖，在溃疡底部形成黏稠凝胶物理覆盖保护。
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道即时反馈小测 <span class="pill">双语高频考点</span></h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch09 消化系统用药互动课件 · 单文件离线可用 · 依据 2026 课件 §9.4–9.19 制作</footer>
+</div>
+
+<script>
+  let currentMode = 'none';
+  let hasNSAID = false;
+
+  function setMode(mode) {
+    currentMode = mode;
+    renderState();
+  }
+
+  function toggleNSAID() {
+    hasNSAID = !hasNSAID;
+    renderState();
+  }
+
+  function setActiveButton(id, cls) {
+    ['btn-none', 'btn-h2', 'btn-ppi', 'btn-antacid'].forEach(bid => {
+      const el = document.getElementById(bid);
+      el.className = 'preset-btn';
+    });
+    document.getElementById(id).classList.add(cls);
+  }
+
+  function renderState() {
+    const modeClassMap = {
+      none: ['btn-none', 'active'],
+      h2: ['btn-h2', 'active-teal'],
+      ppi: ['btn-ppi', 'active-purple'],
+      antacid: ['btn-antacid', 'active-amber']
+    };
+    setActiveButton(modeClassMap[currentMode][0], modeClassMap[currentMode][1]);
+
+    const togN = document.getElementById('tog-nsaid');
+    togN.classList.toggle('on-red', hasNSAID);
+    togN.setAttribute('aria-pressed', String(hasNSAID));
+
+    // SVG refs
+    const shieldH2 = document.getElementById('shield-h2');
+    const shieldPPI = document.getElementById('shield-ppi');
+    const layerAntacid = document.getElementById('layer-antacid');
+    const badgeNSAID = document.getElementById('badge-nsaid');
+
+    const arrHisIn = document.getElementById('arr-his-in');
+    const sigH2 = document.getElementById('sig-h2');
+    const boxCamp = document.getElementById('box-camp');
+    const txtCamp = document.getElementById('txt-camp');
+    const recH2 = document.getElementById('rec-h2');
+
+    const boxPump = document.getElementById('box-pump');
+    const txtPumpStatus = document.getElementById('txt-pump-status');
+    const arrHOut = document.getElementById('arr-h-out');
+    const txtHFlux = document.getElementById('txt-h-flux');
+    const arrKIn = document.getElementById('arr-k-in');
+
+    const lumenBg = document.getElementById('lumen-bg');
+    const lumenPh = document.getElementById('lumen-ph-text');
+    const boxLumenAcid = document.getElementById('box-lumen-acid');
+    const lumenAcidLvl = document.getElementById('lumen-acid-lvl');
+    const lumenAcidSub2 = document.getElementById('lumen-acid-sub2');
+    const lumenAcidSub3 = document.getElementById('lumen-acid-sub3');
+
+    // NSAID / Prostaglandin visuals
+    const boxPG = document.getElementById('box-pg');
+    const pgTitle = document.getElementById('pg-title');
+    const arrPGIn = document.getElementById('arr-pg-in');
+    const sigEP = document.getElementById('sig-ep');
+    const txtEP = document.getElementById('txt-ep');
+    const boxBarrier = document.getElementById('box-barrier');
+    const barrierTitle = document.getElementById('barrier-title');
+    const barrierSub1 = document.getElementById('barrier-sub1');
+    const barrierSub4 = document.getElementById('barrier-sub4');
+    const nsaidAlert = document.getElementById('nsaid-alert');
+
+    badgeNSAID.setAttribute('opacity', hasNSAID ? '1' : '0');
+    nsaidAlert.classList.toggle('show', hasNSAID);
+    if (hasNSAID) {
+      boxPG.setAttribute('fill', '#fee2e2');
+      boxPG.setAttribute('stroke', '#ef4444');
+      pgTitle.textContent = '⚠️ 前列腺素 PGE₂ / PGI₂ 锐减';
+      pgTitle.setAttribute('fill', '#991b1b');
+      arrPGIn.setAttribute('stroke', '#94a3b8');
+      arrPGIn.setAttribute('marker-end', 'url(#arr-gray)');
+      sigEP.setAttribute('stroke', '#94a3b8');
+      sigEP.setAttribute('marker-end', 'url(#t-bar-gray)');
+      txtEP.textContent = 'EP₂/₃ 抑酸刹车失灵！';
+      txtEP.setAttribute('fill', '#dc2626');
+      boxBarrier.setAttribute('fill', '#fef2f2');
+      boxBarrier.setAttribute('stroke', '#dc2626');
+      barrierTitle.textContent = '⚠️ 黏液-HCO₃⁻ 屏障受损变薄！';
+      barrierTitle.setAttribute('fill', '#991b1b');
+      barrierSub1.textContent = '黏液与 HCO₃⁻ 分泌显著下降';
+      barrierSub4.textContent = currentMode === 'ppi'
+        ? '已合用 PPI 抑酸保护 → 降低溃疡风险'
+        : '攻击 > 保护 → 极易诱发消化性溃疡！';
+      barrierSub4.setAttribute('fill', currentMode === 'ppi' ? '#5b21b6' : '#dc2626');
+    } else {
+      boxPG.setAttribute('fill', '#dcfce7');
+      boxPG.setAttribute('stroke', '#22c55e');
+      pgTitle.textContent = '🛡️ 前列腺素 PGE₂ / PGI₂';
+      pgTitle.setAttribute('fill', '#166534');
+      arrPGIn.setAttribute('stroke', '#16a34a');
+      arrPGIn.setAttribute('marker-end', 'url(#arr-green)');
+      sigEP.setAttribute('stroke', '#16a34a');
+      sigEP.setAttribute('marker-end', 'url(#t-bar-green)');
+      txtEP.textContent = '抑制 cAMP 泌酸';
+      txtEP.setAttribute('fill', '#15803d');
+      boxBarrier.setAttribute('fill', '#dcfce7');
+      boxBarrier.setAttribute('stroke', '#22c55e');
+      barrierTitle.textContent = '🛡️ 黏液-碳酸氢盐屏障（正常）';
+      barrierTitle.setAttribute('fill', '#166534');
+      barrierSub1.textContent = '厚度 ~500 µm · 黏蛋白 + HCO₃⁻';
+      barrierSub4.textContent = '攻击（酸/酶）≤ 保护 → 黏膜完整';
+      barrierSub4.setAttribute('fill', '#166534');
+    }
+
+    // Status chips
+    const chipM3 = document.getElementById('chip-m3');
+    const chipM3Txt = document.getElementById('chip-m3-txt');
+    const chipH2 = document.getElementById('chip-h2');
+    const chipH2Txt = document.getElementById('chip-h2-txt');
+    const chipCCK2 = document.getElementById('chip-cck2');
+    const chipCCK2Txt = document.getElementById('chip-cck2-txt');
+    const chipPump = document.getElementById('chip-pump');
+    const chipPumpTxt = document.getElementById('chip-pump-txt');
+
+    // Bars & stats
+    const barHis = document.getElementById('bar-his');
+    const valHis = document.getElementById('val-his');
+    const barBypass = document.getElementById('bar-bypass');
+    const valBypass = document.getElementById('val-bypass');
+    const barAcid = document.getElementById('bar-acid');
+    const valAcid = document.getElementById('val-acid');
+
+    const statTarget = document.getElementById('stat-target');
+    const statPower = document.getElementById('stat-power');
+    const statCyp = document.getElementById('stat-cyp');
+    const vTarget = document.getElementById('v-target');
+    const vPower = document.getElementById('v-power');
+    const vCyp = document.getElementById('v-cyp');
+    const explain = document.getElementById('explain-text');
+
+    // Reset overlays
+    shieldH2.setAttribute('opacity', '0');
+    shieldPPI.setAttribute('opacity', '0');
+    layerAntacid.setAttribute('opacity', '0');
+
+    // Default H2 pathway active
+    arrHisIn.setAttribute('stroke', '#ea580c');
+    arrHisIn.setAttribute('stroke-width', '5');
+    arrHisIn.setAttribute('marker-end', 'url(#arr-orange)');
+    arrHisIn.setAttribute('class', 'flow-fast');
+    sigH2.setAttribute('stroke', '#ea580c');
+    sigH2.setAttribute('stroke-width', '6');
+    sigH2.setAttribute('stroke-dasharray', '');
+    sigH2.setAttribute('marker-end', 'url(#arr-orange)');
+    sigH2.setAttribute('class', 'flow-fast');
+    boxCamp.setAttribute('fill', '#fef3c7');
+    txtCamp.textContent = '↑cAMP → 激活 PKA';
+    txtCamp.setAttribute('fill', '#92400e');
+    recH2.setAttribute('fill', '#f59e0b');
+
+    // Default Pump active
+    boxPump.setAttribute('fill', '#2563eb');
+    boxPump.setAttribute('stroke', '#1e3a8a');
+    arrKIn.setAttribute('opacity', '1');
+
+    if (currentMode === 'none') {
+      txtPumpStatus.textContent = '状态：全速泵出 H⁺';
+      arrHOut.setAttribute('stroke', '#dc2626');
+      arrHOut.setAttribute('stroke-width', '9');
+      arrHOut.setAttribute('stroke-dasharray', '');
+      arrHOut.setAttribute('marker-end', 'url(#arr-red)');
+      arrHOut.setAttribute('class', 'flow-fast');
+      txtHFlux.textContent = 'H⁺ 大量泵出';
+      txtHFlux.setAttribute('fill', '#b91c1c');
+
+      lumenBg.setAttribute('fill', '#fef2f2');
+      lumenBg.setAttribute('stroke', '#fca5a5');
+      lumenPh.textContent = '最大泌酸 pH < 1 · 游离 H⁺ 极高';
+      lumenPh.setAttribute('fill', '#b91c1c');
+      boxLumenAcid.setAttribute('fill', '#fee2e2');
+      boxLumenAcid.setAttribute('stroke', '#f87171');
+      lumenAcidLvl.textContent = '极强（100%）';
+      lumenAcidLvl.setAttribute('fill', '#dc2626');
+      lumenAcidSub2.textContent = '激活胃蛋白酶原 → 胃蛋白酶';
+      lumenAcidSub3.textContent = '反流或屏障受损时侵蚀黏膜';
+
+      chipM3.className = 'st-chip active-sig'; chipM3Txt.textContent = '激活（↑Ca²⁺ 持续驱动）';
+      chipH2.className = 'st-chip active-sig'; chipH2Txt.textContent = '激活（↑cAMP → PKA）';
+      chipCCK2.className = 'st-chip active-sig'; chipCCK2Txt.textContent = '激活（促 ECL + 直接 ↑Ca²⁺）';
+      chipPump.className = 'st-chip danger-sig'; chipPumpTxt.textContent = '全速运转，三条通路全汇聚';
+
+      barHis.style.width = '100%'; barHis.style.background = '#f97316'; valHis.textContent = '100%（完全激活）'; valHis.style.color = '#ea580c';
+      barBypass.style.width = '100%'; barBypass.style.background = '#f59e0b'; valBypass.textContent = '100%（通路畅通）'; valBypass.style.color = '#d97706';
+      barAcid.style.width = '96%'; barAcid.style.background = '#dc2626'; valAcid.textContent = '极高（基准 100%）'; valAcid.style.color = '#dc2626';
+
+      statTarget.className = 'stat-box'; vTarget.textContent = '无药物干预（生理三条通路协同）';
+      statPower.className = 'stat-box bad'; vPower.textContent = '无抑酸（最大泌酸 pH < 1）';
+      statCyp.className = 'stat-box'; vCyp.textContent = '对照基线：GORD 首选 PPI，无效再换 H₂';
+      explain.innerHTML = '<strong>基础 / 餐后泌酸（无药）：</strong>胃酸分泌像「三把钥匙开同一把锁」——迷走神经 <strong>ACh（M₃R，↑Ca²⁺）</strong>、ECL 细胞 <strong>组胺（H₂R，↑cAMP→PKA）</strong> 与幽门窦 G 细胞 <strong>胃泌素（CCK₂R，主要促 ECL 释组胺并直接 ↑Ca²⁺）</strong> 全部汇聚至管腔侧 <strong>H⁺/K⁺-ATPase（质子泵）</strong>，将 H⁺ 主动泵入胃腔形成强酸。';
+
+    } else if (currentMode === 'h2') {
+      shieldH2.setAttribute('opacity', '1');
+      recH2.setAttribute('fill', '#0d9488');
+      arrHisIn.setAttribute('stroke', '#94a3b8');
+      arrHisIn.setAttribute('stroke-width', '2.5');
+      arrHisIn.setAttribute('marker-end', 'url(#arr-gray)');
+      arrHisIn.setAttribute('class', '');
+      sigH2.setAttribute('stroke', '#94a3b8');
+      sigH2.setAttribute('stroke-width', '2.5');
+      sigH2.setAttribute('stroke-dasharray', '5 5');
+      sigH2.setAttribute('marker-end', 'url(#arr-gray)');
+      sigH2.setAttribute('class', '');
+      boxCamp.setAttribute('fill', '#f1f5f9');
+      txtCamp.textContent = 'H₂R 受阻 → cAMP↓';
+      txtCamp.setAttribute('fill', '#0f766e');
+
+      txtPumpStatus.textContent = '状态：部分受抑（仍受旁路驱动）';
+      arrHOut.setAttribute('stroke', '#d97706');
+      arrHOut.setAttribute('stroke-width', '4.8');
+      arrHOut.setAttribute('stroke-dasharray', '');
+      arrHOut.setAttribute('marker-end', 'url(#arr-orange)');
+      arrHOut.setAttribute('class', 'flow-med');
+      txtHFlux.textContent = 'H⁺ 中等减少（留旁路）';
+      txtHFlux.setAttribute('fill', '#b45309');
+
+      lumenBg.setAttribute('fill', '#fffbeb');
+      lumenBg.setAttribute('stroke', '#fcd34d');
+      lumenPh.textContent = '胃酸部分下降 · 仍有餐后旁路泌酸';
+      lumenPh.setAttribute('fill', '#b45309');
+      boxLumenAcid.setAttribute('fill', '#fef3c7');
+      boxLumenAcid.setAttribute('stroke', '#f59e0b');
+      lumenAcidLvl.textContent = '中等（约 35–45%）';
+      lumenAcidLvl.setAttribute('fill', '#b45309');
+      lumenAcidSub2.textContent = '基础与夜间酸降明显';
+      lumenAcidSub3.textContent = '但 ACh/M₃ 与胃泌素旁路仍在';
+
+      chipM3.className = 'st-chip active-sig'; chipM3Txt.textContent = '仍开放！（ACh 仍可 ↑Ca²⁺ 促酸）';
+      chipH2.className = 'st-chip blocked-sig'; chipH2Txt.textContent = '⛔ 竞争性阻断 H₂R → cAMP↓';
+      chipCCK2.className = 'st-chip active-sig'; chipCCK2Txt.textContent = 'ECL 间接路被截，壁细胞 CCK₂ 仍在';
+      chipPump.className = 'st-chip active-sig'; chipPumpTxt.textContent = '部分运转（仅拔掉 1 把钥匙）';
+
+      barHis.style.width = '12%'; barHis.style.background = '#0d9488'; valHis.textContent = '极低（H₂R 已被阻断）'; valHis.style.color = '#0f766e';
+      barBypass.style.width = '82%'; barBypass.style.background = '#f59e0b'; valBypass.textContent = '仍活跃（ACh/M₃ 与直接 CCK₂ 旁路）'; valBypass.style.color = '#d97706';
+      barAcid.style.width = '42%'; barAcid.style.background = '#d97706'; valAcid.textContent = '部分抑制（抑酸不及 PPI）'; valAcid.style.color = '#b45309';
+
+      statTarget.className = 'stat-box'; vTarget.textContent = '竞争性阻断壁细胞 H₂ 受体（-tidine）';
+      statPower.className = 'stat-box warn'; vPower.textContent = '部分抑酸、可逆（留 ACh / 胃泌素旁路）';
+      statCyp.className = 'stat-box warn'; vCyp.textContent = '西咪替丁抑 CYP450（禁配华法林/苯妥英/茶碱）';
+      explain.innerHTML = '<strong>+ H₂ 受体拮抗剂（Ranitidine / Cimetidine）：</strong>竞争性阻断壁细胞 <strong>H₂R</strong>，切断组胺 → cAMP → PKA 通路（同时明显削弱胃泌素经 ECL 的间接作用）。但由于迷走神经 <strong>ACh → M₃R（↑Ca²⁺）</strong> 与胃泌素直接作用于壁细胞 <strong>CCK₂R</strong> 的旁路仍开放，质子泵并未完全关闭，抑酸强度与持久度不及 PPI。<strong>必记区分：</strong>西咪替丁（cimetidine）抑制 <strong>CYP450</strong>，禁与华法林、苯妥英、茶碱合用（且有抗雄激素倾向），临床常优先用雷尼替丁/法莫替丁或 PPI。';
+
+    } else if (currentMode === 'ppi') {
+      shieldPPI.setAttribute('opacity', '1');
+      boxPump.setAttribute('fill', '#6d28d9');
+      boxPump.setAttribute('stroke', '#4c1d95');
+      txtPumpStatus.textContent = '状态：⛔ 共价锁死（彻底关闭）';
+      arrKIn.setAttribute('opacity', '0.25');
+
+      arrHOut.setAttribute('stroke', '#94a3b8');
+      arrHOut.setAttribute('stroke-width', '2.5');
+      arrHOut.setAttribute('stroke-dasharray', '4 5');
+      arrHOut.setAttribute('marker-end', 'url(#arr-gray)');
+      arrHOut.setAttribute('class', '');
+      txtHFlux.textContent = 'H⁺ 泵出几乎停止（>90%↓）';
+      txtHFlux.setAttribute('fill', '#5b21b6');
+
+      lumenBg.setAttribute('fill', '#f0fdf4');
+      lumenBg.setAttribute('stroke', '#86efac');
+      lumenPh.textContent = '胃腔酸度显著降低 · 溃疡/食管得以愈合';
+      lumenPh.setAttribute('fill', '#15803d');
+      boxLumenAcid.setAttribute('fill', '#dcfce7');
+      boxLumenAcid.setAttribute('stroke', '#22c55e');
+      lumenAcidLvl.textContent = '极低（抑制 >90%）';
+      lumenAcidLvl.setAttribute('fill', '#15803d');
+      lumenAcidSub2.textContent = '三路刺激均在出口被截停';
+      lumenAcidSub3.textContent = '须等新质子泵合成才恢复';
+
+      chipM3.className = 'st-chip active-sig'; chipM3Txt.textContent = '上游信号仍在，但出口已锁死';
+      chipH2.className = 'st-chip active-sig'; chipH2Txt.textContent = '上游信号仍在，但出口已锁死';
+      chipCCK2.className = 'st-chip active-sig'; chipCCK2Txt.textContent = '上游信号仍在，但出口已锁死';
+      chipPump.className = 'st-chip locked-sig'; chipPumpTxt.textContent = '🔒 不可逆共价抑制（需合成新泵）';
+
+      barHis.style.width = '100%'; barHis.style.background = '#94a3b8'; valHis.textContent = '上游仍在（但被质子泵总闸拦截）'; valHis.style.color = '#64748b';
+      barBypass.style.width = '100%'; barBypass.style.background = '#94a3b8'; valBypass.textContent = '上游仍在（但被质子泵总闸拦截）'; valBypass.style.color = '#64748b';
+      barAcid.style.width = '8%'; barAcid.style.background = '#7c3aed'; valAcid.textContent = '深度抑制（>90%，最强最持久）'; valAcid.style.color = '#5b21b6';
+
+      statTarget.className = 'stat-box purple'; vTarget.textContent = '不可逆共价抑制 H⁺/K⁺-ATPase（-prazole）';
+      statPower.className = 'stat-box good'; vPower.textContent = '最强最持久（须等壁细胞合成新泵）';
+      statCyp.className = 'stat-box good'; vCyp.textContent = 'GORD 一线首选；抑制 CYP2C9 与 CYP2C19';
+      explain.innerHTML = '<strong>+ PPI 质子泵抑制剂（Omeprazole / Lansoprazole）：</strong>PPI 为前药，吸收入血到达壁细胞后，在<strong>酸性分泌小管（acidic secretory canaliculi）</strong>中转化为活性形式，与 <strong>H⁺/K⁺-ATPase（质子泵）</strong>形成<strong>不可逆共价结合</strong>。无论 ACh、组胺还是胃泌素怎么刺激，所有通路的<strong>最后共同出口</strong>均被彻底锁死，故抑酸最强、作用远长于血浆半衰期（需等待新泵合成恢复），是 <strong>GORD 一线首选</strong>及 NSAID 溃疡防护的核心用药。';
+
+    } else if (currentMode === 'antacid') {
+      layerAntacid.setAttribute('opacity', '1');
+      txtPumpStatus.textContent = '状态：照常泵出（未被抑制）';
+
+      arrHOut.setAttribute('stroke', '#dc2626');
+      arrHOut.setAttribute('stroke-width', '8');
+      arrHOut.setAttribute('stroke-dasharray', '');
+      arrHOut.setAttribute('marker-end', 'url(#arr-red)');
+      arrHOut.setAttribute('class', 'flow-fast');
+      txtHFlux.textContent = 'H⁺ 照常分泌 → 腔内被中和';
+      txtHFlux.setAttribute('fill', '#b45309');
+
+      lumenBg.setAttribute('fill', '#fffbeb');
+      lumenBg.setAttribute('stroke', '#f59e0b');
+      lumenPh.textContent = '已分泌酸被中和 · 顶部漂浮筏挡反流';
+      lumenPh.setAttribute('fill', '#b45309');
+      boxLumenAcid.setAttribute('fill', '#fef3c7');
+      boxLumenAcid.setAttribute('stroke', '#f59e0b');
+      lumenAcidLvl.textContent = '快速短暂缓解';
+      lumenAcidLvl.setAttribute('fill', '#b45309');
+      lumenAcidSub2.textContent = '抗酸药：化学中和已分泌酸';
+      lumenAcidSub3.textContent = '藻酸盐：成筏挡反流护食管';
+
+      chipM3.className = 'st-chip active-sig'; chipM3Txt.textContent = '未阻断（继续刺激）';
+      chipH2.className = 'st-chip active-sig'; chipH2Txt.textContent = '未阻断（继续刺激）';
+      chipCCK2.className = 'st-chip active-sig'; chipCCK2Txt.textContent = '未阻断（继续刺激）';
+      chipPump.className = 'st-chip active-sig'; chipPumpTxt.textContent = '未抑制（仅在胃腔处理后果）';
+
+      barHis.style.width = '100%'; barHis.style.background = '#f97316'; valHis.textContent = '100%（壁细胞不受抑）'; valHis.style.color = '#ea580c';
+      barBypass.style.width = '100%'; barBypass.style.background = '#f59e0b'; valBypass.textContent = '100%（壁细胞不受抑）'; valBypass.style.color = '#d97706';
+      barAcid.style.width = '56%'; barAcid.style.background = '#f59e0b'; valAcid.textContent = '胃腔游离酸短暂中和（新酸仍分泌）'; valAcid.style.color = '#b45309';
+
+      statTarget.className = 'stat-box warn'; vTarget.textContent = '仅作用于胃腔（不进入壁细胞抑酸）';
+      statPower.className = 'stat-box warn'; vPower.textContent = '起效快但维持短（适合轻症对症/辅助）';
+      statCyp.className = 'stat-box'; vCyp.textContent = '消化不良 & GORD 复方辅助（无 CYP 抑制）';
+      explain.innerHTML = '<strong>+ 抗酸药 / 藻酸盐（Antacids / Alginates）：</strong>两者均<strong>不抑制壁细胞继续泌酸</strong>，而是直接在胃腔发挥局部作用：① <strong>抗酸药</strong>（Al(OH)₃、Mg(OH)₂）化学<strong>中和已经分泌出来的胃酸</strong>，起效快但药效短；② <strong>藻酸盐（alginates）</strong>不中和酸，而是增加胃内容物黏稠度，在表面形成一层<strong>漂浮「筏」（floating raft）</strong>物理挡住反流、保护食管黏膜；临床常制成复方制剂用于消化不良与 GORD 辅助缓解。';
+    }
+  }
+
+  // 3 Bilingual High-Yield Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. 为什么在胃食管反流病（GORD）与消化性溃疡治疗中，质子泵抑制剂（PPI，如 omeprazole）比 H₂ 受体拮抗剂（如 ranitidine）抑酸更彻底、作用更持久？',
+      options: [
+        'A. PPI 同时竞争性阻断壁细胞的 M₃、H₂ 与 CCK₂ 三种基底侧受体',
+        'B. PPI 在壁细胞酸性分泌小管中活化后，不可逆共价抑制泌酸最后共同通路 H⁺/K⁺-ATPase，须等待新泵合成恢复；而 H₂ 拮抗剂仅阻断组胺通路，ACh（M₃）与胃泌素旁路仍可刺激泌酸',
+        'C. PPI 直接在胃腔化学中和已经分泌出的 HCl，并在食管口形成漂浮的物理保护筏',
+        'D. PPI 激动壁细胞 EP₂/₃ 受体并刺激幽门窦 D 细胞大量释放生长抑素'
+      ],
+      ans: 1,
+      exp: '正确选 B（§9.5、§9.6、§9.11）：H⁺/K⁺-ATPase（质子泵）是组胺（H₂）、ACh（M₃）和胃泌素（CCK₂）三条刺激通路汇聚的最后共同步骤。PPI 不可逆共价锁死质子泵，因此抑酸最强、作用持久（需合成新泵恢复），为 GORD 一线首选。'
+    },
+    {
+      stem: '2. 某患者长期服用华法林（warfarin）抗凝，现因上腹烧心需加用抑酸或护胃药物。关于 H₂ 受体拮抗剂、PPI 与藻酸盐的特点，下列哪一项最准确？',
+      options: [
+        'A. 西咪替丁（cimetidine）不抑制任何肝药酶，是与华法林、苯妥英、茶碱合用的最安全选择',
+        'B. 藻酸盐（alginates）主要通过不可逆抑制壁细胞 H⁺/K⁺-ATPase 减少胃酸分泌',
+        'C. 课件特别强调西咪替丁（cimetidine）为 CYP450 抑制剂，禁与华法林、苯妥英、茶碱等窄治疗窗药合用；PPI 亦抑制 CYP2C9 与 CYP2C19，选药时须警惕相互作用',
+        'D. 抗酸药 Al(OH)₃ 与 Mg(OH)₂ 通过阻断 ECL 细胞 CCK₂ 受体来阻止组胺释放'
+      ],
+      ans: 2,
+      exp: '正确选 C（§9.9、§9.19）：西咪替丁（Tagamet®）是经典 CYP450 抑制剂，会减慢华法林、苯妥英、茶碱代谢导致浓度升高中毒（如出血、心律失常/抽搐）；PPI 抑制 CYP2C9/2C19。抗酸药仅在胃腔中和已分泌酸，藻酸盐成漂浮「筏」挡反流。'
+    },
+    {
+      stem: '3. 患者因关节炎长期口服非选择性 NSAIDs（如双氯芬酸 diclofenac）后诱发胃溃疡，其核心致病机制与课件推荐的处理策略是什么？',
+      options: [
+        'A. 抑制胃黏膜组成性 COX-1 使保护性前列腺素（PGE₂/PGI₂）减少，导致黏液凝胶层与 HCO₃⁻ 屏障受损；可换用选择性 COX-2 抑制剂（coxib）、加用 PPI，或两者并用',
+        'B. 抑制炎症部位 COX-2 使胃酸分泌骤降，胃腔 pH 过高诱发细菌感染性溃疡；应停药并给予西甲硅油',
+        'C. 直接激动壁细胞 M₃ 受体引起迷走神经亢进；应首选多潘立酮（domperidone）治疗',
+        'D. 阻断壁细胞内因子分泌导致胃黏膜缺血；仅需加用藻酸盐即可根治'
+      ],
+      ans: 0,
+      exp: '正确选 A（§9.6、§9.16）：非选择性 NSAIDs 同时抑制 COX-1 与 COX-2，抑制胃黏膜组成性 COX-1 会减少保护性 PGE₂/PGI₂（原本经 EP₂/₃ 抑酸、EP₁/₂/₄ 促 HCO₃⁻ 与黏液）。处理三选一：换用选择性 COX-2 抑制剂（-coxib）、或加用 PPI、或两者并用（米索前列醇为替代药但致腹绞痛与腹泻）。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  renderState();
+  renderQuiz();
+</script>
+</body>
+</html>

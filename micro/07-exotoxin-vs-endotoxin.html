@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>07 外毒素 vs 内毒素对比 · Exotoxin vs Endotoxin</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --exo: #2563eb; --exo-soft: #eff6ff; --exo-deep: #1d4ed8;
+    --endo: #dc2626; --endo-soft: #fef2f2; --endo-deep: #b91c1c;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  /* Top Dual-Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .mode-bar { grid-template-columns: 1fr; }
+  }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active {
+    border-color: var(--exo);
+    background: var(--exo-soft);
+  }
+  .mode-btn.active strong { color: var(--exo-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  /* Mode 1: SVG & Hotspot Controls */
+  .hotspot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hs-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .hs-btn.exo-tag.active { border-color: var(--exo); background: var(--exo-soft); color: var(--exo-deep); }
+  .hs-btn.endo-tag.active { border-color: var(--endo); background: var(--endo-soft); color: var(--endo-deep); }
+  .hs-btn.purple-tag.active { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .hs-btn.amber-tag.active { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-zone { cursor: pointer; transition: opacity 0.2s ease; }
+  .svg-zone.dimmed { opacity: 0.32; }
+  .pulse { animation: pulseAnim 1.6s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--exo);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Endotoxin 6 Bioactivities Mini Strip */
+  .bio-strip {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff7f7;
+    border: 1px solid #fecaca;
+  }
+  .bio-strip h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--endo-deep); }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+  }
+  .bio-chip {
+    background: #fff;
+    border: 1px solid #fca5a5;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .bio-chip strong { display: block; color: var(--endo-deep); font-size: 13px; margin-bottom: 2px; }
+
+  /* Mode 2: 10-Dimension Flip/Expand Cards */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn.active {
+    border-color: var(--exo);
+    background: var(--exo);
+    color: #fff;
+  }
+  .filter-btn.hot-btn.active {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #fff;
+  }
+  .dim-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dim-card {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dim-card.open {
+    border-color: var(--exo);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+  }
+  .dim-card.confusable {
+    border-left: 5px solid var(--amber);
+  }
+  .dim-head {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+  }
+  .dim-head-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dim-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 12.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .dim-title { font-size: 15px; font-weight: 700; }
+  .dim-en { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .hot-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: #b45309;
+    border: 1px solid #fcd34d;
+  }
+  .dim-arrow {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--exo);
+    flex-shrink: 0;
+  }
+  .dim-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 14px 12px;
+  }
+  @media (max-width: 640px) {
+    .dim-summary { grid-template-columns: 1fr; }
+  }
+  .col-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .col-exo { background: var(--exo-soft); border: 1px solid #bfdbfe; }
+  .col-endo { background: var(--endo-soft); border: 1px solid #fecaca; }
+  .col-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .col-exo .col-label { background: var(--exo); color: #fff; }
+  .col-endo .col-label { background: var(--endo); color: #fff; }
+
+  .dim-extra {
+    display: none;
+    padding: 12px 14px 14px;
+    border-top: 1px dashed var(--line);
+    background: #f8fafc;
+    font-size: 13.4px;
+  }
+  .dim-card.open .dim-extra { display: block; }
+  .trap-box {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: #78350f;
+    margin-bottom: 8px;
+  }
+  .bilingual-line {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border-left: 3px solid var(--exo);
+    color: #1e3a8a;
+    font-size: 12.8px;
+  }
+
+  .mnemonic-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.5px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--endo); background: var(--endo-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--endo-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 07 致病性、毒力与毒素 · 互动课件</div>
+    <h1>外毒素（Exotoxin）vs 内毒素（Endotoxin）核心对比</h1>
+    <p class="subtitle">Exotoxin vs. Endotoxin — 切换「结构与释放图解」与「10 维度交互对比翻牌表」，攻克简答题 11 与高频选择坑</p>
+  </header>
+
+  <!-- Dual-Mode Switcher -->
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-diagram" onclick="switchMode('diagram')" role="tab" aria-selected="true">
+      <strong>① 细菌结构与释放对比图</strong>
+      <small>A-B 亚单位外毒素分泌 vs G⁻ 菌裂解释放 LPS 脂质 A</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-table" onclick="switchMode('table')" role="tab" aria-selected="false">
+      <strong>② 10 维度交互对比翻牌表</strong>
+      <small>点击展开双语考点与避坑提醒 · 支持「只看最容易考混的 5 项」</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Interactive SVG Structure & Release Comparison -->
+  <section class="card mode-panel active" id="panel-diagram">
+    <h2 class="section-title">模式一：细菌结构与释放对比图 <span class="pill">点下方按钮或直接点 SVG 热点</span></h2>
+    <div class="hotspot-bar">
+      <button type="button" class="hs-btn exo-tag active" data-zone="exo-ab" onclick="selectZone('exo-ab')">① 外毒素分泌 & A-B 亚单位</button>
+      <button type="button" class="hs-btn purple-tag" data-zone="toxoid" onclick="selectZone('toxoid')">② 甲醛脱毒 → 类毒素</button>
+      <button type="button" class="hs-btn amber-tag" data-zone="membrane" onclick="selectZone('membrane')">③ 外毒素三分类 & 膜损伤例外</button>
+      <button type="button" class="hs-btn endo-tag" data-zone="endo-lps" onclick="selectZone('endo-lps')">④ G⁻ 菌裂解 & LPS 三层结构</button>
+      <button type="button" class="hs-btn endo-tag" data-zone="endo-signal" onclick="selectZone('endo-signal')">⑤ 脂质 A 通路 & 六大活性</button>
+    </div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg viewBox="0 0 600 440" role="img" aria-label="外毒素与内毒素结构与释放对比示意图">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/>
+            </marker>
+          </defs>
+
+          <!-- Background Panels -->
+          <rect x="8" y="8" width="284" height="424" rx="14" fill="#f8fbff" stroke="#bfdbfe" stroke-width="2"/>
+          <rect x="308" y="8" width="284" height="424" rx="14" fill="#fffafa" stroke="#fecaca" stroke-width="2"/>
+
+          <!-- Headers -->
+          <rect x="22" y="20" width="256" height="34" rx="10" fill="#2563eb"/>
+          <text x="150" y="42" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">外毒素 Exotoxin（活菌分泌蛋白质）</text>
+
+          <rect x="322" y="20" width="256" height="34" rx="10" fill="#dc2626"/>
+          <text x="450" y="42" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">内毒素 Endotoxin（G⁻ 裂解 LPS）</text>
+
+          <!-- LEFT SIDE: EXOTOXIN -->
+          <!-- Zone 1: Live bacterium secreting A-B Exotoxin -->
+          <g id="svg-exo-ab" class="svg-zone" onclick="selectZone('exo-ab')">
+            <!-- Live G+/G- bacterium -->
+            <rect x="46" y="72" width="136" height="68" rx="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+            <ellipse cx="94" cy="106" rx="22" ry="12" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="94" y="109" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">质粒/噬菌体</text>
+            <text x="114" y="88" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">G⁺ / 部分 G⁻ 活菌</text>
+
+            <!-- Secretion arrow -->
+            <path d="M 184 106 L 222 106" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)" class="pulse"/>
+            <text x="203" y="96" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">主动分泌</text>
+
+            <!-- A-B Toxin Molecule -->
+            <g transform="translate(230, 74)">
+              <circle cx="24" cy="20" r="16" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <text x="24" y="24" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">A</text>
+              <path d="M 8 38 L 40 38 L 34 62 L 14 62 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="24" y="54" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            </g>
+
+            <!-- Host cell specific receptor -->
+            <path d="M 40 202 Q 150 184 268 202 L 268 242 L 40 242 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="154" y="232" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">特异性靶器官宿主细胞（高度器官选择性）</text>
+            <!-- Receptor cup -->
+            <path d="M 234 196 L 240 176 L 266 176 L 272 196" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="200" y="184" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="end">特异性受体</text>
+            <!-- Binding arrow -->
+            <path d="M 254 140 L 254 170" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+            <rect x="26" y="148" width="170" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="111" y="164" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">A 亚单位：毒性酶活性</text>
+            <text x="111" y="179" font-size="10" fill="#1e40af" text-anchor="middle">B 亚单位：结合受体 + 移位</text>
+          </g>
+
+          <!-- Zone 2: Toxoid conversion -->
+          <g id="svg-toxoid" class="svg-zone" onclick="selectZone('toxoid')">
+            <rect x="24" y="258" width="252" height="74" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="36" y="278" font-size="11.5" font-weight="800" fill="#5b21b6">② 0.3%–0.4% 甲醛 · 3–4 周 → 类毒素 Toxoid</text>
+            <!-- Intact A-B -> Modified A + Intact B -->
+            <circle cx="52" cy="306" r="11" fill="#ef4444"/>
+            <text x="52" y="310" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">A</text>
+            <rect x="65" y="295" width="22" height="22" rx="4" fill="#2563eb"/>
+            <text x="76" y="310" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+
+            <path d="M 96 306 L 138 306" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+            <text x="117" y="298" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">脱毒</text>
+
+            <!-- Neutralized A + Intact B -->
+            <circle cx="158" cy="306" r="11" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="158" y="310" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">✕</text>
+            <rect x="172" y="295" width="22" height="22" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+            <text x="183" y="310" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+            <text x="202" y="303" font-size="10" font-weight="700" fill="#5b21b6">无毒</text>
+            <text x="202" y="317" font-size="10" font-weight="700" fill="#1d4ed8">留免疫原性</text>
+          </g>
+
+          <!-- Zone 3: Membrane-disrupting & 3 functional types -->
+          <g id="svg-membrane" class="svg-zone" onclick="selectZone('membrane')">
+            <rect x="24" y="344" width="252" height="74" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="36" y="364" font-size="11.5" font-weight="800" fill="#92400e">③ 功能三分类 &amp; 单肽链例外</text>
+            <rect x="34" y="374" width="72" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="70" y="388" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">神经毒素</text>
+            <text x="70" y="401" font-size="8.5" fill="#78350f" text-anchor="middle">破伤风痉挛</text>
+
+            <rect x="114" y="374" width="74" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="151" y="388" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">细胞毒素</text>
+            <text x="151" y="401" font-size="8.5" fill="#78350f" text-anchor="middle">成孔/磷脂酶*</text>
+
+            <rect x="196" y="374" width="72" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="232" y="388" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">肠毒素</text>
+            <text x="232" y="401" font-size="8.5" fill="#78350f" text-anchor="middle">霍乱/金葡*</text>
+          </g>
+
+          <!-- RIGHT SIDE: ENDOTOXIN -->
+          <!-- Zone 4: G- Lysis & LPS 3-layer structure -->
+          <g id="svg-endo-lps" class="svg-zone" onclick="selectZone('endo-lps')">
+            <!-- Rupturing G- bacterium -->
+            <path d="M 340 82 Q 410 64 468 84 L 456 96 L 474 108 L 458 122 Q 408 144 340 128 Q 324 105 340 82 Z"
+                  fill="#fee2e2" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 4"/>
+            <text x="394" y="102" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">G⁻ 菌死亡裂解</text>
+            <text x="394" y="118" font-size="9.5" fill="#7f1d1d" text-anchor="middle">染色体基因编码</text>
+
+            <!-- Released LPS arrow -->
+            <path d="M 476 104 L 508 104" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)" class="pulse"/>
+
+            <!-- Zoomed LPS 3-Layer Block -->
+            <rect x="514" y="68" width="66" height="84" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+            <rect x="520" y="74" width="54" height="20" rx="4" fill="#fca5a5"/>
+            <text x="547" y="88" font-size="9" font-weight="700" fill="#7f1d1d" text-anchor="middle">O 抗原(种)</text>
+            <rect x="520" y="98" width="54" height="20" rx="4" fill="#f87171"/>
+            <text x="547" y="112" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">核心多糖</text>
+            <rect x="520" y="122" width="54" height="24" rx="4" fill="#b91c1c"/>
+            <text x="547" y="138" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">脂质 A ★</text>
+
+            <!-- Explanation Box -->
+            <rect x="324" y="162" width="252" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="450" y="180" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">LPS 脂多糖 = 细胞壁外膜固有成分</text>
+            <text x="450" y="198" font-size="10.2" fill="#7f1d1d" text-anchor="middle">脂质 A（Lipid A）：毒性活性中心 · 无种属特异性</text>
+            <text x="450" y="216" font-size="10.2" font-weight="700" fill="#b91c1c" text-anchor="middle">极耐热（160℃ 2–4h 灭活）· 不能制类毒素</text>
+          </g>
+
+          <!-- Zone 5: Signaling Pathway & Systemic Effects -->
+          <g id="svg-endo-signal" class="svg-zone" onclick="selectZone('endo-signal')">
+            <rect x="324" y="250" width="252" height="168" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+            <text x="450" y="270" font-size="11.5" font-weight="800" fill="#9f1239" text-anchor="middle">⑤ 不直接伤细胞 · 经免疫级联致全身效应</text>
+
+            <!-- Pathway Boxes -->
+            <rect x="336" y="282" width="66" height="28" rx="6" fill="#dc2626"/>
+            <text x="369" y="300" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">LPS+LBP</text>
+            <path d="M 404 296 L 418 296" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
+
+            <rect x="420" y="282" width="66" height="28" rx="6" fill="#be123c"/>
+            <text x="453" y="300" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">CD14/TLR4</text>
+            <path d="M 488 296 L 502 296" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
+
+            <rect x="504" y="282" width="60" height="28" rx="6" fill="#881337"/>
+            <text x="534" y="300" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">NF-κB</text>
+
+            <path d="M 450 314 L 450 332" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+            <rect x="342" y="336" width="216" height="26" rx="6" fill="#ffe4e6" stroke="#fb7185"/>
+            <text x="450" y="353" font-size="10.2" font-weight="700" fill="#881337" text-anchor="middle">巨噬细胞释放 IL-1 · IL-6 · TNF-α</text>
+
+            <!-- 6 effects mini badges -->
+            <text x="450" y="382" font-size="10.5" font-weight="800" fill="#9f1239" text-anchor="middle">发热 · 白细胞两相 · 内毒素休克</text>
+            <text x="450" y="400" font-size="10.5" font-weight="800" fill="#9f1239" text-anchor="middle">DIC · Shwartzman · 适量增强非特异免疫</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="detail-panel" id="diagram-detail"></div>
+    </div>
+
+    <div class="bio-strip">
+      <h3>内毒素六大生物活性速记：热 · 白 · 休 · 凝 · S · 免</h3>
+      <div class="bio-grid">
+        <div class="bio-chip"><strong>① 发热反应 Fever</strong>微量 1–5 ng/kg、即时、短暂(4h消退)；IL-1/IL-6/TNF-α 抬高下丘脑调定点</div>
+        <div class="bio-chip"><strong>② 白细胞两相反应</strong>早期减少（贴壁重新分布，非耗竭）→ 晚期增多常伴核左移</div>
+        <div class="bio-chip"><strong>③ 内毒素休克</strong>G⁻ 败血症常见并发症：微循环障碍、低血压、代谢紊乱</div>
+        <div class="bio-chip"><strong>④ DIC 弥漫性凝血</strong>高浓度激活补体替代途径 + 诱导组织因子活化凝血系统</div>
+        <div class="bio-chip"><strong>⑤ Shwartzman 现象</strong>内毒素引起 DIC 的一种特殊病理表现</div>
+        <div class="bio-chip"><strong>⑥ 增强非特异免疫</strong>唯一有益效应：适量 LPS 刺激 B 细胞多克隆活化、诱生 IFN/TNF</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mode 2: 10-Dimension Interactive Comparison Cards -->
+  <section class="card mode-panel" id="panel-table">
+    <h2 class="section-title">模式二：10 维度交互对比翻牌表 <span class="pill">点卡片展开详解与避坑</span></h2>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" id="flt-all" onclick="setFilter('all')">全部 10 维度（All 10）</button>
+      <button type="button" class="filter-btn hot-btn" id="flt-hot" onclick="setFilter('hot')">⭐ 只看最容易考混的 5 项</button>
+      <button type="button" class="filter-btn" id="btn-expand-all" onclick="toggleExpandAll()">展开全部详情</button>
+    </div>
+
+    <div class="dim-list" id="dim-list"></div>
+
+    <div class="mnemonic-bar">
+      <strong>简答题 11 满分七行对照速记（Exotoxin vs. Endotoxin）：</strong><br>
+      ① <strong>来源</strong>（G⁺ &amp; some G⁻ vs. G⁻ only）· ② <strong>释放</strong>（Released before/after lysis vs. Integral part of cell wall）· ③ <strong>成分</strong>（Proteins vs. LPS / Lipid A）· ④ <strong>耐热</strong>（Heat-labile vs. Heat-stable, 160℃ 2–4h）· ⑤ <strong>抗原性</strong>（Good vs. Poor）· ⑥ <strong>类毒素</strong>（Toxoids can be produced vs. Cannot）· ⑦ <strong>毒性选择性</strong>（Specific in effect on host vs. Many non-specific effects）。
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Instant-Feedback Bilingual MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道高频对比题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 07 互动课件 · 单文件离线可用 · 依据第 7 章毒素知识点 10–15 制作</footer>
+</div>
+
+<script>
+  const zones = {
+    'exo-ab': {
+      badge: '① 外毒素 · Exotoxin & A-B Subunits',
+      color: '#2563eb',
+      title: '活菌分泌蛋白质 & A-B 亚单位结构',
+      en: 'Secreted toxic proteins with A (Active) – B (Binding) structure',
+      points: [
+        '<strong>产生菌与编码</strong>：主要是 <strong>G⁺ 菌</strong>及部分 <strong>G⁻ 菌</strong>（痢疾志贺菌、鼠疫杆菌、霍乱弧菌、铜绿假单胞菌）；多由<strong>质粒/噬菌体</strong>等染色体外基因编码（少数由染色体编码：百日咳毒素、外毒素 A、志贺毒素）。',
+        '<strong>释放方式</strong>：大多数胞内合成后<strong>分泌至胞外</strong>；少数（痢疾志贺菌、ETEC）需等细菌裂解后才释放。',
+        '<strong>A-B 亚单位分工</strong>：<strong>A 亚单位（Active）</strong>决定毒性酶活性；<strong>B 亚单位（Binding）</strong>结合宿主细胞特异性受体并介导 A 亚单位进入细胞。',
+        '<strong>核心结论</strong>：<strong>A-B 结构的完整性是外毒素致病的必要条件</strong>（单独 A 无法进细胞，单独 B 无毒性）。'
+      ],
+      quote: 'Exotoxins consist of A (active subunit) and B (binding subunit) components: A subunit mediates toxic effects; B subunit binds host cell receptors and facilitates A subunit translocation. The A-B structural integrity is essential for toxicity.'
+    },
+    'toxoid': {
+      badge: '② 类毒素 · Toxoid Conversion',
+      color: '#7c3aed',
+      title: '外毒素脱毒制类毒素（甲醛处理）',
+      en: 'Formaldehyde-treated exotoxin: detoxified but still immunogenic',
+      points: [
+        '<strong>制备条件</strong>：外毒素经 <strong>0.3%–0.4% 甲醛（formaldehyde）</strong>作用 <strong>3–4 周</strong>。',
+        '<strong>分子改变</strong>：<strong>脱去毒性</strong>（破坏 <strong>A 亚单位</strong>活性），但<strong>保留免疫原性</strong>（<strong>B 亚单位</strong>结构保持完整）。',
+        '<strong>免疫意义</strong>：刺激机体产生高效中和抗体（抗毒素 antitoxin），用于人工主动免疫（如白喉、破伤风类毒素疫苗）。',
+        '<strong>对比内毒素</strong>：内毒素抗原性弱，<strong>绝对不能制成类毒素</strong>（No toxoid made from LPS）。'
+      ],
+      quote: 'Strong antigenicity allows conversion into toxoids via treatment with 0.3%–0.4% formaldehyde for 3–4 weeks. This process removes toxicity (abolishes A subunit activity) while preserving immunogenicity (B subunit structure remains intact).'
+    },
+    'membrane': {
+      badge: '③ 功能分类与例外 · Functional Classes & Exceptions',
+      color: '#d97706',
+      title: '外毒素三分类与 3 大高频「例外」',
+      en: 'Neurotoxins, Cytotoxins (including membrane-disrupting), and Enterotoxins',
+      points: [
+        '<strong>三大功能分类</strong>：① <strong>神经毒素（Neurotoxin）</strong>如破伤风痉挛毒素（抑制抑制性递质释放 → 痉挛）；② <strong>细胞毒素（Cytotoxin）</strong>如链球菌溶血素（溶血）；③ <strong>肠毒素（Enterotoxin）</strong>如霍乱毒素（腹泻）。',
+        '<strong>例外 1（结构例外）</strong>：<strong>膜损伤毒素（Membrane-disrupting toxin）</strong>属于细胞毒素，分<strong>成孔毒素</strong>和<strong>磷脂酶类（分解卵磷脂）</strong>，一般为<strong>单肽链型</strong>，不具备 A-B 结构。',
+        '<strong>例外 2（热稳定例外）</strong>：多数外毒素 60–80℃ 10–30 min 灭活，但<strong>金黄色葡萄球菌肠毒素</strong>极耐热，<strong>100℃ 30 min 煮沸不坏</strong>且耐消化道酶。',
+        '<strong>双效毒素</strong>：<strong>艰难拟梭菌毒素 A 和毒素 B</strong> 既是肠毒素也是细胞毒素。'
+      ],
+      quote: 'Membrane-disrupting toxins (pore-forming toxins and phospholipases) are non-A-B structural toxins, typically single polypeptide chains. Staphylococcus aureus enterotoxin withstands boiling (100 °C for 30 min).'
+    },
+    'endo-lps': {
+      badge: '④ 内毒素 · Endotoxin (LPS) & Lipid A',
+      color: '#dc2626',
+      title: 'G⁻ 菌外膜脂多糖（LPS）三层与脂质 A',
+      en: 'Integral outer membrane lipopolysaccharide released upon lysis',
+      points: [
+        '<strong>唯一来源</strong>：仅存在于<strong>革兰阴性菌（G⁻）</strong>（螺旋体、衣原体、立克次体也有），由<strong>染色体基因</strong>编码，是细胞壁外膜的固有成分。',
+        '<strong>释放时机</strong>：主要在<strong>细菌死亡裂解后</strong>释出（生长过程中仅部分释放）。',
+        '<strong>LPS 三层结构</strong>：由外到内依次为 <strong>特异多糖（O 抗原，种特异性）→ 核心多糖（属特异性）→ 脂质 A（Lipid A，毒性活性中心，无种属特异性）</strong>。',
+        '<strong>极强耐热性</strong>：60℃ 以上加热数小时不失活，需 <strong>160℃ 2–4 小时</strong>或强酸/强碱/强氧化剂加温 30 min 才灭活。'
+      ],
+      quote: 'Found only in Gram-negative bacteria. The chemical component is lipopolysaccharide (LPS); Lipid A portion is responsible for toxicity. Heat-stable, inactivated at 160 °C for 2–4 hours.'
+    },
+    'endo-signal': {
+      badge: '⑤ 致病通路 · TLR4 Signaling & 6 Bioactivities',
+      color: '#be123c',
+      title: 'LPS 不直接伤细胞：经巨噬细胞级联致病',
+      en: 'LBP → CD14 → TLR4/MD2 → NF-κB → Cytokine storm',
+      points: [
+        '<strong>无特异性靶器官受体</strong>：LPS 不直接损伤组织细胞，而是作为外源性炎症诱导物触发天然免疫级联。',
+        '<strong>四步核心通路</strong>：脂质 A 入血 → 结合 <strong>LBP</strong> → 结合单核/巨噬细胞表面 <strong>CD14</strong> → 转运至 <strong>TLR4-MD2</strong> 复合体激活 → 激活 <strong>NF-κB</strong> 通路 → 大量释放 <strong>TNF-α、IL-1、IL-6</strong> 等促炎因子。',
+        '<strong>发热机制</strong>：仅 <strong>1–5 ng/kg</strong> 即可迅速致热，约 4 h 消退（IL-1/IL-6/TNF-α 抬高下丘脑体温调定点）。',
+        '<strong>高浓度重症</strong>：诱发<strong>内毒素休克</strong>（微循环障碍、低血压、代谢紊乱）及激活补体<strong>替代途径</strong>+组织因子致 <strong>DIC / Shwartzman 现象</strong>。'
+      ],
+      quote: 'LPS acting as an exogenous pyrogen stimulates monocytes/macrophages via LBP, CD14, TLR4-MD2 and NF-κB to release endogenous pyrogens (IL-1, IL-6, TNF-α), raising the hypothalamic thermostatic set point.'
+    }
+  };
+
+  function selectZone(id) {
+    document.querySelectorAll('.hs-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === id));
+    Object.keys(zones).forEach(k => {
+      const el = document.getElementById('svg-' + k);
+      if (el) el.classList.toggle('dimmed', k !== id);
+    });
+    const z = zones[id];
+    const panel = document.getElementById('diagram-detail');
+    panel.style.borderColor = z.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${z.color}">${z.badge}</span>
+      <h3 class="detail-title">${z.title}</h3>
+      <p class="detail-en">${z.en}</p>
+      <div class="detail-block">
+        <h3>核心考点拆解</h3>
+        <ul>${z.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>英文原句（大题可用）：</strong>${z.quote}</div>
+    `;
+  }
+
+  const dimensions = [
+    {
+      num: 1, hot: true,
+      title: '来源菌与编码基因', en: 'Producing Bacteria & Genes',
+      exo: '主要为 <strong>G⁺ 菌</strong>及<strong>部分 G⁻ 菌</strong>（痢疾志贺菌、鼠疫杆菌、霍乱弧菌、铜绿假单胞菌）；多由<strong>质粒/噬菌体</strong>编码。',
+      endo: '<strong>仅 G⁻ 菌</strong>（螺旋体、衣原体、立克次体也有）；由<strong>染色体基因</strong>编码。',
+      trap: '高频考混坑：并不是「只有 G⁺ 菌产外毒素」！霍乱弧菌、痢疾志贺菌、铜绿假单胞菌都是 G⁻ 菌，但也能产生强力外毒素；相反，<strong>内毒素只存在于 G⁻ 菌</strong>。',
+      enLine: 'Exotoxin: produced by G⁺ and some G⁻ bacteria (mostly plasmids/phages). Endotoxin: found only in G⁻ bacteria (chromosomal genes).'
+    },
+    {
+      num: 2, hot: false,
+      title: '存在部位与释放方式', en: 'Location & Mode of Release',
+      exo: '多数活菌胞内合成后<strong>主动分泌至胞外</strong>；少数（志贺菌、ETEC）需菌体裂解后释出。',
+      endo: 'G⁻ 菌<strong>细胞壁外膜固有成分</strong>，主要在<strong>细菌死亡裂解后</strong>释出（生长时仅少量释放）。',
+      trap: '易错细节：外毒素并非 100% 都由活菌分泌——痢疾志贺菌和产肠毒素大肠埃希菌（ETEC）的外毒素留在胞内，直到细菌破坏才释放。',
+      enLine: 'Exotoxin: released from the cell before or after lysis. Endotoxin: integral part of the Gram-negative outer cell wall, released mainly upon bacterial death/lysis.'
+    },
+    {
+      num: 3, hot: true,
+      title: '化学成分与分子结构', en: 'Chemical Nature & Structure',
+      exo: '<strong>蛋白质（Protein）</strong>；多为 <strong>A-B 亚单位型</strong>（A 管毒性酶活性，B 管结合受体并转运 A）。',
+      endo: '<strong>脂多糖（LPS）</strong>复合物；<strong>脂质 A（Lipid A）</strong>是毒性活性中心，无种属特异性。',
+      trap: '高频考混坑：① 外毒素致病的必要条件是 <strong>A-B 结构完整</strong>，但<strong>膜损伤毒素</strong>（成孔毒素、磷脂酶）是<strong>单肽链型</strong>非 A-B 结构；② LPS 最外层 O 抗原具种特异性，<strong>脂质 A 才决定毒性</strong>。',
+      enLine: 'Exotoxin: proteins encoded by genes (mostly A-B subunits). Endotoxin: lipopolysaccharide (LPS); Lipid A portion is responsible for toxicity.'
+    },
+    {
+      num: 4, hot: true,
+      title: '热稳定性与灭活条件', en: 'Heat Stability & Inactivation',
+      exo: '<strong>不耐热（Heat-labile）</strong>：多数 <strong>60–80℃ 10–30 min</strong> 灭活。',
+      endo: '<strong>极耐热（Heat-stable）</strong>：60℃ 数小时不失活，需 <strong>160℃ 2–4 小时</strong>才灭活。',
+      trap: '高频考混坑：① <strong>金黄色葡萄球菌肠毒素</strong>是外毒素里的耐热特例，<strong>100℃ 30 min 煮沸不坏</strong>；② 常规 121℃ 高压蒸汽灭菌虽杀死 G⁻ 菌，但<strong>无法灭活残留的耐热内毒素（热原质）</strong>！',
+      enLine: 'Exotoxin: heat-labile (60–80 °C, 10–30 min; exception: S. aureus enterotoxin resists 100 °C 30 min). Endotoxin: heat-stable (inactivated at 160 °C for 2–4 hrs).'
+    },
+    {
+      num: 5, hot: false,
+      title: '毒性强度与组织选择性', en: 'Toxicity & Tissue Specificity',
+      exo: '<strong>毒性极强</strong>，对组织器官具有<strong>高度选择性（器官特异性）</strong>，结合特异性细胞受体，病变特殊。',
+      endo: '<strong>毒性较弱/中等</strong>（几十–几百 μg 致死），<strong>无特异性细胞受体</strong>，对组织<strong>无选择性</strong>，效应相似。',
+      trap: '为什么所有 G⁻ 菌的内毒素引起的症状都差不多？因为其活性部分<strong>脂质 A 无种属特异性</strong>，且宿主细胞上没有针对不同菌的专属内毒素受体。',
+      enLine: 'Exotoxin: highly toxic and specific in effect on host tissues. Endotoxin: moderately/weakly toxic with non-specific, similar systemic effects; no specific cell receptors.'
+    },
+    {
+      num: 6, hot: false,
+      title: '临床表现与功能分类', en: 'Clinical Features & Classification',
+      exo: '分<strong>神经毒素、细胞毒素、肠毒素</strong>三类，各自引发独特临床表现（痉挛、溶血、剧烈水样泻等）。',
+      endo: '<strong>不分类</strong>，主要表现为非特异性全身炎症反应：发热、白细胞两相变化、低血压、休克、DIC。',
+      trap: '记牢三类外毒素代表：神经 → 破伤风痉挛毒素；细胞 → 链球菌溶血素；肠 → 霍乱毒素；艰难拟梭菌毒素 A/B 兼具肠毒素与细胞毒素双重效应。',
+      enLine: 'Exotoxins are divided into neurotoxins, cytotoxins, and enterotoxins. Endotoxin acts as a non-specific inducer of inflammation with similar pathological effects.'
+    },
+    {
+      num: 7, hot: true,
+      title: '抗原性与类毒素（Toxoid）', en: 'Antigenicity & Toxoid Production',
+      exo: '<strong>抗原性强</strong>；经 <strong>0.3%–0.4% 甲醛 3–4 周</strong>处理脱去 A 亚单位毒性、保留 B 亚单位免疫原性 → <strong>可制类毒素</strong>。',
+      endo: '<strong>抗原性弱</strong>；<strong>不能制成类毒素</strong>；诱生的抗体中和作用弱。',
+      trap: '高频考混坑：类毒素的本质是「<strong>无毒性 + 有免疫原性</strong>」，专门考脱毒条件（0.3%–0.4% 甲醛、3–4 周）及「为什么内毒素不能做类毒素（脂多糖免疫原性弱）」。',
+      enLine: 'Exotoxin: strong antigenicity; toxoids can be produced with 0.3%–0.4% formaldehyde for 3–4 weeks. Endotoxin: weakly immunogenic; no toxoid can be made from LPS.'
+    },
+    {
+      num: 8, hot: true,
+      title: '发热反应（致热原效应）', en: 'Pyrogenic Reaction (Fever)',
+      exo: '非共性致热原，通常不以典型致热原发热为主要共性表现。',
+      endo: '<strong>强致热性（外源性致热原）</strong>：具<strong>微量性（1–5 ng/kg）、即时性、短暂性（约 4 h 消退）</strong>。',
+      trap: '高频考混坑：内毒素本身是<strong>外源性致热原</strong>，不直接作用于下丘脑，而是刺激巨噬细胞释放<strong>内源性致热原（IL-1、IL-6、TNF-α）</strong>，再抬高下丘脑体温调节中枢调定点！',
+      enLine: 'LPS acts as an exogenous pyrogen (1–5 ng/kg), stimulating monocytes/macrophages to release endogenous pyrogens (IL-1, IL-6, TNF-α) that raise the hypothalamic set point.'
+    },
+    {
+      num: 9, hot: false,
+      title: '内毒素休克、DIC 与六大活性', en: 'Endotoxic Shock, DIC & 6 Activities',
+      exo: '按靶器官特异致病（如抑制神经递质、激活腺苷酸环化酶、破坏细胞膜），不以统一休克/DIC 谱为主。',
+      endo: '六大活性（<strong>热、白、休、凝、S、免</strong>）：发热、白细胞先降后升、<strong>内毒素休克</strong>、<strong>DIC</strong>（补体旁路+凝血）、<strong>Shwartzman 现象</strong>、适量<strong>增强非特异免疫</strong>。',
+      trap: '两个常考细节：① 早期白细胞减少是<strong>中性粒细胞贴壁重新分布，不是真正耗竭</strong>；② 内毒素第 6 条活性（适量增强非特异性免疫）是<strong>有益效应</strong>，别误以为全是有害的！',
+      enLine: 'Endotoxic shock (microcirculatory disturbance, hypotension, metabolic derangement) and DIC (alternative complement pathway + tissue factor) are key complications of G⁻ septicemia.'
+    },
+    {
+      num: 10, hot: false,
+      title: '常见代表菌与代表毒素', en: 'Classic Examples',
+      exo: '破伤风梭菌（痉挛毒素）、白喉棒状杆菌（白喉毒素）、金葡菌（肠毒素）、链球菌（溶血素）、霍乱弧菌（霍乱毒素）、痢疾志贺菌（志贺毒素）。',
+      endo: '大肠埃希菌、伤寒沙门菌、志贺菌、脑膜炎奈瑟菌、铜绿假单胞菌等<strong>一切 G⁻ 菌</strong>细胞壁 LPS。',
+      trap: '区分考题：痢疾志贺菌、霍乱弧菌、铜绿假单胞菌身为 G⁻ 菌，<strong>既能产外毒素，其细胞壁又自带内毒素 LPS</strong>！',
+      enLine: 'Classic exotoxins: tetanospasmin, streptolysin, cholera toxin, diphtheria toxin. Classic endotoxin source: LPS of all Gram-negative bacteria.'
+    }
+  ];
+
+  let currentFilter = 'all';
+  let openSet = new Set([1, 3, 4]);
+  let allExpanded = false;
+
+  function renderDims() {
+    const list = document.getElementById('dim-list');
+    const items = currentFilter === 'hot' ? dimensions.filter(d => d.hot) : dimensions;
+    list.innerHTML = items.map(d => {
+      const isOpen = openSet.has(d.num);
+      return `
+        <div class="dim-card ${isOpen ? 'open' : ''} ${d.hot ? 'confusable' : ''}">
+          <button type="button" class="dim-head" onclick="toggleDim(${d.num})" aria-expanded="${isOpen}">
+            <div class="dim-head-left">
+              <span class="dim-num">${d.num}</span>
+              <span class="dim-title">${d.title}</span>
+              <span class="dim-en">${d.en}</span>
+              ${d.hot ? '<span class="hot-pill">⭐ 极易考混</span>' : ''}
+            </div>
+            <span class="dim-arrow">${isOpen ? '收起 ▲' : '详情 ▼'}</span>
+          </button>
+          <div class="dim-summary">
+            <div class="col-box col-exo">
+              <span class="col-label">外毒素 Exotoxin</span>
+              <div>${d.exo}</div>
+            </div>
+            <div class="col-box col-endo">
+              <span class="col-label">内毒素 Endotoxin</span>
+              <div>${d.endo}</div>
+            </div>
+          </div>
+          <div class="dim-extra">
+            <div class="trap-box"><strong>⚡ 避坑提醒：</strong>${d.trap}</div>
+            <div class="bilingual-line"><strong>English Key Line:</strong> ${d.enLine}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleDim(num) {
+    if (openSet.has(num)) openSet.delete(num);
+    else openSet.add(num);
+    renderDims();
+  }
+
+  function setFilter(mode) {
+    currentFilter = mode;
+    document.getElementById('flt-all').classList.toggle('active', mode === 'all');
+    document.getElementById('flt-hot').classList.toggle('active', mode === 'hot');
+    renderDims();
+  }
+
+  function toggleExpandAll() {
+    allExpanded = !allExpanded;
+    if (allExpanded) dimensions.forEach(d => openSet.add(d.num));
+    else openSet.clear();
+    document.getElementById('btn-expand-all').textContent = allExpanded ? '全部收起' : '展开全部详情';
+    renderDims();
+  }
+
+  function switchMode(mode) {
+    const isDiagram = mode === 'diagram';
+    document.getElementById('tab-diagram').classList.toggle('active', isDiagram);
+    document.getElementById('tab-diagram').setAttribute('aria-selected', String(isDiagram));
+    document.getElementById('tab-table').classList.toggle('active', !isDiagram);
+    document.getElementById('tab-table').setAttribute('aria-selected', String(!isDiagram));
+    document.getElementById('panel-diagram').classList.toggle('active', isDiagram);
+    document.getElementById('panel-table').classList.toggle('active', !isDiagram);
+  }
+
+  const questions = [
+    {
+      stem: '1. 关于类毒素（Toxoid）的制备与免疫学机制，下列哪一项表述最准确？（Which statement about toxoid preparation is MOST accurate?）',
+      options: [
+        'A. 将 G⁻ 菌内毒素（LPS）经 0.3%–0.4% 甲醛处理 3–4 周，可制成高效类毒素疫苗',
+        'B. 外毒素经 0.3%–0.4% 甲醛作用 3–4 周，可破坏 A 亚单位毒性活性，同时保留 B 亚单位的免疫原性',
+        'C. 外毒素经 160℃ 干烤 2 小时脱去 B 亚单位结合力后，即成为类毒素',
+        'D. 类毒素因同时失去毒性和免疫原性，仅能用于被动免疫治疗'
+      ],
+      ans: 1,
+      exp: '正确选 B：外毒素为强抗原性蛋白质，经 0.3%–0.4% 甲醛作用 3–4 周后脱去毒性（废除 A 亚单位活性），仍保留免疫原性（B 亚单位结构完整），制成类毒素用于主动免疫；内毒素（LPS）抗原性弱，不能制成类毒素。'
+    },
+    {
+      stem: '2. 一批静脉注射液经 121℃ 20 min 高压蒸汽灭菌后细菌培养阴性，但微量（3 ng/kg）注入家兔静脉后仍迅速出现高热，约 4 小时后逐渐消退。最可能残留的致热物质及其彻底灭活条件是？',
+      options: [
+        'A. 破伤风痉挛外毒素；60–80℃ 加热 10–30 min 即可灭活',
+        'B. 链球菌溶血素；0.3% 甲醛处理即可彻底消除致热性',
+        'C. 革兰阴性菌内毒素（LPS / 脂质 A）；需 160℃ 干热 2–4 小时才可灭活',
+        'D. 金黄色葡萄球菌肠毒素；100℃ 煮沸 10 min 即可完全灭活'
+      ],
+      ans: 2,
+      exp: '正确选 C：内毒素（LPS，活性中心为脂质 A）极耐热，常规高压灭菌杀死了 G⁻ 菌却不能破坏其热原质，需 160℃ 2–4 小时才灭活；且其致热具有微量（1–5 ng/kg）、即时、短暂（4 h 消退）三大特点，经巨噬细胞释放 IL-1、IL-6、TNF-α 升高下丘脑调定点。注意 D 错在金葡菌肠毒素耐 100℃ 30 min 且不以 1–5 ng/kg 静脉热原反应为特征。'
+    },
+    {
+      stem: '3. 关于细菌外毒素（Exotoxin）的分子结构与作用特点，下列哪一项是错误的？（Which statement about exotoxin structure is INCORRECT?）',
+      options: [
+        'A. 经典 A-B 型外毒素中，A 亚单位（Active）决定毒性效应，B 亚单位（Binding）结合宿主细胞受体并介导 A 进入细胞',
+        'B. A-B 结构的完整性是经典 A-B 型外毒素发挥致病作用的必要条件',
+        'C. 膜损伤毒素（如成孔毒素、磷脂酶类）同样必须具备完整的 A-B 亚单位双链结构',
+        'D. 痢疾志贺菌、霍乱弧菌、铜绿假单胞菌虽为 G⁻ 菌，但均能产生外毒素'
+      ],
+      ans: 2,
+      exp: '正确选 C：膜损伤毒素属于细胞毒素的子集（含成孔毒素与分解卵磷脂的磷脂酶类），一般<strong>不具备 A-B 型结构</strong>，而是<strong>单肽链型毒素（single polypeptide chains）</strong>！A、B、D 均为完全正确的核心考点。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  selectZone('exo-ab');
+  renderDims();
+  renderQuiz();
+</script>
+</body>
+</html>

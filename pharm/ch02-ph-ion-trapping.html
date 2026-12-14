@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch02 pH 分配与离子捕获 · pH Partitioning &amp; Ion Trapping</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  /* Two-column Control Layout */
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .ctrl-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fafcff;
+  }
+  .ctrl-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .btn-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .preset-btn {
+    min-height: 50px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .preset-btn small { font-weight: 500; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .preset-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .preset-btn.active small { color: #1d4ed8; }
+  .preset-btn.active-acid {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991b1b;
+  }
+  .preset-btn.active-acid small { color: #b91c1c; }
+  .preset-btn.active-base {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #115e59;
+  }
+  .preset-btn.active-base small { color: #0f766e; }
+
+  /* Sliders */
+  .slider-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .range-wrap {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dbe3ef;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(23,32,51,0.28);
+  }
+  .ph-sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  @media (max-width: 520px) {
+    .ph-sliders { grid-template-columns: 1fr; }
+  }
+
+  /* Formula Banner */
+  .formula-bar {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .formula-eq {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* SVG Diagram */
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 8px;
+  }
+  svg { width: 100%; height: auto; display: block; min-width: 580px; }
+  .flow-bi {
+    stroke-dasharray: 8 6;
+    animation: dashBi 1.4s linear infinite;
+  }
+  @keyframes dashBi {
+    to { stroke-dashoffset: -28; }
+  }
+
+  /* Compartment Comparison Cards & Bars */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .comp-card {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fcfdff;
+  }
+  .comp-card.trapped {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+  }
+  .comp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .comp-head strong { font-size: 15px; }
+  .trap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .comp-card.trapped .trap-tag {
+    background: var(--purple);
+    color: #fff;
+  }
+  .calc-line {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 3px 0;
+  }
+  .calc-line b { color: var(--ink); }
+  .stack-bar {
+    height: 18px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: #e2e8f0;
+    margin: 8px 0 4px;
+  }
+  .seg-union { background: #2563eb; transition: width 0.3s ease; }
+  .seg-ion { background: #f97316; transition: width 0.3s ease; }
+  .stack-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Total Concentration Bars */
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-head .val { font-weight: 700; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bar-track {
+    height: 20px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .bar-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* Summary Grid */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-box.good { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+  .stat-box.warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .stat-box.purple { background: var(--purple-soft); border-color: #ddd6fe; color: #5b21b6; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 14px;
+  }
+  .explain-box strong { color: #1e3a8a; }
+
+  .key-terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .term-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13.2px;
+  }
+  .term-card b { color: #1e3a8a; display: block; margin-bottom: 4px; font-size: 13.8px; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .reset-btn:active { background: #f1f5f9; }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 药理学 · Ch02 药代动力学（吸收）&amp; Ch03（肾排泄）· 互动课件</div>
+    <h1>pH 分配与离子捕获：为什么弱酸被碱侧困住、弱碱被酸侧困住？</h1>
+    <p class="subtitle">Weak Acids &amp; Weak Bases, Henderson–Hasselbalch Equation, pH Partitioning, Ion Trapping &amp; Urinary Alkalinisation / Acidification</p>
+  </header>
+
+  <!-- Step 1: Interactive Controls -->
+  <section class="card">
+    <h2 class="section-title">第一步：选择药物（弱酸 / 弱碱）与生理隔室 <span class="pill">支持滑块自由探索</span></h2>
+
+    <div class="ctrl-grid">
+      <!-- Left: Drug Preset & pKa Slider -->
+      <div class="ctrl-panel">
+        <p class="ctrl-label">① 药物预设与 pKa 调节（Drug Preset &amp; pKa）</p>
+        <div class="btn-stack" role="group" aria-label="药物预设">
+          <button type="button" class="preset-btn active-acid" id="drug-acid" onclick="selectDrug('acid', 3.5)">
+            <span>弱酸药：阿司匹林 Aspirin（pKa = 3.5）</span>
+            <small>HA ⇌ H⁺ + A⁻ · 弱酸还有 warfarin、phenytoin、penicillins</small>
+          </button>
+          <button type="button" class="preset-btn" id="drug-base" onclick="selectDrug('base', 8.5)">
+            <span>弱碱药：吗啡 / 安非他明类弱碱（pKa = 8.5）</span>
+            <small>BH⁺ ⇌ B + H⁺ · 弱碱还有 propranolol、atropine、methamphetamine</small>
+          </button>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <span>自由调节药物 pKa（电离 50% 时的 pH）</span>
+            <span class="slider-val" id="pka-display">pKa = 3.5</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="slider-pka" min="1.0" max="11.0" step="0.1" value="3.5" aria-label="调节药物 pKa" oninput="onPkaChange(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Physiological Compartment Presets & pH Sliders -->
+      <div class="ctrl-panel">
+        <p class="ctrl-label">② 生理隔室预设（Physiological Compartments）</p>
+        <div class="btn-stack" role="group" aria-label="生理隔室预设">
+          <button type="button" class="preset-btn active" id="env-stomach" onclick="selectEnv('stomach')">
+            <span>胃液 (pH 1.5) ↔ 血浆 (pH 7.4)</span>
+            <small>Stomach ↔ Plasma · 观察胃内吸收与离子捕获</small>
+          </button>
+          <button type="button" class="preset-btn" id="env-norm-urine" onclick="selectEnv('norm_urine')">
+            <span>血浆 (pH 7.4) ↔ 正常尿液 (pH 6.0)</span>
+            <small>Plasma ↔ Normal Urine · 远曲小管重吸收基准</small>
+          </button>
+          <button type="button" class="preset-btn" id="env-alk-urine" onclick="selectEnv('alk_urine')">
+            <span>阿司匹林过量：血浆 (pH 7.4) ↔ 碱化尿液 NaHCO₃ (pH 8.0)</span>
+            <small>Alkalinised Urine · 碱化尿液截留 A⁻ 加速弱酸排泄</small>
+          </button>
+          <button type="button" class="preset-btn" id="env-acid-urine" onclick="selectEnv('acid_urine')">
+            <span>弱碱过量：血浆 (pH 7.4) ↔ 酸化尿液 NH₄Cl (pH 5.0)</span>
+            <small>Acidified Urine · 酸化尿液截留 BH⁺ 加速弱碱排泄</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fine-tune Compartment pH Sliders -->
+    <div class="ph-sliders">
+      <div>
+        <div class="slider-head">
+          <span id="phL-slider-label">左侧隔室 pH（胃液）</span>
+          <span class="slider-val" id="phL-display">pH = 1.5</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="slider-phL" min="1.0" max="9.0" step="0.1" value="1.5" aria-label="调节左侧隔室 pH" oninput="onPhChange('L', this.value)">
+        </div>
+      </div>
+      <div>
+        <div class="slider-head">
+          <span id="phR-slider-label">右侧隔室 pH（血浆）</span>
+          <span class="slider-val" id="phR-display">pH = 7.4</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="slider-phR" min="1.0" max="9.0" step="0.1" value="7.4" aria-label="调节右侧隔室 pH" oninput="onPhChange('R', this.value)">
+        </div>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <span><strong>当前 Henderson–Hasselbalch 方程：</strong></span>
+      <span class="formula-eq" id="hh-formula">log([A⁻] / [HA]) = pH − pKa &nbsp;⇒&nbsp; [A⁻] / [HA] = 10^(pH − pKa)</span>
+      <span style="font-size:12.5px; color:var(--muted);">pH 与 pKa 每差 1 单位，带电 : 不带电变化 10 倍</span>
+    </div>
+  </section>
+
+  <!-- Step 2: Dual-Compartment Lipid Bilayer SVG -->
+  <section class="card">
+    <h2 class="section-title">第二步：双隔室磷脂双分子层与离子捕获实时模拟</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 860 390" role="img" aria-label="双隔室磷脂双分子层跨膜平衡与离子捕获实时示意图">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+        </defs>
+
+        <!-- Left Compartment -->
+        <rect id="zone-L" x="10" y="10" width="356" height="370" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <text id="svg-name-L" x="28" y="38" font-size="16" font-weight="700" fill="#9a3412">胃液（Stomach）</text>
+        <rect x="256" y="18" width="96" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+        <text id="svg-ph-L" x="304" y="37" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">pH = 1.5</text>
+
+        <!-- Trap Badge Left -->
+        <g id="trap-badge-L" opacity="0">
+          <rect x="28" y="52" width="228" height="26" rx="13" fill="#7c3aed"/>
+          <text id="trap-badge-L-txt" x="142" y="69" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">🔒 离子捕获富集侧（高倍数）</text>
+        </g>
+
+        <!-- Right Compartment -->
+        <rect id="zone-R" x="494" y="10" width="356" height="370" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <text id="svg-name-R" x="512" y="38" font-size="16" font-weight="700" fill="#1e3a8a">血浆（Plasma）</text>
+        <rect x="740" y="18" width="96" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+        <text id="svg-ph-R" x="788" y="37" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">pH = 7.4</text>
+
+        <!-- Trap Badge Right -->
+        <g id="trap-badge-R" opacity="1">
+          <rect x="512" y="52" width="248" height="26" rx="13" fill="#7c3aed"/>
+          <text id="trap-badge-R-txt" x="636" y="69" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">🔒 离子捕获富集侧（7,866×）</text>
+        </g>
+
+        <!-- Phospholipid Bilayer Wall (Center) -->
+        <rect x="376" y="10" width="108" height="370" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="1.8"/>
+        <text x="430" y="32" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">磷脂双分子层</text>
+        <text x="430" y="47" font-size="10" fill="#a16207" text-anchor="middle">Lipid Bilayer</text>
+
+        <!-- Decorative Phospholipids (generated by JS for crispness) -->
+        <g id="bilayer-lipids"></g>
+
+        <!-- Unionised Free Diffusion Bridge -->
+        <rect x="360" y="114" width="140" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <line x1="344" y1="145" x2="516" y2="145" stroke="#2563eb" stroke-width="3.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" class="flow-bi"/>
+        <text id="bridge-union-top" x="430" y="134" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">不带电 HA 自由跨膜</text>
+        <text id="bridge-union-bot" x="430" y="167" font-size="10.2" font-weight="700" fill="#1e40af" text-anchor="middle">平衡时两侧 [HA] = 1.00 相等</text>
+
+        <!-- Ionised Blocked Barrier -->
+        <rect x="362" y="232" width="136" height="58" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text id="bridge-ion-top" x="430" y="255" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">✕ 带电 A⁻ 无法跨膜</text>
+        <text x="430" y="275" font-size="10.2" fill="#991b1b" text-anchor="middle">水溶性高 · 被截留于该侧</text>
+
+        <!-- Dynamic Particle Layers -->
+        <g id="particles-L"></g>
+        <g id="particles-R"></g>
+
+        <!-- Bottom Numeric Readouts inside SVG -->
+        <rect x="24" y="314" width="328" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text id="svg-sum-L1" x="188" y="336" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">[HA] = 1.00 &nbsp;|&nbsp; [A⁻] = 0.01</text>
+        <text id="svg-sum-L2" x="188" y="356" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">相对总量 = 1.01（不带电 99.0%）</text>
+
+        <rect x="508" y="314" width="328" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text id="svg-sum-R1" x="672" y="336" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">[HA] = 1.00 &nbsp;|&nbsp; [A⁻] = 7,943</text>
+        <text id="svg-sum-R2" x="672" y="356" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">相对总量 = 7,944（带电 99.99%）</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Step 3: Quantitative Calculation & Bar Charts -->
+  <section class="card">
+    <h2 class="section-title">第三步：Henderson–Hasselbalch 实时定量计算与浓度对比</h2>
+
+    <div class="comp-grid">
+      <div class="comp-card" id="card-L">
+        <div class="comp-head">
+          <strong id="card-title-L">左侧：胃液（pH 1.5）</strong>
+          <span class="trap-tag" id="tag-L">非富集侧</span>
+        </div>
+        <div class="calc-line" id="calc-L-1">pH − pKa = −2.0 → [A⁻] / [HA] = 0.01</div>
+        <div class="calc-line" id="calc-L-2">设不带电 [HA] = <b>1.00</b>，则带电 [A⁻] = <b>0.01</b>，总量 = <b>1.01</b></div>
+        <div class="stack-bar">
+          <div class="seg-union" id="seg-u-L" style="width:99%;"></div>
+          <div class="seg-ion" id="seg-i-L" style="width:1%;"></div>
+        </div>
+        <div class="stack-legend">
+          <span style="color:#1d4ed8;" id="leg-u-L">● 不带电（脂溶）：99.0%</span>
+          <span style="color:#c2410c;" id="leg-i-L">● 带电（截留）：1.0%</span>
+        </div>
+      </div>
+
+      <div class="comp-card trapped" id="card-R">
+        <div class="comp-head">
+          <strong id="card-title-R">右侧：血浆（pH 7.4）</strong>
+          <span class="trap-tag" id="tag-R">🔒 离子捕获侧</span>
+        </div>
+        <div class="calc-line" id="calc-R-1">pH − pKa = +3.9 → [A⁻] / [HA] = 7,943</div>
+        <div class="calc-line" id="calc-R-2">设不带电 [HA] = <b>1.00</b>，则带电 [A⁻] = <b>7,943</b>，总量 = <b>7,944</b></div>
+        <div class="stack-bar">
+          <div class="seg-union" id="seg-u-R" style="width:1%;"></div>
+          <div class="seg-ion" id="seg-i-R" style="width:99%;"></div>
+        </div>
+        <div class="stack-legend">
+          <span style="color:#1d4ed8;" id="leg-u-R">● 不带电（脂溶）：0.01%</span>
+          <span style="color:#c2410c;" id="leg-i-R">● 带电（截留）：99.99%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-head">
+          <span id="bar-label-L">左侧隔室总药物浓度（非解离 + 解离）</span>
+          <span class="val" id="bar-val-L">1.01</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-fill-L" style="width:14%; background:#2563eb;"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head">
+          <span id="bar-label-R">右侧隔室总药物浓度（非解离 + 解离）</span>
+          <span class="val" id="bar-val-R">7,944</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-fill-R" style="width:92%; background:#7c3aed;"></div></div>
+      </div>
+    </div>
+    <p class="bar-note">注：总浓度条形图采用对数刻度（log₁₀）绘制，以便在同屏清晰对比跨越数个数量级的浓度差；右侧数值为 Henderson–Hasselbalch 方程精确计算结果（以两侧相等的非解离态浓度 = 1 为基准）。</p>
+
+    <div class="summary-grid">
+      <div class="stat-box purple">
+        <div class="k">两侧总浓度比值（富集倍数）</div>
+        <div class="v" id="stat-ratio">血浆 : 胃液 = 7,866 : 1</div>
+      </div>
+      <div class="stat-box good" id="stat-rule-box">
+        <div class="k">离子捕获方向规律</div>
+        <div class="v" id="stat-rule">弱酸被高 pH（碱侧）捕获</div>
+      </div>
+      <div class="stat-box" id="stat-clin-box">
+        <div class="k">临床吸收 / 排泄后果</div>
+        <div class="v" id="stat-clin">易入血并困于血浆（口服仍主在小肠吸收）</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explain-text">
+      <strong>实时解读：</strong>阿司匹林（弱酸，pKa 3.5）在强酸胃液（pH 1.5）中 <strong>99.0% 不带电（HA）</strong>，可自由跨膜进入血浆（pH 7.4）；入血后因 pH 远高于 pKa，瞬间 <strong>99.99% 解离为带电 A⁻</strong> 无法返回，导致血浆总浓度高达胃液的约 <strong>7,866 倍</strong>（提示：把右侧血浆 pH 拖到 7.5，即可重现课件标准手算例题 <strong>9,902 : 1</strong>！）。
+    </div>
+
+    <div class="key-terms">
+      <div class="term-card">
+        <b>两条必背总口诀（Ch02 §6–7）</b>
+        • <strong>同性不电离（易跨膜）：</strong>弱酸在酸中不带电（HA），弱碱在碱中不带电（B）。<br>
+        • <strong>异性被困住（离子捕获）：</strong>平衡时两侧<strong>不带电浓度相等</strong>；弱酸浓集在<strong>高 pH（碱侧）</strong>，弱碱浓集在<strong>低 pH（酸侧）</strong>。
+      </div>
+      <div class="term-card">
+        <b>过量中毒的尿液 pH 调控（Ch03 §11）</b>
+        • <strong>弱酸过量（如阿司匹林）：</strong>口服 <strong>碳酸氢钠 NaHCO₃</strong> 碱化尿液 → 尿中解离为 A⁻ ↑ → 阻止远曲小管被动重吸收 → 排泄大幅加快。<br>
+        • <strong>弱碱过量（如甲基苯丙胺 pKa 9.9）：</strong>给 <strong>氯化铵 NH₄Cl</strong> 酸化尿液 → 尿中质子化为 BH⁺ ↑ → 阻止重吸收 → 排泄加快（pH 8 → 5 尿/血比值增 1,000 倍）。
+      </div>
+      <div class="term-card">
+        <b>高危考场陷阱（Ch02 §9）</b>
+        • 问：「弱酸在胃里几乎完全不电离，所以口服阿司匹林主要在胃吸收吗？」<br>
+        • <strong>错！</strong>几乎所有口服药主要吸收场所仍是<strong>小肠</strong>，因为<strong>小肠微绒毛的表面积远大于胃</strong>！
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: 3 Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">第四步：3 道定量计算与临床推理小测 <span class="pill">即时解析</span></h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU212 Ch02 &amp; Ch03 药代动力学互动课件 · 单文件离线可用 · 依据 2026 课件 L3–4 &amp; L7–8 制作</footer>
+</div>
+
+<script>
+  const ENVS = {
+    stomach:    { nameL: '胃液（Stomach）', nameR: '血浆（Plasma）', phL: 1.5, phR: 7.4 },
+    norm_urine: { nameL: '血浆（Plasma）',  nameR: '正常尿液（Normal Urine）', phL: 7.4, phR: 6.0 },
+    alk_urine:  { nameL: '血浆（Plasma）',  nameR: '碱化尿液 NaHCO₃（Alkalinised）', phL: 7.4, phR: 8.0 },
+    acid_urine: { nameL: '血浆（Plasma）',  nameR: '酸化尿液 NH₄Cl（Acidified）', phL: 7.4, phR: 5.0 }
+  };
+
+  let drugType = 'acid'; // 'acid' | 'base'
+  let pKa = 3.5;
+  let envKey = 'stomach';
+  let phL = 1.5;
+  let phR = 7.4;
+
+  // Draw crisp static phospholipids in the center bilayer once
+  function initBilayer() {
+    const g = document.getElementById('bilayer-lipids');
+    let html = '';
+    const ys = [68, 86, 104, 194, 212, 304, 322, 340, 358];
+    ys.forEach(y => {
+      html += `<circle cx="392" cy="${y}" r="6.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.3"/>`;
+      html += `<line x1="399" y1="${y-2}" x2="424" y2="${y-2}" stroke="#ca8a04" stroke-width="1.5"/>`;
+      html += `<line x1="399" y1="${y+2}" x2="424" y2="${y+2}" stroke="#ca8a04" stroke-width="1.5"/>`;
+      html += `<circle cx="468" cy="${y}" r="6.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.3"/>`;
+      html += `<line x1="461" y1="${y-2}" x2="436" y2="${y-2}" stroke="#ca8a04" stroke-width="1.5"/>`;
+      html += `<line x1="461" y1="${y+2}" x2="436" y2="${y+2}" stroke="#ca8a04" stroke-width="1.5"/>`;
+    });
+    g.innerHTML = html;
+  }
+
+  function selectDrug(type, newPka) {
+    drugType = type;
+    pKa = newPka;
+    document.getElementById('slider-pka').value = pKa.toFixed(1);
+    renderAll();
+  }
+
+  function onPkaChange(val) {
+    pKa = parseFloat(val);
+    renderAll();
+  }
+
+  function selectEnv(key) {
+    envKey = key;
+    phL = ENVS[key].phL;
+    phR = ENVS[key].phR;
+    // Smart pedagogical pairing for overdose presets
+    if (key === 'alk_urine') {
+      drugType = 'acid';
+      pKa = 3.5;
+      document.getElementById('slider-pka').value = '3.5';
+    } else if (key === 'acid_urine') {
+      drugType = 'base';
+      pKa = 8.5;
+      document.getElementById('slider-pka').value = '8.5';
+    }
+    document.getElementById('slider-phL').value = phL.toFixed(1);
+    document.getElementById('slider-phR').value = phR.toFixed(1);
+    renderAll();
+  }
+
+  function onPhChange(side, val) {
+    if (side === 'L') phL = parseFloat(val);
+    else phR = parseFloat(val);
+    renderAll();
+  }
+
+  function calcSide(pH) {
+    const diff = drugType === 'acid' ? (pH - pKa) : (pKa - pH);
+    const ion = Math.pow(10, diff); // relative to unionised = 1
+    const total = 1 + ion;
+    const pctU = (1 / total) * 100;
+    const pctI = (ion / total) * 100;
+    return { diff: pH - pKa, ion, total, pctU, pctI };
+  }
+
+  function fmtNum(v) {
+    if (!isFinite(v)) return '∞';
+    if (v >= 1e6) {
+      const exp = Math.floor(Math.log10(v));
+      const mant = v / Math.pow(10, exp);
+      return `${mant.toFixed(2)}×10^${exp}`;
+    }
+    if (v >= 1000) return Math.round(v).toLocaleString('en-US');
+    if (v >= 100) return v.toFixed(0);
+    if (v >= 10) return v.toFixed(1);
+    if (v >= 0.01) return v.toFixed(2);
+    if (v === 0) return '0';
+    const exp = Math.floor(Math.log10(v));
+    const mant = v / Math.pow(10, exp);
+    return `${mant.toFixed(1)}×10^${exp}`;
+  }
+
+  function fmtPct(p) {
+    if (p > 99.99) return '>99.99%';
+    if (p < 0.01) return '<0.01%';
+    if (p >= 99.5 || p <= 0.5) return p.toFixed(2) + '%';
+    return p.toFixed(1) + '%';
+  }
+
+  function phZoneStyle(pH) {
+    if (pH <= 3.5) return { fill: '#fff1f2', stroke: '#fda4af', title: '#9f1239' };
+    if (pH <= 6.4) return { fill: '#fffbeb', stroke: '#fcd34d', title: '#92400e' };
+    if (pH <= 7.6) return { fill: '#eff6ff', stroke: '#93c5fd', title: '#1e3a8a' };
+    return { fill: '#f0fdfa', stroke: '#5eead4', title: '#115e59' };
+  }
+
+  function drawParticles(groupId, xStart, ionConc, unionSym, ionSym) {
+    const g = document.getElementById(groupId);
+    let html = '';
+    // Always 4 unionised blue molecules on both sides to show equal concentration at equilibrium
+    const unionCoords = [
+      [xStart + 36, 114], [xStart + 106, 134], [xStart + 184, 116], [xStart + 258, 136]
+    ];
+    unionCoords.forEach(([x, y]) => {
+      html += `<g>
+        <circle cx="${x}" cy="${y}" r="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="${x}" y="${y+4}" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">${unionSym}</text>
+      </g>`;
+    });
+
+    // Ionised molecules count mapped cleanly on log scale (0 to 18) so high trapping looks visibly packed
+    let ionCount = 0;
+    if (ionConc >= 0.08) {
+      ionCount = Math.max(1, Math.min(18, Math.round(3.2 * (Math.log10(ionConc) + 1.15))));
+    }
+    const cols = 6;
+    for (let i = 0; i < ionCount; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const x = xStart + 30 + col * 52 + (row % 2 === 1 ? 14 : 0);
+      const y = 190 + row * 38;
+      html += `<g>
+        <circle cx="${x}" cy="${y}" r="14.5" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="${x}" y="${y+4}" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">${ionSym}</text>
+      </g>`;
+    }
+    if (ionCount === 0) {
+      html += `<text x="${xStart + 158}" y="236" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">带电 ${ionSym} 极少（&lt;1%），几乎全部保持不带电 ${unionSym}</text>`;
+    }
+    g.innerHTML = html;
+  }
+
+  function renderAll() {
+    // Update drug preset buttons
+    document.getElementById('drug-acid').className = 'preset-btn' + (drugType === 'acid' ? ' active-acid' : '');
+    document.getElementById('drug-base').className = 'preset-btn' + (drugType === 'base' ? ' active-base' : '');
+
+    // Update env preset buttons
+    ['stomach', 'norm_urine', 'alk_urine', 'acid_urine'].forEach(k => {
+      const idMap = { stomach: 'env-stomach', norm_urine: 'env-norm-urine', alk_urine: 'env-alk-urine', acid_urine: 'env-acid-urine' };
+      document.getElementById(idMap[k]).className = 'preset-btn' + (envKey === k ? ' active' : '');
+    });
+
+    // Update slider readouts
+    const env = ENVS[envKey];
+    document.getElementById('pka-display').textContent = `pKa = ${pKa.toFixed(1)}`;
+    document.getElementById('phL-display').textContent = `pH = ${phL.toFixed(1)}`;
+    document.getElementById('phR-display').textContent = `pH = ${phR.toFixed(1)}`;
+    document.getElementById('phL-slider-label').textContent = `左侧隔室 pH（${env.nameL.split('（')[0]}）`;
+    document.getElementById('phR-slider-label').textContent = `右侧隔室 pH（${env.nameR.split('（')[0]}）`;
+
+    const uSym = drugType === 'acid' ? 'HA' : 'B';
+    const iSym = drugType === 'acid' ? 'A⁻' : 'BH⁺';
+
+    // Formula bar
+    document.getElementById('hh-formula').textContent = drugType === 'acid'
+      ? 'log([A⁻] / [HA]) = pH − pKa  ⇒  [A⁻] / [HA] = 10^(pH − pKa)'
+      : 'log([B] / [BH⁺]) = pH − pKa  ⇒  [BH⁺] / [B] = 10^(pKa − pH)';
+
+    // Calculations
+    const L = calcSide(phL);
+    const R = calcSide(phR);
+
+    const ratioRL = R.total / L.total;
+    const ratioLR = L.total / R.total;
+    let trappedSide = 'none';
+    let fold = 1;
+    if (ratioRL > 1.08) { trappedSide = 'R'; fold = ratioRL; }
+    else if (ratioLR > 1.08) { trappedSide = 'L'; fold = ratioLR; }
+
+    // SVG styling & text
+    const stL = phZoneStyle(phL);
+    const stR = phZoneStyle(phR);
+    document.getElementById('zone-L').setAttribute('fill', stL.fill);
+    document.getElementById('zone-L').setAttribute('stroke', stL.stroke);
+    document.getElementById('svg-name-L').textContent = env.nameL;
+    document.getElementById('svg-name-L').setAttribute('fill', stL.title);
+    document.getElementById('svg-ph-L').textContent = `pH = ${phL.toFixed(1)}`;
+
+    document.getElementById('zone-R').setAttribute('fill', stR.fill);
+    document.getElementById('zone-R').setAttribute('stroke', stR.stroke);
+    document.getElementById('svg-name-R').textContent = env.nameR;
+    document.getElementById('svg-name-R').setAttribute('fill', stR.title);
+    document.getElementById('svg-ph-R').textContent = `pH = ${phR.toFixed(1)}`;
+
+    document.getElementById('bridge-union-top').textContent = `不带电 ${uSym} 自由跨膜`;
+    document.getElementById('bridge-union-bot').textContent = `平衡时两侧 [${uSym}] = 1.00 相等`;
+    document.getElementById('bridge-ion-top').textContent = `✕ 带电 ${iSym} 无法跨膜`;
+
+    // Trap badges
+    const bL = document.getElementById('trap-badge-L');
+    const bR = document.getElementById('trap-badge-R');
+    bL.setAttribute('opacity', trappedSide === 'L' ? '1' : '0');
+    bR.setAttribute('opacity', trappedSide === 'R' ? '1' : '0');
+    if (trappedSide === 'L') {
+      document.getElementById('trap-badge-L-txt').textContent = `🔒 离子捕获富集侧（${fmtNum(fold)}×）`;
+    } else if (trappedSide === 'R') {
+      document.getElementById('trap-badge-R-txt').textContent = `🔒 离子捕获富集侧（${fmtNum(fold)}×）`;
+    }
+
+    // SVG particles
+    drawParticles('particles-L', 24, L.ion, uSym, iSym);
+    drawParticles('particles-R', 508, R.ion, uSym, iSym);
+
+    // SVG bottom readouts
+    document.getElementById('svg-sum-L1').textContent = `[${uSym}] = 1.00  |  [${iSym}] = ${fmtNum(L.ion)}`;
+    document.getElementById('svg-sum-L2').textContent = `相对总量 = ${fmtNum(L.total)}（带电 ${fmtPct(L.pctI)}）`;
+    document.getElementById('svg-sum-L2').setAttribute('fill', trappedSide === 'L' ? '#7c3aed' : '#1d4ed8');
+
+    document.getElementById('svg-sum-R1').textContent = `[${uSym}] = 1.00  |  [${iSym}] = ${fmtNum(R.ion)}`;
+    document.getElementById('svg-sum-R2').textContent = `相对总量 = ${fmtNum(R.total)}（带电 ${fmtPct(R.pctI)}）`;
+    document.getElementById('svg-sum-R2').setAttribute('fill', trappedSide === 'R' ? '#7c3aed' : '#1d4ed8');
+
+    // Step 3 Compartment Cards
+    document.getElementById('card-L').className = 'comp-card' + (trappedSide === 'L' ? ' trapped' : '');
+    document.getElementById('card-R').className = 'comp-card' + (trappedSide === 'R' ? ' trapped' : '');
+    document.getElementById('card-title-L').textContent = `左侧：${env.nameL.split('（')[0]}（pH ${phL.toFixed(1)}）`;
+    document.getElementById('card-title-R').textContent = `右侧：${env.nameR.split('（')[0]}（pH ${phR.toFixed(1)}）`;
+    document.getElementById('tag-L').textContent = trappedSide === 'L' ? '🔒 离子捕获富集侧' : (trappedSide === 'none' ? '两侧接近相等' : '浓度较低侧');
+    document.getElementById('tag-R').textContent = trappedSide === 'R' ? '🔒 离子捕获富集侧' : (trappedSide === 'none' ? '两侧接近相等' : '浓度较低侧');
+
+    const signL = (phL - pKa) >= 0 ? '+' : '';
+    const signR = (phR - pKa) >= 0 ? '+' : '';
+    if (drugType === 'acid') {
+      document.getElementById('calc-L-1').textContent = `pH − pKa = ${signL}${(phL - pKa).toFixed(1)} → [A⁻]/[HA] = ${fmtNum(L.ion)}`;
+      document.getElementById('calc-R-1').textContent = `pH − pKa = ${signR}${(phR - pKa).toFixed(1)} → [A⁻]/[HA] = ${fmtNum(R.ion)}`;
+    } else {
+      const dL = pKa - phL, dR = pKa - phR;
+      document.getElementById('calc-L-1').textContent = `pKa − pH = ${dL >= 0 ? '+' : ''}${dL.toFixed(1)} → [BH⁺]/[B] = ${fmtNum(L.ion)}`;
+      document.getElementById('calc-R-1').textContent = `pKa − pH = ${dR >= 0 ? '+' : ''}${dR.toFixed(1)} → [BH⁺]/[B] = ${fmtNum(R.ion)}`;
+    }
+    document.getElementById('calc-L-2').innerHTML = `设不带电 [${uSym}] = <b>1.00</b>，带电 [${iSym}] = <b>${fmtNum(L.ion)}</b>，总量 = <b>${fmtNum(L.total)}</b>`;
+    document.getElementById('calc-R-2').innerHTML = `设不带电 [${uSym}] = <b>1.00</b>，带电 [${iSym}] = <b>${fmtNum(R.ion)}</b>，总量 = <b>${fmtNum(R.total)}</b>`;
+
+    document.getElementById('seg-u-L').style.width = `${Math.max(0.5, L.pctU)}%`;
+    document.getElementById('seg-i-L').style.width = `${Math.max(0.5, L.pctI)}%`;
+    document.getElementById('seg-u-R').style.width = `${Math.max(0.5, R.pctU)}%`;
+    document.getElementById('seg-i-R').style.width = `${Math.max(0.5, R.pctI)}%`;
+    document.getElementById('leg-u-L').textContent = `● 不带电 ${uSym}：${fmtPct(L.pctU)}`;
+    document.getElementById('leg-i-L').textContent = `● 带电 ${iSym}：${fmtPct(L.pctI)}`;
+    document.getElementById('leg-u-R').textContent = `● 不带电 ${uSym}：${fmtPct(R.pctU)}`;
+    document.getElementById('leg-i-R').textContent = `● 带电 ${iSym}：${fmtPct(R.pctI)}`;
+
+    // Log-scale total concentration comparison bars
+    const logL = Math.log10(Math.max(1, L.total)) + 0.6;
+    const logR = Math.log10(Math.max(1, R.total)) + 0.6;
+    const maxLog = Math.max(logL, logR, 1.5);
+    const wL = Math.max(8, Math.min(100, (logL / maxLog) * 96));
+    const wR = Math.max(8, Math.min(100, (logR / maxLog) * 96));
+
+    document.getElementById('bar-label-L').textContent = `左侧（${env.nameL.split('（')[0]}，pH ${phL.toFixed(1)}）相对总浓度`;
+    document.getElementById('bar-label-R').textContent = `右侧（${env.nameR.split('（')[0]}，pH ${phR.toFixed(1)}）相对总浓度`;
+    document.getElementById('bar-val-L').textContent = fmtNum(L.total);
+    document.getElementById('bar-val-R').textContent = fmtNum(R.total);
+    const bfL = document.getElementById('bar-fill-L');
+    const bfR = document.getElementById('bar-fill-R');
+    bfL.style.width = wL.toFixed(1) + '%';
+    bfR.style.width = wR.toFixed(1) + '%';
+    bfL.style.background = trappedSide === 'L' ? '#7c3aed' : '#2563eb';
+    bfR.style.background = trappedSide === 'R' ? '#7c3aed' : '#2563eb';
+
+    // Summary stats & dynamic clinical explanation
+    const shortL = env.nameL.split('（')[0];
+    const shortR = env.nameR.split('（')[0];
+    if (trappedSide === 'R') {
+      document.getElementById('stat-ratio').textContent = `${shortR} : ${shortL} = ${fmtNum(fold)} : 1`;
+    } else if (trappedSide === 'L') {
+      document.getElementById('stat-ratio').textContent = `${shortL} : ${shortR} = ${fmtNum(fold)} : 1`;
+    } else {
+      document.getElementById('stat-ratio').textContent = `两侧约 1 : 1（无显著离子捕获）`;
+    }
+
+    document.getElementById('stat-rule').textContent = drugType === 'acid'
+      ? '弱酸被高 pH（更碱）一侧捕获'
+      : '弱碱被低 pH（更酸）一侧捕获';
+
+    const clinBox = document.getElementById('stat-clin-box');
+    const clinTxt = document.getElementById('stat-clin');
+    const explain = document.getElementById('explain-text');
+
+    if (envKey === 'stomach') {
+      if (drugType === 'acid') {
+        clinBox.className = 'stat-box good';
+        clinTxt.textContent = '胃中多不带电，跨膜后被血浆捕获';
+        explain.innerHTML = `<strong>弱酸（pKa ${pKa.toFixed(1)}）在胃（pH ${phL.toFixed(1)}）↔ 血浆（pH ${phR.toFixed(1)}）：</strong>胃内弱酸主要呈不带电脂溶态（<strong>${fmtPct(L.pctU)}</strong>）可穿过胃黏膜；进入较高 pH 的血浆后大量解离成带电 <strong>A⁻（${fmtPct(R.pctI)}）</strong> 被困在血浆侧（血浆 : 胃液 ≈ <strong>${fmtNum(ratioRL)} : 1</strong>）。提示：拖动血浆 pH 至 7.5（pKa 3.5），即可看到课件手算例题的 <strong>9,902 : 1</strong>！仍要牢记：口服药主要吸收场所仍是<strong>小肠</strong>（表面积远大于胃）。`;
+      } else {
+        clinBox.className = 'stat-box warn';
+        clinTxt.textContent = '胃内高度质子化（BH⁺），几乎不能在胃吸收';
+        explain.innerHTML = `<strong>弱碱（pKa ${pKa.toFixed(1)}）在胃（pH ${phL.toFixed(1)}）↔ 血浆（pH ${phR.toFixed(1)}）：</strong>强酸胃液中弱碱 <strong>${fmtPct(L.pctI)}</strong> 带正电（BH⁺），几乎无法穿过胃黏膜，甚至会从血浆反被「离子捕获」到胃液中（胃液 : 血浆 ≈ <strong>${fmtNum(ratioLR)} : 1</strong>），必须到达 pH 较高、表面积巨大的小肠后才能充分吸收。`;
+      }
+    } else {
+      // Plasma <-> Urine scenarios
+      const urineTraps = (trappedSide === 'R');
+      if (urineTraps) {
+        clinBox.className = 'stat-box good';
+        clinTxt.textContent = `尿液捕获 ${iSym}（${fmtNum(ratioRL)}×）→ 阻止重吸收、排泄加快！`;
+      } else if (trappedSide === 'L') {
+        clinBox.className = 'stat-box warn';
+        clinTxt.textContent = `血浆侧更易捕获 → 尿中重吸收↑、排泄变慢`;
+      } else {
+        clinBox.className = 'stat-box';
+        clinTxt.textContent = `尿/血比值接近 1 : 1（排泄影响较小）`;
+      }
+
+      if (drugType === 'acid' && phR > phL) {
+        explain.innerHTML = `<strong>弱酸过量抢救原理（碱化尿液 NaHCO₃）：</strong>将尿液碱化至 <strong>pH ${phR.toFixed(1)}</strong>（高于血浆 pH ${phL.toFixed(1)}）后，肾小管液中的弱酸 <strong>${fmtPct(R.pctI)}</strong> 解离为带负电的 <strong>A⁻</strong>，无法在远曲小管被动重吸收回血，总浓度被捕获在尿液侧（尿 : 血 ≈ <strong>${fmtNum(ratioRL)} : 1</strong>；比正常尿 pH 6.0 高出约 100 倍），显著加速阿司匹林等弱酸排出！`;
+      } else if (drugType === 'acid' && phR < phL) {
+        explain.innerHTML = `<strong>对比观察（偏酸尿液 + 弱酸）：</strong>当尿液 pH（${phR.toFixed(1)}）低于血浆 pH（${phL.toFixed(1)}）时，弱酸在尿液中保留更高比例的不带电 <strong>HA</strong>，顺浓度梯度在远曲小管被被动重吸收回血（血浆 : 尿液 ≈ <strong>${fmtNum(ratioLR)} : 1</strong>），排泄明显变慢。因此阿司匹林过量时<strong>绝不能酸化尿液</strong>，必须用 <strong>NaHCO₃ 碱化尿液</strong>！`;
+      } else if (drugType === 'base' && phR < phL) {
+        explain.innerHTML = `<strong>弱碱过量抢救原理（酸化尿液 NH₄Cl）：</strong>将尿液酸化至 <strong>pH ${phR.toFixed(1)}</strong>（低于血浆 pH ${phL.toFixed(1)}）后，肾小管液中的弱碱 <strong>${fmtPct(R.pctI)}</strong> 质子化为带正电的 <strong>BH⁺</strong>，无法穿过远曲小管膜重吸收回血，被强力捕获在尿液中（尿 : 血 ≈ <strong>${fmtNum(ratioRL)} : 1</strong>），大幅加速排泄！试着把 pKa 滑到 <strong>9.9</strong>，可验证课件中甲基苯丙胺（methamphetamine）酸化尿促排现象。`;
+      } else {
+        explain.innerHTML = `<strong>对比观察（碱化尿液 + 弱碱）：</strong>当尿液 pH（${phR.toFixed(1)}）高于血浆 pH（${phL.toFixed(1)}）时，弱碱在尿液中不带电 <strong>B</strong> 的比例升高，更容易经远曲小管被动重吸收回血（血浆 : 尿液 ≈ <strong>${fmtNum(ratioLR)} : 1</strong>），导致弱碱排泄大幅减慢！因此弱碱过量须用 <strong>NH₄Cl 酸化尿液</strong>，而非碱化。`;
+      }
+    }
+  }
+
+  // 3 Quantitative & Clinical Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. 阿司匹林（aspirin，弱酸，pKa = 3.5）分布在胃（pH 1.5）与血浆（pH 7.5）之间并达到跨膜平衡。下列关于平衡态的叙述与总浓度比值哪项完全正确？',
+      options: [
+        'A. 两侧带电 A⁻ 的浓度相等；胃 : 血浆总浓度比约 9,902 : 1',
+        'B. 两侧不带电 HA 的浓度相等；血浆 : 胃总浓度比约 9,902 : 1（弱酸被高 pH 的血浆捕获）',
+        'C. 两侧总药物浓度相等（1 : 1），因为被动扩散总是让总浓度相等',
+        'D. 两侧不带电 HA 相等；血浆 : 胃总浓度比约 100 : 1'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch02 §7 标准算例）：只有不带电 HA 能跨膜，故平衡时两侧 [HA] 相等（设均为 100）。胃（pH 1.5）pH−pKa = −2 → A⁻ = 1，总量 101；血浆（pH 7.5）pH−pKa = +4 → A⁻ = 1,000,000，总量 1,000,100；血浆 : 胃 = 1,000,100 : 101 ≈ 9,902 : 1。'
+    },
+    {
+      stem: '2. 急诊接诊一名阿司匹林（弱酸）过量中毒患者，临床常口服碳酸氢钠（NaHCO₃）碱化尿液。其加速肾排泄的核心药理学机制是什么？',
+      options: [
+        'A. 碱化尿液使阿司匹林在肾小管液中主要变为不带电 HA，更容易经远曲小管被动分泌入尿',
+        'B. 碳酸氢钠与阿司匹林在血浆白蛋白上竞争结合位点，增加肾小球滤过',
+        'C. 碱化尿液使远曲小管尿液中更多阿司匹林解离为带电 A⁻，减少其被动重吸收回血（离子捕获），从而加快随尿排出',
+        'D. 碱化尿液直接诱导肝脏 CYP450 酶，使阿司匹林在 1 小时内完全代谢失活'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch02 §7、Ch03 §11）：远曲小管只被动重吸收脂溶性、不带电的分子。口服 NaHCO₃ 升高尿液 pH 后，弱酸阿司匹林在尿中更多解离为带电 A⁻，无法跨膜重吸收而被「困在尿中」加快排泄。'
+    },
+    {
+      stem: '3. 某弱碱性药物 pKa = 8.5，在血浆（pH 7.5）中其带电形式 BH⁺ 与不带电形式 B 的比值约为多少？若临床遇到弱碱（如甲基苯丙胺）过量中毒，应如何调节尿液 pH 促排？',
+      options: [
+        'A. BH⁺ : B = 10 : 1（约 91% 带电）；给予氯化铵（NH₄Cl）酸化尿液，增加尿中 BH⁺ 以减少重吸收',
+        'B. BH⁺ : B = 1 : 10（约 9% 带电）；给予碳酸氢钠（NaHCO₃）碱化尿液以加快排泄',
+        'C. BH⁺ : B = 100 : 1（约 99% 带电）；给予碳酸氢钠（NaHCO₃）碱化尿液以加快排泄',
+        'D. BH⁺ : B = 1 : 1（50% 带电）；调节尿液 pH 对弱碱排泄没有影响'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch02 §6 例题、Ch03 §11）：代入弱碱 Henderson–Hasselbalch 方程 log([B]/[BH⁺]) = pH − pKa = 7.5 − 8.5 = −1，得 [B]/[BH⁺] = 1/10，即 BH⁺ : B = 10 : 1（带电占 10/11 ≈ 91%）。弱碱过量需用 NH₄Cl 酸化尿液，使其在尿中充分质子化为 BH⁺，阻止重吸收、加快排泄。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  initBilayer();
+  renderAll();
+  renderQuiz();
+</script>
+</body>
+</html>

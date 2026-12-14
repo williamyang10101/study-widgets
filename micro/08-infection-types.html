@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>08 细菌感染的临床类型与全身感染五型判读 · Clinical Types of Bacterial Infection</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff;
+    --red: #dc2626; --red-soft: #fef2f2;
+    --amber: #d97706; --amber-soft: #fffbeb;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  /* Module 1: 3 Outcome Cards */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) {
+    .outcome-grid { grid-template-columns: 1fr; }
+  }
+  .out-btn {
+    min-height: 76px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .out-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .out-btn strong { font-size: 15px; }
+  .out-btn small { font-size: 12px; color: var(--muted); }
+  .out-btn[data-out="inapparent"] .tag { background: var(--teal-soft); color: var(--teal); }
+  .out-btn[data-out="apparent"] .tag { background: var(--red-soft); color: var(--red); }
+  .out-btn[data-out="carrier"] .tag { background: var(--amber-soft); color: var(--amber); }
+  .out-btn.active[data-out="inapparent"] { border-color: var(--teal); background: var(--teal-soft); }
+  .out-btn.active[data-out="apparent"] { border-color: var(--red); background: var(--red-soft); }
+  .out-btn.active[data-out="carrier"] { border-color: var(--amber); background: var(--amber-soft); }
+
+  .stage-2col {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .stage-2col { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .svg-node { cursor: pointer; transition: opacity 0.2s ease; }
+  .svg-node.dimmed { opacity: 0.28; }
+  .pulse { animation: pulseAnim 1.5s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.6px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Module 2: Systemic Infection 5-Type Diagnostic Lab */
+  .preset-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 54px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.15s ease;
+  }
+  .preset-btn strong { font-size: 13.5px; }
+  .preset-btn small { font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+  .preset-btn.active strong { color: #1d4ed8; }
+
+  .switches-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .switches-title {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .sw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .sw-grid { grid-template-columns: 1fr; }
+  }
+  .sw-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .sw-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .seg-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .seg-btn.on {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+  .seg-btn.on-red {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+  }
+  .seg-btn.on-amber {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #fff;
+  }
+  .seg-btn.on-purple {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .verdict-card {
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    padding: 16px;
+    background: #fff;
+  }
+  .verdict-warn {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+  }
+  .quick-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .quick-table th, .quick-table td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .quick-table th { background: #f1f5f9; font-weight: 700; }
+  .quick-table tr.hl td { background: #eff6ff; font-weight: 700; }
+  .sepsis-note {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f0fdfa;
+    border: 1px dashed #0d9488;
+    font-size: 13.3px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 08 感染免疫与感染类型 · 互动课件</div>
+    <h1>细菌感染临床类型 &amp; 全身感染五型交互判读器</h1>
+    <p class="subtitle">Clinical Types of Bacterial Infection &amp; Systemic Infection 5-Type Diagnostic Lab — 攻克简答题 12 与五型易混鉴别</p>
+  </header>
+
+  <!-- Module 1: 3 Infection Outcomes -->
+  <section class="card">
+    <h2 class="section-title">模块一：感染的三大临床结局 <span class="pill">隐性 · 显性 · 带菌状态</span></h2>
+    <div class="outcome-grid" role="tablist" aria-label="细菌感染三大结局">
+      <button type="button" class="out-btn active" data-out="inapparent" onclick="selectOutcome('inapparent')" role="tab" aria-selected="true">
+        <span class="tag">结局 ①</span>
+        <strong>隐性感染（Inapparent）</strong>
+        <small>亚临床感染 · 无症状但有免疫且可传染</small>
+      </button>
+      <button type="button" class="out-btn" data-out="apparent" onclick="selectOutcome('apparent')" role="tab" aria-selected="false">
+        <span class="tag">结局 ②</span>
+        <strong>显性感染（Apparent）</strong>
+        <small>有症状体征 · 急/慢 &amp; 局部/全身</small>
+      </button>
+      <button type="button" class="out-btn" data-out="carrier" onclick="selectOutcome('carrier')" role="tab" aria-selected="false">
+        <span class="tag">结局 ③</span>
+        <strong>带菌状态（Carrier State）</strong>
+        <small>相对平衡 · 健康/恢复期带菌者</small>
+      </button>
+    </div>
+
+    <div class="stage-2col">
+      <div class="svg-box">
+        <svg viewBox="0 0 540 310" role="img" aria-label="细菌感染三大结局分支示意图">
+          <defs>
+            <marker id="ar-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="ar-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#d97706"/>
+            </marker>
+          </defs>
+
+          <!-- Entry node -->
+          <rect x="16" y="118" width="128" height="72" rx="14" fill="#0f172a"/>
+          <text x="80" y="148" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">病原菌入侵机体</text>
+          <text x="80" y="168" font-size="10.5" fill="#cbd5e1" text-anchor="middle">毒力 × 数量 vs 免疫力</text>
+
+          <!-- Branch 1: Inapparent -->
+          <g id="node-inapparent" class="svg-node" onclick="selectOutcome('inapparent')">
+            <path d="M 144 134 C 185 134, 185 52, 232 52" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#ar-teal)"/>
+            <rect x="238" y="16" width="286" height="74" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+            <text x="252" y="40" font-size="13.5" font-weight="800" fill="#0f766e">① 隐性感染 Inapparent / Subclinical</text>
+            <text x="252" y="59" font-size="11" fill="#115e59">免疫力强 / 菌少毒弱 → 无明显症状</text>
+            <text x="252" y="77" font-size="10.5" font-weight="700" fill="#0d9488">★ 可产生抗体获免疫 · 仍具传染性</text>
+          </g>
+
+          <!-- Branch 2: Apparent -->
+          <g id="node-apparent" class="svg-node" onclick="selectOutcome('apparent')">
+            <path d="M 144 154 L 232 154" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#ar-red)"/>
+            <rect x="238" y="106" width="286" height="98" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="252" y="130" font-size="13.5" font-weight="800" fill="#b91c1c">② 显性感染 Apparent Infection</text>
+            <text x="252" y="149" font-size="11" fill="#7f1d1d">组织受损 + 生理功能改变 → 出现症状与体征</text>
+            <rect x="252" y="159" width="122" height="34" rx="8" fill="#fee2e2" stroke="#f87171"/>
+            <text x="313" y="174" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">按缓急：急性 / 慢性</text>
+            <text x="313" y="187" font-size="9.2" fill="#7f1d1d" text-anchor="middle">Acute vs Chronic</text>
+            <rect x="382" y="159" width="130" height="34" rx="8" fill="#fee2e2" stroke="#f87171"/>
+            <text x="447" y="174" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">按部位：局部 / 全身</text>
+            <text x="447" y="187" font-size="9.2" fill="#7f1d1d" text-anchor="middle">Local vs Systemic(五型)</text>
+          </g>
+
+          <!-- Branch 3: Carrier -->
+          <g id="node-carrier" class="svg-node" onclick="selectOutcome('carrier')">
+            <path d="M 144 174 C 185 174, 185 256, 232 256" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#ar-amber)"/>
+            <path d="M 498 90 Q 528 156 504 220" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar-amber)"/>
+            <rect x="238" y="220" width="286" height="74" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+            <text x="252" y="244" font-size="13.5" font-weight="800" fill="#b45309">③ 带菌状态 Carrier State</text>
+            <text x="252" y="263" font-size="11" fill="#78350f">隐性/显性后菌未消失 · 与免疫力相对平衡</text>
+            <text x="252" y="281" font-size="10.5" font-weight="700" fill="#b45309">★ 健康带菌者(脑膜炎/白喉) · 恢复期(伤寒/志贺)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="detail-panel" id="outcome-detail"></div>
+    </div>
+  </section>
+
+  <!-- Module 2: Systemic Infection 5-Type Diagnostic Lab -->
+  <section class="card">
+    <h2 class="section-title">模块二：全身感染五型交互判读器 <span class="pill">Systemic Infection 5-Type Diagnostic Lab</span></h2>
+
+    <div class="preset-bar" aria-label="快捷病例预设">
+      <button type="button" class="preset-btn active" data-preset="toxemia" onclick="applyPreset('toxemia')">
+        <strong>病例 1 · 毒血症</strong>
+        <small>白喉 / 破伤风 / EHEC (HUS)</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="endotoxemia" onclick="applyPreset('endotoxemia')">
+        <strong>病例 2 · 内毒素血症</strong>
+        <small>G⁻ 菌大量裂解 + LPS 休克</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bacteremia" onclick="applyPreset('bacteremia')">
+        <strong>病例 3 · 菌血症</strong>
+        <small>伤寒早期（过路血培养阳性）</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="septicemia" onclick="applyPreset('septicemia')">
+        <strong>病例 4 · 败血症</strong>
+        <small>细菌入血大量繁殖 + 严重中毒</small>
+      </button>
+      <button type="button" class="preset-btn" data-preset="pyemia" onclick="applyPreset('pyemia')">
+        <strong>病例 5 · 脓毒血症</strong>
+        <small>金葡菌入血 → 肝肺多发脓肿</small>
+      </button>
+    </div>
+
+    <div class="switches-box">
+      <div class="switches-title">或手动拨动下方 4 个判读开关，观察人体血流-脏器 SVG 与实时诊断变化：</div>
+      <div class="sw-grid">
+        <div class="sw-item">
+          <span class="sw-label">① 细菌是否进入血流（Bacteria in blood?）</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="sw-blood-no" onclick="setSwitch('inBlood', false)">否（仅局部繁殖）</button>
+            <button type="button" class="seg-btn" id="sw-blood-yes" onclick="setSwitch('inBlood', true)">是（进入血液循环）</button>
+          </div>
+        </div>
+        <div class="sw-item">
+          <span class="sw-label">② 细菌是否在血中大量繁殖（Multiply in blood?）</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="sw-rep-no" onclick="setSwitch('replicate', false)">否（不在血中繁殖）</button>
+            <button type="button" class="seg-btn" id="sw-rep-yes" onclick="setSwitch('replicate', true)">是（血中大量繁殖）</button>
+          </div>
+        </div>
+        <div class="sw-item">
+          <span class="sw-label">③ 血液中致病主因（Main circulating factor）</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="sw-drv-exo" onclick="setSwitch('driver', 'exo')">外毒素</button>
+            <button type="button" class="seg-btn" id="sw-drv-endo" onclick="setSwitch('driver', 'endo')">内毒素 (G⁻ LPS)</button>
+            <button type="button" class="seg-btn" id="sw-drv-bac" onclick="setSwitch('driver', 'bac')">细菌本身 / 代谢产物</button>
+          </div>
+        </div>
+        <div class="sw-item">
+          <span class="sw-label">④ 是否出现多发迁徙性化脓病灶（Multiple abscesses?）</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="sw-abs-no" onclick="setSwitch('abscess', false)">否（无新发脓肿）</button>
+            <button type="button" class="seg-btn" id="sw-abs-yes" onclick="setSwitch('abscess', true)">是（多脏器多发脓肿）</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-2col">
+      <div class="svg-box">
+        <svg id="body-svg" viewBox="0 0 560 390" role="img" aria-label="人体血流与脏器全身感染五型动态示意图">
+          <defs>
+            <marker id="ar-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#ef4444"/>
+            </marker>
+          </defs>
+
+          <!-- Background -->
+          <rect x="6" y="6" width="548" height="378" rx="14" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1.5"/>
+
+          <!-- Local Invasion Site (Left) -->
+          <rect x="22" y="112" width="132" height="162" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="88" y="136" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">局部感染灶</text>
+          <text x="88" y="152" font-size="10" fill="#78350f" text-anchor="middle">Invading Location</text>
+          <!-- Local bacteria always present -->
+          <ellipse cx="64" cy="184" rx="14" ry="7" fill="#b45309"/>
+          <ellipse cx="106" cy="198" rx="14" ry="7" fill="#b45309"/>
+          <ellipse cx="76" cy="222" rx="14" ry="7" fill="#b45309"/>
+          <text id="svg-local-caption" x="88" y="256" font-size="10.2" font-weight="700" fill="#92400e" text-anchor="middle">病菌在局部繁殖</text>
+
+          <!-- Blood Vessel (Center Main Channel) -->
+          <rect id="vessel-bg" x="174" y="96" width="214" height="196" rx="22" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <rect x="184" y="108" width="194" height="172" rx="16" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="281" y="130" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">血液循环 Bloodstream</text>
+          <!-- Flow arrows -->
+          <path d="M 156 194 L 180 194" stroke="#ef4444" stroke-width="3" marker-end="url(#ar-flow)"/>
+          <path d="M 384 150 L 408 150" stroke="#ef4444" stroke-width="2.5" marker-end="url(#ar-flow)"/>
+          <path d="M 384 242 L 408 242" stroke="#ef4444" stroke-width="2.5" marker-end="url(#ar-flow)"/>
+
+          <!-- Dynamic Layer 1: Exotoxin triangles (Toxemia) -->
+          <g id="layer-exo" style="display:none;">
+            <polygon points="212,162 224,184 200,184" fill="#2563eb" class="pulse"/>
+            <polygon points="264,196 276,218 252,218" fill="#2563eb" class="pulse"/>
+            <polygon points="318,162 330,184 306,184" fill="#2563eb" class="pulse"/>
+            <polygon points="348,224 360,246 336,246" fill="#2563eb" class="pulse"/>
+            <rect x="196" y="246" width="170" height="24" rx="6" fill="#dbeafe"/>
+            <text x="281" y="262" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">仅外毒素入血 · 菌不入血</text>
+          </g>
+
+          <!-- Dynamic Layer 2: Endotoxin LPS bursts (Endotoxemia) -->
+          <g id="layer-endo" style="display:none;">
+            <!-- Ruptured G- rods + LPS stars -->
+            <g id="endo-blood-rods">
+              <ellipse cx="232" cy="176" rx="15" ry="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+              <ellipse cx="326" cy="212" rx="15" ry="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+            </g>
+            <circle cx="212" cy="218" r="7" fill="#dc2626" class="pulse"/>
+            <circle cx="268" cy="172" r="7" fill="#dc2626" class="pulse"/>
+            <circle cx="294" cy="228" r="7" fill="#dc2626" class="pulse"/>
+            <circle cx="348" cy="174" r="7" fill="#dc2626" class="pulse"/>
+            <circle cx="250" cy="232" r="6" fill="#e11d48" class="pulse"/>
+            <rect x="192" y="246" width="178" height="24" rx="6" fill="#fee2e2"/>
+            <text id="endo-svg-note" x="281" y="262" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">G⁻ 菌裂解释放大量 LPS 内毒素</text>
+          </g>
+
+          <!-- Dynamic Layer 3: Bacteremia (Few passing bacteria, no division) -->
+          <g id="layer-bac-pass" style="display:none;">
+            <ellipse cx="234" cy="186" rx="14" ry="7" fill="#0d9488"/>
+            <ellipse cx="320" cy="208" rx="14" ry="7" fill="#0d9488"/>
+            <path d="M 254 186 L 298 186" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="196" y="246" width="170" height="24" rx="6" fill="#ccfbf1"/>
+            <text x="281" y="262" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">细菌短暂「过路」· 血中不繁殖</text>
+          </g>
+
+          <!-- Dynamic Layer 4: Septicemia / Pyemia (Massive replication in blood) -->
+          <g id="layer-bac-rep" style="display:none;">
+            <ellipse cx="218" cy="164" rx="13" ry="6.5" fill="#7c3aed" class="pulse"/>
+            <ellipse cx="246" cy="170" rx="13" ry="6.5" fill="#7c3aed" class="pulse"/>
+            <ellipse cx="284" cy="160" rx="13" ry="6.5" fill="#9333ea"/>
+            <ellipse cx="332" cy="168" rx="13" ry="6.5" fill="#7c3aed" class="pulse"/>
+            <ellipse cx="222" cy="212" rx="13" ry="6.5" fill="#9333ea"/>
+            <ellipse cx="268" cy="204" rx="13" ry="6.5" fill="#7c3aed" class="pulse"/>
+            <ellipse cx="312" cy="214" rx="13" ry="6.5" fill="#7c3aed" class="pulse"/>
+            <ellipse cx="348" cy="202" rx="13" ry="6.5" fill="#9333ea"/>
+            <ellipse cx="288" cy="232" rx="13" ry="6.5" fill="#7c3aed"/>
+            <rect x="192" y="246" width="178" height="24" rx="6" fill="#f3e8ff"/>
+            <text id="rep-svg-note" x="281" y="262" font-size="10.5" font-weight="800" fill="#6b21a8" text-anchor="middle">细菌在血中大量繁殖 + 毒性产物</text>
+          </g>
+
+          <!-- Target Organs (Right) -->
+          <!-- Organ 1: Specific Target / Lung -->
+          <rect id="org-top" x="414" y="64" width="124" height="114" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="476" y="88" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">肺 / 神经等靶器官</text>
+          <text id="org-top-sub" x="476" y="106" font-size="10" fill="#475569" text-anchor="middle">Target Organ / Lung</text>
+          <!-- Abscess markers (Pyemia only) -->
+          <g id="abscess-top" style="display:none;">
+            <circle cx="450" cy="138" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" class="pulse"/>
+            <circle cx="498" cy="144" r="12" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" class="pulse"/>
+            <text x="476" y="168" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">新发化脓性脓肿!</text>
+          </g>
+          <g id="target-hit-top" style="display:none;">
+            <rect x="428" y="122" width="96" height="42" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+            <text id="target-hit-text" x="476" y="140" font-size="10.2" font-weight="800" fill="#1d4ed8" text-anchor="middle">特定靶器官中毒</text>
+            <text id="target-hit-sub" x="476" y="156" font-size="9.5" fill="#1e40af" text-anchor="middle">如痉挛/心肌/肾</text>
+          </g>
+
+          <!-- Organ 2: Liver & Kidney -->
+          <rect id="org-bot" x="414" y="206" width="124" height="114" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="476" y="230" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">肝 / 肾 / 敏感组织</text>
+          <text id="org-bot-sub" x="476" y="248" font-size="10" fill="#475569" text-anchor="middle">Liver · Kidney</text>
+          <g id="abscess-bot" style="display:none;">
+            <circle cx="452" cy="280" r="13" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" class="pulse"/>
+            <circle cx="500" cy="276" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" class="pulse"/>
+            <text x="476" y="310" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">迁徙性多发脓肿!</text>
+          </g>
+          <g id="target-hit-bot" style="display:none;">
+            <rect x="428" y="262" width="96" height="42" rx="8" fill="#ccfbf1" stroke="#0d9488"/>
+            <text id="bot-hit-text" x="476" y="280" font-size="10.2" font-weight="800" fill="#0f766e" text-anchor="middle">到达敏感器官</text>
+            <text id="bot-hit-sub" x="476" y="296" font-size="9.5" fill="#115e59" text-anchor="middle">随后才定植繁殖</text>
+          </g>
+
+          <!-- Top Status Banner inside SVG -->
+          <rect id="svg-banner-bg" x="120" y="18" width="320" height="34" rx="17" fill="#2563eb"/>
+          <text id="svg-banner-txt" x="280" y="40" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">当前判读：毒血症（Toxemia）</text>
+
+          <!-- Bottom systemic symptoms strip -->
+          <rect x="22" y="336" width="516" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text id="svg-footer-txt" x="280" y="357" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">判读路径：菌不入血 → 外毒素入血 → 损害特定靶器官</text>
+        </svg>
+      </div>
+
+      <div class="verdict-card" id="verdict-panel"></div>
+    </div>
+
+    <!-- Compact Comparison Table with Live Row Highlight -->
+    <div style="overflow-x:auto;">
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th>全身感染类型</th>
+            <th>细菌入血？</th>
+            <th>血中繁殖？</th>
+            <th>核心鉴别特征与代表</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="row-toxemia">
+            <td><strong>毒血症 Toxemia</strong></td>
+            <td>不入血</td>
+            <td>—</td>
+            <td>仅<strong>外毒素</strong>入血损特定靶器官（白喉、破伤风、志贺菌、EHEC 致 HUS）</td>
+          </tr>
+          <tr id="row-endotoxemia">
+            <td><strong>内毒素血症 Endotoxemia</strong></td>
+            <td>G⁻ 菌（血中或局部裂解）</td>
+            <td>局部或血中</td>
+            <td><strong>G⁻ 菌释放内毒素 LPS</strong> 入血致严重全身中毒/休克</td>
+          </tr>
+          <tr id="row-bacteremia">
+            <td><strong>菌血症 Bacteremia</strong></td>
+            <td>入血</td>
+            <td><strong>不繁殖</strong></td>
+            <td>血流仅作「过路」通道，到达敏感器官再繁殖（<strong>伤寒早期</strong>）</td>
+          </tr>
+          <tr id="row-septicemia">
+            <td><strong>败血症 Septicemia</strong></td>
+            <td>入血</td>
+            <td><strong>大量繁殖</strong></td>
+            <td>产毒性代谢产物，引起严重全身中毒症状</td>
+          </tr>
+          <tr id="row-pyemia">
+            <td><strong>脓毒血症 Pyemia</strong></td>
+            <td>入血（化脓菌）</td>
+            <td><strong>繁殖</strong></td>
+            <td>化脓性细菌（如<strong>金葡菌</strong>）扩散至其他器官形成<strong>多发性脓肿</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sepsis-note">
+      <strong>临床新进展（高频考点）：</strong>现代临床实践中，细菌性全身感染除保留 <strong>菌血症（Bacteremia）</strong> 和 <strong>毒血症（Toxemia）</strong> 概念外，其余类型已逐渐被 <strong>脓毒症（Sepsis）</strong> 取代——定义为由感染引起的<strong>全身炎症反应综合征（SIRS）</strong>（合并器官功能障碍/低血压 = 严重脓毒症；充分容量复苏后仍低血压 = 感染性休克）。
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Scenario-Based Instant-Feedback MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道情景鉴别题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 08 互动课件 · 单文件离线可用 · 依据第 7 章感染类型知识点 9–12 制作</footer>
+</div>
+
+<script>
+  // Module 1 Data
+  const outcomes = {
+    inapparent: {
+      badge: '结局 ① · 隐性感染 Inapparent Infection',
+      color: '#0d9488',
+      title: '隐性感染 / 亚临床感染',
+      en: 'Inapparent infection / Subclinical infection',
+      points: [
+        '<strong>形成条件</strong>：机体抗感染免疫力<strong>较强</strong>，或入侵病菌<strong>数量不多、毒力较弱</strong>，感染后对机体损害较轻。',
+        '<strong>临床表现</strong>：<strong>不出现或出现不明显的临床症状与体征</strong>（常见于结核、白喉、伤寒）。',
+        '<strong>必记两坑</strong>：① 虽然无症状，但<strong>仍可刺激机体产生特异性抗体（获得免疫力）</strong>；② 无症状但<strong>照样能把病原菌传染给他人</strong>（有时也称为带菌者）。'
+      ],
+      quote: 'When the body has strong immunity against infection, or the number of invading bacteria is small and the virulence is weak, the damage to the body is light, and there are no or no obvious clinical symptoms. Inapparent infections are termed subclinical, and the individual is sometimes referred to as a carrier.'
+    },
+    apparent: {
+      badge: '结局 ② · 显性感染 Apparent Infection',
+      color: '#dc2626',
+      title: '显性感染（含急/慢、局部/全身分类）',
+      en: 'Apparent infection: Acute/Chronic & Local/Systemic',
+      points: [
+        '<strong>核心定义</strong>：机体组织细胞受不同程度损害，<strong>生理功能改变</strong>，出现一系列明确<strong>临床症状（主观）与体征（客观）</strong>。',
+        '<strong>按病情缓急分</strong>：① <strong>急性感染（Acute）</strong>（持续时间短）；② <strong>慢性感染（Chronic）</strong>（持续时间长）。<em>易错：显性感染并非只持续很短时间！</em>',
+        '<strong>按感染部位分</strong>：① <strong>局部感染（Local）</strong>（局限于入侵部位）；② <strong>全身感染（Systemic / Generalized）</strong>（累及多种组织，<strong>通常由胞外菌引起</strong>，下分五型）。',
+        '<strong>传染病界定</strong>：由体外传染性病原体引起且可传给他人者称为传染病；<strong>正常菌群所致感染不属于传染病</strong>。'
+      ],
+      quote: 'According to the severity/course of disease, apparent infection is divided into acute and chronic infection. According to different sites of infection, it is divided into local and generalized (systemic) infection (usually caused by extracellular bacteria).'
+    },
+    carrier: {
+      badge: '结局 ③ · 带菌状态 Carrier State',
+      color: '#d97706',
+      title: '带菌状态与带菌者（Carrier）',
+      en: 'Carrier state & Asymptomatic Carrier',
+      points: [
+        '<strong>带菌状态</strong>：病菌在隐性或显性感染后<strong>并未立即消失</strong>，而在体内存在一定时间，与人体免疫力处于<strong>相对平衡状态</strong>，并<strong>间歇排菌</strong>（如伤寒、白喉）。',
+        '<strong>带菌者两大必备要素</strong>：① <strong>无症状感染（asymptomatic）</strong>；② <strong>能传播给其他易感人或动物</strong>（缺一不可！）。',
+        '<strong>两类经典带菌者配对</strong>：① <strong>健康带菌者</strong>（隐性感染后）——<strong>脑膜炎奈瑟菌、白喉棒状杆菌</strong>；② <strong>恢复期带菌者</strong>（显性感染恢复后）——<strong>伤寒沙门菌、志贺菌</strong>。'
+      ],
+      quote: 'Carrier state: bacteria do not disappear immediately after inapparent or apparent infection, remain in relative balance with human immunity, and intermittently discharge bacteria. A carrier is a person or animal with asymptomatic infection that can transmit pathogens to another susceptible host.'
+    }
+  };
+
+  function selectOutcome(id) {
+    document.querySelectorAll('.out-btn').forEach(b => {
+      const act = b.dataset.out === id;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    ['inapparent', 'apparent', 'carrier'].forEach(k => {
+      document.getElementById('node-' + k).classList.toggle('dimmed', k !== id);
+    });
+    const o = outcomes[id];
+    const p = document.getElementById('outcome-detail');
+    p.style.borderColor = o.color;
+    p.innerHTML = `
+      <span class="detail-badge" style="background:${o.color}">${o.badge}</span>
+      <h3 class="detail-title">${o.title}</h3>
+      <p class="detail-en">${o.en}</p>
+      <div class="detail-block">
+        <h3>考点精要</h3>
+        <ul>${o.points.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>英文定义（简答题 12 必背）：</strong>${o.quote}</div>
+    `;
+  }
+
+  // Module 2 State & Logic
+  const state = {
+    inBlood: false,
+    replicate: false,
+    driver: 'exo',   // 'exo' | 'endo' | 'bac'
+    abscess: false
+  };
+
+  const presets = {
+    toxemia:     { inBlood: false, replicate: false, driver: 'exo',  abscess: false },
+    endotoxemia: { inBlood: true,  replicate: true,  driver: 'endo', abscess: false },
+    bacteremia:  { inBlood: true,  replicate: false, driver: 'bac',  abscess: false },
+    septicemia:  { inBlood: true,  replicate: true,  driver: 'bac',  abscess: false },
+    pyemia:      { inBlood: true,  replicate: true,  driver: 'bac',  abscess: true  }
+  };
+
+  const typeInfo = {
+    toxemia: {
+      name: '毒血症',
+      en: 'Toxemia',
+      color: '#2563eb',
+      defZh: '致病菌侵入机体后在<strong>局部组织繁殖，细菌不进入血液</strong>，而产生的<strong>外毒素进入血液循环</strong>并损害特定靶器官，引起独特的中毒症状。',
+      defEn: 'Bacteria replicate at invading location and do not enter blood stream, but the exotoxins enter blood and cause corresponding toxic symptoms.',
+      reps: '白喉棒状杆菌（白喉）、破伤风梭菌（破伤风）、痢疾志贺菌、产志贺毒素大肠埃希菌 EHEC (O157:H7) 致 HUS（溶血性尿毒症综合征）。',
+      path: '判读路径：细菌不入血（①否）＋ 外毒素入血（③外毒素）→ 毒血症'
+    },
+    endotoxemia: {
+      name: '内毒素血症',
+      en: 'Endotoxemia',
+      color: '#dc2626',
+      defZh: '<strong>革兰阴性菌（G⁻ 菌）</strong>在血流中繁殖裂解，或由局部感染病灶内大量 G⁻ 菌死亡裂解释放<strong>内毒素（LPS）</strong>进入血液循环，引起严重的全身中毒症状（发热、低血压、内毒素休克、DIC）。',
+      defEn: 'Gram-negative bacteria multiply at location or in blood stream, release a large amount of endotoxin from bacterial cell rupture, and cause severe systemic toxic symptoms.',
+      reps: '大肠埃希菌、铜绿假单胞菌、脑膜炎奈瑟菌等 G⁻ 菌重症感染（两条来路：① G⁻ 菌血中繁殖裂解；② 局部组织 G⁻ 菌裂解释放 LPS 入血）。',
+      path: '判读路径：G⁻ 菌裂解（血中或局部）释放 LPS 内毒素入血（③内毒素）→ 内毒素血症'
+    },
+    bacteremia: {
+      name: '菌血症',
+      en: 'Bacteremia',
+      color: '#0d9488',
+      defZh: '<strong>致病菌由局部侵入血流，但不在血液中繁殖</strong>，只是短暂通过血液循环到达体内敏感的组织器官后才繁殖致病。',
+      defEn: 'Bacteria enter the blood but do not multiply in the blood stream. Bacteria multiply after reaching sensitive tissues and organs with blood circulation.',
+      reps: '<strong>伤寒沙门菌感染早期</strong>（伤寒早期有典型菌血症，血培养可阳性）；拔牙等操作后的一过性菌血症。',
+      path: '判读路径：细菌入血（①是）＋ 血中不繁殖（②否）→ 菌血症'
+    },
+    septicemia: {
+      name: '败血症',
+      en: 'Septicemia',
+      color: '#7c3aed',
+      defZh: '<strong>致病菌侵入血流并在其中大量繁殖</strong>，产生毒性代谢产物，引起<strong>严重的全身中毒症状</strong>（高热、皮肤黏膜瘀斑、肝脾肿大等）。',
+      defEn: 'Bacteria circulate and replicate in the blood stream, in which bacteria produce toxic products and cause severe systemic toxic symptoms.',
+      reps: '金黄色葡萄球菌、链球菌、脑膜炎奈瑟菌、鼠疫耶尔森菌等强毒菌重症入血繁殖（无多发迁徙性化脓灶时为败血症）。',
+      path: '判读路径：细菌入血（①是）＋ 血中大量繁殖（②是）＋ 无多发脓肿（④否）→ 败血症'
+    },
+    pyemia: {
+      name: '脓毒血症',
+      en: 'Pyemia',
+      color: '#d97706',
+      defZh: '<strong>化脓性细菌</strong>侵入血流并在其中大量繁殖，随血流<strong>扩散至其他器官或组织，产生新的化脓性病灶（多发性脓肿）</strong>。',
+      defEn: 'Pyemia refers to the pyogenic bacteria replicating in the blood stream and spreading to other organs or tissues to produce new purulent lesions (multiple abscesses).',
+      reps: '<strong>金黄色葡萄球菌</strong>（最经典）、化脓性链球菌等化脓性细菌，常在肝、肺、肾、脑等处形成多发性迁徙性脓肿。',
+      path: '判读路径：化脓菌入血（①是）＋ 血中繁殖（②是）＋ 多发迁徙性脓肿（④是）→ 脓毒血症'
+    }
+  };
+
+  function applyPreset(key) {
+    Object.assign(state, presets[key]);
+    updateDiagnosticUI(key);
+  }
+
+  function setSwitch(field, val) {
+    state[field] = val;
+    // Smart gentle UX: keep state free, evaluate diagnosis & guardrails
+    updateDiagnosticUI(null);
+  }
+
+  function evaluateDiagnosis() {
+    // Guardrail 1: cannot replicate in blood if not in blood
+    if (!state.inBlood && state.replicate) {
+      return {
+        type: null,
+        title: '逻辑冲突：细菌未入血，无法在血中繁殖',
+        hint: '细菌只有在进入血流（① 设为「是」）后，才可能在血液中繁殖。若想看「局部繁殖 + 毒素入血」，请将 ② 设为「否」。'
+      };
+    }
+    // Guardrail 2: metastatic abscesses require pyogenic bacteria entering & replicating in blood
+    if (state.abscess && (!state.inBlood || !state.replicate)) {
+      return {
+        type: null,
+        title: '条件不足：多发迁徙性脓肿需化脓菌入血并繁殖',
+        hint: '脓毒血症（Pyemia）必须由化脓性细菌进入血流并繁殖扩散（① 是 + ② 是 + ④ 是）才能在远隔脏器形成多发脓肿。'
+      };
+    }
+    // Endotoxin driver -> Endotoxemia (either blood or local G- lysis!)
+    if (state.driver === 'endo') {
+      if (state.abscess) {
+        return {
+          type: 'pyemia',
+          extraNote: '提示：多发迁徙性化脓病灶以「脓毒血症（Pyemia）」为主诊断；若合并 G⁻ 菌大量裂解释放 LPS，则可同时并存内毒素血症。'
+        };
+      }
+      const routeNote = state.inBlood
+        ? '当前为<strong>路径①</strong>：G⁻ 菌已入血并裂解释放大量 LPS 内毒素。'
+        : '当前为<strong>路径②</strong>：G⁻ 菌在局部病灶大量死亡裂解，LPS 内毒素吸收入血（无需细菌本身入血也可致内毒素血症！）。';
+      return { type: 'endotoxemia', extraNote: routeNote };
+    }
+    // Not in blood
+    if (!state.inBlood) {
+      if (state.driver === 'exo') return { type: 'toxemia' };
+      return {
+        type: null,
+        title: '当前组合属于「局部感染（Local Infection）」',
+        hint: '细菌停留在局部未入血，且血液中既无外毒素也无内毒素进入，尚不构成全身感染五型。试着将 ③ 改为「外毒素」观察毒血症，或将 ① 改为「是」观察菌血症/败血症！'
+      };
+    }
+    // In blood, not replicating
+    if (state.inBlood && !state.replicate) {
+      if (state.driver === 'exo') {
+        return {
+          type: 'bacteremia',
+          extraNote: '提示：若细菌已入血但不繁殖，主体判读为<strong>菌血症（Bacteremia）</strong>；严格意义的「毒血症（Toxemia）」强调细菌不入血而仅外毒素入血。'
+        };
+      }
+      return { type: 'bacteremia' };
+    }
+    // In blood AND replicating
+    if (state.abscess) {
+      return { type: 'pyemia' };
+    }
+    return {
+      type: 'septicemia',
+      extraNote: state.driver === 'exo' ? '提示：细菌入血大量繁殖时即属<strong>败血症（Septicemia）</strong>（若同时分泌外毒素会加重中毒）。' : ''
+    };
+  }
+
+  function updateDiagnosticUI(activePresetKey) {
+    // Sync switch buttons
+    document.getElementById('sw-blood-no').className = 'seg-btn' + (!state.inBlood ? ' on' : '');
+    document.getElementById('sw-blood-yes').className = 'seg-btn' + (state.inBlood ? ' on-red' : '');
+    document.getElementById('sw-rep-no').className = 'seg-btn' + (!state.replicate ? ' on' : '');
+    document.getElementById('sw-rep-yes').className = 'seg-btn' + (state.replicate ? ' on-purple' : '');
+    document.getElementById('sw-drv-exo').className = 'seg-btn' + (state.driver === 'exo' ? ' on' : '');
+    document.getElementById('sw-drv-endo').className = 'seg-btn' + (state.driver === 'endo' ? ' on-red' : '');
+    document.getElementById('sw-drv-bac').className = 'seg-btn' + (state.driver === 'bac' ? ' on-purple' : '');
+    document.getElementById('sw-abs-no').className = 'seg-btn' + (!state.abscess ? ' on' : '');
+    document.getElementById('sw-abs-yes').className = 'seg-btn' + (state.abscess ? ' on-amber' : '');
+
+    const res = evaluateDiagnosis();
+
+    // Sync preset button active highlight
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      const k = btn.dataset.preset;
+      btn.classList.toggle('active', activePresetKey ? k === activePresetKey : (res.type === k));
+    });
+
+    // Sync table highlight
+    ['toxemia', 'endotoxemia', 'bacteremia', 'septicemia', 'pyemia'].forEach(k => {
+      document.getElementById('row-' + k).classList.toggle('hl', res.type === k);
+    });
+
+    // Reset SVG dynamic layers
+    ['layer-exo', 'layer-endo', 'layer-bac-pass', 'layer-bac-rep', 'abscess-top', 'abscess-bot', 'target-hit-top', 'target-hit-bot'].forEach(id => {
+      document.getElementById(id).style.display = 'none';
+    });
+
+    const bannerBg = document.getElementById('svg-banner-bg');
+    const bannerTxt = document.getElementById('svg-banner-txt');
+    const footerTxt = document.getElementById('svg-footer-txt');
+    const localCap = document.getElementById('svg-local-caption');
+    const panel = document.getElementById('verdict-panel');
+
+    if (!res.type) {
+      bannerBg.setAttribute('fill', '#d97706');
+      bannerTxt.textContent = res.title;
+      footerTxt.textContent = '请调整上方 4 个开关，或直接点击顶部 5 个快捷病例预设';
+      localCap.textContent = '局部感染灶';
+      panel.className = 'verdict-card verdict-warn';
+      panel.innerHTML = `
+        <span class="detail-badge" style="background:#d97706">组合提示</span>
+        <h3 class="detail-title">${res.title}</h3>
+        <p style="margin:8px 0 0; font-size:14px;">${res.hint}</p>
+      `;
+      return;
+    }
+
+    const info = typeInfo[res.type];
+    bannerBg.setAttribute('fill', info.color);
+    bannerTxt.textContent = `当前判读：${info.name}（${info.en}）`;
+    footerTxt.textContent = info.path;
+
+    // Activate matching SVG layers
+    if (res.type === 'toxemia') {
+      document.getElementById('layer-exo').style.display = 'block';
+      document.getElementById('target-hit-top').style.display = 'block';
+      document.getElementById('target-hit-text').textContent = '外毒素损害特定靶器官';
+      document.getElementById('target-hit-sub').textContent = '神经痉挛 / 心肌 / 肾 HUS';
+      localCap.textContent = '细菌留局部 · 外毒素入血';
+    } else if (res.type === 'endotoxemia') {
+      document.getElementById('layer-endo').style.display = 'block';
+      document.getElementById('endo-blood-rods').style.display = state.inBlood ? 'block' : 'none';
+      document.getElementById('endo-svg-note').textContent = state.inBlood
+        ? 'G⁻ 菌入血繁殖并裂解 → 大量 LPS 入血'
+        : '局部 G⁻ 菌大量裂解 → LPS 吸收入血';
+      document.getElementById('target-hit-top').style.display = 'block';
+      document.getElementById('target-hit-text').textContent = '全身非特异炎症风暴';
+      document.getElementById('target-hit-sub').textContent = '发热 · 休克 · DIC';
+      localCap.textContent = state.inBlood ? 'G⁻ 菌侵入血液' : '局部 G⁻ 菌大量裂解';
+    } else if (res.type === 'bacteremia') {
+      document.getElementById('layer-bac-pass').style.display = 'block';
+      document.getElementById('target-hit-bot').style.display = 'block';
+      document.getElementById('bot-hit-text').textContent = '到达敏感组织器官';
+      document.getElementById('bot-hit-sub').textContent = '如伤寒早期再行繁殖';
+      localCap.textContent = '少量细菌进入血流';
+    } else if (res.type === 'septicemia') {
+      document.getElementById('layer-bac-rep').style.display = 'block';
+      document.getElementById('rep-svg-note').textContent = '细菌在血中大量繁殖 + 毒性产物';
+      document.getElementById('target-hit-top').style.display = 'block';
+      document.getElementById('target-hit-text').textContent = '严重全身中毒症状';
+      document.getElementById('target-hit-sub').textContent = '高热 · 瘀斑 · 肝脾大';
+      localCap.textContent = '致病菌突破屏障入血';
+    } else if (res.type === 'pyemia') {
+      document.getElementById('layer-bac-rep').style.display = 'block';
+      document.getElementById('rep-svg-note').textContent = '化脓性细菌入血繁殖并随血扩散';
+      document.getElementById('abscess-top').style.display = 'block';
+      document.getElementById('abscess-bot').style.display = 'block';
+      localCap.textContent = '化脓性原发感染灶';
+    }
+
+    panel.className = 'verdict-card';
+    panel.style.borderColor = info.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${info.color}">全身感染五型判读结果</span>
+      <h3 class="detail-title">${info.name}</h3>
+      <p class="detail-en">${info.en}</p>
+      ${res.extraNote ? `<div class="detail-block" style="background:#fffbeb; border-color:#fde68a; color:#78350f;">${res.extraNote}</div>` : ''}
+      <div class="detail-block">
+        <h3>中文核心定义</h3>
+        <div>${info.defZh}</div>
+      </div>
+      <div class="detail-block">
+        <h3>经典代表菌 / 临床例证</h3>
+        <div>${info.reps}</div>
+      </div>
+      <div class="en-quote"><strong>English Definition:</strong> ${info.defEn}</div>
+    `;
+  }
+
+  // Quiz
+  const questions = [
+    {
+      stem: '1. 某外伤患者伤口深部检出破伤风梭菌，出现典型牙关紧闭与角弓反张，但多次外周血细菌培养均为阴性。该患者全身中毒表现属于哪一种全身感染类型？',
+      options: [
+        'A. 菌血症（Bacteremia）',
+        'B. 毒血症（Toxemia）',
+        'C. 败血症（Septicemia）',
+        'D. 脓毒血症（Pyemia）'
+      ],
+      ans: 1,
+      exp: '正确选 B：破伤风梭菌仅在局部深部厌氧伤口繁殖而不进入血流（血培养阴性），但其分泌的外毒素（破伤风痉挛毒素）经血流/神经扩散并损害特定神经靶器官，这是典型的<strong>毒血症（Toxemia）</strong>。'
+    },
+    {
+      stem: '2. 患者因皮肤严重疖痈挤压后出现寒战高热，外周血培养检出金黄色葡萄球菌（Staphylococcus aureus）大量生长，CT 提示双肺及肝脏出现多发迁徙性化脓性脓肿。最精确的诊断类型是？',
+      options: [
+        'A. 脓毒血症（Pyemia）',
+        'B. 菌血症（Bacteremia）',
+        'C. 毒血症（Toxemia）',
+        'D. 内毒素血症（Endotoxemia）'
+      ],
+      ans: 0,
+      exp: '正确选 A：金黄色葡萄球菌为典型化脓性细菌，不仅入血大量繁殖，还扩散到肺、肝等其他脏器形成<strong>多发性新发脓肿（multiple abscesses）</strong>，这就是<strong>脓毒血症（Pyemia）</strong>的决定性鉴别点（单纯入血繁殖而无新脓肿才称败血症；伤寒早期入血不繁殖称菌血症）。'
+    },
+    {
+      stem: '3. 关于隐性感染、显性感染与带菌者（Carrier）的叙述，下列哪一项是正确的？（Which statement is CORRECT?）',
+      options: [
+        'A. 隐性感染不出现临床症状，因此既不能诱导机体产生抗体，也不会传染给他人',
+        'B. 显性感染只能持续很短时间，属于急性过程',
+        'C. 带菌者（Carrier）的核心特征是「无症状感染，但能将病原体传播给其他易感者」',
+        'D. 正常菌群在宿主免疫力下降时引起的内源性显性感染，属于典型的传染病'
+      ],
+      ans: 2,
+      exp: '正确选 C：带菌者的两大必备要素就是「无症状 + 能传染」（健康带菌者如脑膜炎奈瑟菌/白喉杆菌；恢复期带菌者如伤寒沙门菌/志贺菌）。A 错：隐性感染可产抗体获免疫且照样具传染性；B 错：显性感染按病程分急性与慢性两类；D 错：正常菌群所致感染不属于传染病范畴。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  selectOutcome('inapparent');
+  applyPreset('toxemia');
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@
     --line: #dbe3ef;
     --blue: #2563eb;
     --teal: #0d9488;
+    --purple: #7c3aed;
     --radius: 16px;
     --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
   }
@@ -25,7 +26,7 @@
     color: var(--ink);
     line-height: 1.6;
   }
-  .wrap { max-width: 820px; margin: 0 auto; }
+  .wrap { max-width: 960px; margin: 0 auto; }
   header {
     background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
     color: #fff;
@@ -36,9 +37,18 @@
   }
   h1 { margin: 0 0 6px; font-size: 24px; }
   header p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.9); }
+  .group-title {
+    margin: 22px 0 12px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 14px;
   }
   a.widget-card {
@@ -66,7 +76,8 @@
   }
   .tag-pharm { background: #eff6ff; color: #1d4ed8; }
   .tag-micro { background: #f0fdfa; color: #0f766e; }
-  h2 { margin: 0 0 6px; font-size: 17px; }
+  .tag-neuro { background: #f5f3ff; color: #6d28d9; }
+  h2 { margin: 0 0 6px; font-size: 16.5px; }
   p.desc { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
   .cta { font-size: 13.5px; font-weight: 700; color: var(--blue); }
 </style>
@@ -78,18 +89,56 @@
     <p>单文件触屏互动课件（支持手机 / iPad Safari 直接打开 · 无外部依赖）</p>
   </header>
 
+  <div class="group-title">💊 药理学 · Pharmacology</div>
   <div class="grid">
-    <a class="widget-card" href="./pharm/ch12-levodopa-carbidopa.html">
-      <span class="tag tag-pharm">药理学 · Pharmacology</span>
-      <h2>Ch12 左旋多巴与卡比多巴</h2>
-      <p class="desc">切换单用 L-dopa、加卡比多巴（co-careldopa）与加恩他卡朋（Stalevo），动态观察外周 DDC / COMT 与血脑屏障（BBB）转运变化，附 3 道自测题。</p>
+    <a class="widget-card" href="./pharm/ch02-ph-ion-trapping.html">
+      <span class="tag tag-pharm">药理 · Ch02</span>
+      <h2>Ch02 pH 与离子捕获</h2>
+      <p class="desc">切换弱酸/弱碱与胃液/血浆/碱化酸化尿液隔室，实时计算解离比并看离子捕获与中毒促排原理。</p>
       <div class="cta">打开互动课件 →</div>
     </a>
+    <a class="widget-card" href="./pharm/ch09-gastric-acid-ppi-h2.html">
+      <span class="tag tag-pharm">药理 · Ch09</span>
+      <h2>Ch09 胃酸分泌与 PPI / H2 阻滞剂</h2>
+      <p class="desc">切换无药、H2 受体拮抗剂、PPI 与抗酸药，动态对比壁细胞三条泌酸通路与质子泵最后共同通路。</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="./pharm/ch12-levodopa-carbidopa.html">
+      <span class="tag tag-pharm">药理 · Ch12</span>
+      <h2>Ch12 左旋多巴与卡比多巴</h2>
+      <p class="desc">切换单用 L-dopa、加卡比多巴与加恩他卡朋（Stalevo），动态观察外周 DDC / COMT 与血脑屏障转运变化。</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+  </div>
 
+  <div class="group-title">🦠 医学微生物学 · Microbiology</div>
+  <div class="grid">
     <a class="widget-card" href="./micro/05-resistance-mechanisms.html">
-      <span class="tag tag-micro">医学微生物学 · Microbiology</span>
+      <span class="tag tag-micro">微生物 · 05</span>
       <h2>05 细菌耐药的核心生化机制</h2>
-      <p class="desc">点选 4 大细胞耐药机制（钝化酶、靶位改变、渗透障碍、主动外排泵）与细菌生物被膜（BF），在细菌结构图上定位并速记双语考点，附 3 道自测题。</p>
+      <p class="desc">点选 4 大细胞耐药机制（钝化酶、靶位改变、渗透障碍、外排泵）与细菌生物被膜（BF），定位结构并速记考点。</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="./micro/07-exotoxin-vs-endotoxin.html">
+      <span class="tag tag-micro">微生物 · 07</span>
+      <h2>07 外毒素与内毒素对比</h2>
+      <p class="desc">切换 A-B 亚单位外毒素与革兰阴性菌 LPS 脂质 A 结构图，10 维度交互翻牌速记必考鉴别表。</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+    <a class="widget-card" href="./micro/08-infection-types.html">
+      <span class="tag tag-micro">微生物 · 08</span>
+      <h2>08 感染类型与全身感染五型判读</h2>
+      <p class="desc">隐性/显性/带菌三大结局 + 全身感染五型（毒血症/内毒素血症/菌血症/败血症/脓毒血症）交互判读台。</p>
+      <div class="cta">打开互动课件 →</div>
+    </a>
+  </div>
+
+  <div class="group-title">🧠 神经生物学 · Neurobiology</div>
+  <div class="grid">
+    <a class="widget-card" href="./neuro/n24-neural-tube-morphogens.html">
+      <span class="tag tag-neuro">神经 · N24</span>
+      <h2>N24 神经管与形态发生素梯度</h2>
+      <p class="desc">操控背侧 BMP/Wnt 与腹侧脊索 Shh 双向梯度及切除/异位移植实验，动态观察神经管背腹命运决定。</p>
       <div class="cta">打开互动课件 →</div>
     </a>
   </div>
