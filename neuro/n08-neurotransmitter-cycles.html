@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N08 递质合成、装载与清除循环 · Neurotransmitter Synthesis &amp; Recycling Cycles</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --ach: #2563eb; --ach-soft: #eff6ff;
+    --glu: #d97706; --glu-soft: #fffbeb;
+    --gaba: #0d9488; --gaba-soft: #f0fdfa;
+    --cat: #7c3aed; --cat-soft: #f5f3ff;
+    --red: #e11d48; --red-soft: #fff1f2;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  /* 3-card overview strip */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr; } }
+  .strip-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .strip-box strong { display: block; font-size: 13.8px; margin-bottom: 3px; color: var(--ink); }
+
+  /* 4 Big Transmitter Tabs */
+  .tab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) { .tab-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .tab-grid { grid-template-columns: 1fr; } }
+  .tab-btn {
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .tab-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .tab-btn strong { font-size: 14.5px; line-height: 1.3; }
+  .tab-btn small { font-size: 11.5px; color: var(--muted); }
+  .tab-btn[data-nt="ach"] .tag { background: var(--ach-soft); color: var(--ach); }
+  .tab-btn[data-nt="glu"] .tag { background: var(--glu-soft); color: var(--glu); }
+  .tab-btn[data-nt="gaba"] .tag { background: var(--gaba-soft); color: var(--gaba); }
+  .tab-btn[data-nt="cat"] .tag { background: var(--cat-soft); color: var(--cat); }
+  .tab-btn.active[data-nt="ach"] { border-color: var(--ach); background: var(--ach-soft); }
+  .tab-btn.active[data-nt="glu"] { border-color: var(--glu); background: var(--glu-soft); }
+  .tab-btn.active[data-nt="gaba"] { border-color: var(--gaba); background: var(--gaba-soft); }
+  .tab-btn.active[data-nt="cat"] { border-color: var(--cat); background: var(--cat-soft); }
+
+  /* Step selector pills */
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .step-pill {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.2px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .step-pill.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Main Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .node-hit { cursor: pointer; transition: opacity 0.15s ease; }
+  .node-hit:hover { opacity: 0.88; }
+  .pulse { animation: pulseAnim 1.5s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Detail Panel */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--ach);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .kv-chip {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 12.5px;
+  }
+  .kv-chip span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .kv-chip strong { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.5px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--ach);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  /* Summary Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 660px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #881337; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #881337; border: 1px solid #fecdd3; }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · N08 神经递质（T2d）互动图解</div>
+    <h1>四大经典小分子递质的合成、装载与清除循环</h1>
+    <p class="subtitle">切换乙酰胆碱（ACh）、谷氨酸（Glutamate）、GABA 与儿茶酚胺（Catecholamines），点击突触循环各环节掌握限速酶、囊泡转运体与信号终止方式。</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">先抓总逻辑 <span class="pill">小分子递质为什么都能循环？</span></h2>
+    <div class="strip">
+      <div class="strip-box">
+        <strong>1. 末梢就地合成 · 装入小清亮囊泡</strong>
+        合成酶沿轴突运到末梢后在局部合成，经特异囊泡转运体（VAChT / VGLUT / VGAT / VMAT）装入 small clear-core vesicles。
+      </div>
+      <div class="strip-box">
+        <strong>2. Ca²⁺ 内流触发胞吐 · 结合突触后受体</strong>
+        动作电位到达末梢 → 电压门控 Ca²⁺ 通道开放 → 囊泡融合释放 → 作用于离子型（快）或代谢型 GPCR（慢调节）受体。
+      </div>
+      <div class="strip-box">
+        <strong>3. 间隙快速清除 · 回收或酶解终止</strong>
+        ACh 靠间隙 AChE 水解再回收胆碱；谷氨酸靠星形胶质 EAAT 转谷氨酰胺；GABA 与儿茶酚胺靠再摄取 + 酶解（MAO/COMT）。
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第一步：切换递质循环 <span class="pill">4 大类一键对比</span></h2>
+    <div class="tab-grid" id="tabGrid">
+      <button class="tab-btn active" data-nt="ach" type="button">
+        <span class="tag">胆碱能 Cholinergic</span>
+        <strong>ACh 乙酰胆碱</strong>
+        <small>ChAT · VAChT · AChE · ChT</small>
+      </button>
+      <button class="tab-btn" data-nt="glu" type="button">
+        <span class="tag">中枢主兴奋 Excitatory</span>
+        <strong>Glutamate 谷氨酸</strong>
+        <small>谷氨酸–谷氨酰胺星形胶质循环</small>
+      </button>
+      <button class="tab-btn" data-nt="gaba" type="button">
+        <span class="tag">成人主抑制 Inhibitory</span>
+        <strong>GABA γ-氨基丁酸</strong>
+        <small>Glucose → Glu → GAD(B6) → GABA</small>
+      </button>
+      <button class="tab-btn" data-nt="cat" type="button">
+        <span class="tag">单胺调节 Modulatory</span>
+        <strong>儿茶酚胺 DA / NA / Adr</strong>
+        <small>Tyr → L-DOPA → DA → NA → Adr</small>
+      </button>
+    </div>
+
+    <div class="step-bar" id="stepBar"></div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg id="cycleSvg" viewBox="0 0 640 430" role="img" aria-label="神经递质合成、装载、释放与清除循环示意图"></svg>
+      </div>
+      <div class="detail-panel" id="detailPanel"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">四大递质核心考点速查表 <span class="pill">限速酶 · 囊泡转运 · 终止机制</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>递质 Neurotransmitter</th>
+            <th>前体与关键/限速酶</th>
+            <th>囊泡转运体</th>
+            <th>代表受体</th>
+            <th>清除与终止方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ACh 乙酰胆碱</strong></td>
+            <td>Choline + Acetyl-CoA → <strong>ChAT</strong>（胆碱乙酰转移酶）</td>
+            <td><strong>VAChT</strong></td>
+            <td>Nicotinic（离子型阳离子）；Muscarinic（GPCR → K⁺ 抑制心肌）</td>
+            <td>间隙 <strong>AChE</strong> 水解为乙酸 + 胆碱 → Na⁺ 依赖 <strong>ChT</strong> 回收胆碱</td>
+          </tr>
+          <tr>
+            <td><strong>Glutamate 谷氨酸</strong></td>
+            <td>Glutamine → <strong>Glutaminase</strong>（谷氨酰胺酶；末梢合成，不过血脑屏障）</td>
+            <td><strong>VGLUT</strong></td>
+            <td>AMPA（快兴奋）、<strong>NMDA</strong>（需谷氨酸+去极化除 Mg²⁺，透 Ca²⁺/Na⁺）、Kainate、mGluR</td>
+            <td>星形胶质 <strong>EAAT</strong> 摄取 → <strong>谷氨酰胺合成酶</strong>变回谷氨酰胺送回末梢</td>
+          </tr>
+          <tr>
+            <td><strong>GABA</strong></td>
+            <td><strong>Glucose</strong> → TCA → Glutamate → <strong>GAD</strong>（谷氨酸脱羧酶，需<strong>维生素 B6</strong>）</td>
+            <td><strong>VGAT</strong>（VIAAT）</td>
+            <td><strong>GABA<sub>A</sub></strong>（离子型 Cl⁻ 内流抑制）；GABA<sub>B</sub>（代谢型 GPCR）</td>
+            <td>突触前与胶质 <strong>GAT</strong> 再摄取 → GABA-T 代谢回循环</td>
+          </tr>
+          <tr>
+            <td><strong>儿茶酚胺（DA/NA/Adr）</strong></td>
+            <td>Tyrosine → <strong>TH（限速酶）</strong> → L-DOPA → DOPA 脱羧酶 → DA → DBH → NA → PNMT → Adr</td>
+            <td><strong>VMAT</strong></td>
+            <td>多巴胺 D1–D5 GPCR（D1 走 G<sub>s</sub>，D2 走 G<sub>i</sub>）；肾上腺素能 α/β GPCR</td>
+            <td>突触前 <strong>DAT / NET</strong> 再摄取为主 + <strong>MAO</strong>（线粒体）与 <strong>COMT</strong> 酶解</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测检验（3 道双语 MCQ）<span class="pill">T2d 必考高频点</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="score-pill" id="scorePill">得分：0 / 3</span>
+        <button class="reset-btn" id="resetQuiz" type="button">重做自测</button>
+      </div>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <footer>SNU209 Fundamentals of Neurobiology · Topic 2d Neurotransmitters · 纯离线单文件互动课件</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {
+    ach: {
+      name: "乙酰胆碱（Acetylcholine, ACh）",
+      en: "Neuromuscular junction, autonomic ganglia, vagus-to-heart & CNS",
+      color: "#2563eb",
+      soft: "#eff6ff",
+      accentText: "#1e40af",
+      hasAstro: false,
+      keyEnzyme: "ChAT（胆碱乙酰转移酶）",
+      vesicleTrans: "VAChT（囊泡乙酰胆碱转运体）",
+      termination: "间隙 AChE 水解 + ChT 回收胆碱",
+      receptors: "Nicotinic（离子型） / Muscarinic（GPCR）",
+      steps: [
+        {
+          id: "synth",
+          label: "① 合成 ChAT",
+          title: "① 末梢合成：乙酰 CoA + 胆碱 → ACh",
+          en: "Choline + Acetyl-CoA --(ChAT)--> ACh",
+          summary: "在胆碱能突触前末梢胞质内，来自糖酵解丙酮酸的乙酰辅酶 A（acetyl-CoA）与胆碱（choline）由胆碱乙酰转移酶（ChAT）催化合成 ACh。",
+          points: [
+            "验证某神经元是否为胆碱能时，查突触前是否表达 ChAT 与 VAChT 是核心标准之一。",
+            "小分子递质合成酶在胞体造好后沿轴突运到末梢，ACh 就在末梢就地合成。"
+          ],
+          quote: "ACh is synthesised from choline and acetyl-CoA by choline acetyltransferase (ChAT) in the presynaptic terminal."
+        },
+        {
+          id: "load",
+          label: "② 装载 VAChT",
+          title: "② 囊泡装载：VAChT 泵入小清亮囊泡",
+          en: "ACh loaded into small clear-core vesicles via VAChT",
+          summary: "囊泡乙酰胆碱转运体（vesicular ACh transporter, VAChT）将胞质中新合成的 ACh 逆浓度梯度装入小清亮囊泡（small clear-core vesicles）。",
+          points: [
+            "利用囊泡膜质子泵建立的 H⁺ 梯度反向交换装载 ACh。",
+            "与神经肽装入致密核心囊泡（dense-core vesicles）形成鲜明对比。"
+          ],
+          quote: "VAChT packages newly synthesised ACh into small clear-core synaptic vesicles."
+        },
+        {
+          id: "release",
+          label: "③ 释放与受体",
+          title: "③ 释放作用：烟碱型（兴奋）vs 毒蕈碱型（调节/抑制）",
+          en: "Ca²⁺-dependent exocytosis -> Nicotinic (ionotropic) & Muscarinic (GPCR)",
+          summary: "突触前去极化打开电压门控 Ca²⁺ 通道引发囊泡胞吐。ACh 结合两类受体：烟碱型受体（nicotinic）为离子型非选择性阳离子通道（神经肌肉接头快速兴奋）；毒蕈碱型受体（muscarinic）为代谢型 GPCR（如迷走神经激活心肌 K⁺ 通道使心率变慢）。",
+          points: [
+            "α-银环蛇毒素（α-bungarotoxin）阻断烟碱型受体导致肌无力麻痹。",
+            "尼古丁（nicotine）是烟碱型受体激动剂。"
+          ],
+          quote: "Nicotinic receptors are ionotropic cation channels; muscarinic receptors are metabotropic GPCRs (e.g. activating K⁺ channels to slow heart rate)."
+        },
+        {
+          id: "clear",
+          label: "④ 间隙水解 AChE",
+          title: "④ 终止信号：突触间隙 AChE 瞬间水解 ACh",
+          en: "ACh --(AChE in synaptic cleft)--> Acetate + Choline",
+          summary: "与多数靠再摄取终止的递质不同，ACh 的信号终止靠突触间隙里的乙酰胆碱酯酶（acetylcholinesterase, AChE）将 ACh 快速水解为乙酸（acetate）和胆碱（choline）。",
+          points: [
+            "有机磷（如沙林毒气、部分农药）抑制 AChE → ACh 在间隙堆积 → 突触后持续去极化失活导致麻痹。",
+            "在验证胆碱能突触实验中，加 AChE 抑制剂会显著延长突触后电位持续时间。"
+          ],
+          quote: "AChE in the synaptic cleft rapidly hydrolyses ACh into acetate and choline; organophosphates inhibit AChE."
+        },
+        {
+          id: "recycle",
+          label: "⑤ 回收 ChT",
+          title: "⑤ 原料回收：Na⁺ 依赖胆碱转运体（ChT）回收胆碱",
+          en: "Choline reuptake into presynaptic terminal via Na⁺-dependent ChT",
+          summary: "水解产生的胆碱由突触前膜上的 Na⁺ 依赖胆碱转运体（choline transporter, ChT）重新摄取回突触前末梢，进入新一轮 ChAT 合成；胆碱回收是 ACh 持续合成的限速步骤。",
+          points: [
+            "四蛋白口诀：ChAT 合成 → VAChT 装载 → AChE 水解 → ChT 回收。",
+            "直接回收的是「胆碱」而不是完整的 ACh 分子！"
+          ],
+          quote: "Choline is recaptured by the presynaptic Na⁺-dependent choline transporter (ChT) to sustain further ACh synthesis."
+        }
+      ],
+      nodes: {
+        preTitle: "胆碱能突触前末梢 (Cholinergic Terminal)",
+        s1: ["Acetyl-CoA + Choline", "ChAT 合成 ACh"],
+        s2: ["VAChT", "装入小清亮囊泡"],
+        s3: ["Ca²⁺ 胞吐释放", "nAChR / mAChR"],
+        s4: ["突触间隙 AChE", "水解为 乙酸 + 胆碱"],
+        s5: ["Na⁺ 依赖 ChT", "胆碱回收再利用"],
+        postLabel: "突触后膜：烟碱型 (离子型) / 毒蕈碱型 (GPCR)"
+      }
+    },
+
+    glu: {
+      name: "谷氨酸（Glutamate）与星形胶质循环",
+      en: "Major excitatory CNS neurotransmitter · Glutamate–Glutamine Cycle",
+      color: "#d97706",
+      soft: "#fffbeb",
+      accentText: "#b45309",
+      hasAstro: true,
+      keyEnzyme: "Glutaminase（末梢）/ 谷氨酰胺合成酶（星形胶质）",
+      vesicleTrans: "VGLUT（囊泡谷氨酸转运体）",
+      termination: "星形胶质 EAAT 摄取 → 转为谷氨酰胺回送",
+      receptors: "AMPA / NMDA / Kainate（离子型）+ mGluR",
+      steps: [
+        {
+          id: "synth",
+          label: "① 末梢合成",
+          title: "① 谷氨酰胺 → 谷氨酸（Glutaminase）",
+          en: "Glutamine --(Glutaminase)--> Glutamate in presynaptic terminal",
+          summary: "谷氨酸不能穿过血脑屏障，因此在脑内必须在神经元末梢就地合成：由星形胶质送来的谷氨酰胺（glutamine）在线粒体谷氨酰胺酶（glutaminase）催化下脱氨生成谷氨酸。",
+          points: [
+            "谷氨酰胺本身没有神经递质活性，安全运输不引发突触后兴奋。",
+            "谷氨酸是中枢最主要的兴奋性递质（如皮层锥体细胞投射至纹状体）。"
+          ],
+          quote: "Glutamate cannot cross the blood-brain barrier and is synthesised locally in the terminal from glutamine by glutaminase."
+        },
+        {
+          id: "load",
+          label: "② 装载 VGLUT",
+          title: "② 囊泡装载：VGLUT 装入小清亮囊泡",
+          en: "Glutamate loaded into vesicles by VGLUT",
+          summary: "囊泡谷氨酸转运体（vesicular glutamate transporter, VGLUT）将胞质谷氨酸浓缩装入小清亮囊泡，准备响应动作电位释放。",
+          points: [
+            "高浓度装囊泡避免胞质游离谷氨酸漏出干扰突触信号。",
+            "VGLUT 是鉴定谷氨酸能神经元的分子标志之一。"
+          ],
+          quote: "VGLUT loads glutamate into small clear-core vesicles in excitatory terminals."
+        },
+        {
+          id: "release",
+          label: "③ 释放与 AMPA/NMDA",
+          title: "③ 释放作用：AMPA 快兴奋 + NMDA 巧合检测器",
+          en: "AMPA (fast Na⁺/K⁺), Kainate, NMDA (glutamate + depolarisation relieves Mg²⁺ -> Ca²⁺/Na⁺ influx)",
+          summary: "谷氨酸激活三类以特异性激动剂命名的离子型非选择性阳离子通道（AMPA、NMDA、kainate）及代谢型 mGluR。AMPA 介导快速兴奋；NMDA 需谷氨酸结合与突触后去极化同时满足以驱逐 Mg²⁺，允许 Ca²⁺ 与 Na⁺ 内流、K⁺ 外流。",
+          points: [
+            "答题红线：写 NMDA receptors 而非仅写 NMDA；离子经通道进出写 influx / efflux，绝不写 transport。",
+            "NMDA 受体引入的 Ca²⁺ 是海马 LTP 诱导的关键触发信号。"
+          ],
+          quote: "AMPA mediates fast excitation; NMDA receptors require simultaneous glutamate binding and depolarisation to relieve Mg²⁺ block, permitting Ca²⁺ and Na⁺ influx."
+        },
+        {
+          id: "clear",
+          label: "④ 胶质摄取 EAAT",
+          title: "④ 信号终止：星形胶质 EAAT 快速清除间隙谷氨酸",
+          en: "EAAT (excitatory amino acid transporters) on astrocytes clear cleft glutamate",
+          summary: "释放到间隙的谷氨酸主要由包绕突触的星形胶质细胞膜上的兴奋性氨基酸转运体（EAAT）迅速摄取清除（部分也回突触前），防止间隙谷氨酸堆积引发 Ca²⁺ 超载与兴奋毒性（excitotoxicity）。",
+          points: [
+            "三联突触（tripartite synapse）中，星形胶质对维持正常兴奋性至关重要。",
+            "胶质清除谷氨酸障碍可使神经元过度兴奋甚至诱发癫痫。"
+          ],
+          quote: "Astrocytic EAAT transporters rapidly clear glutamate from the cleft to terminate signalling and prevent excitotoxicity."
+        },
+        {
+          id: "recycle",
+          label: "⑤ 谷氨酰胺回送",
+          title: "⑤ 谷氨酸–谷氨酰胺循环：星形胶质转回谷氨酰胺",
+          en: "Glutamate --(Glutamine synthetase in astrocytes)--> Glutamine --> returned to terminal",
+          summary: "星形胶质细胞内的谷氨酰胺合成酶（glutamine synthetase）将摄取进来的谷氨酸转化为无活性的谷氨酰胺，再经转运体送回突触前末梢，闭环完成谷氨酸–谷氨酰胺循环。",
+          points: [
+            "为何不直接把谷氨酸原样送回？因为转化为谷氨酰胺可防止在细胞外扩散途中误激活突触后受体。",
+            "闭环：末梢 Glutaminase → VGLUT → 释放 → 胶质 EAAT → 谷氨酰胺合成酶 → 谷氨酰胺回末梢。"
+          ],
+          quote: "Astrocytes convert glutamate to inactive glutamine via glutamine synthetase and shuttle it back to the presynaptic terminal."
+        }
+      ],
+      nodes: {
+        preTitle: "谷氨酸能末梢 (Glutamatergic Terminal)",
+        s1: ["Glutamine → Glutamate", "Glutaminase 催化"],
+        s2: ["VGLUT", "装入小清亮囊泡"],
+        s3: ["Ca²⁺ 胞吐释放", "AMPA / NMDA / mGluR"],
+        s4: ["星形胶质 EAAT", "快速摄取清除"],
+        s5: ["谷氨酰胺合成酶", "转 Glutamine 回末梢"],
+        postLabel: "突触后棘：AMPA（快兴奋）/ NMDA（去极化除 Mg²⁺ 进 Ca²⁺）"
+      }
+    },
+
+    gaba: {
+      name: "γ-氨基丁酸（GABA）合成与回收循环",
+      en: "Major inhibitory neurotransmitter in the adult CNS",
+      color: "#0d9488",
+      soft: "#f0fdfa",
+      accentText: "#0f766e",
+      hasAstro: true,
+      keyEnzyme: "GAD（谷氨酸脱羧酶，需维生素 B6 辅因子）",
+      vesicleTrans: "VGAT / VIAAT（囊泡 GABA 转运体）",
+      termination: "突触前与胶质 GAT 再摄取 + GABA-T 代谢",
+      receptors: "GABA_A（离子型 Cl⁻ 通道）/ GABA_B（GPCR）",
+      steps: [
+        {
+          id: "synth",
+          label: "① Glucose→GAD",
+          title: "① 合成路径：葡萄糖 → 谷氨酸 → GAD(Vit B6) → GABA",
+          en: "Glucose -> TCA cycle -> Glutamate --(GAD + Vitamin B6/PLP)--> GABA",
+          summary: "GABA 的最初前体是葡萄糖（glucose）：葡萄糖经三羧酸循环（TCA）酶转为谷氨酸，再由谷氨酸脱羧酶（glutamic acid decarboxylase, GAD）催化脱羧生成 GABA。GAD 必须依赖维生素 B6 衍生的辅因子磷酸吡哆醛（PLP）。",
+          points: [
+            "临床经典：婴儿配方奶缺乏维生素 B6 → GAD 失活 → GABA 合成不足 → 抑制丧失 → 严重惊厥（seizures）。",
+            "答题认准最初前体为 glucose，酶全称为 glutamic acid decarboxylase。"
+          ],
+          quote: "Glucose is metabolised via TCA cycle enzymes to glutamate, which glutamic acid decarboxylase (GAD, requiring vitamin B6) converts to GABA."
+        },
+        {
+          id: "load",
+          label: "② 装载 VGAT",
+          title: "② 囊泡装载：VGAT / VIAAT 装入抑制性囊泡",
+          en: "GABA loaded into synaptic vesicles by VGAT (VIAAT)",
+          summary: "囊泡抑制性氨基酸转运体（VGAT / VIAAT）将胞质内合成的 GABA 装入小清亮囊泡（同一转运体在脊髓也可装载甘氨酸 glycine）。",
+          points: [
+            "中枢代表性 GABA 能神经元：基底节纹状体中型多棘神经元（MSNs）与小脑浦肯野细胞（Purkinje cells）。"
+          ],
+          quote: "VGAT (vesicular inhibitory amino acid transporter) loads GABA into presynaptic vesicles."
+        },
+        {
+          id: "release",
+          label: "③ GABA_A / GABA_B",
+          title: "③ 释放与抑制：GABA_A 导通 Cl⁻ 内流超极化",
+          en: "GABA_A (ionotropic Cl⁻ channel) & GABA_B (metabotropic GPCR)",
+          summary: "在成人中枢，GABA 结合离子型 GABA_A 受体打开 Cl⁻ 通道，Cl⁻ 内流使突触后膜超极化（或分流抑制）而暂停放电；GABA_B 为代谢型 GPCR。注意：发育早期因胞内 Cl⁻ 较高，GABA 可以是兴奋性的！",
+          points: [
+            "苯二氮䓬类（如地西泮）和酒精均正性变构增强 GABA_A 受体抑制作用（镇静、抗焦虑、抗惊厥）。",
+            "印防己毒素（picrotoxin）堵塞 GABA_A 孔道可诱发惊厥。"
+          ],
+          quote: "GABA is the major inhibitory neurotransmitter in the adult CNS (GABA_A = ionotropic Cl⁻ channel; GABA_B = metabotropic), though it can be excitatory during development."
+        },
+        {
+          id: "clear",
+          label: "④ GAT 再摄取",
+          title: "④ 终止信号：突触前与胶质细胞 GAT 再摄取",
+          en: "GABA transporters (GAT) on presynaptic terminals & glia clear cleft GABA",
+          summary: "突触间隙里的 GABA 不依赖胞外酯酶水解，而是由位于突触前膜和邻近胶质细胞上的 GABA 转运体（GAT）主动再摄取回细胞内，迅速终止抑制电位。",
+          points: [
+            "被突触前末梢直接回收的 GABA 可再次经 VGAT 装入囊泡复用。"
+          ],
+          quote: "GABA signalling is terminated by reuptake via GABA transporters (GAT) into presynaptic terminals and surrounding glia."
+        },
+        {
+          id: "recycle",
+          label: "⑤ 代谢回收循环",
+          title: "⑤ 胶质代谢回收：GABA-T 回到 TCA 与谷氨酰胺池",
+          en: "GABA --(GABA transaminase)--> TCA intermediates -> Glutamine -> back to terminal",
+          summary: "进入胶质细胞或线粒体的 GABA 经 GABA 转氨酶（GABA-T）代谢进入三羧酸循环，转化成谷氨酰胺送回突触前末梢，重新补充谷氨酸与 GABA 合成池。",
+          points: [
+            "与谷氨酸一样，GABA 也能通过胶质细胞实现原料闭环再生。"
+          ],
+          quote: "GABA taken up by glia is metabolised by GABA transaminase into TCA cycle intermediates and recycled back as glutamine."
+        }
+      ],
+      nodes: {
+        preTitle: "GABA 能末梢 (GABAergic Terminal)",
+        s1: ["Glucose → Glu → GABA", "GAD（需维生素 B6）"],
+        s2: ["VGAT / VIAAT", "装入抑制性囊泡"],
+        s3: ["Ca²⁺ 胞吐释放", "GABA_A (Cl⁻) / GABA_B"],
+        s4: ["突触前/胶质 GAT", "主动再摄取终止"],
+        s5: ["GABA-T 代谢", "回 TCA / 谷氨酰胺池"],
+        postLabel: "突触后膜：GABA_A 通道（Cl⁻ 内流抑制）/ GABA_B (GPCR)"
+      }
+    },
+
+    cat: {
+      name: "儿茶酚胺（Catecholamines: DA / NA / Adr）",
+      en: "Biogenic amine cascade from Tyrosine · Modulatory GPCR pathways",
+      color: "#7c3aed",
+      soft: "#f5f3ff",
+      accentText: "#5b21b6",
+      hasAstro: false,
+      keyEnzyme: "酪氨酸羟化酶 TH（限速酶）",
+      vesicleTrans: "VMAT（囊泡单胺转运体）",
+      termination: "突触前 DAT/NET 再摄取 + MAO/COMT 降解",
+      receptors: "全为 GPCR（多巴胺 D1–D5；肾上腺素能 α/β）",
+      steps: [
+        {
+          id: "synth",
+          label: "① 限速酶 TH",
+          title: "① 限速第一步：酪氨酸 → L-DOPA（酪氨酸羟化酶 TH）",
+          en: "Tyrosine --(Tyrosine hydroxylase, rate-limiting)--> L-DOPA",
+          summary: "所有儿茶酚胺（多巴胺、去甲肾上腺素、肾上腺素）都从食物氨基酸酪氨酸（tyrosine）起步。第一步由酪氨酸羟化酶（tyrosine hydroxylase, TH）催化生成 L-DOPA，是整条通路的限速步骤。",
+          points: [
+            "帕金森病口服左旋多巴（L-DOPA）可穿过血脑屏障并直接绕过限速酶 TH，在残存黑质多巴胺能神经元中脱羧补充多巴胺。",
+            "对比 5-HT：血清素（5-HT）的前体是色氨酸（tryptophan），且只在脑干中缝核合成。"
+          ],
+          quote: "Tyrosine hydroxylase is the rate-limiting enzyme converting tyrosine to L-DOPA."
+        },
+        {
+          id: "load",
+          label: "② 脱羧与 VMAT",
+          title: "② 级联合成与装载：L-DOPA → DA →（VMAT 进囊泡）→ NA → Adr",
+          en: "L-DOPA --(DOPA decarboxylase)--> DA --(VMAT)--> vesicle --(DBH)--> NA --(PNMT)--> Adr",
+          summary: "胞质内 DOPA 脱羧酶把 L-DOPA 变为多巴胺（DA），随后由囊泡单胺转运体（VMAT）装入囊泡。若该神经元表达囊泡内的多巴胺 β-羟化酶（DBH），DA 便在囊泡内转为去甲肾上腺素（NA）；若还表达 PNMT，则在胞质进一步甲基化生成肾上腺素（Adr）。",
+          points: [
+            "神经元具体释放哪一种儿茶酚胺，取决于它表达这条流水线的哪几个酶！",
+            "顺序速记：Tyr → L-DOPA → DA → NA → Adr。"
+          ],
+          quote: "Tyrosine -> DOPA -> dopamine -> norepinephrine -> epinephrine; VMAT loads catecholamines into vesicles."
+        },
+        {
+          id: "release",
+          label: "③ 释放与 GPCR",
+          title: "③ 调节性 GPCR 作用：黑质运动通路 & VTA 奖赏通路",
+          en: "All dopamine receptors (D1–D5) are GPCRs · Mesostriatal & Mesolimbocortical pathways",
+          summary: "儿茶酚胺主要作为调节性递质作用于代谢型 GPCR，精细调制谷氨酸和 GABA 环路。多巴胺两条核心中脑通路：黑质 → 背侧纹状体（中脑纹状体通路，协调运动；退变致帕金森病）与 VTA → 伏隔核/皮层/海马（中脑边缘皮层通路，奖赏与动机）。",
+          points: [
+            "纹状体直接通路表达 D1（偶联 G_s → cAMP ↑ 兴奋），间接通路表达 D2（偶联 G_i → cAMP ↓ 抑制）。",
+            "蓝斑核（locus coeruleus）合成去甲肾上腺素；中缝核合成 5-HT。"
+          ],
+          quote: "Dopamine acts via GPCRs (D1–D5) in the mesostriatal (movement) and mesolimbocortical (reward and motivation) pathways."
+        },
+        {
+          id: "clear",
+          label: "④ DAT/NET 再摄取",
+          title: "④ 终止主力：突触前 DAT / NET 高亲和力再摄取",
+          en: "Presynaptic reuptake via DAT (dopamine) or NET (norepinephrine)",
+          summary: "突触间隙中的多巴胺和去甲肾上腺素主要通过突触前膜上的多巴胺转运体（DAT）或去甲肾上腺素转运体（NET）迅速回收到突触前末梢，结束突触后受体激活。",
+          points: [
+            "多种精神活性物质与抗抑郁药作用于单胺再摄取转运体（如可卡因阻断 DAT；SSRI 阻断 5-HT 再摄取）。"
+          ],
+          quote: "Catecholamine action is terminated primarily by presynaptic reuptake through DAT or NET."
+        },
+        {
+          id: "recycle",
+          label: "⑤ MAO / COMT 降解",
+          title: "⑤ 酶促灭活：线粒体 MAO 与胞外/胞内 COMT 降解",
+          en: "Enzymatic breakdown by monoamine oxidase (MAO) and catechol-O-methyltransferase (COMT)",
+          summary: "未被重新装入囊泡的儿茶酚胺由线粒体外膜上的单胺氧化酶（MAO）以及儿茶酚-O-甲基转移酶（COMT）催化失活降解；这两类酶也是帕金森病与抑郁症的重要药物靶点。",
+          points: [
+            "MAO 抑制剂或 COMT 抑制剂可减缓多巴胺降解，延长突触内多巴胺作用时间。"
+          ],
+          quote: "MAO (monoamine oxidase) and COMT (catechol-O-methyltransferase) enzymatically degrade catecholamines."
+        }
+      ],
+      nodes: {
+        preTitle: "儿茶酚胺能末梢 (Catecholaminergic Terminal)",
+        s1: ["Tyrosine → L-DOPA", "TH（限速酶）"],
+        s2: ["DA → NA → Adr", "DOPA脱羧酶 / VMAT / DBH"],
+        s3: ["Ca²⁺ 胞吐释放", "D1–D5 / α·β GPCR"],
+        s4: ["突触前 DAT / NET", "高亲和力再摄取"],
+        s5: ["MAO / COMT", "酶促降解失活"],
+        postLabel: "突触后膜：代谢型 GPCR（D1 走 G_s · D2 走 G_i · 慢调节）"
+      }
+    }
+  };
+
+  var QUIZ = [
+    {
+      stem: "1. Which sequence accurately names the FOUR key proteins in the acetylcholine (ACh) synthesis, packaging, breakdown, and recycling cycle (N08 §4)?\n哪一组顺序准确对应乙酰胆碱「合成 → 装囊泡 → 间隙分解 → 回收胆碱」的四个蛋白？",
+      opts: [
+        "A. GAD → VGAT → MAO → EAAT",
+        "B. ChAT → VAChT → AChE → ChT",
+        "C. Glutaminase → VGLUT → EAAT → Glutamine synthetase",
+        "D. Tyrosine hydroxylase → VMAT → COMT → DAT"
+      ],
+      ans: 1,
+      exp: "正确选 B：ChAT（胆碱乙酰转移酶合成 ACh）→ VAChT（装入小清亮囊泡）→ AChE（间隙水解为乙酸和胆碱）→ Na⁺ 依赖 ChT（回收胆碱）。"
+    },
+    {
+      stem: "2. Why does vitamin B6 deficiency in infants lead to severe seizures (N08 §9)?\n为什么婴儿缺乏维生素 B6 会引起严重惊厥？",
+      opts: [
+        "A. Vitamin B6 is required by AChE to hydrolyse ACh at the neuromuscular junction",
+        "B. Vitamin B6 provides the cofactor for glutamic acid decarboxylase (GAD), which converts glutamate to the major adult CNS inhibitory transmitter GABA; deficiency reduces inhibition",
+        "C. Vitamin B6 is the rate-limiting substrate for tyrosine hydroxylase in the substantia nigra",
+        "D. Vitamin B6 is needed by astrocytic EAAT to transport glutamine across the blood-brain barrier"
+      ],
+      ans: 1,
+      exp: "正确选 B：GABA 最初前体为葡萄糖，经 TCA 生成谷氨酸后由 GAD（glutamic acid decarboxylase）脱羧生成 GABA；GAD 需要维生素 B6 辅因子，缺 B6 使 GABA 减少、抑制不足导致惊厥。"
+    },
+    {
+      stem: "3. How is released GLUTAMATE cleared from the synaptic cleft and recycled back to the excitatory presynaptic terminal (N08 §7)?\n突触间隙释放的谷氨酸如何终止信号并回收再利用？",
+      opts: [
+        "A. Hydrolysed in the cleft by AChE into acetate and choline",
+        "B. Degraded permanently by extracellular proteases and re-synthesised only in the soma",
+        "C. Taken up by astrocytic EAAT transporters, converted into inactive glutamine by glutamine synthetase, and shuttled back to the presynaptic terminal where glutaminase regenerates glutamate",
+        "D. Taken up by DAT and broken down exclusively by mitochondrial MAO"
+      ],
+      ans: 2,
+      exp: "正确选 C：谷氨酸走星形胶质「谷氨酸–谷氨酰胺循环」——EAAT 摄取 → 谷氨酰胺合成酶转为无活性谷氨酰胺 → 回送末梢由谷氨酰胺酶变回谷氨酸再经 VGLUT 装囊泡。"
+    }
+  ];
+
+  var curNT = "ach";
+  var curStep = 0;
+
+  var tabGrid = document.getElementById("tabGrid");
+  var stepBar = document.getElementById("stepBar");
+  var cycleSvg = document.getElementById("cycleSvg");
+  var detailPanel = document.getElementById("detailPanel");
+  var quizBox = document.getElementById("quizBox");
+  var scorePill = document.getElementById("scorePill");
+  var resetQuiz = document.getElementById("resetQuiz");
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderTabs() {
+    var btns = tabGrid.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var nt = btns[i].getAttribute("data-nt");
+      if (nt === curNT) btns[i].classList.add("active");
+      else btns[i].classList.remove("active");
+    }
+  }
+
+  function renderStepBar() {
+    var d = DATA[curNT];
+    var html = "";
+    for (var i = 0; i < d.steps.length; i++) {
+      var cls = i === curStep ? "step-pill active" : "step-pill";
+      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + esc(d.steps[i].label) + "</button>";
+    }
+    stepBar.innerHTML = html;
+  }
+
+  function boxStyle(idx, color, soft) {
+    if (idx === curStep) {
+      return { fill: color, stroke: "#0f172a", sw: "3", t1: "#ffffff", t2: "#f8fafc", cls: "node-hit" };
+    }
+    return { fill: soft, stroke: color, sw: "1.8", t1: "#0f172a", t2: "#475569", cls: "node-hit" };
+  }
+
+  function renderSvg() {
+    var d = DATA[curNT];
+    var n = d.nodes;
+    var c = d.color;
+    var s = d.soft;
+
+    var b0 = boxStyle(0, c, s);
+    var b1 = boxStyle(1, c, s);
+    var b2 = boxStyle(2, c, s);
+    var b3 = boxStyle(3, c, s);
+    var b4 = boxStyle(4, c, s);
+
+    var astroSvg = "";
+    if (d.hasAstro) {
+      astroSvg =
+        '<g>' +
+          '<rect x="430" y="138" width="194" height="170" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4"/>' +
+          '<text x="527" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">星形胶质细胞 Astrocyte</text>' +
+        '</g>';
+    } else {
+      astroSvg =
+        '<g>' +
+          '<rect x="430" y="138" width="194" height="170" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,4"/>' +
+          '<text x="527" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">清除与回收区 Clearance</text>' +
+        '</g>';
+    }
+
+    var svg =
+      '<defs>' +
+        '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+          '<path d="M 0 1 L 10 5 L 0 9 z" fill="' + c + '"/>' +
+        '</marker>' +
+      '</defs>' +
+
+      /* Presynaptic terminal shell */
+      '<rect x="20" y="16" width="386" height="258" rx="28" fill="#ffffff" stroke="' + c + '" stroke-width="2.4"/>' +
+      '<text x="213" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="' + d.accentText + '">' + esc(n.preTitle) + '</text>' +
+
+      /* Astrocyte or Clearance zone */
+      astroSvg +
+
+      /* Synaptic cleft band */
+      '<rect x="20" y="286" width="386" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>' +
+      '<text x="58" y="313" font-size="11.5" font-weight="700" fill="#64748b">突触间隙 Synaptic Cleft</text>' +
+
+      /* Postsynaptic membrane */
+      '<path d="M 24 352 Q 213 336 402 352 L 402 414 L 24 414 Z" fill="' + s + '" stroke="' + c + '" stroke-width="2.4"/>' +
+      '<text x="213" y="388" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + d.accentText + '">' + esc(n.postLabel) + '</text>' +
+
+      /* Connecting cycle arrows */
+      '<path d="M 192 92 L 236 92" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+      '<path d="M 314 134 L 314 180" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+      '<path d="M 314 252 L 314 334" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+      '<path d="M 374 306 Q 422 306 446 274" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+      '<path d="M 527 238 L 527 214" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+      '<path d="M 527 166 Q 527 72 412 72 L 194 72" stroke="' + c + '" stroke-width="2.6" fill="none" stroke-dasharray="5,3" marker-end="url(#arr)"/>' +
+
+      /* Step 1: Synthesis */
+      '<g class="' + b0.cls + '" data-hit="0">' +
+        '<rect x="38" y="60" width="150" height="68" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+        '<text x="113" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + esc(n.s1[0]) + '</text>' +
+        '<text x="113" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b0.t2 + '">' + esc(n.s1[1]) + '</text>' +
+      '</g>' +
+
+      /* Step 2: Vesicular Loading */
+      '<g class="' + b1.cls + '" data-hit="1">' +
+        '<rect x="242" y="60" width="146" height="68" rx="12" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
+        '<text x="315" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b1.t1 + '">② ' + esc(n.s2[0]) + '</text>' +
+        '<text x="315" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b1.t2 + '">' + esc(n.s2[1]) + '</text>' +
+      '</g>' +
+
+      /* Vesicle visual inside terminal */
+      '<circle cx="113" cy="208" r="24" fill="' + s + '" stroke="' + c + '" stroke-width="2"/>' +
+      '<circle cx="105" cy="202" r="4" fill="' + c + '"/>' +
+      '<circle cx="121" cy="204" r="4" fill="' + c + '"/>' +
+      '<circle cx="113" cy="216" r="4" fill="' + c + '"/>' +
+      '<text x="113" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">小清亮囊泡 Vesicle</text>' +
+
+      /* Step 3: Release & Receptors */
+      '<g class="' + b2.cls + '" data-hit="2">' +
+        '<rect x="234" y="186" width="160" height="66" rx="12" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
+        '<text x="314" y="213" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b2.t1 + '">③ ' + esc(n.s3[0]) + '</text>' +
+        '<text x="314" y="235" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">' + esc(n.s3[1]) + '</text>' +
+      '</g>' +
+
+      /* Step 4: Clearance / Termination */
+      '<g class="' + b3.cls + '" data-hit="3">' +
+        '<rect x="444" y="238" width="166" height="60" rx="12" fill="' + b3.fill + '" stroke="' + b3.stroke + '" stroke-width="' + b3.sw + '"/>' +
+        '<text x="527" y="263" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b3.t1 + '">④ ' + esc(n.s4[0]) + '</text>' +
+        '<text x="527" y="283" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b3.t2 + '">' + esc(n.s4[1]) + '</text>' +
+      '</g>' +
+
+      /* Step 5: Recycling / Breakdown */
+      '<g class="' + b4.cls + '" data-hit="4">' +
+        '<rect x="444" y="168" width="166" height="60" rx="12" fill="' + b4.fill + '" stroke="' + b4.stroke + '" stroke-width="' + b4.sw + '"/>' +
+        '<text x="527" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b4.t1 + '">⑤ ' + esc(n.s5[0]) + '</text>' +
+        '<text x="527" y="213" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b4.t2 + '">' + esc(n.s5[1]) + '</text>' +
+      '</g>' +
+
+      /* Interactive hint */
+      '<text x="527" y="346" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">点击图中任意 ①–⑤ 模块查看详解</text>' +
+      '<circle cx="314" cy="308" r="6" fill="' + c + '" class="pulse"/>';
+
+    cycleSvg.innerHTML = svg;
+  }
+
+  function renderDetail() {
+    var d = DATA[curNT];
+    var st = d.steps[curStep];
+    detailPanel.style.borderColor = d.color;
+
+    var lis = "";
+    for (var i = 0; i < st.points.length; i++) {
+      lis += "<li>" + esc(st.points[i]) + "</li>";
+    }
+
+    detailPanel.innerHTML =
+      '<span class="detail-badge" style="background:' + d.color + ';">' + esc(d.name) + '</span>' +
+      '<h3 class="detail-title">' + esc(st.title) + '</h3>' +
+      '<p class="detail-en">' + esc(st.en) + '</p>' +
+      '<div class="kv-grid">' +
+        '<div class="kv-chip"><span>限速 / 关键合成酶</span><strong>' + esc(d.keyEnzyme) + '</strong></div>' +
+        '<div class="kv-chip"><span>囊泡转运体</span><strong>' + esc(d.vesicleTrans) + '</strong></div>' +
+        '<div class="kv-chip"><span>信号终止方式</span><strong>' + esc(d.termination) + '</strong></div>' +
+        '<div class="kv-chip"><span>主要受体</span><strong>' + esc(d.receptors) + '</strong></div>' +
+      '</div>' +
+      '<div class="detail-block">' +
+        '<h3>本步机制解析</h3>' +
+        '<div>' + esc(st.summary) + '</div>' +
+        '<ul>' + lis + '</ul>' +
+      '</div>' +
+      '<div class="en-quote" style="border-left-color:' + d.color + ';background:' + d.soft + ';color:' + d.accentText + ';">' +
+        '<strong>考试英文表达：</strong>' + esc(st.quote) +
+      '</div>';
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderStepBar();
+    renderSvg();
+    renderDetail();
+  }
+
+  tabGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    curNT = btn.getAttribute("data-nt");
+    curStep = 0;
+    renderAll();
+  });
+
+  stepBar.addEventListener("click", function (e) {
+    var btn = e.target.closest(".step-pill");
+    if (!btn) return;
+    curStep = parseInt(btn.getAttribute("data-step"), 10);
+    renderAll();
+  });
+
+  cycleSvg.addEventListener("click", function (e) {
+    var hit = e.target.closest("[data-hit]");
+    if (!hit) return;
+    curStep = parseInt(hit.getAttribute("data-hit"), 10);
+    renderAll();
+  });
+
+  /* Quiz logic */
+  var answered = {};
+  function renderQuiz() {
+    var html = "";
+    for (var i = 0; i < QUIZ.length; i++) {
+      var q = QUIZ[i];
+      var lines = q.stem.split("\n");
+      html += '<div class="q-card" data-qi="' + i + '">' +
+        '<p class="q-stem">' + esc(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + esc(lines[1]) + '</span></p>' +
+        '<div class="opts">';
+      for (var j = 0; j < q.opts.length; j++) {
+        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + esc(q.opts[j]) + '</button>';
+      }
+      html += '</div><div class="feedback" id="fb-' + i + '"></div></div>';
+    }
+    quizBox.innerHTML = html;
+    answered = {};
+    scorePill.textContent = "得分：0 / " + QUIZ.length;
+  }
+
+  quizBox.addEventListener("click", function (e) {
+    var btn = e.target.closest(".opt-btn");
+    if (!btn) return;
+    var qi = parseInt(btn.getAttribute("data-qi"), 10);
+    var oi = parseInt(btn.getAttribute("data-oi"), 10);
+    if (answered[qi] !== undefined) return;
+    answered[qi] = oi;
+    var q = QUIZ[qi];
+    var card = quizBox.querySelector('.q-card[data-qi="' + qi + '"]');
+    var btns = card.querySelectorAll(".opt-btn");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (k === q.ans) btns[k].classList.add("correct");
+      else if (k === oi) btns[k].classList.add("wrong");
+    }
+    var fb = document.getElementById("fb-" + qi);
+    fb.className = "feedback show " + (oi === q.ans ? "ok" : "no");
+    fb.textContent = (oi === q.ans ? "回答正确！" : "答错了。") + q.exp;
+    var score = 0;
+    for (var m = 0; m < QUIZ.length; m++) {
+      if (answered[m] === QUIZ[m].ans) score++;
+    }
+    scorePill.textContent = "得分：" + score + " / " + QUIZ.length;
+  });
+
+  resetQuiz.addEventListener("click", renderQuiz);
+
+  renderAll();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

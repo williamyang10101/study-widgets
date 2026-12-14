@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N20 上下运动神经元损伤体征对比 · UMN vs LMN Lesion Signs</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --norm: #0f766e; --norm-soft: #f0fdfa;
+    --acute: #d97706; --acute-soft: #fffbeb;
+    --umn: #dc2626; --umn-soft: #fef2f2;
+    --lmn: #2563eb; --lmn-soft: #eff6ff;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+
+  /* 4 Mode Buttons */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 860px) { .mode-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+
+  .mode-btn {
+    min-height: 78px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .mode-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .mode-btn strong { font-size: 14px; line-height: 1.3; }
+  .mode-btn small { font-size: 11.5px; color: var(--muted); }
+
+  .mode-btn[data-mode="normal"] .tag { background: var(--norm-soft); color: var(--norm); }
+  .mode-btn[data-mode="umn_acute"] .tag { background: var(--acute-soft); color: var(--acute); }
+  .mode-btn[data-mode="umn_chronic"] .tag { background: var(--umn-soft); color: var(--umn); }
+  .mode-btn[data-mode="lmn"] .tag { background: var(--lmn-soft); color: var(--lmn); }
+
+  .mode-btn.active[data-mode="normal"] { border-color: var(--norm); background: var(--norm-soft); }
+  .mode-btn.active[data-mode="umn_acute"] { border-color: var(--acute); background: var(--acute-soft); }
+  .mode-btn.active[data-mode="umn_chronic"] { border-color: var(--umn); background: var(--umn-soft); }
+  .mode-btn.active[data-mode="lmn"] { border-color: var(--lmn); background: var(--lmn-soft); }
+
+  /* Lesion Site / Laterality Control Bar */
+  .site-bar {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .site-label { font-size: 13.5px; font-weight: 700; color: #334155; }
+  .site-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .site-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .site-btn.active {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+  .site-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Main Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .stage { grid-template-columns: 1fr; } }
+
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  @keyframes pulseLesion {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.06); }
+  }
+  .lesion-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseLesion 1.3s ease-in-out infinite;
+  }
+  @keyframes fascicBlink {
+    0%, 100% { opacity: 0.15; }
+    35% { opacity: 1; }
+    65% { opacity: 0.25; }
+  }
+  .fascic { animation: fascicBlink 0.75s linear infinite; }
+
+  /* Right Panel: 7 Core Signs + Mechanism */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--norm);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.6px; font-weight: 600; color: var(--muted); }
+
+  .signs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (max-width: 520px) { .signs-grid { grid-template-columns: 1fr; } }
+
+  .sign-card {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 12.5px;
+  }
+  .sign-card.span2 { grid-column: span 2; }
+  @media (max-width: 520px) { .sign-card.span2 { grid-column: span 1; } }
+  .sign-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .sign-name { font-weight: 800; color: var(--ink); font-size: 12.5px; }
+  .sign-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sign-desc { color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .t-norm { background: var(--norm-soft); color: var(--norm); border: 1px solid #99f6e4; }
+  .t-umn { background: var(--umn-soft); color: #b91c1c; border: 1px solid #fecaca; }
+  .t-acute { background: var(--acute-soft); color: #b45309; border: 1px solid #fde68a; }
+  .t-lmn { background: var(--lmn-soft); color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .t-lat { background: var(--purple-soft); color: #6d28d9; border: 1px solid #ddd6fe; }
+
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.6px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--lmn);
+    font-size: 12.5px;
+    color: #1e3a8a;
+  }
+
+  /* Comparison Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 800; color: var(--ink); }
+  tr.hl-row td { background: #fffbeb; }
+  th.col-active-norm, td.col-active-norm { background: var(--norm-soft); }
+  th.col-active-acute, td.col-active-acute { background: var(--acute-soft); }
+  th.col-active-umn, td.col-active-umn { background: var(--umn-soft); }
+  th.col-active-lmn, td.col-active-lmn { background: var(--lmn-soft); }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.3px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--umn); background: var(--umn-soft); color: #881337; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.3px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--umn-soft); color: #881337; border: 1px solid #fecdd3; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · N20 上运动神经元 · 互动课件</div>
+    <h1>上下运动神经元损伤体征对比实验台</h1>
+    <p class="subtitle">Upper vs Lower Motor Neuron Lesion Signs — 皮层 → 内囊 → 延髓锥体交叉 → 脊髓前角 → 骨骼肌全通路 + 7 项核心体征实时对比</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">第一步：切换 4 种神经通路状态 <span class="pill">观察通路断口、脊髓反射弧与 7 项体征同步变化</span></h2>
+
+    <div class="mode-grid" role="tablist" aria-label="运动通路损伤状态">
+      <button type="button" class="mode-btn active" data-mode="normal" onclick="setMode('normal')" role="tab" aria-selected="true">
+        <span class="tag">状态 ①</span>
+        <strong>正常通路</strong>
+        <small>Normal · 上下协同、张力反射适中</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="umn_acute" onclick="setMode('umn_acute')" role="tab" aria-selected="false">
+        <span class="tag">状态 ②</span>
+        <strong>UMN 急性脊髓休克期</strong>
+        <small>UMN Acute Shock · 暂呈软瘫无反射</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="umn_chronic" onclick="setMode('umn_chronic')" role="tab" aria-selected="false">
+        <span class="tag">状态 ③</span>
+        <strong>UMN 慢性期（经典硬瘫）</strong>
+        <small>UMN Chronic · 痉挛 + 亢进 + Babinski+</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="lmn" onclick="setMode('lmn')" role="tab" aria-selected="false">
+        <span class="tag">状态 ④</span>
+        <strong>下运动神经元（LMN）损伤</strong>
+        <small>LMN Lesion · 软瘫 + 萎缩 + 肌束震颤</small>
+      </button>
+    </div>
+
+    <div class="site-bar">
+      <div class="site-label" id="site-bar-label">第二步：选择 UMN 病灶平面（对比锥体交叉上 / 下的同对侧定侧）</div>
+      <div class="site-btns">
+        <button type="button" class="site-btn active" id="btn-above" onclick="setSite('above')">锥体交叉以上（左皮层 / 左内囊 → 累及对侧右肢）</button>
+        <button type="button" class="site-btn" id="btn-below" onclick="setSite('below')">锥体交叉以下（左脊髓外侧皮质脊髓束 → 累及同侧左肢）</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Hand-Crafted Descending Motor Pathway SVG -->
+      <div class="svg-box">
+        <svg id="pathway-svg" viewBox="0 0 560 560" role="img" aria-label="皮层至骨骼肌的上下运动神经元通路及损伤定位示意图">
+          <defs>
+            <marker id="arr-norm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+
+          <!-- Background & Midline -->
+          <rect x="6" y="6" width="548" height="548" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="1.5"/>
+          <line x1="250" y1="36" x2="250" y2="540" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="132" y="26" font-size="12" font-weight="800" fill="#475569" text-anchor="middle">左侧 LEFT</text>
+          <text x="368" y="26" font-size="12" font-weight="800" fill="#475569" text-anchor="middle">右侧 RIGHT</text>
+
+          <!-- Level 1: Primary Motor Cortex -->
+          <path d="M 88 92 C 88 46, 232 42, 246 76 C 260 42, 412 46, 412 92 C 412 114, 386 122, 250 122 C 114 122, 88 114, 88 92 Z"
+                fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+          <text x="488" y="76" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">初级运动皮层</text>
+          <text x="488" y="92" font-size="10.5" fill="#64748b" text-anchor="middle">M1 Layer 5 Betz</text>
+
+          <!-- Left & Right Betz Cells -->
+          <polygon id="betz-l" points="145,70 156,90 134,90" fill="#0f766e" stroke="#0f172a" stroke-width="1.2"/>
+          <polygon id="betz-r" points="355,70 366,90 344,90" fill="#0f766e" stroke="#0f172a" stroke-width="1.2"/>
+
+          <!-- Level 2: Internal Capsule -->
+          <rect x="115" y="138" width="270" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+          <path d="M 154 148 L 178 160 L 154 172" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M 346 148 L 322 160 L 346 172" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <text x="488" y="158" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">内囊</text>
+          <text x="488" y="173" font-size="10.5" fill="#64748b" text-anchor="middle">Internal Capsule</text>
+
+          <!-- Level 3: Caudal Medulla & Pyramidal Decussation -->
+          <ellipse cx="250" cy="242" rx="92" ry="34" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+          <text x="488" y="236" font-size="11.5" font-weight="800" fill="#a16207" text-anchor="middle">延髓锥体交叉</text>
+          <text x="488" y="252" font-size="10.5" fill="#854d0e" text-anchor="middle">Pyramidal Decussation</text>
+
+          <!-- Level 4: Spinal Cord Cross Section -->
+          <ellipse cx="250" cy="366" rx="134" ry="52" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+          <!-- Butterfly Grey Matter -->
+          <path d="M 250 356 C 236 356, 224 334, 210 332 C 198 330, 198 348, 212 362 C 194 374, 190 398, 208 400 C 224 402, 236 382, 250 382 C 264 382, 276 402, 292 400 C 310 398, 306 374, 288 362 C 302 348, 302 330, 290 332 C 276 334, 264 356, 250 356 Z"
+                fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+          <text x="488" y="356" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">脊髓前角 + 反射弧</text>
+          <text x="488" y="372" font-size="10.5" fill="#64748b" text-anchor="middle">Ventral Horn (LMN)</text>
+          <text x="250" y="328" font-size="10" fill="#64748b" text-anchor="middle">外侧皮质脊髓束 → 前角外侧</text>
+
+          <!-- UMN Axons: Left M1 crosses to Right Spinal Cord -->
+          <!-- Segment 1: Left M1 -> Decussation -->
+          <path id="umn-l-upper" d="M 145 90 L 178 160 L 214 230" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+          <!-- Segment 2: Decussation -> Right Lateral Cord -> Right Ventral Horn -->
+          <path id="umn-l-lower" d="M 214 230 C 236 244, 272 252, 336 286 L 336 356 L 296 382" fill="none" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arr-norm)"/>
+
+          <!-- Right M1 crosses to Left Spinal Cord -->
+          <path id="umn-r-upper" d="M 355 90 L 322 160 L 286 230" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+          <path id="umn-r-lower" d="M 286 230 C 264 244, 228 252, 164 286 L 164 356 L 204 382" fill="none" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arr-norm)"/>
+
+          <!-- Local Stretch Reflex Loops (Ia sensory -> Ventral Horn LMN) -->
+          <path id="reflex-l" d="M 116 456 C 72 430, 82 340, 206 344 L 210 378" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 3"/>
+          <path id="reflex-r" d="M 384 456 C 428 430, 418 340, 294 344 L 290 378" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="64" y="388" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Ia 反射弧</text>
+          <text x="436" y="388" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Ia 反射弧</text>
+
+          <!-- LMN Cell Bodies in Ventral Horn -->
+          <circle id="lmn-l-soma" cx="212" cy="386" r="8" fill="#2563eb" stroke="#0f172a" stroke-width="1.3"/>
+          <circle id="lmn-r-soma" cx="288" cy="386" r="8" fill="#2563eb" stroke="#0f172a" stroke-width="1.3"/>
+
+          <!-- LMN Axons to Skeletal Muscle -->
+          <path id="lmn-l-axon" d="M 212 394 L 154 452" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+          <path id="lmn-r-axon" d="M 288 394 L 346 452" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+
+          <!-- Level 5: Skeletal Muscles (Left & Right) -->
+          <g id="muscle-l-group">
+            <path id="muscle-l-body" d="M 96 472 C 122 444, 178 444, 204 472 C 178 500, 122 500, 96 472 Z"
+                  fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="150" y="476" font-size="11.5" font-weight="800" fill="#881337" text-anchor="middle">左侧骨骼肌</text>
+            <text id="muscle-l-tag" x="150" y="514" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">肌力/张力正常</text>
+          </g>
+          <g id="muscle-r-group">
+            <path id="muscle-r-body" d="M 296 472 C 322 444, 378 444, 404 472 C 378 500, 322 500, 296 472 Z"
+                  fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="350" y="476" font-size="11.5" font-weight="800" fill="#881337" text-anchor="middle">右侧骨骼肌</text>
+            <text id="muscle-r-tag" x="350" y="514" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">肌力/张力正常</text>
+          </g>
+
+          <!-- Fasciculation Sparks (shown only on affected muscle in LMN mode) -->
+          <g id="fascic-l" visibility="hidden">
+            <polyline class="fascic" points="118,452 126,464 119,464 128,478" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+            <polyline class="fascic" points="178,452 170,464 177,464 168,478" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+          </g>
+
+          <!-- Babinski Plantar Mini-Card (bottom right) -->
+          <g id="babinski-box" transform="translate(428, 434)">
+            <rect x="0" y="0" width="116" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="58" y="16" font-size="10.8" font-weight="800" fill="#334155" text-anchor="middle">足底 Babinski 征</text>
+            <!-- Foot Sole Base -->
+            <path d="M 26 78 C 24 62, 34 50, 56 50 L 76 50 C 82 50, 86 58, 80 68 L 54 78 C 40 84, 28 84, 26 78 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+            <!-- Normal Curled Toes -->
+            <g id="toes-normal">
+              <path d="M 78 52 C 88 56, 92 64, 88 70" fill="none" stroke="#0f766e" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M 80 57 C 87 61, 89 67, 85 72" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="58" y="97" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">阴性：脚趾下弯</text>
+            </g>
+            <!-- Positive Upgoing Big Toe + Fanned Toes -->
+            <g id="toes-positive" visibility="hidden">
+              <path d="M 76 50 L 94 32" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M 79 54 L 100 44" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 80 58 L 102 56" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 79 62 L 98 68" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+              <text x="58" y="97" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">阳性：大趾上翘扇开</text>
+            </g>
+            <!-- Absent / Equivocal -->
+            <g id="toes-absent" visibility="hidden">
+              <path d="M 78 55 L 92 58" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="58" y="97" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle">阴性 / 无反应</text>
+            </g>
+          </g>
+
+          <!-- Dynamic Lesion X Marker -->
+          <g id="lesion-marker" class="lesion-pulse" visibility="hidden" transform="translate(178, 160)">
+            <circle cx="0" cy="0" r="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="-6" y1="-6" x2="6" y2="6" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <line x1="6" y1="-6" x2="-6" y2="6" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <rect id="lesion-lbl-bg" x="18" y="-12" width="98" height="24" rx="6" fill="#dc2626"/>
+            <text id="lesion-lbl-txt" x="67" y="4" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">病灶 Lesion</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Right Detail Panel: Live 7 Signs + Mechanism -->
+      <div class="detail-panel" id="detail-panel"></div>
+    </div>
+  </section>
+
+  <!-- Full 4-State Quick Comparison Matrix -->
+  <section class="card">
+    <h2 class="section-title">第二步：7 项核心体征全景对照表 <span class="pill">当前选中列自动高亮</span></h2>
+    <div class="table-wrap">
+      <table id="compare-table">
+        <thead>
+          <tr>
+            <th style="width:15%">对比维度</th>
+            <th data-col="normal">正常通路 Normal</th>
+            <th data-col="umn_acute">UMN 急性脊髓休克期</th>
+            <th data-col="umn_chronic">UMN 慢性期（经典硬瘫）</th>
+            <th data-col="lmn">LMN 损伤（经典软瘫）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 肌力</strong><br><small>Strength</small></td>
+            <td data-col="normal">正常（5/5）</td>
+            <td data-col="umn_acute">瘫痪 / 显著无力（失下行指令）</td>
+            <td data-col="umn_chronic">瘫痪 / 无力（精细动作最重）</td>
+            <td data-col="lmn">瘫痪 / 无力（受累肌群直接失支配）</td>
+          </tr>
+          <tr>
+            <td><strong>2. 肌张力</strong><br><small>Tone</small></td>
+            <td data-col="normal">正常适中</td>
+            <td data-col="umn_acute"><strong>暂时弛缓 / 下降</strong>（脊髓休克）</td>
+            <td data-col="umn_chronic"><strong>痉挛 Spasticity（增高）</strong></td>
+            <td data-col="lmn"><strong>弛缓 Flaccidity（降低/消失）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>3. 深腱反射</strong><br><small>Reflexes</small></td>
+            <td data-col="normal">正常（++）</td>
+            <td data-col="umn_acute"><strong>暂时减弱或消失</strong>（一过性）</td>
+            <td data-col="umn_chronic"><strong>亢进 Hyperreflexia（++++）</strong></td>
+            <td data-col="lmn"><strong>减弱或消失 Areflexia（0）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>4. Babinski 征</strong><br><small>Plantar</small></td>
+            <td data-col="normal">阴性（脚趾下弯）</td>
+            <td data-col="umn_acute">早期可无反应，随后转<strong>阳性</strong></td>
+            <td data-col="umn_chronic"><strong>阳性 Positive</strong>（大趾上翘扇开 · 课件重点）</td>
+            <td data-col="lmn"><strong>阴性 / 无反应</strong>（屈趾反射弧断）</td>
+          </tr>
+          <tr>
+            <td><strong>5. 肌萎缩</strong><br><small>Atrophy</small></td>
+            <td data-col="normal">无</td>
+            <td data-col="umn_acute">无（病程尚短）</td>
+            <td data-col="umn_chronic"><strong>轻度废用性萎缩</strong>（LMN 营养仍在）</td>
+            <td data-col="lmn"><strong>重度快速去神经萎缩</strong></td>
+          </tr>
+          <tr>
+            <td><strong>6. 肌束震颤</strong><br><small>Fasciculations</small></td>
+            <td data-col="normal">无</td>
+            <td data-col="umn_acute">无</td>
+            <td data-col="umn_chronic"><strong>无 Absent</strong></td>
+            <td data-col="lmn"><strong>有 Present</strong>（去神经超敏自发放电）</td>
+          </tr>
+          <tr>
+            <td><strong>7. 病灶定侧</strong><br><small>Laterality</small></td>
+            <td data-col="normal">左皮层→右远端肌</td>
+            <td data-col="umn_acute">交叉上→<strong>对侧</strong>；交叉下→<strong>同侧</strong></td>
+            <td data-col="umn_chronic">交叉上→<strong>对侧</strong>；交叉下→<strong>同侧</strong></td>
+            <td data-col="lmn">永远累及<strong>同侧</strong>受累节段/神经肌群</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 Bilingual Clinical Localization Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0">第三步：临床定位自测（3 道双语 MCQ）</h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置自测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU209 神经生物学 · N20 上运动神经元互动课件（单文件离线可用 · 对照 2026 课件 T4b 与课本临床体征整理）</footer>
+</div>
+
+<script>
+  let curMode = 'normal';
+  let curSite = 'above'; // 'above' (left M1/internal capsule -> right limb) | 'below' (left lateral CST in spinal cord -> left limb)
+
+  const MODE_DATA = {
+    normal: {
+      badge: '正常通路 Normal Pathway',
+      color: '#0f766e',
+      title: '上、下运动神经元完整协同',
+      en: 'Intact Corticospinal Tract & Spinal Ventral Horn Circuit',
+      signs: [
+        { name: '1. 肌力 Strength', tag: '正常 5/5', cls: 't-norm', desc: '皮层第 5 层 Betz 细胞顺利驱动对侧远端肌精细动作。' },
+        { name: '2. 肌张力 Tone', tag: '正常适中', cls: 't-norm', desc: '下行抑制/调节与脊髓牵张反射保持平衡。' },
+        { name: '3. 深腱反射 Reflexes', tag: '正常 ++', cls: 't-norm', desc: 'Ia → α 反射弧完整，受上位增益适度制约。' },
+        { name: '4. Babinski 征', tag: '阴性 Negative', cls: 't-norm', desc: '划足底外侧时，脚趾正常向下弯曲（跖屈）。' },
+        { name: '5. 肌萎缩 Atrophy', tag: '无 None', cls: 't-norm', desc: '骨骼肌持续获得 α 运动神经元支配与营养支持。' },
+        { name: '6. 肌束震颤 Fasciculations', tag: '无 Absent', cls: 't-norm', desc: '肌纤维膜电位稳定，无去神经自发放电。' },
+        { name: '7. 定侧规律 Laterality', tag: '延髓锥体交叉', cls: 't-lat', span2: true, desc: '约 90% 皮质脊髓束纤维在延髓尾部锥体交叉越过中线 → 左脑管右手右脚，右脑管左手左脚；皮质延髓束则多为双侧支配头面肌。' }
+      ],
+      mechanism: [
+        '上运动神经元（皮层第 5 层 Betz 细胞、脑干前庭核与网状结构）是「发令者」，不直接连肌肉。',
+        '下运动神经元（脊髓前角 α/γ 神经元、脑干脑神经运动核）是「执行者」，直接支配骨骼肌并构成反射弧传出支。',
+        '正常状态下，上位下行通路适度约束脊髓局部反射，使动作既精准又不会痉挛。'
+      ],
+      quote: 'Upper motor neurons descend from the cortex or brainstem to coordinate lower motor neurons, whereas lower motor neurons in the ventral horn and brainstem motor nuclei directly innervate skeletal muscle.'
+    },
+    umn_acute: {
+      badge: 'UMN 急性脊髓休克期 Acute Spinal Shock',
+      color: '#d97706',
+      title: '上运动神经元急性损伤早期（一过性软瘫假象）',
+      en: 'Acute Upper Motor Neuron Injury — Transient Spinal Shock Phase',
+      signs: [
+        { name: '1. 肌力 Strength', tag: '瘫痪 / 无力', cls: 't-acute', desc: '皮质脊髓束突然中断，随意运动指令无法到达病灶以下前角。' },
+        { name: '2. 肌张力 Tone', tag: '暂时弛缓 ↓', cls: 't-acute', desc: '急性期脊髓神经元因骤失下行易化输入，一过性呈软瘫。' },
+        { name: '3. 深腱反射 Reflexes', tag: '暂时消失/减弱', cls: 't-acute', desc: '脊髓休克期内（数小时至数周）深腱反射暂时受抑。' },
+        { name: '4. Babinski 征', tag: '早期可无→转阳性', cls: 't-acute', desc: '休克消退过程中最早转为阳性（大脚趾上翘、余趾扇开）。' },
+        { name: '5. 肌萎缩 Atrophy', tag: '无（早期）', cls: 't-norm', desc: '病程尚短，且下运动神经元胞体与外周轴突依然完好。' },
+        { name: '6. 肌束震颤 Fasciculations', tag: '无 Absent', cls: 't-norm', desc: '未发生下运动神经元去神经变性，不会出现肌束震颤。' },
+        { name: '7. 病灶定侧 Laterality', tag: '动态定侧', cls: 't-lat', span2: true, desc: '' }
+      ],
+      mechanism: [
+        '高阶临床易错点：急性脑卒中或急性脊髓横断最初几天，患者可短暂表现为「肌张力低、反射消失」，切勿误判为 LMN 损伤！',
+        '原因：病灶以下脊髓局部回路骤然失去下行背景兴奋，进入暂时「休克」状态，但前角 LMN 与肌肉连接本身完好。',
+        '数天至数周后，脊髓局部回路恢复并脱离下行抑制，即转变为典型的慢性 UMN 硬瘫（痉挛 + 反射亢进 + Babinski 阳性）。'
+      ],
+      quote: 'Immediately after an acute upper motor neuron lesion (spinal shock), muscle tone and reflexes are transiently depressed before classic spasticity, hyperreflexia and a positive Babinski sign emerge.'
+    },
+    umn_chronic: {
+      badge: 'UMN 慢性期 Chronic UMN Syndrome',
+      color: '#dc2626',
+      title: '上运动神经元慢性损伤（经典「硬瘫」）',
+      en: 'Chronic Upper Motor Neuron Lesion — Spastic Paralysis & Babinski Sign',
+      signs: [
+        { name: '1. 肌力 Strength', tag: '瘫痪 / 无力', cls: 't-umn', desc: '失去皮层下行随意命令，远端精细随意动作（如手指）受损最重。' },
+        { name: '2. 肌张力 Tone', tag: '痉挛 Spasticity ↑', cls: 't-umn', desc: '速度依赖性肌张力增高（「硬瘫」），牵拉阻力大。' },
+        { name: '3. 深腱反射 Reflexes', tag: '亢进 Hyperreflexia ↑', cls: 't-umn', desc: '脊髓反射弧完好但失去上位下行抑制，叩击肌腱反应过度强烈。' },
+        { name: '4. Babinski 征', tag: '阳性 Positive（重点）', cls: 't-umn', desc: '2026 课件核心体征：划足底外侧出现大脚趾上翘、其余脚趾扇开。' },
+        { name: '5. 肌萎缩 Atrophy', tag: '仅轻度废用性', cls: 't-norm', desc: '前角 LMN 仍支配肌肉并维持反射活动，无重度去神经萎缩。' },
+        { name: '6. 肌束震颤 Fasciculations', tag: '无 Absent', cls: 't-norm', desc: '无 LMN 变性，肌肉不出现自发肌束震颤。' },
+        { name: '7. 病灶定侧 Laterality', tag: '动态定侧', cls: 't-lat', span2: true, desc: '' }
+      ],
+      mechanism: [
+        '为什么反射反而亢进？因为脊髓局部牵张反射弧本身完全没坏，反而因失去来自皮层/脑干的下行抑制调控而「脱抑制、过度兴奋」。',
+        '课件边界提示：N20 课件正文重点讲了 Babinski 征阳性提示皮质脊髓束（UMN）损伤；痉挛与反射亢进是课本核心补充，考试常与 LMN 软瘫对比。',
+        '若单侧皮层受损，因皮质延髓束大多双侧终止于脑干脑神经运动核，许多头面部肌肉得以相对代偿保留。'
+      ],
+      quote: 'Upper motor neuron (corticospinal tract) damage causes spasticity, hyperreflexia and a positive Babinski sign (fanning of the toes and extension of the big toe), without severe atrophy or fasciculations.'
+    },
+    lmn: {
+      badge: '下运动神经元损伤 LMN Syndrome',
+      color: '#2563eb',
+      title: '下运动神经元损伤（经典「软瘫」）',
+      en: 'Lower Motor Neuron Lesion — Flaccid Paralysis, Areflexia & Atrophy',
+      signs: [
+        { name: '1. 肌力 Strength', tag: '瘫痪 / 无力', cls: 't-lmn', desc: '最终公共通路中断，受累运动神经元池所支配肌群无法收缩。' },
+        { name: '2. 肌张力 Tone', tag: '弛缓 Flaccidity ↓', cls: 't-lmn', desc: '失去 α 运动神经元持续输出，肌肉松软无张力（「软瘫」）。' },
+        { name: '3. 深腱反射 Reflexes', tag: '减弱/消失 Areflexia ↓', cls: 't-lmn', desc: '脊髓反射弧的传出支（α 运动神经元）断裂，叩击肌腱无反应。' },
+        { name: '4. Babinski 征', tag: '阴性 / 无反应', cls: 't-norm', desc: '不会出现上运动神经元型的病理性大脚趾上翘扇开。' },
+        { name: '5. 肌萎缩 Atrophy', tag: '重度快速去神经萎缩', cls: 't-lmn', desc: '骨骼肌彻底失去神经支配与营养支持，迅速明显消瘦萎缩。' },
+        { name: '6. 肌束震颤 Fasciculations', tag: '有 Present（特征）', cls: 't-lmn', desc: '受损运动单位去神经超敏，皮下可见细微自发性肌纤维抽动。' },
+        { name: '7. 病灶定侧 Laterality', tag: '永远同侧 Ipsilateral', cls: 't-lat', span2: true, desc: '无论是脊髓前角细胞、腹根、外周神经还是脑干脑神经运动核（如 CN VII、XII），LMN 损伤永远累及与病灶同侧的特定受累肌群！' }
+      ],
+      mechanism: [
+        '为什么反射消失？因为牵张反射的最后一步（前角 α 运动神经元 → 骨骼肌）直接断掉了，信号传不到肌肉。',
+        '为什么严重萎缩 + 肌束震颤？骨骼肌完全失去下运动神经元的神经支配（denervation），发生明显萎缩并因受损运动单位异常自发放电出现肌束震颤。',
+        '特别提醒：脑干里的脑神经运动核（如舌下神经核 XII、面神经核 VII）直接连头面肌，属于 LMN 而非 UMN！'
+      ],
+      quote: 'Lower motor neuron damage causes flaccid paralysis, reduced or absent reflexes (hyporeflexia/areflexia), severe muscle atrophy and fasciculations on the ipsilateral side, because the muscle loses its direct nerve supply.'
+    }
+  };
+
+  function setMode(mode) {
+    curMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      const on = btn.dataset.mode === mode;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderAll();
+  }
+
+  function setSite(site) {
+    if (curMode === 'normal' || curMode === 'lmn') return;
+    curSite = site;
+    renderAll();
+  }
+
+  function renderAll() {
+    const isUMN = (curMode === 'umn_acute' || curMode === 'umn_chronic');
+    const btnAbove = document.getElementById('btn-above');
+    const btnBelow = document.getElementById('btn-below');
+    const siteLbl = document.getElementById('site-bar-label');
+
+    btnAbove.disabled = !isUMN;
+    btnBelow.disabled = !isUMN;
+    btnAbove.classList.toggle('active', isUMN && curSite === 'above');
+    btnBelow.classList.toggle('active', isUMN && curSite === 'below');
+
+    if (curMode === 'normal') {
+      siteLbl.textContent = '第二步：当前为正常通路（切换至 UMN 模式可对比锥体交叉上 / 下病灶定侧）';
+    } else if (curMode === 'lmn') {
+      siteLbl.textContent = '第二步：当前为 LMN 损伤（固定演示左侧脊髓前角 / 腹根受损 → 同侧左侧骨骼肌）';
+    } else {
+      siteLbl.textContent = '第二步：切换 UMN 病灶平面（对比延髓锥体交叉以上 vs 以下的同对侧定侧）';
+    }
+
+    renderSVG();
+    renderDetail();
+    renderTableHighlight();
+  }
+
+  function renderSVG() {
+    const umnLU = document.getElementById('umn-l-upper');
+    const umnLL = document.getElementById('umn-l-lower');
+    const umnRU = document.getElementById('umn-r-upper');
+    const umnRL = document.getElementById('umn-r-lower');
+    const lmnLA = document.getElementById('lmn-l-axon');
+    const lmnRA = document.getElementById('lmn-r-axon');
+    const lmnLS = document.getElementById('lmn-l-soma');
+    const lmnRS = document.getElementById('lmn-r-soma');
+    const refL = document.getElementById('reflex-l');
+    const refR = document.getElementById('reflex-r');
+    const musL = document.getElementById('muscle-l-body');
+    const musR = document.getElementById('muscle-r-body');
+    const tagL = document.getElementById('muscle-l-tag');
+    const tagR = document.getElementById('muscle-r-tag');
+    const fascL = document.getElementById('fascic-l');
+    const lesion = document.getElementById('lesion-marker');
+    const lesionBg = document.getElementById('lesion-lbl-bg');
+    const lesionTxt = document.getElementById('lesion-lbl-txt');
+
+    // Reset defaults
+    [umnLU, umnLL, umnRU, umnRL].forEach(el => {
+      el.setAttribute('stroke', '#0f766e');
+      el.setAttribute('stroke-dasharray', '');
+      el.setAttribute('stroke-width', '3.2');
+    });
+    umnLL.setAttribute('marker-end', 'url(#arr-norm)');
+    umnRL.setAttribute('marker-end', 'url(#arr-norm)');
+    [lmnLA, lmnRA].forEach(el => {
+      el.setAttribute('stroke', '#2563eb');
+      el.setAttribute('stroke-dasharray', '');
+      el.setAttribute('stroke-width', '3.2');
+      el.setAttribute('marker-end', 'url(#arr-blue)');
+    });
+    lmnLS.setAttribute('fill', '#2563eb');
+    lmnRS.setAttribute('fill', '#2563eb');
+    [refL, refR].forEach(el => {
+      el.setAttribute('stroke', '#14b8a6');
+      el.setAttribute('stroke-width', '2');
+      el.setAttribute('stroke-dasharray', '4 3');
+    });
+    musL.setAttribute('d', 'M 96 472 C 122 444, 178 444, 204 472 C 178 500, 122 500, 96 472 Z');
+    musR.setAttribute('d', 'M 296 472 C 322 444, 378 444, 404 472 C 378 500, 322 500, 296 472 Z');
+    musL.setAttribute('fill', '#fecdd3'); musL.setAttribute('stroke', '#be123c');
+    musR.setAttribute('fill', '#fecdd3'); musR.setAttribute('stroke', '#be123c');
+    tagL.textContent = '肌力/张力正常'; tagL.setAttribute('fill', '#0f766e');
+    tagR.textContent = '肌力/张力正常'; tagR.setAttribute('fill', '#0f766e');
+    fascL.setAttribute('visibility', 'hidden');
+    lesion.setAttribute('visibility', 'hidden');
+
+    const toesNorm = document.getElementById('toes-normal');
+    const toesPos = document.getElementById('toes-positive');
+    const toesAbs = document.getElementById('toes-absent');
+    toesNorm.setAttribute('visibility', 'visible');
+    toesPos.setAttribute('visibility', 'hidden');
+    toesAbs.setAttribute('visibility', 'hidden');
+
+    if (curMode === 'normal') return;
+
+    if (curMode === 'umn_acute' || curMode === 'umn_chronic') {
+      const isChronic = (curMode === 'umn_chronic');
+      const col = isChronic ? '#dc2626' : '#d97706';
+      lesion.setAttribute('visibility', 'visible');
+      lesionBg.setAttribute('fill', col);
+
+      if (curSite === 'above') {
+        // Left internal capsule lesion -> affects RIGHT limb (contralateral)
+        lesion.setAttribute('transform', 'translate(178, 160)');
+        lesionTxt.textContent = '左内囊（交叉上）';
+        lesionBg.setAttribute('x', '18'); lesionBg.setAttribute('width', '106'); lesionTxt.setAttribute('x', '71');
+        umnLL.setAttribute('stroke', '#94a3b8');
+        umnLL.setAttribute('stroke-dasharray', '6 5');
+        umnLL.setAttribute('marker-end', 'url(#arr-gray)');
+        if (isChronic) {
+          refR.setAttribute('stroke', '#dc2626'); refR.setAttribute('stroke-width', '3.6'); refR.setAttribute('stroke-dasharray', '');
+          musR.setAttribute('fill', '#fca5a5'); musR.setAttribute('stroke', '#991b1b');
+          tagR.textContent = '对侧(右)：痉挛+亢进+Babinski+'; tagR.setAttribute('fill', '#dc2626');
+          toesNorm.setAttribute('visibility', 'hidden'); toesPos.setAttribute('visibility', 'visible');
+        } else {
+          refR.setAttribute('stroke', '#cbd5e1'); refR.setAttribute('stroke-width', '1.6');
+          musR.setAttribute('fill', '#fef3c7'); musR.setAttribute('stroke', '#d97706');
+          tagR.textContent = '对侧(右)：休克期暂软瘫/无反射'; tagR.setAttribute('fill', '#b45309');
+          toesNorm.setAttribute('visibility', 'hidden'); toesAbs.setAttribute('visibility', 'visible');
+        }
+      } else {
+        // Left lateral CST in spinal cord (below decussation) -> affects LEFT limb (ipsilateral)
+        lesion.setAttribute('transform', 'translate(164, 306)');
+        lesionTxt.textContent = '左脊髓束（交叉下）';
+        lesionBg.setAttribute('x', '-128'); lesionBg.setAttribute('width', '112'); lesionTxt.setAttribute('x', '-72');
+        umnRL.setAttribute('stroke', '#94a3b8');
+        umnRL.setAttribute('stroke-dasharray', '6 5');
+        umnRL.setAttribute('marker-end', 'url(#arr-gray)');
+        if (isChronic) {
+          refL.setAttribute('stroke', '#dc2626'); refL.setAttribute('stroke-width', '3.6'); refL.setAttribute('stroke-dasharray', '');
+          musL.setAttribute('fill', '#fca5a5'); musL.setAttribute('stroke', '#991b1b');
+          tagL.textContent = '同侧(左)：痉挛+亢进+Babinski+'; tagL.setAttribute('fill', '#dc2626');
+          toesNorm.setAttribute('visibility', 'hidden'); toesPos.setAttribute('visibility', 'visible');
+        } else {
+          refL.setAttribute('stroke', '#cbd5e1'); refL.setAttribute('stroke-width', '1.6');
+          musL.setAttribute('fill', '#fef3c7'); musL.setAttribute('stroke', '#d97706');
+          tagL.textContent = '同侧(左)：休克期暂软瘫/无反射'; tagL.setAttribute('fill', '#b45309');
+          toesNorm.setAttribute('visibility', 'hidden'); toesAbs.setAttribute('visibility', 'visible');
+        }
+      }
+    } else if (curMode === 'lmn') {
+      // Left ventral horn / ventral root lesion -> affects LEFT limb (ipsilateral)
+      lesion.setAttribute('visibility', 'visible');
+      lesion.setAttribute('transform', 'translate(184, 422)');
+      lesionBg.setAttribute('fill', '#2563eb');
+      lesionTxt.textContent = '左前角/腹根 LMN';
+      lesionBg.setAttribute('x', '-124'); lesionBg.setAttribute('width', '108'); lesionTxt.setAttribute('x', '-70');
+
+      lmnLS.setAttribute('fill', '#94a3b8');
+      lmnLA.setAttribute('stroke', '#94a3b8');
+      lmnLA.setAttribute('stroke-dasharray', '6 5');
+      lmnLA.setAttribute('marker-end', 'url(#arr-gray)');
+      refL.setAttribute('stroke', '#cbd5e1');
+      // Shrunken atrophied left muscle
+      musL.setAttribute('d', 'M 106 472 C 128 456, 172 456, 194 472 C 172 488, 128 488, 106 472 Z');
+      musL.setAttribute('fill', '#dbeafe'); musL.setAttribute('stroke', '#1d4ed8');
+      tagL.textContent = '同侧(左)：软瘫+重度萎缩+震颤'; tagL.setAttribute('fill', '#1d4ed8');
+      fascL.setAttribute('visibility', 'visible');
+      toesNorm.setAttribute('visibility', 'hidden'); toesAbs.setAttribute('visibility', 'visible');
+    }
+  }
+
+  function renderDetail() {
+    const d = MODE_DATA[curMode];
+    const panel = document.getElementById('detail-panel');
+    panel.style.borderColor = d.color;
+
+    const signs = d.signs.map(s => Object.assign({}, s));
+    if (curMode === 'umn_acute' || curMode === 'umn_chronic') {
+      const latCard = signs[6];
+      if (curSite === 'above') {
+        latCard.tag = '锥体交叉以上 → 对侧（右肢）';
+        latCard.desc = '病灶位于延髓锥体交叉之前（如左初级运动皮层或左内囊），纤维尚未交叉，因此出现对侧（右侧）远端肢体瘫痪与体征。';
+      } else {
+        latCard.tag = '锥体交叉以下 → 同侧（左肢）';
+        latCard.desc = '病灶位于延髓锥体交叉之后（如脊髓左侧外侧皮质脊髓束），纤维已经交叉，因此出现同侧（左侧）病灶平面以下远端肢体瘫痪与体征（对应课件第 14 页讨论题）。';
+      }
+    }
+
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${d.color}">${d.badge}</span>
+      <h3 class="detail-title">${d.title}</h3>
+      <p class="detail-en">${d.en}</p>
+
+      <div class="signs-grid">
+        ${signs.map(s => `
+          <div class="sign-card ${s.span2 ? 'span2' : ''}">
+            <div class="sign-head">
+              <span class="sign-name">${s.name}</span>
+              <span class="sign-tag ${s.cls}">${s.tag}</span>
+            </div>
+            <div class="sign-desc">${s.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="detail-block">
+        <h3>当前状态机制与考试避坑要点</h3>
+        <ul>${d.mechanism.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>Exam Scoring Sentence (N20):</strong> ${d.quote}</div>
+    `;
+  }
+
+  function renderTableHighlight() {
+    const tbl = document.getElementById('compare-table');
+    tbl.querySelectorAll('[data-col]').forEach(el => {
+      el.classList.remove('col-active-norm', 'col-active-acute', 'col-active-umn', 'col-active-lmn');
+      if (el.dataset.col === curMode) {
+        const map = {
+          normal: 'col-active-norm',
+          umn_acute: 'col-active-acute',
+          umn_chronic: 'col-active-umn',
+          lmn: 'col-active-lmn'
+        };
+        el.classList.add(map[curMode]);
+      }
+    });
+  }
+
+  // 3 Bilingual Clinical Localization MCQs
+  const questions = [
+    {
+      stem: '1. Six months after a stroke, a patient shows weakness of the RIGHT hand and leg, spasticity, exaggerated right knee-jerk (hyperreflexia), a positive right Babinski sign, and no fasciculations. Where is the lesion most likely located?（卒中 6 个月后，患者右上、下肢无力，伴痉挛、右膝跳反射亢进、右侧 Babinski 征阳性、无肌束震颤。病灶最可能在何处？）',
+      options: [
+        'A. Left primary motor cortex or internal capsule — an upper motor neuron lesion ABOVE the pyramidal decussation（左初级运动皮层或左内囊：锥体交叉以上 UMN 损伤）',
+        'B. Right primary motor cortex — an upper motor neuron lesion above the decussation（右初级运动皮层：交叉以上 UMN 损伤）',
+        'C. Right spinal ventral horn (C8–L4) — a lower motor neuron lesion（右侧脊髓前角：LMN 损伤）',
+        'D. Left lateral corticospinal tract at T6 — an upper motor neuron lesion below the decussation（胸段左侧外侧皮质脊髓束：交叉以下 UMN 损伤）'
+      ],
+      ans: 0,
+      exp: '正确选 A：痉挛 + 反射亢进 + Babinski 阳性 + 无肌束震颤 = 典型<strong>慢性上运动神经元（UMN）损伤</strong>；同时累及右侧上肢与下肢且位于脑卒中常见区，说明病灶在<strong>延髓锥体交叉以上</strong>的<strong>对侧（左侧）初级运动皮层或内囊</strong>。D 错在 T6 不会影响手部，且交叉以下伤在左侧应累及同侧左腿。'
+    },
+    {
+      stem: '2. A patient develops progressive weakness of the LEFT hand with limp (flaccid) muscle tone, absent left wrist reflex, severe wasting of the left hand muscles, visible fasciculations, and normal plantar responses. Which neurons are damaged?（患者左手进行性无力，肌张力弛缓、左腕反射消失、手肌重度萎缩伴肌束震颤、足底反射正常。受损的是哪类神经元？）',
+      options: [
+        'A. Right layer 5 Betz cells in the primary motor cortex（右侧初级运动皮层第 5 层 Betz 细胞）',
+        'B. Left lower motor neurons in the C8–T1 ventral horn / ventral root（左侧 C8–T1 前角或腹根下运动神经元）',
+        'C. Right lateral vestibulospinal tract neurons in the brainstem（右侧脑干外侧前庭脊髓束）',
+        'D. Left lateral corticospinal tract axons in the cervical white matter（颈段左侧外侧皮质脊髓束轴突）'
+      ],
+      ans: 1,
+      exp: '正确选 B：弛缓性软瘫 + 反射消失 + 重度去神经萎缩 + 肌束震颤 + 无 Babinski 阳性 = 经典<strong>下运动神经元（LMN）损伤</strong>；LMN 永远支配<strong>同侧</strong>肌肉，故病灶在左侧 C8–T1 脊髓前角（或腹根/外周神经）。'
+    },
+    {
+      stem: '3. A focal traumatic injury severs ONLY the LEFT lateral corticospinal tract at spinal segment T8 (BELOW the pyramidal decussation). Weeks later (after spinal shock resolves), what clinical signs are expected?（外伤仅切断脊髓 T8 节段的左侧外侧皮质脊髓束［位于锥体交叉以下］。数周后脊髓休克消退，预期出现何种体征？）',
+      options: [
+        'A. Right leg flaccid paralysis with severe atrophy and fasciculations（右腿软瘫伴重度萎缩和肌束震颤）',
+        'B. Left hand and left leg spastic weakness with right Babinski sign（左手和左腿痉挛无力、右足 Babinski 阳性）',
+        'C. Left (ipsilateral) leg weakness with spasticity, hyperreflexia and a positive LEFT Babinski sign, with arms spared（同侧左腿无力、痉挛、反射亢进、左足 Babinski 阳性，双上肢完好）',
+        'D. Complete loss of bilateral facial expression via the corticobulbar tract（双侧面部表情经皮质延髓束完全丧失）'
+      ],
+      ans: 2,
+      exp: '正确选 C（对应课件第 14 页讨论题）：外侧皮质脊髓束在延髓尾部已经完成交叉，因此在脊髓 T8（交叉以下）切断左侧束，累及<strong>同侧（左侧）T8 平面以下</strong>的左下肢（双上肢平面在 T8 以上故不受累），休克期过后表现为典型慢性 UMN 征：左腿痉挛、反射亢进及左足 Babinski 征阳性。'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setMode('normal');
+  renderQuiz();
+</script>
+</body>
+</html>

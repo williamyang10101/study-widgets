@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N09 GPCR 跨膜受体、第二信使与 CREB 核内转录 · GPCR &amp; Second Messengers</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --gs: #2563eb; --gs-soft: #eff6ff;
+    --gi: #e11d48; --gi-soft: #fff1f2;
+    --gq: #d97706; --gq-soft: #fffbeb;
+    --creb: #7c3aed; --creb-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #0284c7 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr; } }
+  .strip-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .strip-box strong { display: block; font-size: 13.8px; margin-bottom: 3px; color: var(--ink); }
+
+  /* 4 Pathway Mode Buttons */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) { .mode-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .mode-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .mode-btn strong { font-size: 14.2px; line-height: 1.3; }
+  .mode-btn small { font-size: 11.5px; color: var(--muted); }
+  .mode-btn[data-mode="gs"] .tag { background: var(--gs-soft); color: var(--gs); }
+  .mode-btn[data-mode="gi"] .tag { background: var(--gi-soft); color: var(--gi); }
+  .mode-btn[data-mode="gq"] .tag { background: var(--gq-soft); color: var(--gq); }
+  .mode-btn[data-mode="creb"] .tag { background: var(--creb-soft); color: var(--creb); }
+  .mode-btn.active[data-mode="gs"] { border-color: var(--gs); background: var(--gs-soft); }
+  .mode-btn.active[data-mode="gi"] { border-color: var(--gi); background: var(--gi-soft); }
+  .mode-btn.active[data-mode="gq"] { border-color: var(--gq); background: var(--gq-soft); }
+  .mode-btn.active[data-mode="creb"] { border-color: var(--creb); background: var(--creb-soft); }
+
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .step-pill {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-pill.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .node-hit { cursor: pointer; }
+  .node-hit:hover { opacity: 0.88; }
+  .pulse { animation: pulseAnim 1.5s ease-in-out infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.42; }
+  }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--gs);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .kv-chip {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 12.5px;
+  }
+  .kv-chip span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .kv-chip strong { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.5px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.8px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--gs);
+    font-size: 12.8px;
+    color: #1e3a8a;
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--gi); background: var(--gi-soft); color: #881337; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--gi-soft); color: #881337; border: 1px solid #fecdd3; }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · N09 神经元内信号（T2e）互动图解</div>
+    <h1>7TM GPCR、G 蛋白第二信使与 CREB 核内转录级联</h1>
+    <p class="subtitle">手绘七次跨膜 GPCR 示意图，一键切换 G<sub>s</sub>、G<sub>i</sub>、G<sub>q</sub> 三大经典通路与 CREB 核内转录汇聚，看清信号如何放大并从短暂变化转为长期记忆。</p>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">核心骨架 <span class="pill">2021 Q2e + 2026 复习课 1 高频</span></h2>
+    <div class="strip">
+      <div class="strip-box">
+        <strong>1. GPCR 激活 G 蛋白（绝不反过来！）</strong>
+        七次跨膜受体结合第一信使 → 膜内三聚体 G 蛋白（α、β、γ）中 α 把 GDP 换为 GTP → α 与 βγ 解离激活效应蛋白 → GTP 水解结束信号。
+      </div>
+      <div class="strip-box">
+        <strong>2. 第二信使 5 例与两大靶点开关</strong>
+        5 例：<strong>Ca²⁺、cAMP、cGMP、DAG、IP₃</strong>。两大靶点：<strong>蛋白激酶（kinases，加磷酸）</strong>与<strong>蛋白磷酸酶（phosphatases，去磷酸）</strong>。
+      </div>
+      <div class="strip-box">
+        <strong>3. 短暂信号 → 长期变化的关键：CREB</strong>
+        胞内转导带来暂时变化；激酶（PKA / CaMKIV / MAPK）入核磷酸化已结合在 DNA 上的 <strong>CREB</strong>（全称 <em>cAMP response element-binding protein</em>）→ 新蛋白合成。
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">第一步：一键切换信号级联 <span class="pill">4 条通路互动解剖</span></h2>
+    <div class="mode-grid" id="modeGrid">
+      <button class="mode-btn active" data-mode="gs" type="button">
+        <span class="tag">兴奋性 cAMP ↑</span>
+        <strong>G<sub>s</sub> → AC → cAMP → PKA</strong>
+        <small>例：NE → β 受体；多巴胺 → D1</small>
+      </button>
+      <button class="mode-btn" data-mode="gi" type="button">
+        <span class="tag">抑制性 cAMP ↓</span>
+        <strong>G<sub>i</sub> ⊣ AC → cAMP ↓ → PKA ↓</strong>
+        <small>例：多巴胺 → D2 受体（间接通路）</small>
+      </button>
+      <button class="mode-btn" data-mode="gq" type="button">
+        <span class="tag">双支膜脂信号</span>
+        <strong>G<sub>q</sub> → PLC → IP₃ / DAG</strong>
+        <small>例：谷氨酸 → mGluR → ER Ca²⁺ + PKC</small>
+      </button>
+      <button class="mode-btn" data-mode="creb" type="button">
+        <span class="tag">核内长时程转录</span>
+        <strong>CREB 三通路汇聚入核</strong>
+        <small>PKA / CaMKIV / MAPK → 磷酸化 CREB</small>
+      </button>
+    </div>
+
+    <div class="step-bar" id="stepBar"></div>
+
+    <div class="stage">
+      <div class="svg-box">
+        <svg id="gpcrSvg" viewBox="0 0 650 450" role="img" aria-label="7TM GPCR 第二信使与 CREB 核内转录级联交互示意图"></svg>
+      </div>
+      <div class="detail-panel" id="detailPanel"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">五种第二信使与三大 G 蛋白速查对照 <span class="pill">考试默写要点</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>第二信使 2nd Messenger</th>
+            <th>产生来源 Source</th>
+            <th>主要下游靶点 Targets</th>
+            <th>典型课程实例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>cAMP</strong></td>
+            <td>腺苷酸环化酶（AC）作用于 ATP（G<sub>s</sub> ↑ / G<sub>i</sub> ↓）</td>
+            <td><strong>PKA</strong>（蛋白激酶 A）、环核苷酸门控通道</td>
+            <td>NE → β 受体、D1 / D2 基底节、嗅觉、海兔敏感化</td>
+          </tr>
+          <tr>
+            <td><strong>IP₃</strong></td>
+            <td>磷脂酶 C（PLC，经 G<sub>q</sub> 激活）水解膜脂 PIP₂</td>
+            <td>打开<strong>内质网（ER）IP₃ 受体 Ca²⁺ 通道</strong>释放储存 Ca²⁺</td>
+            <td>谷氨酸 → mGluR → 胞内钙库释放</td>
+          </tr>
+          <tr>
+            <td><strong>DAG</strong></td>
+            <td>磷脂酶 C（PLC）水解膜脂 PIP₂（留在膜上）</td>
+            <td>激活<strong>蛋白激酶 C（protein kinase C, PKC）</strong></td>
+            <td>谷氨酸 → mGluR；协同 Ca²⁺ 激活 PKC</td>
+          </tr>
+          <tr>
+            <td><strong>Ca²⁺</strong></td>
+            <td>质膜电压/配体门控通道内流；内质网 IP₃ / ryanodine 受体释放（平时被泵/交换体维持极低水平）</td>
+            <td><strong>钙调蛋白（calmodulin）→ CaMKII / CaMKIV</strong>、磷酸酶、synaptotagmin 等</td>
+            <td>突触前释放、海马 LTP 诱导与表达、CREB 激活</td>
+          </tr>
+          <tr>
+            <td><strong>cGMP</strong></td>
+            <td>鸟苷酸环化酶作用于 GTP</td>
+            <td><strong>PKG</strong>、环核苷酸门控通道</td>
+            <td>视觉光转导（光激活 PDE 降 cGMP 关通道超极化）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测检验（3 道双语 MCQ）<span class="pill">T2e 必考高频点</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="score-pill" id="scorePill">得分：0 / 3</span>
+        <button class="reset-btn" id="resetQuiz" type="button">重做自测</button>
+      </div>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <footer>SNU209 Fundamentals of Neurobiology · Topic 2e Signalling Within Neurons · 纯离线单文件互动课件</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODES = {
+    gs: {
+      name: "G_s 兴奋性通路（NE → β / DA → D1）",
+      en: "Stimulatory GPCR -> G_s(α-GTP) -> Adenylyl Cyclase -> cAMP ↑ -> PKA ↑",
+      color: "#2563eb",
+      soft: "#eff6ff",
+      dark: "#1e3a8a",
+      gType: "G_s（兴奋性三聚体 G 蛋白）",
+      effector: "腺苷酸环化酶（Adenylyl cyclase, AC ↑）",
+      messenger: "cAMP 升高（ATP → cAMP）",
+      downstream: "激活 PKA → 磷酸化靶蛋白 / 入核磷酸化 CREB",
+      steps: [
+        {
+          label: "① 7TM 结合配体",
+          title: "① 第一信使结合 7TM GPCR 激活 G_s",
+          en: "First messenger binds 7TM GPCR -> G_s α exchanges GDP for GTP",
+          summary: "不透膜的第一信使（如去甲肾上腺素结合 β 受体，或多巴胺结合 D1 受体）结合七次跨膜 GPCR，引起受体构象改变并激活膜内侧的异源三聚体 G 蛋白（α、β、γ），使 α_s 亚基把 GDP 换成 GTP 并与 βγ 解离。",
+          points: [
+            "必考避坑：是 GPCR 激活 G 蛋白（activates G-proteins），绝不是 G 蛋白激活受体，也不是 GPCR 直接磷酸化 G 蛋白！",
+            "GTP 水解为 GDP 后，α 与 βγ 重新结合，信号自动关闭。"
+          ],
+          quote: "Receptor activation causes binding of the heterotrimeric G-protein; the α subunit exchanges GDP for GTP, and α and βγ dissociate."
+        },
+        {
+          label: "② 激活 AC 造 cAMP",
+          title: "② 激活腺苷酸环化酶（AC）：第一级酶促放大",
+          en: "G_s α-GTP activates adenylyl cyclase (AC), converting many ATP into cAMP",
+          summary: "解离出的 α_s-GTP 在膜内侧结合并激活效应蛋白——腺苷酸环化酶（adenylyl cyclase, AC）。单个活化的 AC 可把大量 ATP 转化为第二信使 cAMP，完成第一级酶促信号放大。",
+          points: [
+            "cAMP 属于环核苷酸类第二信使，迅速在胞质扩散。",
+            "一个递质结合一个受体，经由 AC 即可瞬间放大出成百上千个 cAMP 分子。"
+          ],
+          quote: "One activated adenylyl cyclase enzyme generates many cAMP molecules from ATP (first enzymatic amplification step)."
+        },
+        {
+          label: "③ 激活 PKA 磷酸化",
+          title: "③ cAMP 激活 PKA：第二级酶促放大与开关调控",
+          en: "cAMP activates protein kinase A (PKA) -> phosphorylates channels, enzymes & CREB",
+          summary: "cAMP 结合并激活蛋白激酶 A（protein kinase A, PKA）。单个 PKA 可磷酸化大量下游靶蛋白（代谢酶、离子通道、其他激酶与核内转录因子 CREB），完成第二级放大；蛋白的最终状态由激酶（加磷酸）与磷酸酶（去磷酸）共同平衡决定。",
+          points: [
+            "多巴胺 D1 受体在基底节纹状体直接通路中正是通过 G_s → cAMP ↑ → PKA 兴奋直接通路神经元。",
+            "PKA 催化亚基进入细胞核后，还能磷酸化 CREB 开启长期基因转录。"
+          ],
+          quote: "cAMP activates PKA, which adds phosphate groups to many substrate proteins (second amplification step)."
+        }
+      ]
+    },
+
+    gi: {
+      name: "G_i 抑制性通路（多巴胺 → D2 受体）",
+      en: "Inhibitory GPCR -> G_i(α-GTP) -| Adenylyl Cyclase -> cAMP ↓ -> PKA ↓",
+      color: "#e11d48",
+      soft: "#fff1f2",
+      dark: "#9f1239",
+      gType: "G_i（抑制性三聚体 G 蛋白）",
+      effector: "抑制腺苷酸环化酶（Adenylyl cyclase ↓）",
+      messenger: "cAMP 浓度下降",
+      downstream: "PKA 活性 ↓、下游底物磷酸化 ↓（同递质反效应）",
+      steps: [
+        {
+          label: "① 配体激活 G_i",
+          title: "① 同一递质换受体：多巴胺结合 D2 激活 G_i",
+          en: "Dopamine binds D2 GPCR -> G_i α exchanges GDP for GTP",
+          summary: "为什么同一种递质（如多巴胺）在不同神经元上能产生完全相反的效应？关键在于受体偶联的 G 蛋白不同：D1 偶联 G_s，而 D2 偶联抑制性三聚体 G 蛋白 G_i。",
+          points: [
+            "与 G_s 同样经历 7TM 配体结合 → α_i 换 GDP 为 GTP → α_i 与 βγ 解离。",
+            "在基底节间接通路纹状体中型多棘神经元上表达 D2 受体。"
+          ],
+          quote: "The same neurotransmitter can produce opposite effects by binding receptors coupled to different G-proteins (D1 -> G_s; D2 -> G_i)."
+        },
+        {
+          label: "② 抑制 AC 降 cAMP",
+          title: "② α_i-GTP 抑制腺苷酸环化酶（AC），cAMP 水平下降",
+          en: "G_i α-GTP inhibits adenylyl cyclase -> intracellular cAMP falls",
+          summary: "活化的 α_i-GTP 结合并抑制腺苷酸环化酶（AC），减少 ATP 向 cAMP 的转化，导致胞内第二信使 cAMP 浓度下降。",
+          points: [
+            "G_s 与 G_i 像油门和刹车一样双向微调同一个酶（AC）与同一个第二信使（cAMP）。"
+          ],
+          quote: "G_i inhibits adenylyl cyclase, lowering intracellular cAMP concentrations."
+        },
+        {
+          label: "③ PKA 与磷酸化下降",
+          title: "③ PKA 活性降低，磷酸化减少（磷酸酶占上风）",
+          en: "Lower cAMP -> reduced PKA activity & decreased protein phosphorylation",
+          summary: "随着 cAMP 下降，PKA 活性降低，靶蛋白加磷酸减少而磷酸酶去磷酸占优势，抑制下游离子通道与胞内信号活动（在基底节中抑制间接通路神经元，促进运动启动）。",
+          points: [
+            "此外某些 G_i 偶联受体的 βγ 亚基还能直接打开 K⁺ 通道引起超极化（如心肌毒蕈碱受体）。"
+          ],
+          quote: "Reduced cAMP lowers PKA activity and substrate phosphorylation, inhibiting downstream neuronal excitability."
+        }
+      ]
+    },
+
+    gq: {
+      name: "G_q 双支膜脂通路（谷氨酸 → mGluR）",
+      en: "G_q GPCR -> Phospholipase C (PLC) -> PIP₂ cleavage -> IP₃ (ER Ca²⁺) + DAG (PKC)",
+      color: "#d97706",
+      soft: "#fffbeb",
+      dark: "#92400e",
+      gType: "G_q 三聚体 G 蛋白",
+      effector: "磷脂酶 C（Phospholipase C, PLC）",
+      messenger: "双第二信使：IP₃（水溶性）+ DAG（膜脂溶性）",
+      downstream: "IP₃ → ER 放 Ca²⁺；DAG → 激活蛋白激酶 C（PKC）",
+      steps: [
+        {
+          label: "① G_q 激活 PLC",
+          title: "① 谷氨酸结合 mGluR → G_q 激活磷脂酶 C（PLC）",
+          en: "Glutamate -> mGluR -> G_q(α-GTP) -> Phospholipase C (PLC) cleaves PIP₂",
+          summary: "谷氨酸结合代谢型谷氨酸受体（mGluR）激活 G_q，α_q-GTP 激活膜结合酶——磷脂酶 C（phospholipase C, PLC）。PLC 将膜磷脂 PIP₂ 劈成两个独立工作的第二信使：IP₃ 和 DAG。",
+          points: [
+            "一条受体通路在此分叉为「水溶性胞质支（IP₃）」与「留在膜上的脂溶性支（DAG）」。"
+          ],
+          quote: "G_q activates phospholipase C (PLC), which cleaves membrane PIP₂ into two second messengers: IP₃ and DAG."
+        },
+        {
+          label: "② IP₃ 打开 ER 放钙",
+          title: "② IP₃ 扩散至内质网（ER），打开 IP₃ 受体释放储存 Ca²⁺",
+          en: "Water-soluble IP₃ opens ER IP₃-receptor Ca²⁺ channels -> cytosolic Ca²⁺ surge",
+          summary: "水溶性的 IP₃ 离开质膜扩散到内质网（endoplasmic reticulum, ER），打开 ER 膜上的 IP₃ 门控 Ca²⁺ 通道，使内质网储存的 Ca²⁺ 涌入胞质。平时胞质 Ca²⁺ 被泵、交换体、缓冲蛋白与线粒体维持在极低水平，因此极小量的释放即构成强烈信号。",
+          points: [
+            "复习课 1 点名：为什么胞质静息 Ca²⁺ 必须极低？这样一点点 Ca²⁺ 变化都能被敏锐检测到！",
+            "升高的 Ca²⁺ 进一步结合钙调蛋白（calmodulin）激活 CaMKII / CaMKIV 或磷酸酶。"
+          ],
+          quote: "IP₃ binds Ca²⁺ channels on the ER to release stored Ca²⁺ into a cytosol kept very low in resting Ca²⁺."
+        },
+        {
+          label: "③ DAG 激活 PKC",
+          title: "③ 膜上 DAG（协同 Ca²⁺）激活蛋白激酶 C（PKC）",
+          en: "Membrane-bound DAG activates protein kinase C (PKC) -> substrate phosphorylation",
+          summary: "脂溶性的二酰甘油（diacylglycerol, DAG）留在质膜内侧，招募并激活蛋白激酶 C（protein kinase C, PKC，首次答题必写全称），对离子通道和突触蛋白进行磷酸化修饰（也参与 LTP 表达中 AMPA 受体插入）。",
+          points: [
+            "速记口诀：A 配 A（cAMP→PKA）、G 配 G（cGMP→PKG）、D 配 C（DAG→PKC）、IP₃ 放钙。"
+          ],
+          quote: "DAG remains in the membrane and activates protein kinase C (PKC) to phosphorylate target proteins."
+        }
+      ]
+    },
+
+    creb: {
+      name: "CREB 核内转录级联（多通路汇聚 → 长期变化）",
+      en: "cAMP response element-binding protein (CREB) · Short-term to Long-term switch",
+      color: "#7c3aed",
+      soft: "#f5f3ff",
+      dark: "#5b21b6",
+      gType: "三条膜入口汇聚（GPCR / Ca²⁺ 通道 / RTK）",
+      effector: "PKA、CaMKIV、Ras → MAPK 三路激酶入核",
+      messenger: "cAMP、Ca²⁺ 等第二信使汇流",
+      downstream: "磷酸化已结合在 DNA 上的 CREB → 新蛋白合成（长时程记忆/LTP）",
+      steps: [
+        {
+          label: "① 三条入口汇聚",
+          title: "① 递质、电活动、神经营养因子三条通路并行启动",
+          en: "Three entryways: GPCR->cAMP->PKA | Ca²⁺->CaMKIV | RTK->Ras->MAPK",
+          summary: "神经元如何把不同的外界刺激都转化为持久的基因表达变化？三条主要通路汇向同一个核内枢纽：① GPCR → cAMP → PKA；② 电活动/NMDA Ca²⁺ 内流 → 钙调蛋白 → CaMKIV；③ 受体酪氨酸激酶（RTK）→ Ras → MAPK。",
+          points: [
+            "三种不同来源的信号既可单独作用，也可协同叠加触发更强的基因转录。"
+          ],
+          quote: "Distinct pathways (cAMP->PKA, Ca²⁺->CaMKIV, and RTK->Ras->MAPK) converge on nuclear kinases."
+        },
+        {
+          label: "② 激酶入核磷酸化 CREB",
+          title: "② 激酶进入细胞核，磷酸化本来就结合在 DNA 上的 CREB",
+          en: "Kinases enter nucleus and phosphorylate DNA-bound CREB (inactive until phosphorylated)",
+          summary: "活化的 PKA、CaMKIV 或 MAPK 进入细胞核，给转录因子 CREB（首次答题必写全称：cAMP response element-binding protein）加上磷酸基团。易错提醒：CREB 平时就已经结合在 DNA 的增强子/CRE 位点上，未磷酸化时无转录活性，磷酸化才打开它的转录开关！",
+          points: [
+            "答题规矩（复习课 1 原话）：CREB 第一次出现必须写全称 cAMP response element-binding protein。"
+          ],
+          quote: "Kinases phosphorylate CREB (cAMP response element-binding protein), which is already bound to DNA but inactive until phosphorylated."
+        },
+        {
+          label: "③ 染色质解聚与新蛋白合成",
+          title: "③ 招募共激活因子与 RNA 聚合酶 II → 转录与新蛋白合成",
+          en: "Chromatin decondensation -> co-activator + RNA polymerase II -> new protein synthesis",
+          summary: "在凝缩染色质解聚为开放状态后，磷酸化的 CREB 招募共激活复合物与 RNA 聚合酶 II 启动靶基因转录并合成新蛋白。这就是从「短暂突触电位变化」跨越到「长时程突触可塑性（晚期 LTP）与长期记忆」的分子分界线。",
+          points: [
+            "阿尔茨海默病中观察到 CREB 信号下调，使其成为改善记忆障碍的潜在治疗靶点。",
+            "时间尺度：离子型通道（毫秒级立即）→ GPCR（秒至分钟级情绪/调节）→ CREB 转录与新蛋白合成（小时至终身持久）。"
+          ],
+          quote: "Phosphorylated CREB recruits co-activators and RNA polymerase II to drive gene transcription and new protein synthesis for long-term memory."
+        }
+      ]
+    }
+  };
+
+  var QUIZ = [
+    {
+      stem: "1. Which statement CORRECTLY describes the causal interaction between a G-protein-coupled receptor (GPCR) and a heterotrimeric G-protein (N09 §3)?\n关于 GPCR 与三聚体 G 蛋白之间的因果关系，哪项表述完全正确？",
+      opts: [
+        "A. Heterotrimeric G-proteins bind extracellular neurotransmitters to activate GPCRs",
+        "B. Ligand binding to the 7TM GPCR activates the G-protein, causing its α subunit to exchange GDP for GTP and dissociate from βγ",
+        "C. GPCRs directly phosphorylate G-protein βγ subunits using ATP",
+        "D. GPCRs are ionotropic channels that open only after GTP is hydrolysed to GDP"
+      ],
+      ans: 1,
+      exp: "正确选 B：配体结合 7TM GPCR 后，受体激活膜内三聚体 G 蛋白（α 亚基把 GDP 换成 GTP 并与 βγ 解离）；GTP 水解终止信号。切记不是 G 蛋白激活受体，也不是磷酸化。"
+    },
+    {
+      stem: "2. Activation of a G_q-coupled metabotropic glutamate receptor (mGluR) activates phospholipase C (PLC). Which pair of second messengers is generated from membrane PIP₂, and what does each directly trigger (N09 §4, §7)?\n激活偶联 G_q 的 mGluR 后，磷脂酶 C（PLC）水解 PIP₂ 产生哪一对第二信使？各自直接触发什么？",
+      opts: [
+        "A. cAMP (activates PKA) and cGMP (activates PKG)",
+        "B. IP₃ (opens ER Ca²⁺ channels to release stored Ca²⁺) and DAG (activates protein kinase C, PKC)",
+        "C. Adenylyl cyclase (lowers cAMP) and calmodulin (blocks Ca²⁺)",
+        "D. Acetylcholine (opens nicotinic channels) and GABA (opens Cl⁻ channels)"
+      ],
+      ans: 1,
+      exp: "正确选 B：G_q → PLC 水解膜脂 PIP₂ → 水溶性 IP₃ 打开内质网 Ca²⁺ 通道放钙 + 留在膜上的 DAG 激活蛋白激酶 C（PKC）。"
+    },
+    {
+      stem: "3. Which statement about the transcription factor CREB (cAMP response element-binding protein) is ACCURATE (N09 §11)?\n关于核内转录因子 CREB（cAMP 反应元件结合蛋白），哪项叙述正确？",
+      opts: [
+        "A. CREB sits in the extracellular synaptic cleft until acetylcholine carries it into the nucleus",
+        "B. CREB is activated exclusively by G_i-mediated decreases in cAMP",
+        "C. CREB is already bound to DNA in an inactive state; multiple pathways (PKA, CaMKIV, MAPK) converge to phosphorylate CREB, promoting gene transcription and new protein synthesis for long-term changes",
+        "D. CREB mediates millisecond-scale fast excitatory postsynaptic potentials without affecting protein synthesis"
+      ],
+      ans: 2,
+      exp: "正确选 C：CREB 平时已结合在 DNA 上但无活性；cAMP→PKA、Ca²⁺→CaMKIV 与 RTK→Ras→MAPK 三路激酶入核磷酸化 CREB，促使基因转录与新蛋白合成，实现长期可塑性与记忆。"
+    }
+  ];
+
+  var curMode = "gs";
+  var curStep = 0;
+
+  var modeGrid = document.getElementById("modeGrid");
+  var stepBar = document.getElementById("stepBar");
+  var gpcrSvg = document.getElementById("gpcrSvg");
+  var detailPanel = document.getElementById("detailPanel");
+  var quizBox = document.getElementById("quizBox");
+  var scorePill = document.getElementById("scorePill");
+  var resetQuiz = document.getElementById("resetQuiz");
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderModeBtns() {
+    var btns = modeGrid.querySelectorAll(".mode-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-mode") === curMode) btns[i].classList.add("active");
+      else btns[i].classList.remove("active");
+    }
+  }
+
+  function renderStepBar() {
+    var m = MODES[curMode];
+    var html = "";
+    for (var i = 0; i < m.steps.length; i++) {
+      var cls = i === curStep ? "step-pill active" : "step-pill";
+      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + esc(m.steps[i].label) + "</button>";
+    }
+    stepBar.innerHTML = html;
+  }
+
+  function boxStyle(idx, color, soft) {
+    if (idx === curStep) {
+      return { fill: color, stroke: "#0f172a", sw: "3", t1: "#ffffff", t2: "#f8fafc" };
+    }
+    return { fill: soft, stroke: color, sw: "1.8", t1: "#0f172a", t2: "#475569" };
+  }
+
+  function draw7TM(x0, yTop, color) {
+    /* Draws 7 transmembrane cylinders + alternating extracellular/intracellular loops */
+    var out = "";
+    var xs = [x0, x0 + 18, x0 + 36, x0 + 54, x0 + 72, x0 + 90, x0 + 108];
+    /* Loops */
+    out += '<path d="M ' + (xs[0] + 6) + ' ' + yTop + ' Q ' + (xs[0] - 8) + ' ' + (yTop - 22) + ' ' + (xs[0] + 6) + ' ' + (yTop - 32) + '" stroke="' + color + '" stroke-width="3" fill="none"/>';
+    for (var i = 0; i < 6; i++) {
+      var xA = xs[i] + 6;
+      var xB = xs[i + 1] + 6;
+      var mid = (xA + xB) / 2;
+      if (i % 2 === 0) {
+        /* intracellular bottom loop */
+        out += '<path d="M ' + xA + ' ' + (yTop + 62) + ' Q ' + mid + ' ' + (yTop + 80) + ' ' + xB + ' ' + (yTop + 62) + '" stroke="' + color + '" stroke-width="2.6" fill="none"/>';
+      } else {
+        /* extracellular top loop */
+        out += '<path d="M ' + xA + ' ' + yTop + ' Q ' + mid + ' ' + (yTop - 18) + ' ' + xB + ' ' + yTop + '" stroke="' + color + '" stroke-width="2.6" fill="none"/>';
+      }
+    }
+    /* C-tail intracellular */
+    out += '<path d="M ' + (xs[6] + 6) + ' ' + (yTop + 62) + ' Q ' + (xs[6] + 18) + ' ' + (yTop + 82) + ' ' + (xs[6] + 4) + ' ' + (yTop + 92) + '" stroke="' + color + '" stroke-width="2.8" fill="none"/>';
+    /* 7 cylinders */
+    for (var j = 0; j < 7; j++) {
+      out += '<rect x="' + xs[j] + '" y="' + yTop + '" width="12" height="62" rx="6" fill="' + color + '" stroke="#ffffff" stroke-width="1.4"/>';
+    }
+    return out;
+  }
+
+  function renderSvg() {
+    var m = MODES[curMode];
+    var c = m.color;
+    var s = m.soft;
+    var b0 = boxStyle(0, c, s);
+    var b1 = boxStyle(1, c, s);
+    var b2 = boxStyle(2, c, s);
+
+    var headerBanner =
+      '<defs>' +
+        '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+          '<path d="M 0 1 L 10 5 L 0 9 z" fill="' + c + '"/>' +
+        '</marker>' +
+      '</defs>' +
+      /* Extracellular vs Cytosol backdrop */
+      '<rect x="14" y="14" width="622" height="62" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      '<text x="30" y="34" font-size="11.5" font-weight="800" fill="#64748b">细胞外液 Extracellular (第一信使)</text>' +
+      /* Phospholipid Bilayer */
+      '<rect x="14" y="76" width="622" height="58" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>' +
+      '<line x1="14" y1="105" x2="636" y2="105" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,4"/>' +
+      '<text x="580" y="96" text-anchor="end" font-size="11" font-weight="800" fill="#92400e">质膜磷脂双分子层</text>' +
+      '<text x="580" y="122" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">Plasma Membrane</text>' +
+      /* Cytosol */
+      '<rect x="14" y="134" width="622" height="302" rx="12" fill="#ffffff" stroke="#e2e8f0"/>' +
+      '<text x="30" y="154" font-size="11.5" font-weight="800" fill="#64748b">细胞质 Cytosol</text>';
+
+    var body = "";
+
+    if (curMode === "gs" || curMode === "gi") {
+      var isGs = curMode === "gs";
+      var ligText = isGs ? "NE / DA (D1) 第一信使" : "DA (D2 受体) 第一信使";
+      var gLabel = isGs ? "G_s (α_s-GTP)" : "G_i (α_i-GTP)";
+      var acAct = isGs ? "激活 AC (↑)" : "抑制 AC (⊣)";
+      var campTxt = isGs ? "cAMP 大量升高 ↑↑" : "cAMP 浓度下降 ↓↓";
+      var pkaTxt = isGs ? "PKA 激活 ↑ → 磷酸化 ↑" : "PKA 活性 ↓ → 磷酸化 ↓";
+      var arrMark = isGs ? 'marker-end="url(#arr)"' : '';
+
+      body =
+        /* 7TM GPCR */
+        '<g class="node-hit" data-hit="0">' +
+          '<ellipse cx="122" cy="44" rx="56" ry="16" fill="' + c + '" class="pulse"/>' +
+          '<text x="122" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">' + esc(ligText) + '</text>' +
+          draw7TM(62, 74, c) +
+          '<text x="122" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + m.dark + '">7TM GPCR</text>' +
+          /* Heterotrimeric G-protein */
+          '<rect x="52" y="176" width="144" height="62" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="124" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + esc(gLabel) + '</text>' +
+          '<text x="124" y="222" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b0.t2 + '">GDP→GTP · α 与 βγ 解离</text>' +
+        '</g>' +
+
+        /* Adenylyl cyclase transmembrane block */
+        '<g class="node-hit" data-hit="1">' +
+          '<rect x="294" y="68" width="122" height="74" rx="14" fill="#e2e8f0" stroke="' + c + '" stroke-width="2.2"/>' +
+          '<text x="355" y="100" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">腺苷酸环化酶 AC</text>' +
+          '<text x="355" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="' + m.dark + '">' + esc(acAct) + '</text>' +
+          '<rect x="258" y="176" width="194" height="64" rx="12" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
+          '<text x="355" y="202" text-anchor="middle" font-size="12.8" font-weight="800" fill="' + b1.t1 + '">② ' + esc(campTxt) + '</text>' +
+          '<text x="355" y="223" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b1.t2 + '">ATP → cAMP（第一级放大）</text>' +
+        '</g>' +
+
+        /* Arrow G -> AC */
+        '<path d="M 196 206 Q 248 206 294 128" stroke="' + c + '" stroke-width="2.8" fill="none" ' + arrMark + '/>' +
+        (isGs ? '' : '<line x1="286" y1="120" x2="302" y2="136" stroke="' + c + '" stroke-width="4"/>') +
+        /* Arrow AC -> cAMP */
+        '<path d="M 355 142 L 355 172" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+        /* Arrow cAMP -> PKA */
+        '<path d="M 355 240 L 355 280" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+
+        /* PKA & Kinase/Phosphatase balance */
+        '<g class="node-hit" data-hit="2">' +
+          '<rect x="195" y="286" width="320" height="78" rx="14" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
+          '<text x="355" y="315" text-anchor="middle" font-size="13.2" font-weight="800" fill="' + b2.t1 + '">③ ' + esc(pkaTxt) + '</text>' +
+          '<text x="355" y="337" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">靶底物：离子通道 · 代谢酶 · 核内 CREB（第二级放大）</text>' +
+          '<text x="355" y="354" text-anchor="middle" font-size="11" font-weight="600" fill="' + b2.t2 + '">激酶（+PO₄） vs 磷酸酶（−PO₄）动态开关</text>' +
+        '</g>' +
+
+        /* Note pill */
+        '<rect x="52" y="384" width="548" height="36" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
+        '<text x="326" y="406" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">' +
+          (isGs ? "两级放大：1 个 AC 造出大量 cAMP → 1 个 PKA 磷酸化大量靶蛋白（点击 ①–③ 查看详解）"
+                : "双向调控：同一递质多巴胺借 D1(G_s) 与 D2(G_i) 产生相反的 cAMP 与兴奋性效果") +
+        '</text>';
+    } else if (curMode === "gq") {
+      body =
+        /* 7TM GPCR + Gq + PLC */
+        '<g class="node-hit" data-hit="0">' +
+          '<ellipse cx="118" cy="44" rx="58" ry="16" fill="' + c + '" class="pulse"/>' +
+          '<text x="118" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Glutamate → mGluR</text>' +
+          draw7TM(58, 74, c) +
+          '<rect x="46" y="176" width="148" height="58" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="120" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① G_q (α_q-GTP)</text>' +
+          '<text x="120" y="220" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b0.t2 + '">激活膜结合磷脂酶 C</text>' +
+          '<rect x="268" y="70" width="144" height="68" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="340" y="99" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">磷脂酶 C (PLC)</text>' +
+          '<text x="340" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="' + b0.t2 + '">水解膜脂 PIP₂</text>' +
+        '</g>' +
+
+        '<path d="M 194 202 Q 238 198 268 120" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+
+        /* Branch A: IP3 -> ER Ca2+ */
+        '<path d="M 316 138 L 220 264" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+        '<g class="node-hit" data-hit="1">' +
+          '<rect x="52" y="268" width="254" height="106" rx="16" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
+          '<text x="179" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="' + b1.t1 + '">② IP₃（水溶性）→ 内质网 ER</text>' +
+          '<text x="179" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b1.t2 + '">打开 ER IP₃ 受体通道 → 释放储存 Ca²⁺</text>' +
+          '<text x="179" y="339" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b1.t2 + '">Ca²⁺ + 钙调蛋白 → CaMKII / 磷酸酶</text>' +
+          '<text x="179" y="359" text-anchor="middle" font-size="10.8" font-weight="700" fill="' + b1.t2 + '">平时泵/交换体维持静息 Ca²⁺ 极低</text>' +
+        '</g>' +
+
+        /* Branch B: DAG -> PKC */
+        '<path d="M 392 138 Q 470 156 476 264" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+        '<g class="node-hit" data-hit="2">' +
+          '<rect x="342" y="268" width="262" height="106" rx="16" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
+          '<text x="473" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="' + b2.t1 + '">③ DAG（留在膜上）→ 激活 PKC</text>' +
+          '<text x="473" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">蛋白激酶 C (Protein Kinase C)</text>' +
+          '<text x="473" y="339" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b2.t2 + '">磷酸化离子通道、突触蛋白与受体</text>' +
+          '<text x="473" y="359" text-anchor="middle" font-size="10.8" font-weight="700" fill="' + b2.t2 + '">与 Ca²⁺ 协同放大突触后修饰</text>' +
+        '</g>' +
+
+        '<rect x="52" y="390" width="552" height="32" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
+        '<text x="328" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">一劈为二：PLC 裂解 PIP₂ → 水溶性 IP₃ 进胞质放 ER 钙 + 脂溶性 DAG 留膜激活 PKC</text>';
+    } else {
+      /* CREB Nuclear Cascade */
+      body =
+        /* 3 membrane entryways */
+        '<g class="node-hit" data-hit="0">' +
+          /* GPCR -> PKA */
+          '<rect x="34" y="64" width="166" height="84" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="117" y="92" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b0.t1 + '">①a GPCR (7TM)</text>' +
+          '<text x="117" y="114" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b0.t2 + '">G_s → cAMP → PKA</text>' +
+          '<text x="117" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="' + b0.t2 + '">递质 / 激素入口</text>' +
+
+          /* Ca2+ channel -> CaMKIV */
+          '<rect x="242" y="64" width="166" height="84" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="325" y="92" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b0.t1 + '">①b Ca²⁺ 通道 / NMDA</text>' +
+          '<text x="325" y="114" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b0.t2 + '">Ca²⁺ → CaM → CaMKIV</text>' +
+          '<text x="325" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="' + b0.t2 + '">高频电活动入口</text>' +
+
+          /* RTK -> Ras -> MAPK */
+          '<rect x="450" y="64" width="166" height="84" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
+          '<text x="533" y="92" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b0.t1 + '">①c 受体酪氨酸激酶</text>' +
+          '<text x="533" y="114" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b0.t2 + '">RTK → Ras → MAPK</text>' +
+          '<text x="533" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="' + b0.t2 + '">神经营养因子入口</text>' +
+        '</g>' +
+
+        /* Converging arrows into nucleus */
+        '<path d="M 117 148 Q 160 198 258 214" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+        '<path d="M 325 148 L 325 206" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+        '<path d="M 533 148 Q 490 198 392 214" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
+
+        /* Nucleus enclosure */
+        '<rect x="42" y="196" width="566" height="226" rx="28" fill="#faf5ff" stroke="' + c + '" stroke-width="2.4" stroke-dasharray="7,4"/>' +
+        '<text x="72" y="218" font-size="12" font-weight="800" fill="' + m.dark + '">细胞核 Nucleus（长时程变化发源地）</text>' +
+
+        /* Step 2: CREB phosphorylation */
+        '<g class="node-hit" data-hit="1">' +
+          '<rect x="136" y="224" width="378" height="72" rx="14" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
+          '<text x="325" y="251" text-anchor="middle" font-size="13" font-weight="800" fill="' + b1.t1 + '">② 三路激酶入核磷酸化 DNA 上的 CREB (+P)</text>' +
+          '<text x="325" y="273" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b1.t2 + '">CREB 平时已结合在 DNA 上（未磷酸化失活），磷酸化即开启转录开关</text>' +
+        '</g>' +
+
+        '<path d="M 325 296 L 325 322" stroke="' + c + '" stroke-width="2.8" fill="none" marker-end="url(#arr)"/>' +
+
+        /* Step 3: Transcription & New Proteins */
+        '<g class="node-hit" data-hit="2">' +
+          '<rect x="106" y="328" width="438" height="78" rx="14" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
+          '<text x="325" y="355" text-anchor="middle" font-size="13" font-weight="800" fill="' + b2.t1 + '">③ 染色质解聚 + 共激活因子 + RNA 聚合酶 II → 基因转录</text>' +
+          '<text x="325" y="377" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b2.t2 + '">合成新蛋白 → 晚期 LTP 维持、突触结构重塑与长时程记忆</text>' +
+          '<text x="325" y="395" text-anchor="middle" font-size="10.8" font-weight="700" fill="' + b2.t2 + '">全称必背：cAMP response element-binding protein (CREB)</text>' +
+        '</g>';
+    }
+
+    gpcrSvg.innerHTML = headerBanner + body;
+  }
+
+  function renderDetail() {
+    var m = MODES[curMode];
+    var st = m.steps[curStep];
+    detailPanel.style.borderColor = m.color;
+    var lis = "";
+    for (var i = 0; i < st.points.length; i++) {
+      lis += "<li>" + esc(st.points[i]) + "</li>";
+    }
+    detailPanel.innerHTML =
+      '<span class="detail-badge" style="background:' + m.color + ';">' + esc(m.name) + '</span>' +
+      '<h3 class="detail-title">' + esc(st.title) + '</h3>' +
+      '<p class="detail-en">' + esc(st.en) + '</p>' +
+      '<div class="kv-grid">' +
+        '<div class="kv-chip"><span>G 蛋白 / 入口</span><strong>' + esc(m.gType) + '</strong></div>' +
+        '<div class="kv-chip"><span>效应蛋白 / 激酶</span><strong>' + esc(m.effector) + '</strong></div>' +
+        '<div class="kv-chip"><span>第二信使变化</span><strong>' + esc(m.messenger) + '</strong></div>' +
+        '<div class="kv-chip"><span>下游生理结果</span><strong>' + esc(m.downstream) + '</strong></div>' +
+      '</div>' +
+      '<div class="detail-block">' +
+        '<h3>本步机制详解</h3>' +
+        '<div>' + esc(st.summary) + '</div>' +
+        '<ul>' + lis + '</ul>' +
+      '</div>' +
+      '<div class="en-quote" style="border-left-color:' + m.color + ';background:' + m.soft + ';color:' + m.dark + ';">' +
+        '<strong>考试英文表达：</strong>' + esc(st.quote) +
+      '</div>';
+  }
+
+  function renderAll() {
+    renderModeBtns();
+    renderStepBar();
+    renderSvg();
+    renderDetail();
+  }
+
+  modeGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".mode-btn");
+    if (!btn) return;
+    curMode = btn.getAttribute("data-mode");
+    curStep = 0;
+    renderAll();
+  });
+
+  stepBar.addEventListener("click", function (e) {
+    var btn = e.target.closest(".step-pill");
+    if (!btn) return;
+    curStep = parseInt(btn.getAttribute("data-step"), 10);
+    renderAll();
+  });
+
+  gpcrSvg.addEventListener("click", function (e) {
+    var hit = e.target.closest("[data-hit]");
+    if (!hit) return;
+    curStep = parseInt(hit.getAttribute("data-hit"), 10);
+    renderAll();
+  });
+
+  var answered = {};
+  function renderQuiz() {
+    var html = "";
+    for (var i = 0; i < QUIZ.length; i++) {
+      var q = QUIZ[i];
+      var lines = q.stem.split("\n");
+      html += '<div class="q-card" data-qi="' + i + '">' +
+        '<p class="q-stem">' + esc(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + esc(lines[1]) + '</span></p>' +
+        '<div class="opts">';
+      for (var j = 0; j < q.opts.length; j++) {
+        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + esc(q.opts[j]) + '</button>';
+      }
+      html += '</div><div class="feedback" id="fb-' + i + '"></div></div>';
+    }
+    quizBox.innerHTML = html;
+    answered = {};
+    scorePill.textContent = "得分：0 / " + QUIZ.length;
+  }
+
+  quizBox.addEventListener("click", function (e) {
+    var btn = e.target.closest(".opt-btn");
+    if (!btn) return;
+    var qi = parseInt(btn.getAttribute("data-qi"), 10);
+    var oi = parseInt(btn.getAttribute("data-oi"), 10);
+    if (answered[qi] !== undefined) return;
+    answered[qi] = oi;
+    var q = QUIZ[qi];
+    var card = quizBox.querySelector('.q-card[data-qi="' + qi + '"]');
+    var btns = card.querySelectorAll(".opt-btn");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (k === q.ans) btns[k].classList.add("correct");
+      else if (k === oi) btns[k].classList.add("wrong");
+    }
+    var fb = document.getElementById("fb-" + qi);
+    fb.className = "feedback show " + (oi === q.ans ? "ok" : "no");
+    fb.textContent = (oi === q.ans ? "回答正确！" : "答错了。") + q.exp;
+    var score = 0;
+    for (var m = 0; m < QUIZ.length; m++) {
+      if (answered[m] === QUIZ[m].ans) score++;
+    }
+    scorePill.textContent = "得分：" + score + " / " + QUIZ.length;
+  });
+
+  resetQuiz.addEventListener("click", renderQuiz);
+
+  renderAll();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

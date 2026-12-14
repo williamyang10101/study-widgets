@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N05 髓鞘与跳跃传导实验台 · Myelin &amp; Saltatory Conduction</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --thin: #d97706; --thin-soft: #fffbeb;
+    --giant: #0d9488; --giant-soft: #f0fdfa;
+    --myelin: #2563eb; --myelin-soft: #eff6ff;
+    --demyelin: #e11d48; --demyelin-soft: #fff1f2;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  /* Formula Context Strip */
+  .formula-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) {
+    .formula-strip { grid-template-columns: 1fr; }
+  }
+  .f-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .f-box strong { display: block; font-size: 13.8px; margin-bottom: 3px; color: var(--ink); }
+  .f-box.focus {
+    background: var(--myelin-soft);
+    border-color: #93c5fd;
+  }
+  .f-box.focus strong { color: #1d4ed8; }
+
+  /* 4 Axon Mode Big Touch Buttons */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) {
+    .mode-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-btn {
+    min-height: 78px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: all 0.16s ease;
+  }
+  .mode-btn .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .mode-btn strong { font-size: 14px; line-height: 1.3; }
+  .mode-btn small { font-size: 11.5px; color: var(--muted); }
+
+  .mode-btn[data-mode="thin"] .tag { background: var(--thin-soft); color: #b45309; }
+  .mode-btn[data-mode="giant"] .tag { background: var(--giant-soft); color: #0f766e; }
+  .mode-btn[data-mode="myelin"] .tag { background: var(--myelin-soft); color: #1d4ed8; }
+  .mode-btn[data-mode="demyelin"] .tag { background: var(--demyelin-soft); color: #be123c; }
+
+  .mode-btn.active[data-mode="thin"] { border-color: var(--thin); background: var(--thin-soft); }
+  .mode-btn.active[data-mode="giant"] { border-color: var(--giant); background: var(--giant-soft); }
+  .mode-btn.active[data-mode="myelin"] { border-color: var(--myelin); background: var(--myelin-soft); }
+  .mode-btn.active[data-mode="demyelin"] { border-color: var(--demyelin); background: var(--demyelin-soft); }
+
+  /* Controls Bar */
+  .ctrl-bar {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ctrl-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .ctrl-btn.primary {
+    background: var(--myelin);
+    border-color: var(--myelin);
+    color: #fff;
+  }
+  .ctrl-btn.primary:hover { background: #1d4ed8; }
+  .ctrl-btn:hover:not(.primary) { background: #f1f5f9; }
+  .slider-wrap {
+    flex: 1 1 250px;
+    min-width: 220px;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .slider-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #fff;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+
+  /* Main Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  /* Biophysical Metrics Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metric-card {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  .metric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .metric-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .bar-track {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  /* Detail Panel */
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--myelin);
+    padding: 16px;
+    background: #fff;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.6px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .detail-block h3 { margin: 0 0 4px; font-size: 12.6px; color: var(--muted); }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .en-quote {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 4px solid var(--myelin);
+    font-size: 12.6px;
+    color: #1e3a8a;
+  }
+
+  /* Comparison Table */
+  .cmp-wrap { overflow-x: auto; }
+  table.cmp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+  .cmp-tbl th, .cmp-tbl td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .cmp-tbl th {
+    background: #f1f5f9;
+    font-weight: 800;
+    color: #334155;
+  }
+  .cmp-tbl tr.row-active td {
+    background: #eff6ff;
+    font-weight: 700;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--demyelin); background: var(--demyelin-soft); color: #881337; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--demyelin-soft); color: #881337; border: 1px solid #fecdd3; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · N05 动作电位 · 互动课件</div>
+    <h1>髓鞘、电缆常数与跳跃传导实验台</h1>
+    <p class="subtitle">Myelin, Cable Properties &amp; Saltatory Conduction — 对比无髓细轴突、乌贼巨轴突、有髓跳跃传导与脱髓鞘阻滞（MS）</p>
+  </header>
+
+  <!-- Core Cable Theory Strip -->
+  <section class="card" style="padding:14px 16px;">
+    <div class="formula-strip">
+      <div class="f-box focus">
+        <strong>① 长度常数 λ = √(r<sub>m</sub> / r<sub>i</sub>)（Length Constant）</strong>
+        决定被动局部电流沿轴突能传多远（衰减至 36.8% 的距离）。<strong>增大 r<sub>m</sub>（包髓鞘防漏电）</strong>或<strong>减小 r<sub>i</sub>（加粗直径）</strong>均可增大 λ。
+      </div>
+      <div class="f-box">
+        <strong>② 膜电容 C<sub>m</sub> 与时间常数 τ = r<sub>m</sub> · C<sub>m</sub></strong>
+        髓鞘多层脂质大幅<strong>降低结间膜电容 C<sub>m</sub></strong>，改变膜电位所需电荷极少，加速局部电流向下一郎飞结传播。
+      </div>
+      <div class="f-box">
+        <strong>③ 郎飞结 Na⁺ 通道聚集（Nodes of Ranvier）</strong>
+        有髓轴突中，电压门控 Na⁺ 通道<strong>只集中在郎飞结</strong>、髓鞘下几乎没有 → AP 只在结间「跳跃」再生，最快约 <strong>430 km/h</strong>！
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Bench -->
+  <section class="card">
+    <h2 class="section-title">第一步：切换 4 种轴突传导模式 <span class="pill">点击对比电流漏失与 AP 再生波</span></h2>
+
+    <div class="mode-grid" role="tablist" aria-label="轴突传导模式">
+      <button type="button" class="mode-btn" data-mode="thin" onclick="setMode('thin')" role="tab" aria-selected="false">
+        <span class="tag">模式 ①</span>
+        <strong>无髓细轴突</strong>
+        <small>Thin Unmyelinated · 约 1 µm · 慢速连续</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="giant" onclick="setMode('giant')" role="tab" aria-selected="false">
+        <span class="tag">模式 ②</span>
+        <strong>粗无髓轴突（乌贼巨轴突）</strong>
+        <small>Squid Giant Axon · 约 500 µm · 降 r<sub>i</sub> 加速</small>
+      </button>
+      <button type="button" class="mode-btn active" data-mode="myelin" onclick="setMode('myelin')" role="tab" aria-selected="true">
+        <span class="tag">模式 ③</span>
+        <strong>有髓轴突（正常跳跃传导）</strong>
+        <small>Healthy Myelinated · 约 15 µm · 430 km/h</small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="demyelin" onclick="setMode('demyelin')" role="tab" aria-selected="false">
+        <span class="tag">模式 ④</span>
+        <strong>脱髓鞘病变（多发性硬化）</strong>
+        <small>Demyelination (MS) · 漏电剧增 → 阻滞</small>
+      </button>
+    </div>
+
+    <!-- Animation & Myelin Integrity Controls -->
+    <div class="ctrl-bar">
+      <div class="ctrl-btns">
+        <button type="button" class="ctrl-btn primary" id="btn-fire" onclick="fireAP()">⚡ 重新发射 AP</button>
+        <button type="button" class="ctrl-btn" id="btn-play" onclick="togglePlay()">⏸ 暂停动画</button>
+        <button type="button" class="ctrl-btn" id="btn-slow" onclick="toggleSlow()">🐢 慢动作：关</button>
+      </div>
+      <div class="slider-wrap" id="demyelin-slider-box">
+        <div class="slider-top">
+          <span>结间髓鞘完整度（仅在有髓/脱髓鞘模式调节 Myelin Integrity）</span>
+          <span class="slider-badge" id="integrity-label">100%</span>
+        </div>
+        <input type="range" id="integrity-slider" min="0" max="100" step="5" value="100" oninput="onIntegrityInput(this.value)" aria-label="髓鞘完整度滑块">
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Left: Animated SVG Axon + Live Voltage Wave Trace -->
+      <div class="svg-box">
+        <svg id="axon-svg" viewBox="0 0 640 432" role="img" aria-label="轴突结构、郎飞结钠通道、局部电流漏失与动作电位传播波形动态图">
+          <defs>
+            <marker id="ar-axial" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="ar-leak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#e11d48"/>
+            </marker>
+            <marker id="ar-na" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+            </marker>
+            <linearGradient id="myelinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="demyelinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fecdd3"/>
+              <stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Top Frame: Axon Longitudinal View -->
+          <rect x="6" y="6" width="628" height="232" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="1.5"/>
+          <text x="20" y="27" font-size="13" font-weight="800" fill="#0f172a">轴突纵切面与动作电位传播动画（Axon Longitudinal View）</text>
+          <text id="svg-status-badge" x="620" y="27" font-size="11.5" font-weight="800" fill="#1d4ed8" text-anchor="end">跳跃传导中 · 正常到达终点</text>
+
+          <!-- Trigger Zone / Axon Hillock Cue -->
+          <rect x="18" y="64" width="38" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="37" y="112" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">轴丘</text>
+          <text x="37" y="126" font-size="8.8" fill="#1e40af" text-anchor="middle">起点</text>
+
+          <!-- Axon Cytoplasm Cylinder (height adjusted by JS for thin vs giant vs myelin) -->
+          <rect id="axon-core" x="56" y="96" width="554" height="42" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+
+          <!-- Depolarisation Glow Overlay inside Axon -->
+          <rect id="ap-glow" x="56" y="98" width="60" height="38" rx="4" fill="#ef4444" fill-opacity="0.28"/>
+
+          <!-- Dynamic Myelin Sheaths Group -->
+          <g id="myelin-layer"></g>
+
+          <!-- Dynamic Na+ Channels Group -->
+          <g id="na-channels-layer"></g>
+
+          <!-- Dynamic Passive Axial Current & Membrane Leak Arrows -->
+          <g id="current-layer"></g>
+
+          <!-- Node / Distance Markers -->
+          <g id="node-labels"></g>
+
+          <!-- Legend Row inside Top Box -->
+          <g transform="translate(18, 212)">
+            <rect x="0" y="0" width="12" height="12" rx="3" fill="#dc2626"/>
+            <text x="17" y="10" font-size="10.2" font-weight="700" fill="#334155">电压门控 Na⁺ 通道</text>
+            <rect x="132" y="0" width="16" height="12" rx="3" fill="url(#myelinGrad)" stroke="#b45309" stroke-width="1"/>
+            <text x="153" y="10" font-size="10.2" font-weight="700" fill="#334155">髓鞘（高 rₘ、低 Cₘ）</text>
+            <line x1="286" y1="6" x2="310" y2="6" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar-axial)"/>
+            <text x="316" y="10" font-size="10.2" font-weight="700" fill="#1d4ed8">轴向局部电流</text>
+            <line x1="410" y1="6" x2="434" y2="6" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3 2" marker-end="url(#ar-leak)"/>
+            <text x="440" y="10" font-size="10.2" font-weight="700" fill="#be123c">跨膜漏电（降低 λ）</text>
+          </g>
+
+          <!-- Bottom Frame: Live Membrane Potential vs Distance Graph -->
+          <rect x="6" y="248" width="628" height="178" rx="14" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1.5"/>
+          <text x="20" y="269" font-size="12.6" font-weight="800" fill="#0f172a">实时膜电位空间分布 Vₘ(x)（Live Voltage Wave vs Distance）</text>
+          <text id="svg-wave-note" x="620" y="269" font-size="11" font-weight="700" fill="#52607a" text-anchor="end">阈值 −50 mV · 峰值 +30 mV</text>
+
+          <!-- Plot Axes -->
+          <line x1="56" y1="282" x2="56" y2="396" stroke="#334155" stroke-width="1.8"/>
+          <line x1="56" y1="396" x2="610" y2="396" stroke="#334155" stroke-width="1.8"/>
+
+          <!-- Y-axis ticks: +30, 0, -50 (threshold), -70 (rest) -->
+          <line x1="56" y1="292" x2="610" y2="292" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="50" y="296" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">+30</text>
+          <line x1="56" y1="322" x2="610" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="50" y="326" font-size="9.5" fill="#64748b" text-anchor="end">0</text>
+          <!-- Threshold dashed line -->
+          <line x1="56" y1="364" x2="610" y2="364" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="50" y="368" font-size="9.5" font-weight="800" fill="#b45309" text-anchor="end">−50</text>
+          <text x="606" y="360" font-size="9.2" font-weight="800" fill="#b45309" text-anchor="end">AP 阈值 Threshold</text>
+          <!-- Rest line -->
+          <line x1="56" y1="384" x2="610" y2="384" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="50" y="388" font-size="9.5" fill="#475569" text-anchor="end">−70</text>
+          <text x="333" y="416" font-size="10.2" font-weight="700" fill="#475569" text-anchor="middle">沿轴突传导距离 Distance along Axon (x) →</text>
+
+          <!-- Vertical Node Guide Lines in Plot -->
+          <g id="plot-node-guides"></g>
+
+          <!-- Dynamic Voltage Profile Curve -->
+          <path id="vm-fill" d="" fill="#2563eb" fill-opacity="0.14"/>
+          <path id="vm-curve" d="" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <circle id="vm-head" cx="56" cy="384" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        </svg>
+
+        <!-- 4 Live Biophysical Readout Bars -->
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+
+      <!-- Right: Live Mechanism & Exam Sentence Panel -->
+      <div class="detail-panel" id="mode-detail"></div>
+    </div>
+  </section>
+
+  <!-- Quick Comparison Summary Table -->
+  <section class="card">
+    <h2 class="section-title">第二步：四种模式电缆常数与传导机制速查表 <span class="pill">一目了然</span></h2>
+    <div class="cmp-wrap">
+      <table class="cmp-tbl">
+        <thead>
+          <tr>
+            <th>轴突类型</th>
+            <th>膜电阻 r<sub>m</sub></th>
+            <th>轴向电阻 r<sub>i</sub></th>
+            <th>膜电容 C<sub>m</sub></th>
+            <th>长度常数 λ</th>
+            <th>典型传导速度</th>
+            <th>Na⁺ 通道与机制</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-tbody">
+          <tr data-row="thin">
+            <td><strong>无髓细轴突</strong>（~1 µm）</td>
+            <td>低（易漏电）</td>
+            <td>很高</td>
+            <td>高</td>
+            <td>很短（~0.3 mm）</td>
+            <td>~0.5–2 m/s（~4 km/h）</td>
+            <td>全膜连续分布；逐点连续再生</td>
+          </tr>
+          <tr data-row="giant">
+            <td><strong>乌贼巨轴突</strong>（~500 µm）</td>
+            <td>低（仍无髓鞘）</td>
+            <td>极低（∝ 1/a²）</td>
+            <td>高</td>
+            <td>较长（~5 mm）</td>
+            <td>~20–25 m/s（~90 km/h）</td>
+            <td>全膜连续分布；靠粗管径降 r<sub>i</sub> 提速</td>
+          </tr>
+          <tr data-row="myelin">
+            <td><strong>有髓轴突</strong>（~15 µm）</td>
+            <td>极高（绝缘防漏）</td>
+            <td>中等</td>
+            <td>极低（多层脂质）</td>
+            <td>极长（&gt;10 mm）</td>
+            <td>~70–120 m/s（最快 430 km/h）</td>
+            <td><strong>仅聚集于郎飞结</strong>；跳跃传导且省 ATP</td>
+          </tr>
+          <tr data-row="demyelin">
+            <td><strong>脱髓鞘病变</strong>（如 MS）</td>
+            <td>骤降（结间大漏电）</td>
+            <td>中等</td>
+            <td>骤升（充电耗电）</td>
+            <td>骤缩（达不到下结）</td>
+            <td>严重减慢或 0 m/s 阻滞</td>
+            <td>裸露结间膜<strong>几乎无 Na⁺ 通道</strong>无法补救</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Step 3: 3 Bilingual Self-Test MCQs -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">自测小练：3 道双语核心机制推理题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>SNU209 神经生物学 N05 互动课件 · 单文件离线可用 · 依据 T2a 动作电位传导、髓鞘与跳跃传导核心考点制作</footer>
+</div>
+
+<script>
+  const X0 = 56;
+  const X1 = 610;
+  const SPAN = X1 - X0; // 554 px
+  // 4 Nodes of Ranvier positions along [0..1] for myelinated/demyelinated axons
+  const NODES = [0.06, 0.34, 0.62, 0.90];
+
+  let currentMode = 'myelin';
+  let integrity = 100; // 0..100 for myelin/demyelin slider
+  let playing = true;
+  let slowMo = false;
+  let progress = 0; // 0..1 along axon (or stalled in block)
+  let lastTs = 0;
+
+  const modeConfig = {
+    thin: {
+      badge: '模式 ① · Thin Unmyelinated Axon (~1 µm)',
+      color: '#d97706',
+      title: '无髓细轴突：漏电多、内阻高、逐点慢速连续传导',
+      en: 'Low r_m, high r_i, high C_m, short λ → slow continuous regeneration (~1 m/s)',
+      coreH: 22,
+      rm: { txt: '低 Low', pct: 20, col: '#e11d48' },
+      ri: { txt: '很高 Very High', pct: 92, col: '#e11d48' },
+      cm: { txt: '高 High', pct: 85, col: '#d97706' },
+      lam: { txt: '很短 ~0.3 mm', pct: 12, col: '#d97706' },
+      vel: { txt: '~1 m/s (~4 km/h)', pct: 5, col: '#d97706' },
+      points: [
+        '<strong>全膜连续再生</strong>：整个轴突表面均匀分布电压门控 Na⁺ 通道，局部电流边走边从膜上漏出，只能紧挨着下一小段膜逐点重新产生 AP。',
+        '<strong>双瓶颈限速</strong>：既没有髓鞘隔绝漏电（r<sub>m</sub> 低、C<sub>m</sub> 高），管径又极细导致轴浆内阻 r<sub>i</sub> 极高，因此长度常数 λ = √(r<sub>m</sub>/r<sub>i</sub>) 极短。',
+        '<strong>代表纤维</strong>：外周无髓痛觉 C 纤维（传递慢痛/钝痛），传导速度仅约 0.5–2 m/s。'
+      ],
+      quote: 'In thin unmyelinated axons, high axial resistance (r_i) and membrane current leakage (low r_m, high C_m) keep the length constant λ short, requiring slow continuous action potential regeneration along every patch of membrane.'
+    },
+    giant: {
+      badge: '模式 ② · Squid Giant Unmyelinated Axon (~500 µm)',
+      color: '#0d9488',
+      title: '粗无髓轴突（乌贼巨轴突）：靠极粗管径大幅降低 rᵢ 提速',
+      en: 'Huge diameter slashes r_i (∝ 1/a²), boosting λ (∝ √a) for faster continuous conduction (~25 m/s)',
+      coreH: 66,
+      rm: { txt: '较低 Low-Mod', pct: 26, col: '#d97706' },
+      ri: { txt: '极低 Very Low', pct: 12, col: '#16a34a' },
+      cm: { txt: '高 High', pct: 82, col: '#d97706' },
+      lam: { txt: '较长 ~5 mm', pct: 52, col: '#0d9488' },
+      vel: { txt: '~25 m/s (~90 km/h)', pct: 32, col: '#0d9488' },
+      points: [
+        '<strong>管径降内阻原理</strong>：轴向电阻 r<sub>i</sub> 与半径平方成反比（1/a²），而膜电阻 r<sub>m</sub> 与半径成反比（1/a），故 λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a——直径放大 4 倍，λ 增至 2 倍。',
+        '<strong>仍属连续传导</strong>：无脊椎动物乌贼没有髓鞘，仍需沿整条膜不断打开 Na⁺ 通道，虽然速度提升到 ~25 m/s（逃避捕食者），但极其占空间且耗 ATP。',
+        '<strong>历史意义</strong>：正因为它粗达 500–1000 µm，1940 年代 Hodgkin 与 Huxley 才能把金属电极插进去完成经典电压钳实验！'
+      ],
+      quote: 'Increasing axon diameter reduces internal axial resistance (r_i) faster than membrane resistance (r_m), lengthening λ and speeding continuous conduction, though at a high cost in volume and ATP.'
+    },
+    myelin: {
+      badge: '模式 ③ · Healthy Myelinated Axon (~15 µm)',
+      color: '#2563eb',
+      title: '有髓轴突：极高 rₘ + 极低 Cₘ + 郎飞结跳跃传导',
+      en: 'Myelin boosts r_m and lowers C_m (large λ); Na⁺ channels cluster ONLY at nodes of Ranvier → saltatory conduction',
+      coreH: 34,
+      rm: { txt: '极高 Very High', pct: 96, col: '#16a34a' },
+      ri: { txt: '中等 Moderate', pct: 46, col: '#2563eb' },
+      cm: { txt: '极低 Very Low', pct: 10, col: '#16a34a' },
+      lam: { txt: '极长 >10 mm', pct: 95, col: '#2563eb' },
+      vel: { txt: '~100–120 m/s (430 km/h)', pct: 98, col: '#2563eb' },
+      points: [
+        '<strong>绝缘防漏 + 降电容</strong>：中枢由<strong>少突胶质细胞（oligodendrocytes）</strong>、外周由<strong>施万细胞（Schwann cells）</strong>多层包裹，使结间膜电阻 r<sub>m</sub> 暴增、膜电容 C<sub>m</sub> 骤降，局部电流几乎不漏出，λ 极大延长。',
+        '<strong>郎飞结定点再生</strong>：电压门控 Na⁺ 通道<strong>只高度聚集在郎飞结</strong>，髓鞘下几乎没有；局部电流瞬间跨过结间区直抵下一结（甚至下几个结），AP 从一结「跳」向下一结。',
+        '<strong>又快又省电</strong>：细至微米级却可跑出 430 km/h（快过 F1 赛车 371 km/h），且 Na⁺ 内流局限在极小郎飞结，极大节省 Na⁺/K⁺ 泵复位消耗的 ATP！'
+      ],
+      quote: 'Myelin increases internodal membrane resistance (r_m) and decreases capacitance (C_m) so local current spreads rapidly without leaking; voltage-gated Na⁺ channels are present only at the nodes of Ranvier, enabling rapid saltatory conduction.'
+    },
+    demyelin: {
+      badge: '模式 ④ · Demyelination (e.g. Multiple Sclerosis)',
+      color: '#e11d48',
+      title: '脱髓鞘病变：结间漏电剧增 + 缺 Na⁺ 通道 → 传导减慢/阻滞',
+      en: 'Loss of myelin collapses r_m and raises C_m (short λ); bare internode lacks Na⁺ channels → conduction failure',
+      coreH: 34,
+      rm: { txt: '骤降 Collapsed', pct: 18, col: '#e11d48' },
+      ri: { txt: '中等 Moderate', pct: 46, col: '#64748b' },
+      cm: { txt: '骤升 High', pct: 84, col: '#e11d48' },
+      lam: { txt: '骤缩 Shortened', pct: 18, col: '#e11d48' },
+      vel: { txt: '严重减慢 / 0 m/s 阻滞', pct: 6, col: '#e11d48' },
+      points: [
+        '<strong>漏电 + 充电负担飙升</strong>：髓鞘脱失（如中枢多发性硬化 MS）使受损结间区 r<sub>m</sub> 暴跌、C<sub>m</sub> 升高，局部电流大量经裸露结间膜漏向胞外（红色漏电箭头），λ 骤缩。',
+        '<strong>双重致命打击</strong>：不仅局部电流到达下一个郎飞结前就已衰减到<strong>阈值（−50 mV）以下</strong>，而且原本被髓鞘盖住的裸露结间膜上<strong>几乎没有电压门控 Na⁺ 通道</strong>，无法像无髓轴突那样就地再生 AP！',
+        '<strong>临床后果</strong>：神经信号在病灶处显著延缓甚至发生<strong>传导阻滞（conduction block）</strong>，引起视力下降、肢体无力或感觉麻木。'
+      ],
+      quote: 'Demyelination lowers internodal membrane resistance (r_m) and raises capacitance (C_m), causing local current to leak out so depolarisation fails to reach threshold at the next node; because bare internodal membrane lacks dense Na⁺ channels, conduction slows or blocks.'
+    }
+  };
+
+  function setMode(mode) {
+    currentMode = mode;
+    if (mode === 'myelin') integrity = 100;
+    else if (mode === 'demyelin') integrity = 15;
+    document.getElementById('integrity-slider').value = integrity;
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      const act = btn.dataset.mode === mode;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+    document.querySelectorAll('#cmp-tbody tr').forEach(tr => {
+      tr.classList.toggle('row-active', tr.dataset.row === mode);
+    });
+
+    const sliderBox = document.getElementById('demyelin-slider-box');
+    const isMyelinFamily = (mode === 'myelin' || mode === 'demyelin');
+    sliderBox.style.opacity = isMyelinFamily ? '1' : '0.45';
+    document.getElementById('integrity-slider').disabled = !isMyelinFamily;
+
+    progress = 0;
+    buildStaticGeometry();
+    renderPanel();
+    renderFrame();
+  }
+
+  function onIntegrityInput(val) {
+    integrity = Number(val);
+    if (currentMode === 'myelin' && integrity < 50) {
+      currentMode = 'demyelin';
+    } else if (currentMode === 'demyelin' && integrity >= 50) {
+      currentMode = 'myelin';
+    }
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      const act = btn.dataset.mode === currentMode;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+    document.querySelectorAll('#cmp-tbody tr').forEach(tr => {
+      tr.classList.toggle('row-active', tr.dataset.row === currentMode);
+    });
+    buildStaticGeometry();
+    renderPanel();
+    renderFrame();
+  }
+
+  function fireAP() {
+    progress = 0;
+    playing = true;
+    document.getElementById('btn-play').textContent = '⏸ 暂停动画';
+    renderFrame();
+  }
+
+  function togglePlay() {
+    playing = !playing;
+    document.getElementById('btn-play').textContent = playing ? '⏸ 暂停动画' : '▶ 继续动画';
+  }
+
+  function toggleSlow() {
+    slowMo = !slowMo;
+    document.getElementById('btn-slow').textContent = slowMo ? '🐢 慢动作：开' : '🐢 慢动作：关';
+  }
+
+  function buildStaticGeometry() {
+    const cfg = modeConfig[currentMode];
+    const cy = 117;
+    const h = cfg.coreH;
+    const topY = cy - h / 2;
+
+    const core = document.getElementById('axon-core');
+    core.setAttribute('y', topY);
+    core.setAttribute('height', h);
+    const glow = document.getElementById('ap-glow');
+    glow.setAttribute('y', topY + 2);
+    glow.setAttribute('height', h - 4);
+
+    const myelinLayer = document.getElementById('myelin-layer');
+    const naLayer = document.getElementById('na-channels-layer');
+    const nodeLabels = document.getElementById('node-labels');
+    const plotGuides = document.getElementById('plot-node-guides');
+    myelinLayer.innerHTML = '';
+    naLayer.innerHTML = '';
+    nodeLabels.innerHTML = '';
+    plotGuides.innerHTML = '';
+
+    const isMyelinFamily = (currentMode === 'myelin' || currentMode === 'demyelin');
+    document.getElementById('integrity-label').textContent = isMyelinFamily ? (integrity + '%') : '无髓模式';
+
+    if (isMyelinFamily) {
+      // Draw 3 internodal myelin segments between NODES[0..3]
+      const segs = [
+        [NODES[0] + 0.028, NODES[1] - 0.028, false],
+        [NODES[1] + 0.028, NODES[2] - 0.028, true],  // middle internode shows primary demyelination lesion!
+        [NODES[2] + 0.028, NODES[3] - 0.028, false]
+      ];
+      segs.forEach(([s, e, isLesion], idx) => {
+        const x = X0 + s * SPAN;
+        const w = (e - s) * SPAN;
+        const wrapH = 14;
+        const lesionFactor = isLesion ? (integrity / 100) : Math.min(1, 0.35 + 0.65 * (integrity / 100));
+
+        if (lesionFactor >= 0.45) {
+          const fillUrl = isLesion && integrity < 80 ? 'url(#demyelinGrad)' : 'url(#myelinGrad)';
+          const strokeCol = isLesion && integrity < 80 ? '#e11d48' : '#b45309';
+          const dash = isLesion && integrity < 80 ? 'stroke-dasharray="5 3"' : '';
+          myelinLayer.innerHTML += `
+            <rect x="${x.toFixed(1)}" y="${(topY - wrapH).toFixed(1)}" width="${w.toFixed(1)}" height="${wrapH}" rx="6" fill="${fillUrl}" stroke="${strokeCol}" stroke-width="1.5" ${dash} fill-opacity="${(0.45 + 0.55 * lesionFactor).toFixed(2)}"/>
+            <rect x="${x.toFixed(1)}" y="${(topY + h).toFixed(1)}" width="${w.toFixed(1)}" height="${wrapH}" rx="6" fill="${fillUrl}" stroke="${strokeCol}" stroke-width="1.5" ${dash} fill-opacity="${(0.45 + 0.55 * lesionFactor).toFixed(2)}"/>
+            <text x="${(x + w / 2).toFixed(1)}" y="${(topY - wrapH - 6).toFixed(1)}" font-size="9.5" font-weight="700" fill="${isLesion && integrity < 80 ? '#be123c' : '#92400e'}" text-anchor="middle">${isLesion && integrity < 80 ? '受损髓鞘（漏电区）' : '髓鞘结间区 ' + (idx + 1)}</text>
+          `;
+        } else {
+          // Severely stripped demyelinated plaque!
+          myelinLayer.innerHTML += `
+            <rect x="${x.toFixed(1)}" y="${(topY - 12).toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <rect x="${x.toFixed(1)}" y="${(topY + h + 2).toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <text x="${(x + w / 2).toFixed(1)}" y="${(topY - 18).toFixed(1)}" font-size="10" font-weight="800" fill="#be123c" text-anchor="middle">✕ 髓鞘脱失病灶（无 Na⁺ 通道）</text>
+          `;
+        }
+      });
+
+      // Draw concentrated Na+ channels ONLY at Nodes of Ranvier
+      NODES.forEach((n, idx) => {
+        const nx = X0 + n * SPAN;
+        for (const dx of [-7, 0, 7]) {
+          naLayer.innerHTML += `
+            <rect x="${(nx + dx - 2.2).toFixed(1)}" y="${(topY - 4).toFixed(1)}" width="4.4" height="9" rx="1.5" fill="#dc2626"/>
+            <rect x="${(nx + dx - 2.2).toFixed(1)}" y="${(topY + h - 5).toFixed(1)}" width="4.4" height="9" rx="1.5" fill="#dc2626"/>
+          `;
+        }
+        nodeLabels.innerHTML += `
+          <text x="${nx.toFixed(1)}" y="${(topY + h + 30).toFixed(1)}" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">郎飞结 ${idx + 1}</text>
+        `;
+        plotGuides.innerHTML += `
+          <line x1="${nx.toFixed(1)}" y1="282" x2="${nx.toFixed(1)}" y2="396" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="${nx.toFixed(1)}" y="290" font-size="8.8" font-weight="700" fill="#1d4ed8" text-anchor="middle">N${idx + 1}</text>
+        `;
+      });
+    } else {
+      // Unmyelinated (thin or giant): continuous Na+ channels along entire membrane
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const nx = X0 + 14 + (i / (count - 1)) * (SPAN - 28);
+        naLayer.innerHTML += `
+          <rect x="${(nx - 2).toFixed(1)}" y="${(topY - 4).toFixed(1)}" width="4" height="8" rx="1.2" fill="#dc2626"/>
+          <rect x="${(nx - 2).toFixed(1)}" y="${(topY + h - 4).toFixed(1)}" width="4" height="8" rx="1.2" fill="#dc2626"/>
+        `;
+      }
+      nodeLabels.innerHTML = `
+        <text x="${(X0 + SPAN / 2).toFixed(1)}" y="${(topY - 12).toFixed(1)}" font-size="10.2" font-weight="700" fill="#334155" text-anchor="middle">${currentMode === 'giant' ? '乌贼巨轴突：无髓鞘，管径极粗（rᵢ 极低），Na⁺ 通道沿全膜连续分布' : '无髓细轴突：无髓鞘，管径极细（rᵢ 极高），Na⁺ 通道沿全膜连续分布'}</text>
+      `;
+    }
+  }
+
+  function getDynamicMetrics() {
+    const cfg = modeConfig[currentMode];
+    if (currentMode === 'thin' || currentMode === 'giant') {
+      return { rm: cfg.rm, ri: cfg.ri, cm: cfg.cm, lam: cfg.lam, vel: cfg.vel, blocked: false, speedRate: currentMode === 'thin' ? 0.14 : 0.34 };
+    }
+    // Interpolate by myelin integrity (0..100)
+    const f = integrity / 100;
+    const blocked = integrity <= 35;
+    const rmPct = Math.round(16 + 80 * f);
+    const cmPct = Math.round(86 - 76 * f);
+    const lamPct = Math.round(16 + 79 * Math.sqrt(f));
+    const velPct = blocked ? 5 : Math.round(22 + 76 * f);
+    const speedRate = blocked ? 0.24 : (0.36 + 0.56 * f);
+    return {
+      rm: { txt: integrity >= 75 ? '极高 Very High' : (integrity >= 40 ? '下降 Reduced' : '骤降 Collapsed'), pct: rmPct, col: f >= 0.65 ? '#16a34a' : (f >= 0.4 ? '#d97706' : '#e11d48') },
+      ri: cfg.ri,
+      cm: { txt: integrity >= 75 ? '极低 Very Low' : (integrity >= 40 ? '升高 Elevated' : '骤升 High'), pct: cmPct, col: f >= 0.65 ? '#16a34a' : (f >= 0.4 ? '#d97706' : '#e11d48') },
+      lam: { txt: integrity >= 75 ? '极长 >10 mm' : (integrity >= 40 ? '缩短 ~3–5 mm' : '骤缩 <1 mm'), pct: lamPct, col: f >= 0.65 ? '#2563eb' : (f >= 0.4 ? '#d97706' : '#e11d48') },
+      vel: { txt: blocked ? '传导阻滞 (0 m/s)' : (integrity >= 75 ? '~100–120 m/s (430 km/h)' : '~30–65 m/s (减慢)'), pct: velPct, col: blocked ? '#e11d48' : (f >= 0.65 ? '#2563eb' : '#d97706') },
+      blocked,
+      speedRate
+    };
+  }
+
+  function renderPanel() {
+    const cfg = modeConfig[currentMode];
+    const dyn = getDynamicMetrics();
+
+    // Render 4+1 biophysical bars
+    const mGrid = document.getElementById('metrics-grid');
+    const items = [
+      ['膜电阻 rₘ (Membrane Res.)', dyn.rm],
+      ['轴向电阻 rᵢ (Axial Res.)', dyn.ri],
+      ['膜电容 Cₘ (Capacitance)', dyn.cm],
+      ['长度常数 λ = √(rₘ/rᵢ)', dyn.lam]
+    ];
+    mGrid.innerHTML = items.map(([label, m]) => `
+      <div class="metric-card">
+        <div class="metric-head"><span>${label}</span><span class="metric-val" style="color:${m.col}">${m.txt}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${m.pct}%; background:${m.col};"></div></div>
+      </div>
+    `).join('');
+
+    const panel = document.getElementById('mode-detail');
+    panel.style.borderColor = cfg.color;
+    panel.innerHTML = `
+      <span class="detail-badge" style="background:${cfg.color}">${cfg.badge}</span>
+      <h3 class="detail-title">${cfg.title}</h3>
+      <p class="detail-en">${cfg.en}</p>
+
+      <div class="metric-card" style="background:#f8fafc; margin-bottom:10px;">
+        <div class="metric-head"><span>当前估计传导速度 Conduction Speed</span><span class="metric-val" style="color:${dyn.vel.col}">${dyn.vel.txt}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${dyn.vel.pct}%; background:${dyn.vel.col};"></div></div>
+      </div>
+
+      <div class="detail-block">
+        <h3>核心生物物理机制解析</h3>
+        <ul>${cfg.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="en-quote"><strong>Exam Scoring Sentence (T2a LO3):</strong> ${cfg.quote}</div>
+    `;
+  }
+
+  function voltageToPlotY(v) {
+    // +30 mV -> 292, -70 mV -> 384 (100 mV span -> 92 px)
+    return 384 - ((v + 70) / 100) * 92;
+  }
+
+  function renderFrame() {
+    const cfg = modeConfig[currentMode];
+    const dyn = getDynamicMetrics();
+    const cy = 117;
+    const h = cfg.coreH;
+    const topY = cy - h / 2;
+
+    // Effective wave position
+    let effP = progress;
+    const isBlockedNow = dyn.blocked && effP > 0.42;
+    const waveX = X0 + Math.min(effP, dyn.blocked ? 0.56 : 1.0) * SPAN;
+
+    // Status text
+    const statusEl = document.getElementById('svg-status-badge');
+    if (dyn.blocked) {
+      statusEl.textContent = effP > 0.42 ? '⚠ 病灶处漏电衰减 → 低于阈值，传导阻滞！' : 'AP 到达郎飞结 2，即将进入脱髓鞘病灶...';
+      statusEl.setAttribute('fill', '#be123c');
+    } else if (currentMode === 'myelin') {
+      statusEl.textContent = '⚡ 高速跳跃传导 · 郎飞结定点再生';
+      statusEl.setAttribute('fill', '#1d4ed8');
+    } else if (currentMode === 'giant') {
+      statusEl.textContent = '🌊 较快连续传导 · 低 rᵢ 增大 λ';
+      statusEl.setAttribute('fill', '#0f766e');
+    } else {
+      statusEl.textContent = '🐢 慢速连续传导 · 漏电多、λ 短';
+      statusEl.setAttribute('fill', '#b45309');
+    }
+
+    // Update glow overlay inside axon
+    const glow = document.getElementById('ap-glow');
+    let glowW = currentMode === 'myelin' ? 92 : (currentMode === 'giant' ? 76 : 42);
+    let glowOpacity = isBlockedNow ? Math.max(0.04, 0.28 - (effP - 0.42) * 1.1) : 0.30;
+    const gx = Math.max(X0, Math.min(X1 - glowW, waveX - glowW * 0.55));
+    glow.setAttribute('x', gx.toFixed(1));
+    glow.setAttribute('width', glowW.toFixed(1));
+    glow.setAttribute('fill', dyn.blocked && effP > 0.42 ? '#f43f5e' : '#ef4444');
+    glow.setAttribute('fill-opacity', glowOpacity.toFixed(2));
+
+    // Update dynamic axial current arrows & leak arrows
+    const curLayer = document.getElementById('current-layer');
+    let arrowsHtml = '';
+    const axialLen = currentMode === 'myelin' ? 112 : (currentMode === 'giant' ? 78 : 40);
+    const axStart = Math.max(X0 + 8, Math.min(X1 - 36, waveX - 8));
+    const axEnd = Math.min(X1 - 8, axStart + (isBlockedNow ? 36 : axialLen));
+    if (axEnd > axStart + 12) {
+      arrowsHtml += `
+        <line x1="${axStart.toFixed(1)}" y1="${(cy - 5).toFixed(1)}" x2="${axEnd.toFixed(1)}" y2="${(cy - 5).toFixed(1)}" stroke="#2563eb" stroke-width="2.8" marker-end="url(#ar-axial)"/>
+        <line x1="${axStart.toFixed(1)}" y1="${(cy + 5).toFixed(1)}" x2="${axEnd.toFixed(1)}" y2="${(cy + 5).toFixed(1)}" stroke="#2563eb" stroke-width="2.8" marker-end="url(#ar-axial)"/>
+      `;
+    }
+
+    // Leak arrows across membrane (heavy in thin & demyelinated lesion, minimal under healthy myelin)
+    if (currentMode === 'thin' || currentMode === 'giant') {
+      const leakStep = currentMode === 'thin' ? 28 : 44;
+      for (let lx = Math.max(X0 + 18, waveX - 20); lx < Math.min(X1 - 14, waveX + 80); lx += leakStep) {
+        arrowsHtml += `
+          <line x1="${lx.toFixed(1)}" y1="${(topY + 2).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(topY - 18).toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#ar-leak)"/>
+          <line x1="${lx.toFixed(1)}" y1="${(topY + h - 2).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(topY + h + 18).toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#ar-leak)"/>
+        `;
+      }
+    } else if (integrity < 80) {
+      // Heavy leak in the demyelinated middle internode!
+      const lx0 = X0 + (NODES[1] + 0.05) * SPAN;
+      const lx1 = X0 + (NODES[2] - 0.05) * SPAN;
+      const nLeaks = integrity <= 35 ? 5 : 3;
+      for (let i = 0; i < nLeaks; i++) {
+        const lx = lx0 + (i / (nLeaks - 1)) * (lx1 - lx0);
+        if (Math.abs(lx - waveX) < 120 || effP > 0.34) {
+          arrowsHtml += `
+            <line x1="${lx.toFixed(1)}" y1="${(topY + 2).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(topY - 22).toFixed(1)}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="3 2" marker-end="url(#ar-leak)"/>
+            <line x1="${lx.toFixed(1)}" y1="${(topY + h - 2).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(topY + h + 22).toFixed(1)}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="3 2" marker-end="url(#ar-leak)"/>
+          `;
+        }
+      }
+    }
+    curLayer.innerHTML = arrowsHtml;
+
+    // Build live Vm(x) spatial wave profile
+    const samples = 110;
+    let dPath = '';
+    let headY = voltageToPlotY(-70);
+    let headX = waveX;
+    for (let i = 0; i <= samples; i++) {
+      const u = i / samples; // 0..1
+      const px = X0 + u * SPAN;
+      let v = -70;
+
+      if (currentMode === 'thin' || currentMode === 'giant') {
+        const width = currentMode === 'giant' ? 0.085 : 0.055;
+        const dist = u - effP;
+        if (dist >= 0) {
+          // Leading passive exponential electrotonic foot
+          const lamU = currentMode === 'giant' ? 0.11 : 0.045;
+          v = -70 + 100 * Math.exp(-dist / lamU);
+        } else {
+          // Falling repolarisation + slight after-hyperpolarisation
+          const back = -dist;
+          v = -70 + 100 * Math.exp(-Math.pow(back / width, 2)) - 8 * Math.exp(-Math.pow((back - width * 1.45) / (width * 0.9), 2));
+        }
+      } else {
+        // Myelinated / demyelinated saltatory profile
+        // Active regeneration peaks happen ONLY at NODES[k] that the wave has reached (and if not blocked past node 2)
+        const maxActiveNodeIdx = dyn.blocked ? 1 : 3;
+        // Find active node nearest to current progress
+        let activeIdx = 0;
+        for (let k = 0; k <= maxActiveNodeIdx; k++) {
+          if (effP >= NODES[k] - 0.03) activeIdx = k;
+        }
+        const nPos = NODES[activeIdx];
+        const distFromNode = u - nPos;
+        const f = integrity / 100;
+        if (dyn.blocked && activeIdx === 1 && u > nPos) {
+          // Rapid passive decay across demyelinated lesion -> falls BELOW threshold (-50 mV) before Node 3!
+          const decayLam = 0.075 + 0.06 * f;
+          v = -70 + 100 * Math.exp(-distFromNode / decayLam);
+        } else {
+          // Healthy / partially intact saltatory wave: high peak at active node + long electrotonic spread forward!
+          const lamForward = 0.24 + 0.24 * f;
+          if (distFromNode >= 0) {
+            v = -70 + 100 * Math.exp(-distFromNode / lamForward);
+          } else {
+            const back = -distFromNode;
+            v = -70 + 100 * Math.exp(-Math.pow(back / 0.075, 2)) - 8 * Math.exp(-Math.pow((back - 0.11) / 0.07, 2));
+          }
+        }
+      }
+
+      v = Math.max(-80, Math.min(35, v));
+      const py = voltageToPlotY(v);
+      dPath += (i === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      if (Math.abs(px - headX) < SPAN / samples) {
+        headY = py;
+      }
+    }
+
+    const strokeCol = dyn.blocked ? '#e11d48' : cfg.color;
+    document.getElementById('vm-curve').setAttribute('d', dPath);
+    document.getElementById('vm-curve').setAttribute('stroke', strokeCol);
+    document.getElementById('vm-fill').setAttribute('d', dPath + ` L ${X1} 384 L ${X0} 384 Z`);
+    document.getElementById('vm-fill').setAttribute('fill', strokeCol);
+    document.getElementById('vm-head').setAttribute('cx', headX.toFixed(1));
+    document.getElementById('vm-head').setAttribute('cy', headY.toFixed(1));
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (playing) {
+      const dyn = getDynamicMetrics();
+      const factor = slowMo ? 0.35 : 1.0;
+      progress += dt * dyn.speedRate * factor;
+      const maxP = dyn.blocked ? 0.78 : 1.12;
+      if (progress > maxP) {
+        progress = 0;
+      }
+      renderFrame();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // 3 Bilingual Self-Test MCQs
+  const questions = [
+    {
+      stem: '1. How does wrapping a vertebrate axon in myelin (oligodendrocytes in CNS / Schwann cells in PNS) change its passive cable properties to accelerate conduction?（髓鞘包裹脊椎动物轴突后，如何改变电缆常数从而大幅加快传导速度？）',
+      options: [
+        'A. Decreases internodal membrane resistance (r_m) and increases capacitance (C_m), shortening the length constant λ（降低 rₘ、升高 Cₘ，缩短 λ）',
+        'B. Dramatically increases internodal membrane resistance (r_m) and decreases capacitance (C_m), lengthening λ so local current spreads rapidly to the next node of Ranvier（大幅升高 rₘ、降低 Cₘ，显著增大 λ 使局部电流快速抵达下一郎飞结）',
+        'C. Doubles the density of voltage-gated Na⁺ channels underneath the myelin sheath（使髓鞘下方的 Na⁺ 通道密度翻倍）',
+        'D. Reverses the Na⁺/K⁺ pump so it drives passive current down the axon（使 Na⁺/K⁺ 泵反转以驱动被动电流）'
+      ],
+      ans: 1,
+      exp: '正确选 B：髓鞘起到高效电绝缘作用，使结间膜电阻 <strong>r<sub>m</sub> 大幅升高</strong>（阻止局部电流漏出）、膜电容 <strong>C<sub>m</sub> 大幅降低</strong>（少耗电荷即可改变电位），由此使长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>)</strong> 显著增大；同时电压门控 Na⁺ 通道仅聚集于郎飞结，实现高速跳跃传导。'
+    },
+    {
+      stem: '2. Comparing the squid giant unmyelinated axon (~500 µm) with a thin unmyelinated axon (~1 µm), why does the squid giant axon conduct action potentials much faster despite having NO myelin?（乌贼巨轴突没有髓鞘，为何仍比无髓细轴突传导快得多？）',
+      options: [
+        'A. Its much larger diameter drastically lowers internal axial resistance (r_i ∝ 1/a²), which increases the length constant λ = √(r_m / r_i) ∝ √a（极粗管径使轴向电阻 rᵢ 按 1/a² 骤降，从而按 √a 增大长度常数 λ）',
+        'B. Squid giant axons contain hidden nodes of Ranvier coated by oligodendrocytes（乌贼巨轴突隐藏有少突胶质形成的郎飞结）',
+        'C. Squid giant axons use Cl⁻ influx instead of Na⁺ influx for the action potential upstroke（乌贼巨轴突改用 Cl⁻ 内流产生上升支）',
+        'D. Thicker axons have much higher axial resistance r_i, which traps the current（更粗的轴突 rᵢ 更高从而锁住电流）'
+      ],
+      ans: 0,
+      exp: '正确选 A：对于无髓轴突，轴向内阻 r<sub>i</sub> ∝ 1/a²、膜电阻 r<sub>m</sub> ∝ 1/a，因此长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a</strong>。管径增粗至 500 µm 显著降低 r<sub>i</sub>、延长 λ，使乌贼无髓巨轴突也能达到约 20–25 m/s 的快速逃逸传导。'
+    },
+    {
+      stem: '3. In a demyelinating disease such as multiple sclerosis (MS), why does stripping myelin from an internode often cause complete conduction block rather than simply reverting smoothly to unmyelinated conduction?（在多发性硬化等脱髓鞘病变中，为何结间髓鞘脱失常导致传导阻滞，而不能立刻平稳退回普通无髓连续传导？）',
+      options: [
+        'A. Loss of myelin causes the axon to instantly grow 10 times thicker（脱髓鞘使轴突瞬间变粗 10 倍）',
+        'B. Local current leaks heavily across the bare internode (low r_m, high C_m, short λ) so voltage falls below threshold before reaching the next node, AND the exposed internodal membrane has almost no voltage-gated Na⁺ channels to regenerate the spike（裸露结间区漏电剧增使电位到下结前跌破阈值，且结间膜原本几乎没有 Na⁺ 通道无法就地再生 AP）',
+        'C. Demyelination converts all nodal Na⁺ channels into ligand-gated GABA receptors（脱髓鞘将所有郎飞结 Na⁺ 通道变成 GABA 受体）',
+        'D. Demyelination eliminates extracellular Na⁺ from the cerebrospinal fluid（脱髓鞘清除了脑脊液中的所有胞外 Na⁺）'
+      ],
+      ans: 1,
+      exp: '正确选 B（N05 高频推理考点）：健康有髓轴突的电压门控 Na⁺ 通道<strong>只集中在郎飞结</strong>、髓鞘下方几乎没有。一旦脱髓鞘，一方面结间区 r<sub>m</sub> 暴跌、C<sub>m</sub> 升高导致电流大量漏出（λ 骤缩、到下结已低于阈值），另一方面裸露的结间膜缺乏 Na⁺ 通道无法中途补发 AP，因此极易传导严重减慢或彻底阻滞！'
+    }
+  ];
+
+  const answered = {};
+
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = Object.keys(answered).length;
+    const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+
+  function resetQuiz() {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  }
+
+  setMode('myelin');
+  renderQuiz();
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>
