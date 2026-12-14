@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>16 白喉毒素抑制 EF-2 蛋白合成 · Diphtheria Toxin &amp; EF-2 Interactive</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #991b1b 52%, #7c3aed 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--red); background: var(--red-soft); }
+  .mode-btn.active strong { color: var(--red-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .step-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 780px) { .step-bar { grid-template-columns: 1fr 1fr; } }
+  .step-btn {
+    min-height: 54px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .step-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .step-btn.active { border-color: var(--red); background: var(--red); color: #fff; }
+  .step-btn.active small { color: rgba(255,255,255,0.9); }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ctrl-btn {
+    min-height: 44px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ctrl-btn.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .ctrl-btn.antitoxin.active { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .info-box {
+    border-radius: 14px;
+    border: 2px solid var(--red);
+    padding: 15px;
+    background: #fff;
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--red);
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .info-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .info-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .detail-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .detail-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .detail-block li { margin-bottom: 4px; }
+  .alert-strip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .anti-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .anti-banner.saved { background: #f0fdf4; border: 1.5px solid #16a34a; color: #14532d; }
+  .anti-banner.late { background: #fef2f2; border: 1.5px solid #dc2626; color: #7f1d1d; }
+
+  /* Mode 2: Lysogeny + 4 A-B Toxins */
+  .toxin-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) { .toxin-tabs { grid-template-columns: 1fr 1fr; } }
+  .t-tab {
+    min-height: 54px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.4px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .t-tab small { display: block; font-size: 11.4px; font-weight: 600; color: var(--muted); }
+  .t-tab.active { border-color: var(--purple); background: var(--purple-soft); color: var(--purple-deep); }
+
+  .toxin-card {
+    border-radius: 14px;
+    border: 2px solid var(--purple);
+    background: #faf8ff;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .lyso-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  @media (max-width: 720px) { .lyso-strip { grid-template-columns: 1fr 1fr; } }
+  .lyso-box {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    font-size: 12.8px;
+  }
+  .lyso-box strong { display: block; color: #1e3a8a; margin-bottom: 3px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.1px;
+    min-width: 660px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+  table.ref tr.hi { background: #fef2f2; }
+
+  .summary-strip {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.3px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.4px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.4px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 16 白喉棒状杆菌 · 互动课件</div>
+    <h1>白喉毒素抑制 EF-2 蛋白合成交互机制台</h1>
+    <p class="subtitle">Diphtheria Toxin Mechanism &amp; Four A-B Toxins — 细菌停在黏膜上，毒素走遍全身（内吞 → 酸化转位 → NAD⁺→EF-2 ADP-核糖基化 → 蛋白合成终止）</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-mech" onclick="switchMode('mech')" role="tab" aria-selected="true">
+      <strong>① 白喉毒素 A-B 亚单位与 EF-2 失活交互动画</strong>
+      <small>5 步分子动画 · Furin 切割 · 内体酸化 · 模拟早期/晚期注射白喉抗毒素</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-compare" onclick="switchMode('compare')" role="tab" aria-selected="false">
+      <strong>② β-噬菌体溶原性转换 &amp; 四大 A-B 毒素横向总表</strong>
+      <small>tox 基因整合与低铁表达 · 白喉 vs 霍乱/LT vs 破伤风 vs 肉毒 · 简答 21 英文标准答</small>
+    </button>
+  </div>
+
+  <!-- Mode 1 -->
+  <section class="card mode-panel active" id="panel-mech">
+    <h2 class="section-title">模式一：白喉毒素进入靶细胞并灭活 EF-2 五步交互动画 <span class="pill">点选步骤或自动播放</span></h2>
+
+    <div class="step-bar" id="step-bar"></div>
+
+    <div class="action-bar">
+      <div class="btn-group">
+        <button type="button" class="ctrl-btn" onclick="prevStep()">← 上一步</button>
+        <button type="button" class="ctrl-btn primary" id="play-btn" onclick="togglePlay()">▶ 自动演示五步</button>
+        <button type="button" class="ctrl-btn" onclick="nextStep()">下一步 →</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="ctrl-btn antitoxin" id="anti-btn" onclick="toggleAntitoxin()">💉 模拟注射白喉抗毒素（验证早期 vs 晚期）</button>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="svg-box" id="mech-svg-host"></div>
+      <div class="info-box" id="mech-info-host"></div>
+    </div>
+  </section>
+
+  <!-- Mode 2 -->
+  <section class="card mode-panel" id="panel-compare">
+    <h2 class="section-title">模式二：β-噬菌体溶原性转换与四大 A-B 毒素总对比 <span class="pill">点击毒素卡片看 A/B 分工</span></h2>
+
+    <div class="detail-block" style="margin-top:0; background:#eff6ff; border-color:#bfdbfe;">
+      <strong>前置开关：β-棒状噬菌体溶原性转换（Lysogenic Conversion）四步 + 低铁条件</strong>
+      <div class="lyso-strip">
+        <div class="lyso-box"><strong>① 无毒株定植</strong>菌株本身不含 <em>tox</em> 基因，可在鼻咽黏膜生长但不产毒。</div>
+        <div class="lyso-box"><strong>② β-噬菌体感染</strong>携带 <em>tox</em> 基因的温和噬菌体（corynephage β）感染该菌。</div>
+        <div class="lyso-box"><strong>③ 溶原化整合</strong>噬菌体 DNA 整合入<strong>细菌染色体</strong>（不在质粒！），随子代遗传。</div>
+        <div class="lyso-box"><strong>④ 低铁产毒（可逆）</strong><strong>低铁环境</strong>产毒最佳；噬菌体丢失则失毒，故分离株必做 <strong>Elek 毒力试验</strong>。</div>
+      </div>
+    </div>
+
+    <div class="toxin-tabs" id="toxin-tabs"></div>
+    <div class="toxin-card" id="toxin-detail"></div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="四大 A-B 毒素横向总对比表">
+        <thead>
+          <tr>
+            <th>毒素名称（章节）</th>
+            <th>结构与编码来源</th>
+            <th>A 片段酶活性与靶点</th>
+            <th>B 片段受体与去向</th>
+            <th>典型临床后果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td><strong>白喉毒素</strong><br>Diphtheria toxin (Ch22)</td>
+            <td>1A + 1B（58 kDa，二硫键）<br><strong>β-噬菌体整合染色体</strong></td>
+            <td><strong>ADP-核糖基转移酶</strong><br>NAD⁺ → <strong>EF-2 失活</strong>（蛋白合成停止）</td>
+            <td>结合 <strong>HB-EGF 前体</strong><br>经血流 → 心肌、周围神经、肾上腺</td>
+            <td>咽喉灰白假膜（早窒息）、心肌炎（第 2–3 周晚致死）、软腭麻痹（第 3–8 周多可恢复）</td>
+          </tr>
+          <tr>
+            <td><strong>霍乱肠毒素 / ETEC LT</strong><br>Cholera toxin / LT (Ch10–11)</td>
+            <td>1A + 5B（AB₅）<br>CT 噬菌体 / LT 质粒</td>
+            <td><strong>ADP-核糖基转移酶</strong><br>持续激活 <strong>Gs 蛋白</strong> → AC → cAMP↑</td>
+            <td>结合 <strong>GM1 神经节苷脂</strong><br>仅作用于局部小肠黏膜上皮</td>
+            <td>大量分泌性水样泻、水电解质丢失，<strong>无全身中毒</strong></td>
+          </tr>
+          <tr>
+            <td><strong>破伤风痉挛毒素</strong><br>Tetanospasmin (Ch13)</td>
+            <td>150 kDa（轻 A + 重 B）<br><strong>非接合质粒编码</strong></td>
+            <td><strong>锌内肽酶</strong><br>阻断中枢抑制性神经元释放 <strong>GABA / 甘氨酸</strong></td>
+            <td>神经肌肉接头神经节苷脂<br><strong>逆行轴突运输</strong> → 脊髓前角/脑干</td>
+            <td><strong>痉挛性麻痹（硬瘫）</strong>：牙关紧闭、苦笑面容、角弓反张</td>
+          </tr>
+          <tr>
+            <td><strong>肉毒毒素</strong><br>Botulinum toxin (Ch13)</td>
+            <td>150 kDa（轻 A + 重 B）<br>染色体（C/D 型噬菌体）</td>
+            <td><strong>锌内肽酶</strong><br>阻断胆碱能末梢释放<strong>乙酰胆碱（ACh）</strong></td>
+            <td>经消化道入血 → <strong>外周神经肌肉接头</strong>（不逆行上行）</td>
+            <td><strong>弛缓性麻痹（软瘫）</strong>：复视、眼睑下垂、吞咽困难、呼吸肌麻痹</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-strip">
+      <strong>必背简答题 21 标准英文答案（Structure &amp; Pathogenic Mechanism of Diphtherotoxin）：</strong><br>
+      • <strong>Structure</strong>: <em>Diphtherotoxin is a polypeptide chain, which is cleaved by furin to A and B segment (connected by disulfide bond). The B segment has a receptor-binding region and a translocation region. The translocation region makes the A segment with enzyme activity enter the cell. A segment has the activity of adenosine diphosphate ribosyltransferase.</em><br>
+      • <strong>Pathogenic mechanism</strong>: <em>Segment A has the activity of adenosine diphosphate ribosyltransferase (ADP-ribosyltransferase), which transfers adenosine diphosphate ribosyl (ADPR) on coenzyme I (NAD) to EF-2, thus inactivating EF-2 and inhibiting protein synthesis, which leads to cell dysfunction, tissue necrosis and pathological changes.</em>
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语实战自测：3 道白喉毒素高频机制题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 16 互动课件 · 单文件离线可用 · 依据第 22 章白喉棒状杆菌与四大 A-B 毒素要点制作</footer>
+</div>
+
+<script>
+  const STEPS = [
+    {
+      num: 'STEP 1',
+      short: '① 溶原产毒',
+      sub: 'β-噬菌体 + 低铁',
+      title: '无毒株溶原化与单链前体分泌',
+      en: 'Corynephage β Lysogenic Conversion & Single-Chain Precursor (58 kDa)',
+      color: '#7c3aed',
+      bullets: [
+        '<strong>溶原性转换</strong>：携带 <em>tox</em> 基因的 β-棒状噬菌体整合入细菌染色体；<strong>低铁环境</strong>下毒素表达最佳。',
+        '<strong>完整前体</strong>：535 个氨基酸、约 <strong>58 kDa</strong> 的单链多肽，此时<strong>无酶活性</strong>。',
+        '<strong>核心总纲</strong>：细菌停在鼻咽黏膜表面繁殖（不入血），分泌的外毒素入血播散至全身靶器官。'
+      ],
+      tip: '考点：并非所有白喉杆菌都有毒！噬菌体丢失即失毒，且 tox 基因随噬菌体整合在染色体上，不在质粒上。',
+      antiSaved: true,
+      antiMsg: '✅ 早期注射白喉抗毒素有效！毒素尚在细胞外游离状态，抗毒素可直接结合并中和游离毒素（肌注前必须先做皮肤过敏试验）。'
+    },
+    {
+      num: 'STEP 2',
+      short: '② Furin 切割',
+      sub: 'A+B 二硫键连接',
+      title: 'Furin 蛋白酶切割激活：一条多肽，两段三区',
+      en: 'Proteolytic Nicking by Furin at Arg193–Cys194 (Activation, Not Degradation)',
+      color: '#2563eb',
+      bullets: [
+        '<strong>精准切割</strong>：被 <strong>furin 样蛋白酶</strong>在 Arg193 与 Cys194 间切开，分成 <strong>A 片段（~21 kDa）</strong>与 <strong>B 片段（~37 kDa）</strong>，仍由<strong>二硫键</strong>相连。',
+        '<strong>A 段（催化区）</strong>：耐热（100 ℃）、耐蛋白酶、pH 2–12 稳定，具 ADP-核糖基转移酶活性。',
+        '<strong>B 段（两区）</strong>：含 C 端<strong>受体结合区</strong> + pH 敏感的<strong>转位区（T 结构域）</strong>。'
+      ],
+      tip: '口诀：进门的事全归 B（找门 + 穿门），拆机器的事归 A；切割是激活而不是降解。',
+      antiSaved: true,
+      antiMsg: '✅ 早期注射抗毒素仍有效！此时毒素仍在胞外血流/组织液中，抗体可阻断 B 片段结合靶细胞受体。'
+    },
+    {
+      num: 'STEP 3',
+      short: '③ 结合内吞',
+      sub: 'HB-EGF 前体受体',
+      title: 'B 片段识别 HB-EGF 前体受体并触发内吞',
+      en: 'Receptor Binding (HB-EGF Precursor) & Receptor-Mediated Endocytosis',
+      color: '#0d9488',
+      bullets: [
+        '<strong>受体识别</strong>：B 段受体结合区识别真核细胞表面的 <strong>HB-EGF 前体（肝素结合表皮生长因子前体）</strong>。',
+        '<strong>靶器官谱</strong>：心肌、外周神经细胞（尤第 IX、X 脑神经）和肾上腺受体丰富；<strong>肿瘤细胞对此毒素特别敏感</strong>。',
+        '<strong>受体介导内吞</strong>：整个 A-B 毒素复合物被包裹进入细胞内体（endosome）。'
+      ],
+      tip: '毒素不挑器官挑受体：心肌受损（第 2–3 周）是晚期致死主因，周围神经炎（第 3–8 周）多可恢复。',
+      antiSaved: false,
+      antiMsg: '⚠ 警告：一旦毒素与受体结合并内吞进入内体，胞外抗毒素便难以逆转已入胞的毒素——这就是为何必须「早期、足量」给药！'
+    },
+    {
+      num: 'STEP 4',
+      short: '④ 酸化转位',
+      sub: '低 pH → A 入胞质',
+      title: '内体酸化驱动 B 段转位区插膜，释放 A 片段入胞质',
+      en: 'Endosomal Acidification (Low pH) Triggers T-Domain Insertion & Fragment A Delivery',
+      color: '#d97706',
+      bullets: [
+        '<strong>内体酸化</strong>：质子泵向内体泵入 H⁺，腔内 pH 骤降。',
+        '<strong>跨膜插膜</strong>：B 段对 pH 敏感的<strong>转位区（跨膜螺旋束 T 结构域）</strong>构象翻转并插入内体膜形成通道。',
+        '<strong>二硫键还原</strong>：A 片段经通道穿入宿主细胞质并恢复游离催化构象（1 个分子即足以杀死 1 个细胞！）。'
+      ],
+      tip: '注意区分：霍乱毒素进入肠上皮激活 Gs 蛋白；白喉毒素释放 A 段至真核胞质直击核糖体延伸因子。',
+      antiSaved: false,
+      antiMsg: '❌ 太晚了！白喉抗毒素只能中和游离毒素，无法穿透细胞膜中和已进入胞质的 A 片段！'
+    },
+    {
+      num: 'STEP 5',
+      short: '⑤ EF-2 失活',
+      sub: 'NAD⁺→ADPR-EF-2',
+      title: 'ADP-核糖基化灭活 EF-2，蛋白质合成彻底停摆',
+      en: 'Fragment A Transfers ADPR from NAD⁺ to EF-2 → Protein Synthesis Arrest & Cell Death',
+      color: '#dc2626',
+      bullets: [
+        '<strong>酶促反应</strong>：A 片段的 <strong>ADP-核糖基转移酶</strong>将辅酶 I（<strong>NAD⁺</strong>）上的 <strong>ADP-核糖基（ADPR）</strong>转移至真核<strong>延伸因子-2（EF-2，非 EF-1！）</strong>。',
+        '<strong>翻译阻断</strong>：EF-2 是新生肽链在核糖体上移动（易位）所必需；生成 <strong>ADPR-EF-2</strong> 后完全失活，蛋白合成终止。',
+        '<strong>病理后果</strong>：细胞功能障碍 → 组织坏死 → 局部<strong>灰白假膜</strong>（喉气管脱落致早期窒息）+ 全身<strong>心肌炎与神经炎</strong>。'
+      ],
+      tip: '考场必抓方向：NAD⁺ → ADPR 转移至 EF-2（不是 EF-1，不降解核糖体，也不升高 cAMP）。',
+      antiSaved: false,
+      antiMsg: '❌ 此时细胞内 EF-2 已被不可逆 ADP-核糖基化！抗毒素仅能阻止后续新毒素进入其他未受损细胞，无法救回已中毒细胞。'
+    }
+  ];
+
+  const TOXINS = [
+    {
+      id: 'dt',
+      name: '白喉毒素',
+      en: 'Diphtheria Toxin',
+      sub: 'ADP-核糖基化 · EF-2',
+      color: '#dc2626',
+      arch: '单链 58 kDa → Furin 切为 1A（21 kDa）+ 1B（37 kDa），二硫键连；β-噬菌体整合于染色体',
+      target: '<strong>A 段（ADP-核糖基转移酶）</strong>：将 NAD⁺ 上的 ADPR 转移给真核 <strong>EF-2</strong> → 蛋白合成停止 → 细胞死亡。',
+      route: '<strong>B 段（HB-EGF 前体受体）</strong>：细菌停在鼻咽黏膜不入血，毒素入血到达心肌、外周神经、肾上腺。',
+      clinic: '咽喉灰白假膜（喉气管脱落＝早期窒息死）；第 2–3 周心肌炎（晚期致死主因）；第 3–8 周软腭麻痹（多可恢复）。'
+    },
+    {
+      id: 'ct',
+      name: '霍乱肠毒素 / LT',
+      en: 'Cholera Toxin & ETEC LT',
+      sub: 'ADP-核糖基化 · Gs→cAMP↑',
+      color: '#2563eb',
+      arch: 'AB₅ 型（1A + 5B）；霍乱毒素由噬菌体编码，ETEC LT 由质粒编码（两者同源性 ~75%）',
+      target: '<strong>A1 段（ADP-核糖基转移酶）</strong>：修饰 <strong>Gs 蛋白</strong>使其持续激活腺苷酸环化酶 → ATP 转 <strong>cAMP↑</strong> → Cl⁻/水大量分泌并阻断 Na⁺/Cl⁻ 吸收。',
+      route: '<strong>B 亚单位（GM1 神经节苷脂）</strong>：仅结合小肠上皮刷状缘，不入血，无全身中毒。',
+      clinic: '剧烈分泌性水样泻（霍乱米泔水样便 / 旅行者腹泻），重度脱水与电解质紊乱。'
+    },
+    {
+      id: 'tet',
+      name: '破伤风痉挛毒素',
+      en: 'Tetanospasmin',
+      sub: '锌内肽酶 · 阻断 GABA/甘氨酸',
+      color: '#d97706',
+      arch: '150 kDa 单链 → 轻链 A（50 kDa）+ 重链 B（100 kDa），二硫键连；非接合质粒编码',
+      target: '<strong>轻链 A（锌内肽酶）</strong>：切割突触小泡融合蛋白，阻断中枢抑制性中间神经元释放 <strong>GABA 和甘氨酸</strong>（拆刹车）。',
+      route: '<strong>重链 B（多唾液酸神经节苷脂）</strong>：在神经肌肉接头内吞后沿运动神经轴突<strong>逆行运输</strong>至脊髓前角和脑干。',
+      clinic: '<strong>痉挛性麻痹（硬瘫）</strong>：牙关紧闭、苦笑面容、角弓反张、声光刺激抽搐，神志清楚。'
+    },
+    {
+      id: 'bot',
+      name: '肉毒毒素',
+      en: 'Botulinum Toxin',
+      sub: '锌内肽酶 · 阻断 ACh',
+      color: '#0d9488',
+      arch: '150 kDa 轻 A + 重 B（与无毒蛋白成复合物抗胃蛋白酶）；染色体编码（C、D 型噬菌体）',
+      target: '<strong>轻链 A（锌内肽酶）</strong>：切割突触小泡蛋白，阻断外周胆碱能神经末梢释放<strong>乙酰胆碱（ACh）</strong>（断油门）。',
+      route: '<strong>重链 B（唾液酸受体）</strong>：经消化道吸收入血到达<strong>外周神经肌肉接头</strong>，<strong>不逆行上行</strong>至中枢。',
+      clinic: '<strong>弛缓性麻痹（软瘫）</strong>：眼肌麻痹（复视/斜视/上睑下垂）、球麻痹、下行性软瘫至呼吸肌麻痹，神志清楚。'
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: '1. Which enzymatic reaction is catalyzed by Fragment A of diphtheria toxin inside target eukaryotic cells?（白喉毒素 A 片段在靶真核细胞内催化哪一反应？）',
+      options: [
+        'A. Transfers an ADP-ribosyl group from NAD⁺ to elongation factor 2 (EF-2), halting protein synthesis',
+        'B. Transfers an ADP-ribosyl group from NAD⁺ to Gs protein, raising intracellular cAMP',
+        'C. Cleaves 28S rRNA directly using N-glycosidase activity on the 60S ribosomal subunit',
+        'D. Cleaves synaptic vesicle proteins via zinc endopeptidase activity to block acetylcholine release'
+      ],
+      ans: 0,
+      exp: '正确选 A！A 片段具 ADP-核糖基转移酶活性，将辅酶 I（NAD⁺）上的 ADPR 转移至 EF-2 使之失活，阻断肽链在核糖体上移动。B 为霍乱/LT，C 为志贺毒素 Stx，D 为肉毒毒素。'
+    },
+    {
+      stem: '2. Why does the treatment principle of diphtheria strictly require EARLY and SUFFICIENT administration of equine antitoxin (after a skin allergy test)?（为何白喉治疗硬性要求皮试后「早期、足量」注射抗毒素？）',
+      options: [
+        'A. Antitoxin kills C. diphtheriae directly on the mucosa only during the first 24 hours',
+        'B. Antitoxin can ONLY neutralize FREE extracellular toxin before B-fragment receptor binding and endosomal translocation of Fragment A into cells',
+        'C. Late antitoxin triggers β-phage conversion of commensal oral streptococci',
+        'D. Antitoxin reverses irreversible ADP-ribosylation of EF-2 only if given in small doses'
+      ],
+      ans: 1,
+      exp: '正确选 B！抗毒素（马血清抗体，用前必皮试）只能中和游离于胞外/血流中的毒素；一旦毒素经 HB-EGF 受体进入内体并把 A 段释放进胞质，抗毒素便无法阻断胞内 EF-2 灭活。'
+    },
+    {
+      stem: '3. A clinical isolate from a pharyngeal pseudomembrane grows black colonies on potassium tellurite blood agar and shows metachromatic granules on Albert stain. Which follow-up test MUST be performed to prove it can cause systemic diphtheria?（咽假膜分离株在亚碲酸钾血平板长出黑菌落且 Albert 染色见异染颗粒，须再做哪项试验确认其致病产毒能力？）',
+      options: [
+        'A. Blood culture on MacConkey agar to confirm bacteremia',
+        'B. Elek plate virulence test (or animal virulence test) to demonstrate diphtheria toxin production',
+        'C. Weil–Felix OX19 cross-agglutination test',
+        'D. Ziehl–Neelsen acid-fast stain'
+      ],
+      ans: 1,
+      exp: '正确选 B！因为产毒力来自 β-噬菌体溶原性转换且可逆（噬菌体可丢失），形态与黑菌落仅鉴定菌种，必须通过体外 Elek 平板毒力试验（出现沉淀线阳性）或动物试验确认产毒。'
+    }
+  ];
+
+  let curStep = 0;
+  let antitoxinOn = false;
+  let playTimer = null;
+  let curToxin = 'dt';
+  let quizState = {};
+
+  function switchMode(mode) {
+    document.getElementById('tab-mech').classList.toggle('active', mode === 'mech');
+    document.getElementById('tab-compare').classList.toggle('active', mode === 'compare');
+    document.getElementById('tab-mech').setAttribute('aria-selected', mode === 'mech');
+    document.getElementById('tab-compare').setAttribute('aria-selected', mode === 'compare');
+    document.getElementById('panel-mech').classList.toggle('active', mode === 'mech');
+    document.getElementById('panel-compare').classList.toggle('active', mode === 'compare');
+    if (mode !== 'mech' && playTimer) togglePlay();
+  }
+
+  function buildMechSVG(step, anti) {
+    const blocked = anti && step <= 1;
+    const endoActive = step >= 2;
+    const acidActive = step >= 3;
+    const ef2Hit = step >= 4;
+
+    const abColorA = '#dc2626';
+    const abColorB = '#2563eb';
+    const s = STEPS[step];
+
+    return `
+      <svg viewBox="0 0 600 410" role="img" aria-label="白喉毒素进入宿主细胞并抑制 EF-2 蛋白质合成机制示意图">
+        <!-- Background zones -->
+        <rect x="6" y="6" width="588" height="398" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <!-- Extracellular space -->
+        <rect x="14" y="14" width="572" height="118" rx="10" fill="#f8fafc"/>
+        <text x="26" y="34" font-size="12" font-weight="800" fill="#475569">胞外 / 血流与黏膜表面（Extracellular / Bloodstream）</text>
+        <text x="574" y="34" font-size="11.5" font-weight="800" fill="${s.color}" text-anchor="end">${s.num} · ${s.short}</text>
+
+        <!-- Plasma membrane -->
+        <rect x="14" y="132" width="572" height="14" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/>
+        <text x="26" y="143" font-size="10.2" font-weight="800" fill="#92400e">宿主真核细胞膜（心肌 / 周围神经 / 肾上腺细胞）</text>
+
+        <!-- Cytosol -->
+        <rect x="14" y="146" width="572" height="250" rx="10" fill="#f0f9ff"/>
+        <text x="26" y="166" font-size="12" font-weight="800" fill="#0369a1">宿主细胞质（Host Cytosol）</text>
+
+        <!-- Step 1: Bacterium & Phage on left top -->
+        <g opacity="${step === 0 ? '1' : '0.45'}">
+          <rect x="26" y="48" width="136" height="72" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="${step === 0 ? '2.4' : '1.4'}"/>
+          <ellipse cx="70" cy="84" rx="28" ry="12" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+          <circle cx="52" cy="84" r="4" fill="#5b21b6"/>
+          <circle cx="88" cy="84" r="4" fill="#5b21b6"/>
+          <text x="94" y="64" font-size="10.5" font-weight="800" fill="#5b21b6">β-噬菌体 tox</text>
+          <text x="94" y="108" font-size="10" font-weight="700" fill="#5b21b6">低铁产毒 (58kDa)</text>
+        </g>
+
+        <!-- Arrow Step 1 -> Step 2 -->
+        <line x1="166" y1="84" x2="206" y2="84" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+        <polygon points="206,79 216,84 206,89" fill="#64748b"/>
+
+        <!-- Step 2: Toxin A-B Molecule -->
+        <g opacity="${step >= 1 ? '1' : '0.35'}">
+          <rect x="220" y="46" width="174" height="76" rx="12" fill="${step === 1 ? '#eff6ff' : '#ffffff'}" stroke="${step === 1 ? '#2563eb' : '#cbd5e1'}" stroke-width="${step === 1 ? '2.4' : '1.3'}"/>
+          <!-- Fragment A -->
+          <circle cx="264" cy="82" r="22" fill="${abColorA}" opacity="0.92"/>
+          <text x="264" y="80" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">A 段</text>
+          <text x="264" y="93" font-size="9.2" font-weight="700" fill="#fee2e2" text-anchor="middle">21 kDa</text>
+          <!-- Disulfide bond -->
+          <line x1="286" y1="82" x2="314" y2="82" stroke="#0f172a" stroke-width="2.6"/>
+          <text x="300" y="74" font-size="9.5" font-weight="800" fill="#0f172a" text-anchor="middle">S-S</text>
+          <!-- Fragment B -->
+          <rect x="314" y="60" width="66" height="44" rx="10" fill="${abColorB}" opacity="0.92"/>
+          <text x="347" y="79" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">B 段 37kDa</text>
+          <text x="347" y="94" font-size="9" font-weight="700" fill="#dbeafe" text-anchor="middle">结合 + 转位</text>
+          <text x="307" y="116" font-size="9.8" font-weight="800" fill="#1d4ed8" text-anchor="middle">Furin 切 Arg193–Cys194</text>
+        </g>
+
+        <!-- Antitoxin neutralization visual when toggled -->
+        ${anti ? `
+          <g>
+            <rect x="412" y="46" width="160" height="74" rx="12" fill="${blocked ? '#dcfce7' : '#fee2e2'}" stroke="${blocked ? '#16a34a' : '#dc2626'}" stroke-width="2"/>
+            <text x="492" y="70" font-size="12" font-weight="800" fill="${blocked ? '#14532d' : '#991b1b'}" text-anchor="middle">${blocked ? '🛡️ 白喉抗毒素中和成功' : '⚠️ 胞外抗毒素来不及拦截'}</text>
+            <text x="492" y="89" font-size="10.2" font-weight="700" fill="${blocked ? '#166534' : '#7f1d1d'}" text-anchor="middle">${blocked ? 'Y 型抗体结合游离毒素' : '毒素已内吞/A 段已入胞'}</text>
+            <text x="492" y="106" font-size="9.8" font-weight="700" fill="${blocked ? '#166534' : '#7f1d1d'}" text-anchor="middle">${blocked ? '阻断结合 HB-EGF 受体！' : '只能阻止新游离毒素入胞'}</text>
+          </g>
+        ` : `
+          <g opacity="${step === 2 ? '1' : '0.45'}">
+            <rect x="424" y="54" width="144" height="58" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="${step === 2 ? '2.2' : '1.2'}"/>
+            <text x="496" y="76" font-size="11" font-weight="800" fill="#115e59" text-anchor="middle">HB-EGF 前体受体</text>
+            <text x="496" y="94" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">B 段精准锁定 → 内吞</text>
+          </g>
+        `}
+
+        <!-- HB-EGF Receptor on plasma membrane -->
+        <path d="M 465 132 L 465 118 L 480 126 L 495 118 L 495 132 Z" fill="#0d9488" stroke="#115e59" stroke-width="1.4"/>
+
+        <!-- Step 3 & 4: Endosome inside Cytosol -->
+        <g opacity="${endoActive ? '1' : '0.28'}">
+          <ellipse cx="146" cy="252" rx="108" ry="72" fill="${acidActive ? '#fef3c7' : '#e0f2fe'}" stroke="${acidActive ? '#d97706' : '#0284c7'}" stroke-width="${(step === 2 || step === 3) ? '2.8' : '1.6'}" stroke-dasharray="${acidActive ? '0' : '5 3'}"/>
+          <text x="146" y="205" font-size="11.5" font-weight="800" fill="${acidActive ? '#92400e' : '#0369a1'}" text-anchor="middle">
+            ${acidActive ? '内体酸化（低 pH · H⁺↑）' : '内吞小泡 / 内体（Endosome）'}
+          </text>
+          <!-- B subunit inserting into endosome wall -->
+          <rect x="198" y="232" width="58" height="34" rx="8" fill="${abColorB}"/>
+          <text x="227" y="253" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${acidActive ? 'B 转位插膜' : 'B 结合体'}</text>
+          ${!acidActive ? `
+            <circle cx="152" cy="249" r="20" fill="${abColorA}"/>
+            <text x="152" y="253" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">A 段</text>
+            <line x1="172" y1="249" x2="198" y2="249" stroke="#0f172a" stroke-width="2.2"/>
+          ` : `
+            <text x="116" y="246" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">H⁺  H⁺  H⁺</text>
+            <text x="116" y="268" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">二硫键还原断裂</text>
+            <line x1="256" y1="249" x2="296" y2="249" stroke="#dc2626" stroke-width="3"/>
+            <polygon points="296,243 308,249 296,255" fill="#dc2626"/>
+          `}
+        </g>
+
+        <!-- Step 5: Fragment A in cytosol attacking NAD+ + EF-2 & Stalled Ribosome -->
+        <g opacity="${step >= 3 ? '1' : '0.28'}">
+          <!-- Free Fragment A -->
+          <circle cx="336" cy="249" r="25" fill="${abColorA}" stroke="#7f1d1d" stroke-width="${step >= 3 ? '2.4' : '1.2'}"/>
+          <text x="336" y="246" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">游离 A</text>
+          <text x="336" y="260" font-size="8.8" font-weight="700" fill="#fee2e2" text-anchor="middle">ADP-RT 酶</text>
+
+          <!-- NAD+ box -->
+          <rect x="382" y="182" width="184" height="44" rx="10" fill="#fff" stroke="#6366f1" stroke-width="1.8"/>
+          <text x="474" y="201" font-size="11.5" font-weight="800" fill="#4338ca" text-anchor="middle">辅酶 I（NAD⁺）</text>
+          <text x="474" y="218" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">提供 ADPR → 释放烟酰胺</text>
+
+          <!-- Reaction arrow -->
+          <line x1="362" y1="249" x2="404" y2="274" stroke="#dc2626" stroke-width="2.4"/>
+          <polygon points="400,278 412,279 406,268" fill="#dc2626"/>
+          <line x1="474" y1="226" x2="474" y2="256" stroke="#4338ca" stroke-width="2.2"/>
+          <polygon points="469,254 474,264 479,254" fill="#4338ca"/>
+
+          <!-- EF-2 Box -->
+          <rect x="382" y="266" width="184" height="54" rx="12" fill="${ef2Hit ? '#fee2e2' : '#dcfce7'}" stroke="${ef2Hit ? '#dc2626' : '#16a34a'}" stroke-width="2.4"/>
+          <text x="474" y="289" font-size="12.5" font-weight="800" fill="${ef2Hit ? '#991b1b' : '#14532d'}" text-anchor="middle">
+            ${ef2Hit ? '✖ ADPR-EF-2（彻底失活）' : '✓ 活性延伸因子-2（EF-2）'}
+          </text>
+          <text x="474" y="308" font-size="10" font-weight="700" fill="${ef2Hit ? '#b91c1c' : '#166534'}" text-anchor="middle">
+            ${ef2Hit ? '新生肽链无法在核糖体易位' : '正常推动核糖体肽链延伸'}
+          </text>
+
+          <!-- Ribosome & outcome bar -->
+          <rect x="280" y="336" width="286" height="46" rx="12" fill="${ef2Hit ? '#991b1b' : '#0f172a'}"/>
+          <text x="423" y="357" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">
+            ${ef2Hit ? '🛑 核糖体蛋白合成终止 → 细胞坏死与组织病变' : '真核核糖体（80S）：等待 EF-2 驱动肽链延伸'}
+          </text>
+          <text x="423" y="374" font-size="10.2" font-weight="600" fill="#fecaca" text-anchor="middle">
+            ${ef2Hit ? '局部：灰白假膜（早窒息）｜全身：心肌炎（晚致死）/ 周围神经炎' : '点击「⑤ EF-2 失活」查看蛋白质合成阻断终点'}
+          </text>
+        </g>
+      </svg>
+    `;
+  }
+
+  function renderMech() {
+    const bar = document.getElementById('step-bar');
+    bar.innerHTML = STEPS.map((st, idx) => `
+      <button type="button" class="step-btn ${idx === curStep ? 'active' : ''}" onclick="goStep(${idx})">
+        ${st.short}<small>${st.sub}</small>
+      </button>
+    `).join('');
+
+    const abtn = document.getElementById('anti-btn');
+    abtn.classList.toggle('active', antitoxinOn);
+    abtn.textContent = antitoxinOn ? '💉 抗毒素模拟：已开启（点击关闭）' : '💉 模拟注射白喉抗毒素（验证早期 vs 晚期）';
+
+    document.getElementById('mech-svg-host').innerHTML = buildMechSVG(curStep, antitoxinOn);
+
+    const s = STEPS[curStep];
+    const info = document.getElementById('mech-info-host');
+    info.style.borderColor = s.color;
+    info.innerHTML = `
+      <span class="step-tag" style="background:${s.color}">${s.num} / 5</span>
+      <h3 class="info-title">${s.title}</h3>
+      <p class="info-en">${s.en}</p>
+      <div class="detail-block">
+        <strong>本步分子机制要点：</strong>
+        <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+      <div class="alert-strip">💡 考场速记：${s.tip}</div>
+      ${antitoxinOn ? `<div class="anti-banner ${s.antiSaved ? 'saved' : 'late'}">${s.antiMsg}</div>` : ''}
+    `;
+  }
+
+  function goStep(idx) { curStep = idx; renderMech(); }
+  function prevStep() { curStep = (curStep + STEPS.length - 1) % STEPS.length; renderMech(); }
+  function nextStep() { curStep = (curStep + 1) % STEPS.length; renderMech(); }
+  function toggleAntitoxin() { antitoxinOn = !antitoxinOn; renderMech(); }
+  function togglePlay() {
+    const btn = document.getElementById('play-btn');
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      btn.textContent = '▶ 自动演示五步';
+    } else {
+      btn.textContent = '⏸ 暂停自动演示';
+      playTimer = setInterval(() => {
+        curStep = (curStep + 1) % STEPS.length;
+        renderMech();
+      }, 2600);
+    }
+  }
+
+  function renderToxins() {
+    document.getElementById('toxin-tabs').innerHTML = TOXINS.map(t => `
+      <button type="button" class="t-tab ${t.id === curToxin ? 'active' : ''}" onclick="selectToxin('${t.id}')">
+        ${t.name}<small>${t.sub}</small>
+      </button>
+    `).join('');
+
+    const t = TOXINS.find(x => x.id === curToxin);
+    const box = document.getElementById('toxin-detail');
+    box.style.borderColor = t.color;
+    box.innerHTML = `
+      <h3 style="margin:0 0 4px; color:${t.color}; font-size:17px;">${t.name}（${t.en}）</h3>
+      <p style="margin:0 0 8px; font-size:13.2px;"><strong>结构与编码：</strong>${t.arch}</p>
+      <p style="margin:0 0 6px; font-size:13.4px;">${t.target}</p>
+      <p style="margin:0 0 6px; font-size:13.4px;">${t.route}</p>
+      <p style="margin:0; font-size:13.4px;"><strong>临床后果：</strong>${t.clinic}</p>
+    `;
+  }
+  function selectToxin(id) { curToxin = id; renderToxins(); }
+
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = quizState[qi];
+      const answered = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.options.map((opt, oi) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${answered ? 'show ' + (isOk ? 'ok' : 'no') : ''}">
+            ${answered ? (isOk ? '✅ 回答正确！' : '❌ 再核对一下：') + q.exp : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const done = Object.keys(quizState).length;
+    const right = Object.entries(quizState).filter(([qi, oi]) => QUIZ[qi].ans === oi).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUIZ.length} · 答对 ${right}`;
+  }
+
+  function answerQuiz(qi, oi) { quizState[qi] = oi; renderQuiz(); }
+  function resetQuiz() { quizState = {}; renderQuiz(); }
+
+  renderMech();
+  renderToxins();
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>15 结核菌素试验与郭霍现象 · Tuberculin Skin Test &amp; Koch Phenomenon</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #7c3aed 55%, #dc2626 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #ede9fe; color: #5b21b6; }
+
+  .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    box-shadow: var(--shadow); transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--purple); background: var(--purple-soft); }
+  .mode-btn.active strong { color: var(--purple-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .bench-grid { grid-template-columns: 1fr; } }
+
+  .ctrl-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fcfdff;
+  }
+  .ctrl-row { padding: 10px 0; border-bottom: 1px dashed #e2e8f0; }
+  .ctrl-row:last-child { border-bottom: none; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ctrl-name { font-size: 13.6px; font-weight: 800; color: #0f172a; }
+  .val-chip { font-size: 14px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--purple-soft); color: var(--purple-deep); }
+
+  input[type="range"] {
+    width: 100%;
+    height: 10px;
+    accent-color: #7c3aed;
+    cursor: pointer;
+    margin: 4px 0 10px;
+  }
+  .band-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 520px) { .band-row { grid-template-columns: 1fr 1fr; } }
+  .b-btn {
+    min-height: 44px; padding: 6px 8px; border-radius: 9px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 12.2px; font-weight: 700; cursor: pointer;
+    text-align: center;
+  }
+  .b-btn.active { border-color: var(--purple); background: var(--purple); color: #fff; }
+  .b-btn.danger.active { border-color: var(--red); background: var(--red); color: #fff; }
+
+  .tog-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tog-btn {
+    min-height: 44px; padding: 7px 11px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 12.6px; font-weight: 700; cursor: pointer;
+  }
+  .tog-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .tog-btn.warn.active { border-color: var(--red); background: var(--red); color: #fff; }
+  .tog-btn.teal.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+  .svg-box { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 10px; margin-bottom: 12px; }
+  svg { width: 100%; height: auto; display: block; }
+
+  .verdict-box { border-radius: 14px; border: 2px solid var(--line); padding: 15px; background: #fff; }
+  .v-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff; margin-bottom: 6px; }
+  .v-title { margin: 0 0 3px; font-size: 17.5px; font-weight: 800; }
+  .v-en { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .v-block { margin-top: 9px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13.3px; }
+  .v-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .v-block li { margin-bottom: 4px; }
+  .warn-strip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--amber-soft); border: 1.5px solid #f59e0b; color: #78350f; font-size: 13px; font-weight: 700; }
+
+  /* Mode 2: Koch Phenomenon */
+  .koch-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .koch-bar { grid-template-columns: 1fr; } }
+  .koch-btn {
+    min-height: 54px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: left;
+  }
+  .koch-btn small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .koch-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table.ref { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 600px; }
+  table.ref th, table.ref td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #e0f2fe; color: #075985; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 15 结核分枝杆菌 · 互动课件</div>
+    <h1>结核菌素试验（PPD / TST）判读台与郭霍现象模拟器</h1>
+    <p class="subtitle">Tuberculin Skin Test (Induration &amp; False-Negative Interpreter) + Koch Phenomenon (Primary vs. Re-exposure)</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="模块切换">
+    <button type="button" class="mode-btn active" id="tab-tst" onclick="switchMode('tst')" role="tab" aria-selected="true">
+      <strong>① 结核菌素试验（PPD 皮试）硬结直径与免疫状态判读台</strong>
+      <small>滑动硬结直径（&lt;5 / 5–9 / 10–19 / ≥20 mm）+ 接种 BCG / HIV 假阴性 / 双侧 PPD 对比</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-koch" onclick="switchMode('koch')" role="tab" aria-selected="false">
+      <strong>② 郭霍现象（Koch Phenomenon）豚鼠初次 vs. 再次接种对比</strong>
+      <small>时间轴、局部溃疡愈合、淋巴结播散对比 + 双抗原双 T 细胞亚群原理图</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: TST Interactive Interpreter -->
+  <section class="card mode-panel active" id="panel-tst">
+    <h2 class="section-title">模式一：PPD 结核菌素试验（72 h 测量硬结直径）交互判读台 <span class="pill">测硬结，不是测红晕！</span></h2>
+
+    <div class="bench-grid">
+      <div class="ctrl-card">
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">① 前臂皮内硬结平均直径（Induration Diameter, 72 h）</span>
+            <span class="val-chip" id="mm-chip">16 mm</span>
+          </div>
+          <input type="range" id="mm-slider" min="0" max="28" value="16" oninput="setMM(Number(this.value))" aria-label="硬结直径毫米数">
+          <div class="band-row">
+            <button type="button" class="b-btn" data-band="neg" onclick="setMM(3)">&lt;5 mm<br>阴性 (−)</button>
+            <button type="button" class="b-btn" data-band="mild" onclick="setMM(7)">5–9 mm<br>一般阳性 (+)</button>
+            <button type="button" class="b-btn" data-band="mod" onclick="setMM(16)">10–19 mm<br>中度/教材≥15强阳</button>
+            <button type="button" class="b-btn danger" data-band="strong" onclick="setMM(22)">≥20 mm<br>临床强阳性 (+++)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">② 局部皮肤并发症（无论直径大小）</span>
+          </div>
+          <div class="tog-wrap">
+            <button type="button" class="tog-btn active" data-blist="no" onclick="setBlister(false)">无水疱 / 坏死</button>
+            <button type="button" class="tog-btn warn" data-blist="yes" onclick="setBlister(true)">出现水疱 / 坏死 / 淋巴管炎（直接判强阳性）</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span class="ctrl-name">③ 宿主免疫状态与临床背景（决定假阴性或 BCG 干扰）</span>
+          </div>
+          <div class="tog-wrap">
+            <button type="button" class="tog-btn active" data-host="normal" onclick="setHost('normal')">未接种卡介苗 · 免疫正常</button>
+            <button type="button" class="tog-btn teal" data-host="bcg" onclick="setHost('bcg')">既往接种卡介苗（BCG）</button>
+            <button type="button" class="tog-btn warn" data-host="early" onclick="setHost('early')">感染初期（&lt;3–6 周）</button>
+            <button type="button" class="tog-btn warn" data-host="elder" onclick="setHost('elder')">老年人 / 重症结核 / 麻疹</button>
+            <button type="button" class="tog-btn warn" data-host="hiv" onclick="setHost('hiv')">HIV / AIDS 或用免疫抑制剂</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row" id="bilateral-row" style="display:none;">
+          <div class="ctrl-head">
+            <span class="ctrl-name">④ 双前臂双 PPD 对照（PPD-C 5 U vs. BCG-PPD 5 U）</span>
+          </div>
+          <div class="tog-wrap">
+            <button type="button" class="tog-btn teal active" data-bi="bcg_big" onclick="setBi('bcg_big')">BCG-PPD 侧 &gt; PPD-C 侧</button>
+            <button type="button" class="tog-btn warn" data-bi="ppdc_big" onclick="setBi('ppdc_big')">PPD-C 侧 &gt; BCG-PPD 侧</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="svg-box" id="tst-svg-host"></div>
+        <div class="verdict-box" id="tst-verdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mode 2: Koch Phenomenon Lab -->
+  <section class="card mode-panel" id="panel-koch">
+    <h2 class="section-title">模式二：郭霍现象（Koch Phenomenon）豚鼠对比实验与免疫原理 <span class="pill">为什么免疫与超敏同时出现？</span></h2>
+
+    <div class="koch-bar" role="group" aria-label="郭霍现象模式">
+      <button type="button" class="koch-btn active" data-kmode="both" onclick="setKoch('both')">并排对照视图<small>初次接种 vs. 再次接种一目了然</small></button>
+      <button type="button" class="koch-btn" data-kmode="primary" onclick="setKoch('primary')">聚焦：初次接种（未致敏豚鼠）<small>10–14 天缓起 · 溃疡不愈 · 淋巴结播散致死</small></button>
+      <button type="button" class="koch-btn" data-kmode="reexp" onclick="setKoch('reexp')">聚焦：再次接种（已感染豚鼠）<small>1–2 天剧烈坏死 · 迅速愈合 · 无淋巴结播散</small></button>
+    </div>
+
+    <div class="svg-box" id="koch-svg-host"></div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="郭霍现象初次与再次接种对比表">
+        <thead>
+          <tr><th>观察指标</th><th>健康豚鼠 · 初次皮下接种（Primary Exposure）</th><th>已感染豚鼠（4–6 周后）· 再次接种（Re-exposure）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>出现时间</strong></td><td>慢（约 <strong>10–14 天</strong>局部才现红肿硬结）</td><td>极快（<strong>1–2 天</strong>局部即剧烈红肿、坏死）</td></tr>
+          <tr><td><strong>局部溃疡结局</strong></td><td>溃烂形成<strong>深溃疡，长期不愈合</strong></td><td>形成浅表坏死脱落，<strong>溃疡迅速愈合</strong></td></tr>
+          <tr><td><strong>淋巴结与全身播散</strong></td><td>细菌侵入<strong>局部淋巴结肿大</strong>并经血流全身播散，豚鼠最终死亡</td><td><strong>无局部淋巴结肿大，不向全身播散</strong>，细菌被迅速局限清除</td></tr>
+          <tr><td><strong>揭示的免疫本质</strong></td><td>尚无致敏 T 细胞，无特异保护力，也无超敏反应</td><td><strong>细胞免疫（阻止播散、促愈合）</strong>与<strong>迟发型超敏反应（1–2 天剧烈坏死）同时出现</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="v-block" style="margin-top:12px;background:#f5f3ff;border-color:#c4b5fd;">
+      <strong>郭霍现象核心原理（双抗原 → 双 T 细胞亚群 → 双因子）与 TST 的逻辑桥：</strong><br>
+      ① <strong>结核菌素蛋白 + 蜡质 D</strong> → 刺激 <strong>T<sub>DTH</sub></strong> 细胞 → 释放巨噬细胞移动抑制因子（<strong>MIF</strong>）→ <strong>迟发型变态反应性炎症</strong>；<br>
+      ② <strong>结核杆菌核蛋白体 RNA</strong> → 刺激 <strong>T<sub>H</sub></strong> 细胞 → 释放结核杆菌生长抑制因子（<strong>MycoIF</strong>）→ 抑制胞内细菌繁殖 → <strong>获得特异性细胞免疫</strong>。<br>
+      <em>因为完整的结核分枝杆菌同时含有上述两种成分，所以临床可通过测定皮肤变态反应（TST）来推知机体是否获得了抗结核细胞免疫！</em>
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语自测：3 道 TST 与郭霍现象实战题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 15 互动课件 · 单文件离线可用 · 结核菌素试验判读与郭霍现象交互台</footer>
+</div>
+
+<script>
+  let tst = { mm: 16, blister: false, host: 'normal', bi: 'bcg_big' };
+  let kochMode = 'both';
+
+  function buildTstSVG() {
+    const r = Math.max(4, tst.mm * 2.2);
+    const isStrong = tst.blister || tst.mm >= 15;
+    const isPos = tst.mm >= 5 || tst.blister;
+    const fillCol = isStrong ? '#dc2626' : (isPos ? '#f59e0b' : '#94a3b8');
+    const softCol = isStrong ? '#fecaca' : (isPos ? '#fef3c7' : '#e2e8f0');
+
+    // Ruler ticks 0..25 mm
+    let ticks = '';
+    for (let m = 0; m <= 25; m += 5) {
+      const tx = 135 + m * 10;
+      ticks += `<line x1="${tx}" y1="154" x2="${tx}" y2="168" stroke="#334155" stroke-width="1.5"/>
+                <text x="${tx}" y="182" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">${m}mm</text>`;
+    }
+
+    const blisterSvg = tst.blister ? `
+      <circle cx="250" cy="84" r="10" fill="#fef08a" stroke="#b91c1c" stroke-width="2"/>
+      <circle cx="266" cy="96" r="7" fill="#fef08a" stroke="#b91c1c" stroke-width="1.8"/>
+      <text x="258" y="64" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">局部水疱 / 坏死!</text>
+    ` : '';
+
+    return `
+      <svg viewBox="0 0 500 198" role="img" aria-label="前臂皮内硬结直径测量示意图">
+        <rect x="4" y="4" width="492" height="190" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1.4"/>
+        <text x="16" y="24" font-size="12" font-weight="800" fill="#0f172a">前臂屈侧皮内注射（PPD 5 U · 72 h 读数 · 测硬结横径）</text>
+        <!-- Forearm silhouette -->
+        <rect x="34" y="42" width="432" height="96" rx="44" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+        <!-- Erythema halo (do not measure!) -->
+        <circle cx="250" cy="90" r="${r + 14}" fill="${softCol}" opacity="0.65" stroke-dasharray="4 3" stroke="${fillCol}" stroke-width="1.2"/>
+        <!-- Induration solid circle -->
+        <circle cx="250" cy="90" r="${r}" fill="${fillCol}" opacity="0.82"/>
+        ${blisterSvg}
+        <!-- Caliper line -->
+        <line x1="${250 - r}" y1="90" x2="${250 + r}" y2="90" stroke="#ffffff" stroke-width="2.2"/>
+        <text x="250" y="94" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">${tst.mm} mm</text>
+        <!-- Scale bar -->
+        <line x1="135" y1="160" x2="385" y2="160" stroke="#334155" stroke-width="2"/>
+        ${ticks}
+        <text x="466" y="182" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">教材强阳≥15 · 临床≥20</text>
+      </svg>
+    `;
+  }
+
+  function renderTst() {
+    document.getElementById('mm-slider').value = tst.mm;
+    document.getElementById('mm-chip').textContent = `${tst.mm} mm` + (tst.blister ? ' + 水疱/坏死' : '');
+
+    const band = tst.mm < 5 ? 'neg' : (tst.mm <= 9 ? 'mild' : (tst.mm <= 19 ? 'mod' : 'strong'));
+    document.querySelectorAll('.b-btn').forEach(b => b.classList.toggle('active', b.dataset.band === band));
+    document.querySelectorAll('[data-blist]').forEach(b => b.classList.toggle('active', (b.dataset.blist === 'yes') === tst.blister));
+    document.querySelectorAll('[data-host]').forEach(b => b.classList.toggle('active', b.dataset.host === tst.host));
+    document.querySelectorAll('[data-bi]').forEach(b => b.classList.toggle('active', b.dataset.bi === tst.bi));
+    document.getElementById('bilateral-row').style.display = tst.host === 'bcg' ? 'block' : 'none';
+
+    document.getElementById('tst-svg-host').innerHTML = buildTstSVG();
+
+    let badge = '', color = '', title = '', en = '', bullets = [], warn = '';
+    const isFalseNegHost = ['early', 'elder', 'hiv'].includes(tst.host);
+
+    if (tst.blister || tst.mm >= 20) {
+      badge = '强阳性（Strongly Positive · +++）';
+      color = '#dc2626';
+      title = '强阳性反应：高度提示可能存在活动性结核！';
+      en = 'Strongly Positive (≥20 mm clinically / ≥15 mm in textbook, or local blisters/necrosis)';
+      bullets = [
+        tst.blister ? '局部出现<strong>水疱、坏死或淋巴管炎</strong>，无论硬结直径大小均直接判为<strong>强阳性</strong>。' : `硬结直径 ${tst.mm} mm，同时满足课程教材（≥15 mm）与现行临床四档标准（≥20 mm）的强阳性界值。`,
+        '<strong>临床意义</strong>：提示机体可能有<strong>活动性结核</strong>，尤其作为<strong>儿童/婴幼儿结核病</strong>的重要诊断参考；但确诊仍须依赖痰抗酸涂片、罗氏培养及胸片检查。'
+      ];
+    } else if (tst.mm >= 15) {
+      badge = '教材强阳性（≥15 mm） / 临床中度阳性（10–19 mm）';
+      color = '#ea580c';
+      title = '中度至强阳性：按课程教材口径已达「强阳性」标准';
+      en = 'Textbook Strongly Positive (≥15 mm) / Clinical Moderate Positive (10–19 mm)';
+      bullets = [
+        `当前硬结 ${tst.mm} mm：<strong>课程考试口径</strong>规定 &lt;5 mm 阴性、≥5 mm 阳性、<strong>≥15 mm 或水疱坏死为强阳性</strong>（现行临床国标将 10–19 mm 划为中度阳性、≥20 mm 划为强阳性）。`,
+        '高度怀疑活动性结核（尤其未接种卡介苗儿童），应进一步行晨痰抗酸染色、培养或 IGRA 评估。'
+      ];
+    } else if (tst.mm >= 5) {
+      badge = tst.mm <= 9 ? '一般阳性（+ · 5–9 mm）' : '中度阳性（++ · 10–14 mm）';
+      color = '#d97706';
+      title = '阳性反应：曾受结核分枝杆菌感染，或卡介苗接种成功';
+      en = 'Positive Reaction (5–14 mm): Prior M. tuberculosis Infection OR Successful BCG Vaccination';
+      bullets = [
+        `硬结 ${tst.mm} mm（≥5 mm），表明机体已建立针对结核菌蛋白的 <strong>IV 型迟发型超敏反应</strong>（与细胞免疫并存）。`,
+        '<strong>注意</strong>：单纯阳性<strong>不能区分</strong>既往自然感染、潜伏感染（LTBI）还是卡介苗接种成功，亦不能单独确诊活动性结核！'
+      ];
+      if (tst.host === 'bcg') {
+        bullets.push(tst.bi === 'bcg_big'
+          ? '<strong>双前臂对照判读</strong>：当前 <strong>BCG-PPD 侧 &gt; PPD-C 侧</strong> → 倾向于<strong>卡介苗接种所致</strong>。'
+          : '<strong>双前臂对照判读</strong>：当前 <strong>PPD-C 侧 &gt; BCG-PPD 侧</strong> → 倾向于<strong>结核分枝杆菌自然感染</strong>！');
+      }
+    } else {
+      badge = '阴性（Negative · <5 mm）';
+      color = isFalseNegHost ? '#7c3aed' : '#0d9488';
+      title = isFalseNegHost ? '警惕假阴性（False Negative）！绝不能直接排除结核' : '阴性反应：未感染、未接种或接种失败';
+      en = isFalseNegHost ? 'Suspected False-Negative TST Due to Depressed or Unestablished Cellular Immunity' : 'Negative (<5 mm): Uninfected, Unvaccinated, or Vaccine Failure';
+      if (tst.host === 'early') {
+        bullets = [
+          '<strong>假阴性陷阱 ①（感染初期）</strong>：初次感染后需要 <strong>3–6 周</strong> 才能建立足够的 T 细胞介导超敏反应（注意：是细胞免疫，而非产生抗体！），窗口期内皮试可呈假阴性。'
+        ];
+      } else if (tst.host === 'elder') {
+        bullets = [
+          '<strong>假阴性陷阱 ②③（老年人 / 重症结核或麻疹）</strong>：老年人细胞免疫力减退，或重症粟粒性结核、合并麻疹等急性传染病导致细胞免疫一过性受抑，均可出现假阴性。'
+        ];
+      } else if (tst.host === 'hiv') {
+        bullets = [
+          '<strong>假阴性陷阱 ④（获得性细胞免疫低下）</strong>：HIV/AIDS（CD4⁺ T 细胞耗竭）或长期使用糖皮质激素/免疫抑制剂，无法在皮内募集致敏 T 细胞形成硬结。',
+          '<strong>对策</strong>：改做或加做 <strong>IGRA（ELISPOT 测 IFN-γ）</strong>，可提高 AIDS 合并结核等细胞免疫低下患者的阳性检出率，并积极查痰涂片/培养/PCR！'
+        ];
+      } else {
+        bullets = [
+          '硬结 &lt;5 mm，在免疫正常者中提示未感染过结核分枝杆菌、未接种卡介苗或卡介苗接种未成功（可作为选择卡介苗接种对象的依据）。'
+        ];
+      }
+    }
+
+    if (tst.host === 'bcg' && (tst.mm >= 5 || tst.blister)) {
+      warn = '💡 现代升级：新型皮肤试验（TBST）与 γ-干扰素释放试验（IGRA）使用卡介苗缺失的差异蛋白 ESAT-6 与 CFP-10，完全不受卡介苗接种干扰！';
+    } else if (isFalseNegHost && tst.mm >= 5) {
+      warn = '📌 免疫低下/HIV 人群即便硬结仅 5–9 mm，临床亦应高度警惕结核感染（因为弱化的 T 细胞反应仍出现了 ≥5 mm 硬结）。';
+    }
+
+    const panel = document.getElementById('tst-verdict');
+    panel.style.borderColor = color;
+    panel.innerHTML = `
+      <span class="v-badge" style="background:${color}">${badge}</span>
+      <h3 class="v-title">${title}</h3>
+      <p class="v-en">${en}</p>
+      <div class="v-block">
+        <strong>判读要点与机制：</strong>
+        <ul>${bullets.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      ${warn ? `<div class="warn-strip">${warn}</div>` : ''}
+    `;
+  }
+
+  function buildKochSVG(mode) {
+    const showP = mode === 'both' || mode === 'primary';
+    const showR = mode === 'both' || mode === 'reexp';
+    return `
+      <svg viewBox="0 0 760 278" role="img" aria-label="郭霍现象初次接种与再次接种对比图">
+        <rect x="4" y="4" width="752" height="270" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+        <!-- Row 1: Primary Exposure -->
+        <g opacity="${showP ? '1' : '0.22'}">
+          <rect x="16" y="18" width="728" height="114" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+          <text x="30" y="39" font-size="13.5" font-weight="800" fill="#991b1b">A. 初次接种（健康未致敏豚鼠 · Primary Exposure）</text>
+
+          <rect x="30" y="50" width="142" height="68" rx="10" fill="#fff" stroke="#f87171"/>
+          <text x="101" y="72" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">第 0–7 天</text>
+          <text x="101" y="90" font-size="10.8" fill="#475569" text-anchor="middle">局部几乎无反应</text>
+          <text x="101" y="106" font-size="10.2" fill="#64748b" text-anchor="middle">尚未建立致敏 T 细胞</text>
+
+          <text x="188" y="88" font-size="18" font-weight="800" fill="#dc2626" text-anchor="middle">→</text>
+
+          <rect x="204" y="50" width="194" height="68" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="301" y="72" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">第 10–14 天（缓慢起病）</text>
+          <text x="301" y="90" font-size="10.8" fill="#7f1d1d" text-anchor="middle">红肿硬结 → 溃烂成深溃疡</text>
+          <text x="301" y="106" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">溃疡长期不愈合</text>
+
+          <text x="414" y="88" font-size="18" font-weight="800" fill="#dc2626" text-anchor="middle">→</text>
+
+          <rect x="430" y="50" width="300" height="68" rx="10" fill="#dc2626"/>
+          <text x="580" y="72" font-size="12.2" font-weight="800" fill="#fff" text-anchor="middle">结局：局部淋巴结肿大 + 全身播散致死</text>
+          <text x="580" y="92" font-size="10.8" fill="#fee2e2" text-anchor="middle">无预先存在的细胞免疫防线，细菌沿淋巴/血流扩散</text>
+          <text x="580" y="108" font-size="10.4" fill="#fecaca" text-anchor="middle">Lymph node spread &amp; fatal systemic dissemination</text>
+        </g>
+
+        <!-- Row 2: Re-exposure -->
+        <g opacity="${showR ? '1' : '0.22'}">
+          <rect x="16" y="146" width="728" height="114" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+          <text x="30" y="167" font-size="13.5" font-weight="800" fill="#115e59">B. 再次接种（已感染 4–6 周的致敏豚鼠 · Re-exposure = 郭霍现象）</text>
+
+          <rect x="30" y="178" width="184" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+          <text x="122" y="199" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">第 1–2 天（极快剧烈！）</text>
+          <text x="122" y="217" font-size="10.8" fill="#78350f" text-anchor="middle">局部迅速红肿、坏死、浅溃疡</text>
+          <text x="122" y="233" font-size="10.2" font-weight="800" fill="#b45309" text-anchor="middle">体现：强烈迟发型超敏（DTH）</text>
+
+          <text x="230" y="216" font-size="18" font-weight="800" fill="#0d9488" text-anchor="middle">→</text>
+
+          <rect x="246" y="178" width="184" height="68" rx="10" fill="#ccfbf1" stroke="#0d9488"/>
+          <text x="338" y="199" font-size="12" font-weight="800" fill="#115e59" text-anchor="middle">坏死脱落 → 迅速愈合</text>
+          <text x="338" y="217" font-size="10.8" fill="#0f766e" text-anchor="middle">细菌被死组织排斥并局限清除</text>
+          <text x="338" y="233" font-size="10.2" font-weight="700" fill="#115e59" text-anchor="middle">Rapid healing of ulcer</text>
+
+          <text x="446" y="216" font-size="18" font-weight="800" fill="#0d9488" text-anchor="middle">→</text>
+
+          <rect x="462" y="178" width="268" height="68" rx="10" fill="#0d9488"/>
+          <text x="596" y="199" font-size="12.2" font-weight="800" fill="#fff" text-anchor="middle">结局：无淋巴结肿大 · 不全身播散 ✓</text>
+          <text x="596" y="219" font-size="10.8" fill="#ccfbf1" text-anchor="middle">体现：细胞免疫与超敏反应同时出现！</text>
+          <text x="596" y="235" font-size="10.2" fill="#99f6e4" text-anchor="middle">No lymph node spread; cellular immunity active</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  function renderKoch() {
+    document.querySelectorAll('.koch-btn').forEach(b => b.classList.toggle('active', b.dataset.kmode === kochMode));
+    document.getElementById('koch-svg-host').innerHTML = buildKochSVG(kochMode);
+  }
+
+  function setMM(v) { tst.mm = v; renderTst(); }
+  function setBlister(f) { tst.blister = f; renderTst(); }
+  function setHost(h) { tst.host = h; renderTst(); }
+  function setBi(b) { tst.bi = b; renderTst(); }
+  function setKoch(m) { kochMode = m; renderKoch(); }
+
+  function switchMode(m) {
+    document.getElementById('tab-tst').classList.toggle('active', m === 'tst');
+    document.getElementById('tab-koch').classList.toggle('active', m === 'koch');
+    document.getElementById('panel-tst').classList.toggle('active', m === 'tst');
+    document.getElementById('panel-koch').classList.toggle('active', m === 'koch');
+    document.getElementById('tab-tst').setAttribute('aria-selected', String(m === 'tst'));
+    document.getElementById('tab-koch').setAttribute('aria-selected', String(m === 'koch'));
+  }
+
+  const QUIZ = [
+    {
+      stem: '1. What immunological principle does the Koch phenomenon demonstrate, and why does it form the theoretical basis of the tuberculin skin test?（郭霍现象说明了什么原理？为何它构成结核菌素试验的理论基础？）',
+      opts: [
+        'A. Cellular immunity and delayed hypersensitivity occur simultaneously because two different mycobacterial antigenic components (tuberculin protein + wax D vs. ribosomal RNA) stimulate two different T-cell subsets; thus skin allergy reflects cellular immunity',
+        'B. Humoral IgG antibodies completely eliminate tubercle bacilli within 24 hours without causing inflammation',
+        'C. Re-exposed guinea pigs always die faster from disseminated lymph node tuberculosis than naive guinea pigs',
+        'D. Hypersensitivity develops only after bacteria are permanently eradicated from the body'
+      ],
+      ans: 0,
+      expl: 'A 正确。郭霍现象揭示细胞免疫与变态反应同时出现：结核菌素蛋白 + 蜡质 D 激发变态反应，核蛋白体 RNA 激发细胞免疫；完整结核菌同具两种成分，故可用皮试测变态反应推知免疫力。'
+    },
+    {
+      stem: '2. A bilateral PPD test (5 units PPD-C on left arm, 5 units BCG-PPD on right arm) in a healthy child shows 6 mm induration on the left and 11 mm on the right at 72 hours. What is the most likely interpretation?（双前臂 PPD 皮试 72 小时见 PPD-C 侧硬结 6 mm、BCG-PPD 侧 11 mm，最可能提示？）',
+      opts: [
+        'A. Severe active cavitary tuberculosis',
+        'B. Positive reaction likely due to prior BCG vaccination (BCG-PPD side > PPD-C side)',
+        'C. False-negative result due to severe immunodeficiency',
+        'D. Complete failure of BCG vaccination requiring immediate revaccination'
+      ],
+      ans: 1,
+      expl: 'B 正确。双侧对照规则：若 BCG-PPD 侧硬结大于 PPD-C 侧，提示可能系卡介苗接种所致；若 PPD-C 侧大于 BCG-PPD 侧，则提示结核分枝杆菌自然感染。'
+    },
+    {
+      stem: '3. A patient with advanced HIV/AIDS and confirmed sputum-positive miliary tuberculosis has a 2 mm PPD skin induration at 72 hours. Which explanation and improved immunological test apply?（晚期 AIDS 合并粟粒性肺结核患者 PPD 硬结仅 2 mm，其原因与更优免疫学检查是？）',
+      opts: [
+        'A. True negative proving absence of TB; repeat PPD in 24 hours',
+        'B. False-negative TST caused by acquired cellular immunodeficiency (CD4⁺ T-cell depletion); IGRA (ELISPOT using ESAT-6/CFP-10) improves positive detection and avoids BCG cross-reactivity',
+        'C. False-negative caused by excessive anti-tuberculin IgG; switch to serum antibody titer alone',
+        'D. Normal BCG immunity; administer live BCG booster immediately'
+      ],
+      ans: 1,
+      expl: 'B 正确。HIV/AIDS 致获得性细胞免疫低下（及重症结核本身）均为经典 TST 假阴性原因；IGRA 采用 ESAT-6/CFP-10 特异抗原，不仅区分 BCG 接种，还可提高 AIDS 合并结核的阳性检出率。'
+    }
+  ];
+
+  let answered = {};
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = answered[qi];
+      const done = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.opts.map((op, oi) => {
+              let cls = 'opt-btn';
+              if (done) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${done ? 'disabled' : ''} onclick="pickOpt(${qi}, ${oi})">${op}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${done ? 'show ' + (isOk ? 'ok' : 'no') : ''}">${done ? (isOk ? '✓ 回答正确！' : '✗ 回答有误。') + q.expl : ''}</div>
+        </div>
+      `;
+    }).join('');
+    const totalDone = Object.keys(answered).length;
+    const totalOk = Object.keys(answered).filter(k => answered[k] === QUIZ[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${totalDone} / ${QUIZ.length} · 答对 ${totalOk}`;
+  }
+
+  function pickOpt(qi, oi) { answered[qi] = oi; renderQuiz(); }
+  function resetQuiz() { answered = {}; renderQuiz(); }
+
+  renderTst();
+  renderKoch();
+  renderQuiz();
+</script>
+</body>
+</html>

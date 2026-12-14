@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>18 真菌结构与抗真菌靶点 · Fungal Cell Structure &amp; Antifungal Targets</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #5b21b6 52%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--purple); background: var(--purple-soft); }
+  .mode-btn.active strong { color: var(--purple-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .target-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .t-btn {
+    min-height: 44px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .t-btn.active { border-color: var(--purple); background: var(--purple); color: #fff; }
+  .t-btn.cap-btn.active { border-color: #0f172a; background: #0f172a; color: #fff; }
+
+  .anat-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .anat-grid { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .clickable { cursor: pointer; transition: opacity 0.15s ease; }
+  .clickable:hover { opacity: 0.88; }
+
+  .info-box {
+    border-radius: 14px;
+    border: 2px solid var(--purple);
+    padding: 15px;
+    background: #fff;
+  }
+  .t-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .t-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .t-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .v-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .v-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .v-block li { margin-bottom: 4px; }
+  .warn-strip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1.5px solid #dc2626;
+    color: #7f1d1d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Mode 2: 3 Major Pathogenic Fungi Cards */
+  .fungi-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) { .fungi-tabs { grid-template-columns: 1fr; } }
+  .f-tab {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.6px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .f-tab small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .f-tab.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); }
+
+  .fungi-card {
+    border-radius: 14px;
+    border: 2px solid var(--teal);
+    background: #f0fdfa;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+
+  .summary-strip {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.3px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.4px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.4px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 18 真菌 · 互动课件</div>
+    <h1>真菌细胞解剖与抗真菌药物靶点交互台</h1>
+    <p class="subtitle">Fungal Eukaryotic Architecture &amp; Antifungal Pharmacology — 点击细胞结构直接高亮对应抗真菌药物（多烯类 / 唑类 / 棘白菌素 / 5-FC），并一屏鉴别三大病原性真菌</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-anat" onclick="switchMode('anat')" role="tab" aria-selected="true">
+      <strong>① 真菌细胞交互解剖 SVG + 抗真菌药靶点</strong>
+      <small>β-葡聚糖 &amp; 几丁质壁 · 麦角甾醇膜 · 双层核膜真核细胞核 · 80S 核糖体 · 隐球菌厚荚膜叠加</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-fungi" onclick="switchMode('fungi')" role="tab" aria-selected="false">
+      <strong>② 三大病原性真菌鉴别卡 &amp; 真菌 vs 细菌对照</strong>
+      <small>皮肤癣菌（角蛋白）· 白假丝酵母菌（假菌丝/厚膜孢子）· 新生隐球菌（墨汁负染/尿素+）</small>
+    </button>
+  </div>
+
+  <!-- Mode 1 -->
+  <section class="card mode-panel active" id="panel-anat">
+    <h2 class="section-title">模式一：点击真菌细胞各层结构，实时高亮对应抗真菌药物靶点 <span class="pill">SVG 图形与按钮双向联动</span></h2>
+
+    <div class="target-bar" id="target-bar"></div>
+
+    <div class="anat-grid">
+      <div class="svg-box" id="anat-svg-host"></div>
+      <div class="info-box" id="anat-info-host"></div>
+    </div>
+  </section>
+
+  <!-- Mode 2 -->
+  <section class="card mode-panel" id="panel-fungi">
+    <h2 class="section-title">模式二：三大病原性真菌鉴别卡与核心检验速查 <span class="pill">点击切换不同病原</span></h2>
+
+    <div class="fungi-tabs" id="fungi-tabs"></div>
+    <div class="fungi-card" id="fungi-detail"></div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="三大病原性真菌鉴别总表">
+        <thead>
+          <tr>
+            <th>鉴别维度</th>
+            <th>皮肤癣菌（Dermatophytes）</th>
+            <th>白假丝酵母菌（Candida albicans）</th>
+            <th>新生隐球菌（Cryptococcus neoformans）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>感染来源与形态</strong></td><td>外源性、多细胞丝状真菌（有隔菌丝）</td><td><strong>内源性</strong>为主（正常菌群）、单细胞芽生</td><td><strong>外源性</strong>为主（鸽粪吸入）、单细胞芽生</td></tr>
+          <tr><td><strong>菌落与荚膜</strong></td><td>丝状菌落（从中心等距外长→环形皮损）；无荚膜</td><td><strong>类酵母型菌落</strong>（假菌丝向下扎入培养基）；无荚膜</td><td><strong>酵母型菌落</strong>（不长假菌丝）；<strong>厚多糖荚膜</strong></td></tr>
+          <tr><td><strong>染色与快速检查</strong></td><td><strong>10% KOH 加热</strong>不染色镜检（化角质露菌丝孢子）</td><td><strong>革兰染色阳性</strong>；芽生孢子集中于假菌丝连接处</td><td>一般染色不着色，<strong>印度墨汁负染</strong>见双壁透亮细胞</td></tr>
+          <tr><td><strong>鉴定特征</strong></td><td>嗜角质产<strong>角蛋白酶</strong>；只侵皮肤/毛发/甲，<strong>不采血</strong></td><td><strong>玉米粉培养基长厚膜孢子</strong> + 假菌丝；尿素 (−)</td><td><strong>能分解尿素 (+)</strong>；25 ℃ 与 37 ℃ 均长（非致病 37 ℃ 不长）；A–D 型（我国 70% A 型）</td></tr>
+          <tr><td><strong>典型临床疾病</strong></td><td>体癣、足癣、甲癣（取<strong>病健交界处</strong>鳞屑）</td><td><strong>鹅口疮最常见</strong>；内脏炎症/偶败血症；CNS 转移感染</td><td>肺为最初灶 → <strong>慢性脑膜炎</strong>（最重要临床型）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-strip">
+      <strong>三大必背对比红线：</strong><br>
+      • <strong>真菌孢子 ≠ 细菌芽胞</strong>：真菌孢子是<strong>繁殖器官、抵抗力弱（60 ℃ 1 h 死）、鉴定分类依据</strong>；细菌芽胞是休眠体、抵抗力极强（高压蒸汽灭菌）。<br>
+      • <strong>菌丝 vs 孢子</strong>：<strong>菌丝只有多细胞真菌才有</strong>，孢子单细胞和多细胞真菌都有；单细胞酵母（白假丝酵母菌、新生隐球菌）均以<strong>出芽（芽生）繁殖，不是二分裂</strong>。<br>
+      • <strong>双相型真菌（Dimorphic fungi）</strong>：<strong>宿主体内或 37 ℃ 呈酵母/类酵母型，25 ℃ 呈丝状菌落</strong>；沙保弱培养基（SDA）最适 <strong>pH 4.0–6.0</strong>、<strong>22–28 ℃</strong>（深部酵母型 37 ℃）。
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语实战自测：3 道真菌结构与药物靶点高频题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 18 互动课件 · 单文件离线可用 · 依据第 36–37 章真菌结构、抗真菌药物靶点与主要病原性真菌要点制作</footer>
+</div>
+
+<script>
+  const TARGETS = [
+    {
+      id: 'membrane',
+      btn: '① 细胞膜·麦角甾醇',
+      badge: '抗真菌药主靶点 · Cell Membrane (Ergosterol)',
+      color: '#dc2626',
+      title: '含麦角甾醇细胞膜 → 多烯类 & 唑类 & 特比萘芬',
+      en: 'Ergosterol-Rich Cytoplasmic Membrane (Polyenes, Azoles & Terbinafine)',
+      structure: '由磷脂、鞘脂、蛋白质、糖及甾醇组成；<strong>麦角甾醇（ergosterol）</strong>维持膜完整性、膜结合酶活性、流动性与物质运输。',
+      drugs: [
+        '<strong>多烯大环内酯类（两性霉素 B、制霉菌素）</strong>：直接结合<strong>已有麦角甾醇</strong>打孔破坏膜通透性 → 起效快、<strong>杀菌</strong>，但因与人膜胆固醇相似而<strong>毒性大</strong>（两性霉素 B 仅用于<strong>全身性/深部感染</strong>）。',
+        '<strong>羊毛甾醇 14α-去甲基化酶抑制剂</strong>：<strong>咪唑类</strong>（咪康/益康/克霉/酮康唑）与<strong>三氮唑类</strong>（氟康/伊曲/伏立康唑）→ 抑制麦角甾醇合成 → <strong>抑菌、毒性较小</strong>。',
+        '<strong>角鲨烯环氧化酶抑制剂</strong>：<strong>特比萘芬（terbinafine）</strong> → 阻断麦角甾醇上游合成，用于治疗<strong>浅表真菌感染</strong>。'
+      ],
+      warn: '高频陷阱：两性霉素 B 杀菌但毒大（限深部感染）；唑类抑菌且毒小。细菌细胞膜不含固醇（支原体除外），故两性霉素 B 不治常规细菌！'
+    },
+    {
+      id: 'glucan',
+      btn: '② 细胞壁·β-葡聚糖',
+      badge: '细胞壁外层多糖 · Cell Wall β-1,3-Glucan',
+      color: '#7c3aed',
+      title: '真菌细胞壁 β-1,3-葡聚糖 → 棘白菌素/脂肽类',
+      en: 'Cell Wall β-(1,3)-Glucan Synthase (Echinocandins / Lipopeptides)',
+      structure: '真菌细胞壁厚而致密（这也是体液抗体与补体效应分子无法完全杀灭真菌的原因），富含 β-1,3-葡聚糖多糖骨架。',
+      drugs: [
+        '<strong>脂肽类/棘白菌素（卡泊芬净 caspofungin、米卡芬净 micafungin）</strong>：通过亲脂性侧链结合并灭活 <strong>β-(1,3)-葡聚糖合成酶</strong>活性位点。',
+        '<strong>优势</strong>：具<strong>广谱</strong>抗真菌作用；因人类细胞完全没有细胞壁，故对人体选择性高、毒性远低于两性霉素 B。'
+      ],
+      warn: '免疫联系：因真菌细胞壁太厚，抗体和补体打不穿——抗真菌主要靠 CD4⁺ Th1 细胞（IFN-γ、IL-2）激活巨噬细胞的细胞免疫！'
+    },
+    {
+      id: 'chitin',
+      btn: '③ 细胞壁·几丁质（无肽聚糖）',
+      badge: '细胞壁骨架 · Chitin Microfibrils (NO Peptidoglycan!)',
+      color: '#d97706',
+      title: '几丁质/纤维素壁（无肽聚糖）→ 尼可霉素 & 抗菌药全无效',
+      en: 'Chitin Cell Wall Without Peptidoglycan (Nikkomycin; β-Lactams Ineffective)',
+      structure: '真菌细胞壁主要由<strong>多糖（几丁质微原纤维或纤维素）</strong>和蛋白质构成，<strong>完全不含肽聚糖</strong>。',
+      drugs: [
+        '<strong>几丁质合成酶抑制剂</strong>：<strong>尼可霉素（nikkomycin）</strong>占据几丁质合成酶活性位点，<strong>抗菌谱较窄</strong>。',
+        '<strong>青霉素、头孢菌素、万古霉素完全无效</strong>：因为靶点「肽聚糖」根本不存在！临床培养真菌时往 SDA 中加抗生素反而用来抑制杂菌。'
+      ],
+      warn: '必考陷阱：遇到「青霉素/链霉素对念珠菌有效」或「抗真菌药靶点是肽聚糖」一律选错！'
+    },
+    {
+      id: 'nucleus',
+      btn: '④ 真核细胞核·核酸合成',
+      badge: '真核双层核膜 · Eukaryotic Nucleus & DNA Synthesis',
+      color: '#2563eb',
+      title: '双层核膜真核细胞核 → 5-氟胞嘧啶（5-FC）',
+      en: 'True Nucleus with Double Nuclear Envelope & Nucleolus (5-Fluorocytosine)',
+      structure: '高度分化的真核细胞核，具有<strong>双层膜结构的核膜</strong>与核仁，配完善真核细胞器（线粒体、内质网等）。',
+      drugs: [
+        '<strong>5-氟胞嘧啶（5-fluorocytosine, 5-FC）</strong>：竞争性干扰真菌 <strong>DNA 的合成</strong>，临床常与两性霉素 B 联用于深部/隐球菌脑膜炎。',
+        '<strong>真核毒性根源</strong>：正因真菌与人体同为真核生物，抗真菌药（如两性霉素 B、5-FC）更易产生宿主毒副作用。'
+      ],
+      warn: '记住三条根本差别：真核（有核膜核仁）、壁无肽聚糖、膜含麦角甾醇——整篇真菌药理全从这三条推出！'
+    },
+    {
+      id: 'ribosome',
+      btn: '⑤ 80S 核糖体（真核）',
+      badge: '真核翻译机器 · Eukaryotic 80S Ribosomes',
+      color: '#0d9488',
+      title: '80S 真核核糖体 → 链霉素/大环内酯等抗菌药无效',
+      en: 'Eukaryotic 80S Ribosomes (Insensitive to Prokaryotic 70S Inhibitors)',
+      structure: '真菌细胞质内为真核 <strong>80S 核糖体</strong>（区别于细菌的 70S 核糖体），另具线粒体等完善细胞器。',
+      drugs: [
+        '<strong>常见抗菌蛋白合成抑制剂无效</strong>：链霉素（氨基糖苷）、四环素、红霉素、氯霉素均靶向细菌 70S 核糖体，对真菌不敏感。',
+        '<strong>放线菌酮（cycloheximide）</strong>：改良沙保弱培养基常添加抗生素 + 放线菌酮抑制杂菌与快速生长的腐生霉菌。'
+      ],
+      warn: '复习串联：培养真菌时往 SDA 加抗菌素压杂菌（不伤真菌），正是利用真菌壁无肽聚糖 + 核糖体为 80S 的真核属性！'
+    }
+  ];
+
+  const FUNGI_CARDS = [
+    {
+      id: 'derm',
+      name: '① 皮肤癣菌（Dermatophytes）',
+      sub: '浅表外源 · 嗜角质产角蛋白酶 · 不入血',
+      color: '#d97706',
+      points: [
+        '<strong>核心特点</strong>：致病性强的外源性多细胞丝状真菌；<strong>嗜角质性</strong>，产<strong>角蛋白酶</strong>水解角蛋白；只在<strong>皮肤、毛发、指（趾）甲</strong>生长，传染性强。',
+        '<strong>为什么呈环形皮损？</strong>多细胞丝状菌落从中心向四周等距离生长成圆形 → 临床呈环形或多环形皮损；因此刮取鳞屑必取<strong>病变与健康皮肤交界处</strong>（边缘菌最活跃）。',
+        '<strong>检验铁律</strong>：<strong>不能采血诊断</strong>（全程不入血）；与环境腐生真菌有共同抗原故<strong>不做血清学检查</strong>；皮屑/毛发/甲屑滴 <strong>10% KOH 加热</strong>溶解角质镜检（不染色）。',
+        '<strong>防治</strong>：尚无有效疫苗，重清洁干爽透气；浅表药可用<strong>特比萘芬</strong>（抑角鲨烯环氧化酶）或局部唑类。'
+      ]
+    },
+    {
+      id: 'cand',
+      name: '② 白假丝酵母菌（Candida albicans）',
+      sub: '内源机会 · 革兰阳性 · 类酵母型假菌丝 · 鹅口疮',
+      color: '#7c3aed',
+      points: [
+        '<strong>形态染色</strong>：圆形/卵圆形单细胞酵母，<strong>革兰染色阳性</strong>（必记！）；出芽繁殖可形成<strong>假菌丝</strong>（芽生孢子多集中在假菌丝连接处，提示念珠菌处于活动状态，具诊断价值）。',
+        '<strong>培养鉴定</strong>：需氧，室温或 37 ℃ 1–3 天成灰白/奶油色光滑<strong>类酵母型菌落</strong>（假菌丝向下伸入培养基）；<strong>玉米粉培养基上长厚膜孢子</strong>（假菌丝 + 厚膜孢子＝鉴定依据）；<strong>不分解尿素</strong>。',
+        '<strong>临床三层感染</strong>：<strong>免疫力减弱</strong>是入侵主因（内源性为主）：① 皮肤黏膜（<strong>鹅口疮</strong>最常见）；② 内脏（肺/支气管/肠/膀胱/肾盂肾炎，偶致败血症）；③ 中枢神经（脑膜炎/脑膜脑炎/脑脓肿，多由原发灶转移）。',
+        '<strong>用药红线</strong>：青霉素/链霉素完全无效，应用氟康唑、制霉菌素、两性霉素 B 等抗真菌药。'
+      ]
+    },
+    {
+      id: 'cryp',
+      name: '③ 新生隐球菌（Cryptococcus neoformans）',
+      sub: '外源鸽粪 · 厚荚膜墨汁负染 · 慢性脑膜炎',
+      color: '#0d9488',
+      points: [
+        '<strong>传播与致病链</strong>：传染源＝<strong>鸽子</strong>，人因<strong>吸入鸽粪污染空气</strong>外源感染 → <strong>呼吸道入侵、肺为最初感染灶</strong> → 血行播散至脑（最重要临床型＝<strong>慢性脑膜炎</strong>）；主要致病物质＝<strong>荚膜多糖</strong>（抗吞噬、诱使免疫无反应性、降低抵抗力）。',
+        '<strong>形态与最快诊断</strong>：圆形酵母型菌（<strong>出芽繁殖，非二分裂！</strong>），外周厚荚膜折光强、一般染色不着色；脑脊液沉渣<strong>印度墨汁负染</strong>见黑色背景中透亮<strong>双壁细胞</strong>与透明荚膜，是最快诊断方法。',
+        '<strong>培养与鉴别</strong>：25 ℃ 与 37 ℃ 均长<strong>酵母型菌落</strong>（非致病隐球菌<strong>无荚膜且 37 ℃ 不能生长</strong>；紫外线照射失荚膜）；<strong>能分解尿素</strong>（区别白假丝酵母菌）；荚膜分 A–D 四型（我国 70% 属 A 型）。',
+        '<strong>额外记住曲霉（Aspergillus）</strong>：多细胞有隔丝状菌——既为免疫低下机会致病菌，黄曲霉又产<strong>黄曲霉毒素</strong>损肝诱发<strong>肝癌</strong>，孢子吸入亦可致支气管哮喘。'
+      ]
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: '1. Why is amphotericin B restricted clinically to life-threatening systemic/deep mycoses, whereas azoles (fluconazole, itraconazole) are less toxic and fungistatic?（为何两性霉素 B 仅限深部全身感染，而唑类毒性小且呈抑菌作用？）',
+      options: [
+        'A. Amphotericin B directly binds pre-formed ergosterol (fast, fungicidal, cross-binds human cholesterol → high toxicity); azoles inhibit ergosterol synthesis (lanosterol 14α-demethylase → slower, fungistatic, less toxic)',
+        'B. Amphotericin B inhibits fungal peptidoglycan synthesis; azoles inhibit 70S ribosomes',
+        'C. Amphotericin B is a lipopeptide targeting β-1,3-glucan synthase; azoles directly punch holes in human nuclear membranes',
+        'D. Amphotericin B acts solely on superficial skin keratin; azoles act exclusively on bacterial endospores'
+      ],
+      ans: 0,
+      exp: '正确选 A！多烯类（两性霉素 B、制霉菌素）直接结合已有麦角甾醇成孔→起效快、杀菌、但易伤含胆固醇的人膜；唑类抑制羊毛甾醇 14α-去甲基化酶阻断合成→起效慢、抑菌、毒性低。'
+    },
+    {
+      stem: '2. A patient with AIDS presents with subacute headache and neck stiffness; CSF sediment mixed with India ink shows transparent double-walled budding cells with wide halos. Which TWO additional lab traits confirm pathogenic Cryptococcus neoformans?（AIDS 患者亚急性脑膜炎，CSF 墨汁负染见厚荚膜双壁芽生细胞。哪两项实验室特征进一步证实为致病性新生隐球菌？）',
+      options: [
+        'A. Forms chlamydospores on cornmeal medium and fails to decompose urea',
+        'B. Grows at BOTH 25 °C and 37 °C (non-pathogenic strains cannot grow at 37 °C) AND decomposes urea (distinguishing it from Candida)',
+        'C. Reproduces by binary fission and stains bright red on Ziehl–Neelsen acid-fast stain',
+        'D. Grows exclusively in skin keratin and requires 10% KOH without staining'
+      ],
+      ans: 1,
+      exp: '正确选 B！致病性新生隐球菌两大特征：有厚荚膜 + 37 ℃ 能生长（非致病株无荚膜且 37 ℃ 不长），且能分解尿素（区别于尿素阴性、玉米粉长厚膜孢子的白假丝酵母菌）；繁殖方式为出芽，非二分裂。'
+    },
+    {
+      stem: '3. Which antifungal drug–target pairing is COMPLETELY ACCURATE according to the three mechanistic classes?（按三大抗真菌药作用机制分类，下列哪项药物与分子靶点匹配完全准确？）',
+      options: [
+        'A. Caspofungin → inhibits β-1,3-glucan synthase (cell wall, broad spectrum); Terbinafine → inhibits squalene epoxidase (superficial mycoses); 5-Fluorocytosine → interferes with fungal DNA synthesis',
+        'B. Caspofungin → inhibits chitin synthase (narrow spectrum); Nikkomycin → inhibits ergosterol synthesis',
+        'C. Penicillin G → inhibits fungal β-1,3-glucan synthase; Fluconazole → binds 30S ribosomal subunit',
+        'D. 5-Fluorocytosine → dissolves host keratin; Terbinafine → binds pre-formed ergosterol to punch membrane pores'
+      ],
+      ans: 0,
+      exp: '正确选 A！卡泊芬净/米卡芬净抑 β-1,3-葡聚糖合成酶（广谱）、尼可霉素抑几丁质合成酶（窄谱）、特比萘芬抑角鲨烯环氧化酶（治浅表）、5-氟胞嘧啶竞争干扰真菌 DNA 合成。'
+    }
+  ];
+
+  let curTarget = 'membrane';
+  let showCapsule = false;
+  let curFungus = 'cryp';
+  let quizState = {};
+
+  function switchMode(mode) {
+    document.getElementById('tab-anat').classList.toggle('active', mode === 'anat');
+    document.getElementById('tab-fungi').classList.toggle('active', mode === 'fungi');
+    document.getElementById('tab-anat').setAttribute('aria-selected', mode === 'anat');
+    document.getElementById('tab-fungi').setAttribute('aria-selected', mode === 'fungi');
+    document.getElementById('panel-anat').classList.toggle('active', mode === 'anat');
+    document.getElementById('panel-fungi').classList.toggle('active', mode === 'fungi');
+  }
+
+  function buildAnatomySVG(sel, capOn) {
+    const hi = (id) => sel === id;
+    return `
+      <svg viewBox="0 0 580 410" role="img" aria-label="真菌真核细胞结构与抗真菌药物靶点交互解剖图">
+        <rect x="6" y="6" width="568" height="398" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <text x="20" y="28" font-size="12.5" font-weight="800" fill="#0f172a">点击细胞各层或细胞器，高亮对应抗真菌药物靶点</text>
+
+        <!-- Optional Cryptococcus thick polysaccharide capsule -->
+        ${capOn ? `
+          <ellipse cx="268" cy="212" rx="212" ry="164" fill="#0f172a" opacity="0.11" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="268" y="62" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">厚多糖荚膜（新生隐球菌专属 · 印度墨汁负染透亮圈 · 抗吞噬）</text>
+        ` : ''}
+
+        <!-- Layer 1: Cell Wall Outer β-1,3-Glucan -->
+        <ellipse class="clickable" onclick="selectTarget('glucan')" cx="268" cy="212" rx="182" ry="138"
+          fill="${hi('glucan') ? '#ede9fe' : '#f5f3ff'}"
+          stroke="${hi('glucan') ? '#7c3aed' : '#a78bfa'}"
+          stroke-width="${hi('glucan') ? '5' : '2.5'}"/>
+
+        <!-- Layer 2: Cell Wall Inner Chitin (No Peptidoglycan) -->
+        <ellipse class="clickable" onclick="selectTarget('chitin')" cx="268" cy="212" rx="158" ry="118"
+          fill="${hi('chitin') ? '#fef3c7' : '#fffbeb'}"
+          stroke="${hi('chitin') ? '#d97706' : '#fbbf24'}"
+          stroke-width="${hi('chitin') ? '5' : '2.4'}" stroke-dasharray="8 4"/>
+
+        <!-- Layer 3: Cell Membrane with Ergosterol -->
+        <ellipse class="clickable" onclick="selectTarget('membrane')" cx="268" cy="212" rx="134" ry="98"
+          fill="${hi('membrane') ? '#fee2e2' : '#f8fafc'}"
+          stroke="${hi('membrane') ? '#dc2626' : '#f87171'}"
+          stroke-width="${hi('membrane') ? '5.5' : '2.8'}"/>
+
+        <!-- Ergosterol molecules embedded around membrane -->
+        <g class="clickable" onclick="selectTarget('membrane')">
+          <circle cx="136" cy="212" r="6" fill="#dc2626"/>
+          <circle cx="400" cy="212" r="6" fill="#dc2626"/>
+          <circle cx="268" cy="114" r="6" fill="#dc2626"/>
+          <circle cx="268" cy="310" r="6" fill="#dc2626"/>
+          <circle cx="174" cy="144" r="6" fill="#dc2626"/>
+          <circle cx="362" cy="280" r="6" fill="#dc2626"/>
+        </g>
+
+        <!-- Cytosol fill -->
+        <ellipse cx="268" cy="212" rx="122" ry="87" fill="#f0f9ff" pointer-events="none"/>
+
+        <!-- Layer 4: Eukaryotic Double-Membrane Nucleus -->
+        <g class="clickable" onclick="selectTarget('nucleus')">
+          <circle cx="232" cy="204" r="48" fill="${hi('nucleus') ? '#dbeafe' : '#eff6ff'}" stroke="${hi('nucleus') ? '#2563eb' : '#60a5fa'}" stroke-width="${hi('nucleus') ? '4.5' : '2.4'}"/>
+          <circle cx="232" cy="204" r="41" fill="none" stroke="${hi('nucleus') ? '#1d4ed8' : '#93c5fd'}" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <circle cx="226" cy="198" r="14" fill="#1d4ed8" opacity="0.85"/>
+          <text x="232" y="232" font-size="10.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">真核核 (双层核膜)</text>
+        </g>
+
+        <!-- Layer 5: 80S Ribosomes & Mitochondrion -->
+        <g class="clickable" onclick="selectTarget('ribosome')">
+          <rect x="296" y="168" width="76" height="58" rx="12" fill="${hi('ribosome') ? '#ccfbf1' : '#ffffff'}" stroke="${hi('ribosome') ? '#0d9488' : '#5eead4'}" stroke-width="${hi('ribosome') ? '3.2' : '1.6'}"/>
+          <circle cx="316" cy="186" r="5" fill="#0d9488"/>
+          <circle cx="334" cy="194" r="5" fill="#0d9488"/>
+          <circle cx="352" cy="186" r="5" fill="#0d9488"/>
+          <circle cx="324" cy="208" r="5" fill="#0d9488"/>
+          <circle cx="344" cy="208" r="5" fill="#0d9488"/>
+          <text x="334" y="222" font-size="9.6" font-weight="800" fill="#115e59" text-anchor="middle">80S 核糖体</text>
+        </g>
+
+        <!-- Mitochondrion decorative -->
+        <ellipse cx="320" cy="254" rx="28" ry="13" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" pointer-events="none"/>
+        <text x="320" y="258" font-size="8.8" font-weight="700" fill="#9a3412" text-anchor="middle" pointer-events="none">线粒体</text>
+
+        <!-- Right-side Drug Target Callout Labels -->
+        <g class="clickable" onclick="selectTarget('glucan')">
+          <rect x="444" y="72" width="122" height="44" rx="9" fill="${hi('glucan') ? '#7c3aed' : '#f5f3ff'}" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="505" y="91" font-size="10.8" font-weight="800" fill="${hi('glucan') ? '#fff' : '#5b21b6'}" text-anchor="middle">β-1,3-葡聚糖</text>
+          <text x="505" y="107" font-size="9.4" font-weight="700" fill="${hi('glucan') ? '#ede9fe' : '#6d28d9'}" text-anchor="middle">卡泊/米卡芬净</text>
+        </g>
+
+        <g class="clickable" onclick="selectTarget('chitin')">
+          <rect x="444" y="130" width="122" height="44" rx="9" fill="${hi('chitin') ? '#d97706' : '#fffbeb'}" stroke="#d97706" stroke-width="1.6"/>
+          <text x="505" y="149" font-size="10.8" font-weight="800" fill="${hi('chitin') ? '#fff' : '#92400e'}" text-anchor="middle">几丁质 (无肽聚糖)</text>
+          <text x="505" y="165" font-size="9.4" font-weight="700" fill="${hi('chitin') ? '#fef3c7' : '#b45309'}" text-anchor="middle">尼可霉素 · β内酰胺✖</text>
+        </g>
+
+        <g class="clickable" onclick="selectTarget('membrane')">
+          <rect x="444" y="188" width="122" height="52" rx="9" fill="${hi('membrane') ? '#dc2626' : '#fef2f2'}" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="505" y="207" font-size="10.8" font-weight="800" fill="${hi('membrane') ? '#fff' : '#991b1b'}" text-anchor="middle">麦角甾醇细胞膜</text>
+          <text x="505" y="222" font-size="9.2" font-weight="700" fill="${hi('membrane') ? '#fee2e2' : '#b91c1c'}" text-anchor="middle">多烯类 · 唑类</text>
+          <text x="505" y="235" font-size="9.2" font-weight="700" fill="${hi('membrane') ? '#fee2e2' : '#b91c1c'}" text-anchor="middle">特比萘芬</text>
+        </g>
+
+        <g class="clickable" onclick="selectTarget('nucleus')">
+          <rect x="444" y="254" width="122" height="44" rx="9" fill="${hi('nucleus') ? '#2563eb' : '#eff6ff'}" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="505" y="273" font-size="10.8" font-weight="800" fill="${hi('nucleus') ? '#fff' : '#1e40af'}" text-anchor="middle">细胞核 DNA 合成</text>
+          <text x="505" y="289" font-size="9.4" font-weight="700" fill="${hi('nucleus') ? '#dbeafe' : '#1d4ed8'}" text-anchor="middle">5-氟胞嘧啶 (5-FC)</text>
+        </g>
+
+        <g class="clickable" onclick="selectTarget('ribosome')">
+          <rect x="444" y="312" width="122" height="44" rx="9" fill="${hi('ribosome') ? '#0d9488' : '#f0fdfa'}" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="505" y="331" font-size="10.8" font-weight="800" fill="${hi('ribosome') ? '#fff' : '#115e59'}" text-anchor="middle">80S 真核核糖体</text>
+          <text x="505" y="347" font-size="9.4" font-weight="700" fill="${hi('ribosome') ? '#ccfbf1' : '#0f766e'}" text-anchor="middle">链霉素/红霉素无效</text>
+        </g>
+
+        <!-- Bottom note -->
+        <text x="20" y="392" font-size="10.5" font-weight="700" fill="#475569">提示：真菌壁无肽聚糖 → 青霉素/头孢全无效；真菌膜含麦角甾醇 → 抗真菌药核心靶点</text>
+      </svg>
+    `;
+  }
+
+  function renderAnatomy() {
+    const bar = document.getElementById('target-bar');
+    bar.innerHTML = TARGETS.map(t => `
+      <button type="button" class="t-btn ${t.id === curTarget ? 'active' : ''}" onclick="selectTarget('${t.id}')">${t.btn}</button>
+    `).join('') + `
+      <button type="button" class="t-btn cap-btn ${showCapsule ? 'active' : ''}" onclick="toggleCapsule()">
+        ${showCapsule ? '🫧 隐球菌厚荚膜：已显示' : '🫧 叠加新生隐球菌厚荚膜'}
+      </button>
+    `;
+
+    document.getElementById('anat-svg-host').innerHTML = buildAnatomySVG(curTarget, showCapsule);
+
+    const t = TARGETS.find(x => x.id === curTarget);
+    const box = document.getElementById('anat-info-host');
+    box.style.borderColor = t.color;
+    box.innerHTML = `
+      <span class="t-badge" style="background:${t.color}">${t.badge}</span>
+      <h3 class="t-title">${t.title}</h3>
+      <p class="t-en">${t.en}</p>
+      <div class="v-block">
+        <strong>结构特征：</strong>${t.structure}
+      </div>
+      <div class="v-block" style="background:#f5f3ff; border-color:#ddd6fe;">
+        <strong>对应抗真菌药物与机制：</strong>
+        <ul>${t.drugs.map(d => `<li>${d}</li>`).join('')}</ul>
+      </div>
+      <div class="warn-strip">⚠ 考场红线：${t.warn}</div>
+    `;
+  }
+
+  function selectTarget(id) { curTarget = id; renderAnatomy(); }
+  function toggleCapsule() { showCapsule = !showCapsule; renderAnatomy(); }
+
+  function renderFungiCards() {
+    document.getElementById('fungi-tabs').innerHTML = FUNGI_CARDS.map(f => `
+      <button type="button" class="f-tab ${f.id === curFungus ? 'active' : ''}" onclick="selectFungus('${f.id}')">
+        ${f.name}<small>${f.sub}</small>
+      </button>
+    `).join('');
+
+    const f = FUNGI_CARDS.find(x => x.id === curFungus);
+    const box = document.getElementById('fungi-detail');
+    box.style.borderColor = f.color;
+    box.innerHTML = `
+      <h3 style="margin:0 0 8px; color:${f.color}; font-size:17px;">${f.name}</h3>
+      <ul style="margin:0; padding-left:18px; font-size:13.4px;">
+        ${f.points.map(p => `<li style="margin-bottom:5px;">${p}</li>`).join('')}
+      </ul>
+    `;
+  }
+  function selectFungus(id) { curFungus = id; renderFungiCards(); }
+
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = quizState[qi];
+      const answered = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.options.map((opt, oi) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${answered ? 'show ' + (isOk ? 'ok' : 'no') : ''}">
+            ${answered ? (isOk ? '✅ 回答正确！' : '❌ 再核对一下：') + q.exp : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    const done = Object.keys(quizState).length;
+    const right = Object.entries(quizState).filter(([qi, oi]) => QUIZ[qi].ans === oi).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUIZ.length} · 答对 ${right}`;
+  }
+  function answerQuiz(qi, oi) { quizState[qi] = oi; renderQuiz(); }
+  function resetQuiz() { quizState = {}; renderQuiz(); }
+
+  renderAnatomy();
+  renderFungiCards();
+  renderQuiz();
+</script>
+</body>
+</html>

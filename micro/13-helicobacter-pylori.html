@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>13 幽门螺杆菌脲酶与胃黏膜定植 · H. pylori Urease &amp; Gastric Colonization</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 55%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-btn.active strong { color: var(--teal-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .stage-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) { .stage-bar { grid-template-columns: 1fr 1fr; } }
+  .stage-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .stage-btn small { display: block; font-size: 11.4px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .stage-btn.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .stage-btn.active small { color: rgba(255,255,255,0.88); }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .bench-grid { grid-template-columns: 1fr; } }
+
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  @keyframes swimBob {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(4px, -3px) rotate(3deg); }
+  }
+  @keyframes pulseCloud {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 0.96; transform: scale(1.06); }
+  }
+  @keyframes floatBubble {
+    0% { opacity: 0.95; transform: translateY(0); }
+    100% { opacity: 0.15; transform: translateY(-18px); }
+  }
+  .anim-bob { animation: swimBob 2.2s ease-in-out infinite; transform-origin: center; }
+  .anim-cloud { animation: pulseCloud 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-rise { animation: floatBubble 2s ease-out infinite; }
+
+  .info-panel {
+    border-radius: 14px;
+    border: 2px solid var(--teal);
+    background: #fff;
+    padding: 15px;
+  }
+  .v-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .v-title { margin: 0 0 3px; font-size: 17.5px; font-weight: 800; }
+  .v-en { margin: 0 0 10px; font-size: 12.6px; font-weight: 600; color: var(--muted); }
+  .v-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .v-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .v-block li { margin-bottom: 4px; }
+
+  .toggle-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    align-items: center;
+  }
+  .tog-btn {
+    min-height: 44px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tog-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .tog-btn.warn.active { border-color: var(--red); background: var(--red); color: #fff; }
+  .tog-btn.teal.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+  .ph-meter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ph-cell {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    text-align: center;
+  }
+  .ph-cell small { display: block; font-size: 11.4px; color: var(--muted); font-weight: 700; }
+  .ph-cell strong { font-size: 16px; }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 780px) { .diag-grid { grid-template-columns: 1fr; } }
+  .diag-card {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fcfdff;
+  }
+  .alert-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.2px;
+    font-weight: 700;
+  }
+  .alert-ok { background: var(--green-soft); border: 1.5px solid #86efac; color: #14532d; }
+  .alert-warn { background: var(--amber-soft); border: 1.5px solid #f59e0b; color: #78350f; }
+  .alert-err { background: var(--red-soft); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table.ref { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 580px; }
+  table.ref th, table.ref td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #e0f2fe; color: #075985; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 13 弧菌与螺杆菌 · 互动课件</div>
+    <h1>幽门螺杆菌脲酶「氨云」与胃黏膜定植模拟器</h1>
+    <p class="subtitle">Helicobacter pylori Urease Ammonia Cloud, Mucus Penetration, VacA/CagA &amp; Urea Breath Test Lab</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="模块切换">
+    <button type="button" class="mode-btn active" id="tab-colonize" onclick="switchMode('colonize')" role="tab" aria-selected="true">
+      <strong>① 强酸胃腔 → 氨云中和 → 鞭毛钻入 → VacA/CagA 致病动画</strong>
+      <small>可视化模拟 pH 1–2 胃腔穿透黏液层，可开关脲酶并切换毒力因子</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-diag" onclick="switchMode('diag')" role="tab" aria-selected="false">
+      <strong>② ¹³C / ¹⁴C 尿素呼气试验 &amp; 快速尿素酶试验交互台</strong>
+      <small>对比非放射性 ¹³C 与 ¹⁴C 儿童禁忌、抗生素假阴性陷阱及三联/四联方案</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Colonization & Virulence SVG Simulator -->
+  <section class="card mode-panel active" id="panel-colonize">
+    <h2 class="section-title">模式一：胃腔强酸（pH 1–2）穿透与定植致病交互图示 <span class="pill">按步骤点击，或关闭脲酶观察对照</span></h2>
+
+    <div class="stage-bar" role="group" aria-label="定植致病阶段">
+      <button type="button" class="stage-btn active" data-stage="0" onclick="setStage(0)">第 1 步 · 强酸胃腔与氨云<small>Urease → NH₃ Cloud (pH 1–2 → ~6.5)</small></button>
+      <button type="button" class="stage-btn" data-stage="1" onclick="setStage(1)">第 2 步 · 螺旋鞭毛钻黏液<small>Unipolar Multiple Flagella + Pili</small></button>
+      <button type="button" class="stage-btn" data-stage="2" onclick="setStage(2)">第 3 步 · VacA &amp; CagA 毒力<small>Vacuolation + Malignant Transformation</small></button>
+      <button type="button" class="stage-btn" data-stage="3" onclick="setStage(3)">第 4 步 · 五种疾病与免疫<small>Gastritis, Ulcers, MALT &amp; Cancer</small></button>
+    </div>
+
+    <div class="bench-grid">
+      <div>
+        <div class="svg-box" id="hp-svg-host"></div>
+        <div class="toggle-bar">
+          <span style="font-size:13px;font-weight:800;color:var(--muted);">实验变量开关：</span>
+          <button type="button" class="tog-btn teal active" id="btn-urease-on" onclick="setUrease(true)">脲酶活性：开启（正常产氨云）</button>
+          <button type="button" class="tog-btn warn" id="btn-urease-off" onclick="setUrease(false)">脲酶敲除：关闭（无氨云对照）</button>
+        </div>
+        <div class="toggle-bar" id="toxin-bar" style="display:none;">
+          <span style="font-size:13px;font-weight:800;color:var(--muted);">第 3 步切换毒力因子：</span>
+          <button type="button" class="tog-btn active" data-tox="vaca" onclick="setToxin('vaca')">VacA（空泡毒素）</button>
+          <button type="button" class="tog-btn warn" data-tox="caga" onclick="setToxin('caga')">CagA（恶性转化）</button>
+          <button type="button" class="tog-btn teal" data-tox="lps" onclick="setToxin('lps')">内毒素（促炎）</button>
+        </div>
+        <div class="ph-meter" id="ph-meter"></div>
+      </div>
+
+      <div class="info-panel" id="stage-info"></div>
+    </div>
+  </section>
+
+  <!-- Mode 2: UBT & RUT Diagnostic Lab -->
+  <section class="card mode-panel" id="panel-diag">
+    <h2 class="section-title">模式二：¹³C / ¹⁴C 尿素呼气试验与快速尿素酶试验判读台 <span class="pill">切换患者条件看实时结果与禁忌警告</span></h2>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <h3 style="margin:0 0 10px;font-size:15.5px;">A. 尿素呼气试验（Urea Breath Test, UBT）模拟</h3>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12.8px;font-weight:800;color:var(--muted);margin-bottom:6px;">① 胃内活菌状态（Gastric H. pylori Status）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="tog-btn teal active" data-hp="pos" onclick="setDiag('hp','pos')">胃内有活 Hp 感染</button>
+            <button type="button" class="tog-btn" data-hp="neg" onclick="setDiag('hp','neg')">未感染 / 已根除</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12.8px;font-weight:800;color:var(--muted);margin-bottom:6px;">② 同位素标记尿素选择（Labeled Urea）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="tog-btn active" data-iso="c13" onclick="setDiag('iso','c13')">¹³C 尿素（稳定无辐射 · 质谱仪）</button>
+            <button type="button" class="tog-btn warn" data-iso="c14" onclick="setDiag('iso','c14')">¹⁴C 尿素（弱放射性）</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12.8px;font-weight:800;color:var(--muted);margin-bottom:6px;">③ 患者特殊情境（Patient Context）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="tog-btn active" data-ctx="adult" onclick="setDiag('ctx','adult')">成人 · 未用抗生素</button>
+            <button type="button" class="tog-btn warn" data-ctx="child" onclick="setDiag('ctx','child')">8 岁儿童</button>
+            <button type="button" class="tog-btn warn" data-ctx="abx" onclick="setDiag('ctx','abx')">抗生素治疗期间 / 刚结束</button>
+          </div>
+        </div>
+        <div class="svg-box" id="ubt-svg-host" style="margin-top:10px;"></div>
+        <div id="ubt-verdict"></div>
+      </div>
+
+      <div class="diag-card">
+        <h3 style="margin:0 0 10px;font-size:15.5px;">B. 快速尿素酶试验（Rapid Urease Test）与临床三法速查</h3>
+        <div class="svg-box" id="rut-svg-host"></div>
+        <div class="v-block" style="margin-top:10px;">
+          <strong>快速尿素酶试验原理（胃镜活检）：</strong>
+          胃黏膜活检组织投入含<strong>酚红（phenol red）</strong>指示剂的尿素试剂 → 活菌尿素酶分解尿素产碱性 NH₃ → <strong>试剂由黄变红即为阳性</strong>，提示组织中存在<strong>活的</strong>幽门螺杆菌。
+        </div>
+        <div class="v-block" style="background:#eff6ff;border-color:#bfdbfe;">
+          <strong>临床常用三种检查（必背）：</strong><br>
+          1. <strong>快速尿素酶试验</strong>（侵入性，活检组织酚红黄→红）<br>
+          2. <strong>¹³C 尿素呼气试验</strong>（无创、高敏高特；质谱仪测 ¹³CO₂）<br>
+          3. <strong>血清学检测（ELISA）</strong>（测抗体，反映一段时间内感染）<br>
+          <span style="color:var(--muted);font-size:12.5px;">* 分离培养为<strong>金标准</strong>：含万古霉素 + 多粘菌素 B 的 <strong>Skirrow 选择培养基</strong>，微需氧（5%–10% CO₂、85% N₂、5% O₂）培养 2–6 天。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="幽门螺杆菌培养与治疗核心参数表">
+        <thead>
+          <tr><th>维度 Dimension</th><th>核心考点 Key Facts</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>形态与变异</strong></td><td>G⁻ 螺旋形/弧形弯曲（<strong>鸥翼形 gull-wing / S 形</strong>），末端钝圆，<strong>单极多鞭毛、有菌毛</strong>；抗生素/病变/陈旧培养基转<strong>圆球形（coccoid）</strong></td></tr>
+          <tr><td><strong>微需氧培养</strong></td><td><strong>5%–10% CO₂、85% N₂、5% O₂</strong>，37 ℃，需 10% 动物血清或血；不发酵糖类，<strong>尿素酶极丰富</strong></td></tr>
+          <tr><td><strong>五种相关疾病</strong></td><td>慢性胃炎、十二指肠溃疡、胃溃疡、<strong>胃 MALT 淋巴瘤</strong>、<strong>胃腺癌</strong>（1994 WHO/IARC 列为 <strong>I 类致癌因子</strong>）</td></tr>
+          <tr><td><strong>防治方案</strong></td><td>免疫应答难以有效清除，<strong>尚无可用疫苗</strong>；推荐 <strong>PPI 或胶体铋剂</strong>为基础的<strong>三联/四联疗法</strong>（1–2 基础药 + 2 抗生素：阿莫西林/克拉霉素或甲硝唑/呋喃唑酮），疗程 <strong>10–14 天</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语自测：3 道幽门螺杆菌高频实战题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 13 互动课件 · 单文件离线可用 · 幽门螺杆菌脲酶氨云、定植毒力与呼气试验交互台</footer>
+</div>
+
+<script>
+  let stage = 0;
+  let ureaseOn = true;
+  let toxin = 'vaca';
+  let diagState = { hp: 'pos', iso: 'c13', ctx: 'adult' };
+
+  const STAGE_DATA = [
+    {
+      badge: '第 1 步 · 化学护盾',
+      color: '#0d9488',
+      title: '强酸胃腔（pH 1–2）中的「氨云」中和',
+      en: 'Step 1: Urease-Generated Ammonia Cloud Neutralizes Gastric Acid (pH 1–2)',
+      mech: [
+        '幽门螺杆菌虽能在胃内存活，但本身并非嗜酸菌——它靠极其丰富的<strong>尿素酶（urease）</strong>将胃液中的尿素（Urea）迅速水解：<code>CO(NH₂)₂ + H₂O → 2 NH₃ + CO₂</code>。',
+        '生成的氨（NH₃）结合 H⁺ 形成 NH₄⁺，在菌体表面撑起一层局部弱中性<strong>「氨云（ammonia cloud）」</strong>（局部微环境 pH 升至 ~6.5–7.0），中和胃酸并缓解局部杀菌作用。',
+        '<strong>点击左侧「脲酶敲除：关闭」</strong>即可看到：失去氨云保护的菌体在 pH 1–2 强酸胃腔中会迅速失活，无法抵达黏液层！'
+      ],
+      pearl: '核心英文：Urease breaks down urea to produce ammonia, forming an "ammonia cloud" on the surface of the bacteria that neutralizes gastric acid.'
+    },
+    {
+      badge: '第 2 步 · 机械穿透与定植',
+      color: '#2563eb',
+      title: '螺旋形单极多鞭毛钻过黏液层 + 菌毛紧密定植',
+      en: 'Step 2: Helical Motility via Unipolar Multiple Flagella & Pili Colonization',
+      mech: [
+        '幽门螺杆菌呈<strong>鸥翼形（gull-wing）或 S 形</strong>弯曲、末端钝圆，凭借<strong>单极多鞭毛（unipolar multiple flagella）</strong>像螺旋钻一样快速穿过厚重黏稠的胃黏液层。',
+        '抵达相对中性的胃黏膜上皮表面与胃黏液底层（及胃小凹、腺腔内）后，借<strong>菌毛（pili / 黏附素）</strong>牢牢定植呈不均匀集团状分布。',
+        '<strong>易错提醒</strong>：幽门螺杆菌<strong>有菌毛</strong>，且是<strong>微需氧菌</strong>（5%–10% CO₂、85% N₂、5% O₂），既不是厌氧菌也不是专性需氧菌！'
+      ],
+      pearl: '核心英文：Flagella help H. pylori pass through the gastric mucus layer to reach the epithelium, and pili mediate colonization on the epithelial surface.'
+    },
+    {
+      badge: '第 3 步 · 毒素与炎症损伤',
+      color: '#dc2626',
+      title: 'VacA 空泡样变 · CagA 恶性转化 · 内毒素致炎',
+      en: 'Step 3: Cytotoxins (VacA & CagA) and Endotoxin-Driven Chronic Inflammation',
+      mech: [
+        '<strong>细胞空泡毒素 A（VacA, vacuolating cytotoxin A）</strong>：诱导胃黏膜上皮细胞出现<strong>空泡样变（vacuolation）</strong>，破坏上皮屏障。',
+        '<strong>细胞毒素相关蛋白 A（CagA, cytotoxin-associated protein A）</strong>：干扰上皮细胞信号通路，<strong>参与细胞恶性转化（malignant transformation）</strong>。',
+        '<strong>内毒素（Endotoxin）</strong>：直接刺激黏膜免疫细胞，引发持续性慢性炎症反应。请在左下方切换三种毒力因子观察对应上皮病变！'
+      ],
+      pearl: '易混纠偏：VacA 全称是 vacuolating cytotoxin A（管空泡）；CagA 全称是 cytotoxin-associated protein A（管恶性转化）。'
+    },
+    {
+      badge: '第 4 步 · 五种疾病与慢性持续',
+      color: '#7c3aed',
+      title: '从慢性胃炎到胃癌（I 类致癌因子）与难以清除的免疫',
+      en: 'Step 4: Five Associated Clinical Diseases & Non-Clearing Immunity',
+      mech: [
+        '<strong>五种相关疾病</strong>：① 慢性胃炎；② 十二指肠溃疡；③ 胃溃疡；④ <strong>胃黏膜相关淋巴组织（MALT）淋巴瘤</strong>；⑤ <strong>胃腺癌</strong>（1994 年 WHO/IARC 列为胃癌 <strong>I 类致癌因子</strong>）。',
+        '<strong>免疫学特点</strong>：感染可刺激机体产生 IgM、IgG、IgA 抗体及一定细胞免疫，但<strong>免疫应答难于有效清除幽门螺杆菌感染</strong>，故呈长期慢性感染且目前<strong>尚无可用疫苗</strong>。',
+        '<strong>形态变化</strong>：抗生素治疗后、胃黏膜病变后或陈旧培养基中，可由螺杆状转变成<strong>圆球形（coccoid form）</strong>。'
+      ],
+      pearl: '传染源与传播：患者和带菌者，经粪-口或口-口途径在人与人之间传播；胃炎/溃疡患者检出率高达 80%–100%。'
+    }
+  ];
+
+  function buildHpSVG() {
+    const acidKill = !ureaseOn;
+    // Bacterium Y position by stage
+    const bacY = acidKill ? 72 : (stage === 0 ? 78 : (stage === 1 ? 156 : 212));
+    const bacX = stage === 1 ? 265 : 230;
+    const isVacA = stage === 2 && toxin === 'vaca' && ureaseOn;
+    const isCagA = stage === 2 && toxin === 'caga' && ureaseOn;
+    const isLPS = (stage === 2 && toxin === 'lps' && ureaseOn) || (stage === 3 && ureaseOn);
+
+    // Build epithelial cells along bottom (y=232..300)
+    let cells = '';
+    for (let i = 0; i < 6; i++) {
+      const cx = 36 + i * 80;
+      const hitCell = (i === 2 || i === 3);
+      let fill = '#fde68a';
+      let stroke = '#d97706';
+      if (hitCell && isCagA) { fill = '#fecaca'; stroke = '#dc2626'; }
+      if (hitCell && stage === 3 && ureaseOn) { fill = '#fca5a5'; stroke = '#b91c1c'; }
+      const vacCircles = (hitCell && isVacA) ? `
+        <circle cx="${cx + 22}" cy="252" r="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+        <circle cx="${cx + 46}" cy="260" r="11" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+        <circle cx="${cx + 34}" cy="276" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+      ` : '';
+      const cagaMark = (hitCell && isCagA) ? `
+        <text x="${cx + 37}" y="253" font-size="10" font-weight="800" fill="#991b1b" text-anchor="middle">恶性转化↑</text>
+        <ellipse cx="${cx + 37}" cy="276" rx="18" ry="11" fill="#dc2626" opacity="0.85"/>
+      ` : `<ellipse cx="${cx + 37}" cy="276" rx="12" ry="9" fill="#92400e" opacity="0.55"/>`;
+
+      cells += `
+        <rect x="${cx}" y="232" width="74" height="68" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+        ${vacCircles}
+        ${cagaMark}
+      `;
+    }
+
+    // Immune cells if LPS / Stage 3
+    const immuneLayer = isLPS ? `
+      <g>
+        <circle cx="150" cy="316" r="14" fill="#3b82f6" opacity="0.88"/>
+        <text x="150" y="320" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Mφ</text>
+        <circle cx="255" cy="316" r="14" fill="#ef4444" opacity="0.88"/>
+        <text x="255" y="320" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">PMN</text>
+        <circle cx="355" cy="316" r="14" fill="#7c3aed" opacity="0.88"/>
+        <text x="355" y="320" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">T/B</text>
+        <text x="268" y="342" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">内毒素刺激免疫细胞 → 慢性炎症 / 溃疡 / MALT / 胃腺癌风险</text>
+      </g>
+    ` : `
+      <text x="268" y="324" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">固有层 Lamina Propria（胃黏膜上皮基底）</text>
+    `;
+
+    // Ammonia cloud & bacterium graphic
+    const cloudSvg = ureaseOn ? `
+      <g class="anim-cloud">
+        <ellipse cx="${bacX + 22}" cy="${bacY}" rx="64" ry="30" fill="#2dd4bf" opacity="0.28" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="${bacX + 22}" y="${bacY - 21}" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">氨云 NH₃ Cloud (pH ~6.5)</text>
+      </g>
+    ` : `
+      <g>
+        <line x1="${bacX - 18}" y1="${bacY - 18}" x2="${bacX + 62}" y2="${bacY + 18}" stroke="#dc2626" stroke-width="3.2"/>
+        <line x1="${bacX + 62}" y1="${bacY - 18}" x2="${bacX - 18}" y2="${bacY + 18}" stroke="#dc2626" stroke-width="3.2"/>
+        <text x="${bacX + 22}" y="${bacY - 22}" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">无氨云保护 → 强酸迅速杀灭！</text>
+      </g>
+    `;
+
+    // Pili attachment lines in stage >= 2
+    const piliSvg = (!acidKill && stage >= 2) ? `
+      <line x1="${bacX + 8}" y1="${bacY + 8}" x2="${bacX + 4}" y2="232" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="2 2"/>
+      <line x1="${bacX + 24}" y1="${bacY + 8}" x2="${bacX + 24}" y2="232" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="2 2"/>
+      <line x1="${bacX + 40}" y1="${bacY + 8}" x2="${bacX + 44}" y2="232" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="2 2"/>
+    ` : '';
+
+    // Toxin release arrows in stage 2
+    const toxArrows = (!acidKill && stage === 2) ? `
+      <g>
+        <path d="M ${bacX + 22} ${bacY + 10} L ${bacX + 22} 242" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+        <rect x="${bacX + 36}" y="${bacY - 4}" width="118" height="24" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+        <text x="${bacX + 95}" y="${bacY + 12}" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">
+          ${toxin === 'vaca' ? 'VacA → 上皮空泡' : (toxin === 'caga' ? 'CagA → 恶性转化' : '内毒素 → 促炎')}
+        </text>
+      </g>
+    ` : '';
+
+    return `
+      <svg viewBox="0 0 540 352" role="img" aria-label="幽门螺杆菌穿透胃酸黏液层与定植致病示意图">
+        <defs>
+          <linearGradient id="acidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fee2e2"/>
+            <stop offset="100%" stop-color="#fecaca"/>
+          </linearGradient>
+          <linearGradient id="mucusGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="100%" stop-color="#ccfbf1"/>
+          </linearGradient>
+          <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+          </marker>
+        </defs>
+
+        <!-- Gastric Lumen (Acidic pH 1-2) -->
+        <rect x="8" y="8" width="524" height="106" rx="12" fill="url(#acidGrad)" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="20" y="28" font-size="12.5" font-weight="800" fill="#991b1b">胃腔 Gastric Lumen · 强酸环境（HCl, pH 1–2）</text>
+        <text x="518" y="28" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="end">H⁺ H⁺ H⁺ 强杀菌</text>
+        <!-- Scattered H+ ions -->
+        <text x="64" y="56" font-size="12" font-weight="800" fill="#dc2626" opacity="0.6">H⁺</text>
+        <text x="128" y="92" font-size="12" font-weight="800" fill="#dc2626" opacity="0.6">H⁺</text>
+        <text x="410" y="64" font-size="12" font-weight="800" fill="#dc2626" opacity="0.6">H⁺</text>
+        <text x="466" y="94" font-size="12" font-weight="800" fill="#dc2626" opacity="0.6">H⁺</text>
+
+        <!-- Mucus Layer (pH gradient 2 -> 7) -->
+        <rect x="8" y="114" width="524" height="114" fill="url(#mucusGrad)" stroke="#7dd3fc" stroke-width="1.4"/>
+        <text x="20" y="134" font-size="12.2" font-weight="800" fill="#0369a1">胃黏液层 Gastric Mucus Layer（pH 梯度：上层 ~2 → 底层 ~7）</text>
+        <text x="518" y="134" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">黏稠糖蛋白屏障</text>
+
+        <!-- Reaction callout when urease on -->
+        ${ureaseOn ? `
+          <rect x="352" y="148" width="166" height="58" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+          <text x="435" y="167" font-size="11" font-weight="800" fill="#115e59" text-anchor="middle">尿素酶反应 Urease</text>
+          <text x="435" y="183" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Urea + H₂O → 2NH₃ + CO₂</text>
+          <text x="435" y="198" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">NH₃ + H⁺ → NH₄⁺（中和胃酸）</text>
+        ` : ''}
+
+        <!-- Epithelial Layer -->
+        ${cells}
+        <text x="20" y="294" font-size="10.5" font-weight="800" fill="#92400e">胃黏膜上皮细胞 Gastric Epithelium</text>
+
+        <!-- Lamina propria -->
+        ${immuneLayer}
+
+        <!-- Ammonia Cloud + Bacterium -->
+        ${cloudSvg}
+        ${piliSvg}
+        <g class="${acidKill ? '' : 'anim-bob'}">
+          <!-- Unipolar multiple flagella (left tail) -->
+          <path d="M ${bacX - 2} ${bacY} C ${bacX - 18} ${bacY - 12}, ${bacX - 28} ${bacY + 10}, ${bacX - 42} ${bacY - 4}" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+          <path d="M ${bacX - 2} ${bacY + 3} C ${bacX - 16} ${bacY + 14}, ${bacX - 30} ${bacY - 8}, ${bacX - 44} ${bacY + 6}" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+          <path d="M ${bacX - 2} ${bacY - 3} C ${bacX - 20} ${bacY - 2}, ${bacX - 28} ${bacY - 14}, ${bacX - 40} ${bacY - 12}" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+          <!-- Spiral / Gull-wing H. pylori body -->
+          <path d="M ${bacX} ${bacY} Q ${bacX + 12} ${bacY - 11}, ${bacX + 24} ${bacY} T ${bacX + 48} ${bacY}" fill="none" stroke="${acidKill ? '#64748b' : '#2563eb'}" stroke-width="8" stroke-linecap="round"/>
+          <path d="M ${bacX} ${bacY} Q ${bacX + 12} ${bacY - 11}, ${bacX + 24} ${bacY} T ${bacX + 48} ${bacY}" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="${bacX + 24}" y="${bacY + 20}" font-size="10.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">H. pylori (S形/鸥翼形)</text>
+        </g>
+        ${toxArrows}
+      </svg>
+    `;
+  }
+
+  function renderStage() {
+    document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.stage) === stage));
+    document.getElementById('btn-urease-on').classList.toggle('active', ureaseOn);
+    document.getElementById('btn-urease-off').classList.toggle('active', !ureaseOn);
+    document.getElementById('toxin-bar').style.display = stage === 2 ? 'flex' : 'none';
+    document.querySelectorAll('[data-tox]').forEach(b => b.classList.toggle('active', b.dataset.tox === toxin));
+
+    document.getElementById('hp-svg-host').innerHTML = buildHpSVG();
+
+    const localPh = ureaseOn ? (stage === 0 ? '6.5（氨云保护）' : '7.0（黏液底层）') : '1.5（强酸致死！）';
+    const survival = ureaseOn ? '存活并定植 ✓' : '迅速失活 ✗';
+    document.getElementById('ph-meter').innerHTML = `
+      <div class="ph-cell"><small>胃腔总体 pH</small><strong style="color:#dc2626;">pH 1.5</strong></div>
+      <div class="ph-cell"><small>菌体表面微环境 pH</small><strong style="color:${ureaseOn ? '#0d9488' : '#dc2626'};">${localPh}</strong></div>
+      <div class="ph-cell"><small>菌体存活结局</small><strong style="color:${ureaseOn ? '#16a34a' : '#dc2626'};">${survival}</strong></div>
+    `;
+
+    const d = STAGE_DATA[stage];
+    const panel = document.getElementById('stage-info');
+    panel.style.borderColor = ureaseOn ? d.color : '#dc2626';
+    const koAlert = !ureaseOn ? `<div class="alert-box alert-err" style="margin-bottom:10px;">⚠ 对照实验结论：敲除或抑制尿素酶后，幽门螺杆菌失去「氨云」中和护盾，在强酸胃腔内迅速失活，无法钻入黏液层定植！</div>` : '';
+
+    panel.innerHTML = `
+      ${koAlert}
+      <span class="v-badge" style="background:${d.color}">${d.badge}</span>
+      <h3 class="v-title">${d.title}</h3>
+      <p class="v-en">${d.en}</p>
+      <div class="v-block">
+        <strong>核心机制解析：</strong>
+        <ul>${d.mech.map(m => `<li>${m}</li>`).join('')}</ul>
+      </div>
+      <div class="v-block" style="background:#f0fdfa;border-color:#99f6e4;">
+        <strong>考试速记句：</strong>${d.pearl}
+      </div>
+    `;
+  }
+
+  function renderDiag() {
+    document.querySelectorAll('[data-hp]').forEach(b => b.classList.toggle('active', b.dataset.hp === diagState.hp));
+    document.querySelectorAll('[data-iso]').forEach(b => b.classList.toggle('active', b.dataset.iso === diagState.iso));
+    document.querySelectorAll('[data-ctx]').forEach(b => b.classList.toggle('active', b.dataset.ctx === diagState.ctx));
+
+    const isC14 = diagState.iso === 'c14';
+    const isChild = diagState.ctx === 'child';
+    const isAbx = diagState.ctx === 'abx';
+    const isPos = diagState.hp === 'pos';
+    const effectiveSignal = isPos && !isAbx;
+    const isoTag = isC14 ? '¹⁴C' : '¹³C';
+
+    document.getElementById('ubt-svg-host').innerHTML = `
+      <svg viewBox="0 0 460 175" role="img" aria-label="尿素呼气试验原理流程">
+        <rect x="4" y="4" width="452" height="167" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1.4"/>
+        <!-- Step 1 -->
+        <rect x="16" y="34" width="118" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="75" y="58" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">1. 口服标记尿素</text>
+        <text x="75" y="79" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">${isoTag}-Urea</text>
+        <text x="75" y="100" font-size="10.2" fill="#475569" text-anchor="middle">${isC14 ? '弱放射性(禁用于儿童)' : '稳定核素 · 无辐射'}</text>
+        <text x="75" y="116" font-size="10.2" fill="#475569" text-anchor="middle">进入胃腔</text>
+
+        <text x="148" y="86" font-size="18" font-weight="800" fill="#64748b" text-anchor="middle">→</text>
+
+        <!-- Step 2 -->
+        <rect x="162" y="34" width="134" height="96" rx="10" fill="${effectiveSignal ? '#f0fdfa' : '#f8fafc'}" stroke="${effectiveSignal ? '#0d9488' : '#94a3b8'}" stroke-width="1.6"/>
+        <text x="229" y="58" font-size="12" font-weight="800" fill="${effectiveSignal ? '#115e59' : '#475569'}" text-anchor="middle">2. 胃内尿素酶水解</text>
+        <text x="229" y="80" font-size="11.5" font-weight="800" fill="${effectiveSignal ? '#0d9488' : '#dc2626'}" text-anchor="middle">${effectiveSignal ? '活菌尿素酶分解！' : (isAbx && isPos ? '抗生素抑制 → 假阴性!' : '无活菌 → 不分解')}</text>
+        <text x="229" y="101" font-size="10.5" fill="#334155" text-anchor="middle">${effectiveSignal ? isoTag + 'O₂ + 2NH₃ ↑' : '尿素原形排出'}</text>
+        <text x="229" y="117" font-size="10" fill="#64748b" text-anchor="middle">经血入肺呼出</text>
+
+        <text x="310" y="86" font-size="18" font-weight="800" fill="#64748b" text-anchor="middle">→</text>
+
+        <!-- Step 3 -->
+        <rect x="324" y="34" width="120" height="96" rx="10" fill="${effectiveSignal ? '#fef2f2' : '#f0fdf4'}" stroke="${effectiveSignal ? '#dc2626' : '#16a34a'}" stroke-width="1.6"/>
+        <text x="384" y="58" font-size="11.8" font-weight="800" fill="#0f172a" text-anchor="middle">3. 呼气检测仪</text>
+        <text x="384" y="80" font-size="13" font-weight="800" fill="${effectiveSignal ? '#dc2626' : '#16a34a'}" text-anchor="middle">${effectiveSignal ? '阳性 (+)' : '阴性 (−)'}</text>
+        <text x="384" y="100" font-size="10" fill="#475569" text-anchor="middle">${isC14 ? '液闪测弱放射性' : '同位素比值质谱仪'}</text>
+        <text x="384" y="116" font-size="10" fill="#475569" text-anchor="middle">${effectiveSignal ? '检出高 ' + isoTag + 'O₂' : '无显著 ' + isoTag + 'O₂'}</text>
+
+        <text x="230" y="156" font-size="11" font-weight="700" fill="#52607a" text-anchor="middle">敏感性与特异性极佳 · 临床最常用无创检测之一</text>
+      </svg>
+    `;
+
+    let alerts = '';
+    if (isC14 && isChild) {
+      alerts += `<div class="alert-box alert-err">⛔ 安全禁忌：¹⁴C 具有弱放射性，不可用于儿童！儿童应改用无放射性的 ¹³C 尿素呼气试验（同位素比值质谱仪测定）。</div>`;
+    }
+    if (isAbx) {
+      alerts += `<div class="alert-box alert-warn">⚠ 时机错误：尿素呼气试验不能在抗生素治疗期间或刚结束时进行！抗生素抑制细菌生长与尿素酶活性，极易导致假阴性。</div>`;
+    }
+    if (!alerts) {
+      alerts = effectiveSignal
+        ? `<div class="alert-box alert-err">检出高水平 ${isoTag}O₂ → 提示胃内存在活的幽门螺杆菌感染（建议按指征行 PPI/铋剂三联或四联疗法 10–14 天）。</div>`
+        : `<div class="alert-box alert-ok">未检出异常升高 ${isoTag}O₂ → 当前无活的幽门螺杆菌感染（或根除成功）。</div>`;
+    }
+    document.getElementById('ubt-verdict').innerHTML = alerts;
+
+    // Rapid Urease Test visual tube
+    const rutColor = effectiveSignal ? '#ef4444' : '#facc15';
+    const rutLabel = effectiveSignal ? '由黄变红 · 阳性（提示活菌）' : (isAbx && isPos ? '可能假阴性（抗生素抑制）' : '维持黄色 · 阴性');
+    document.getElementById('rut-svg-host').innerHTML = `
+      <svg viewBox="0 0 420 120" role="img" aria-label="快速尿素酶试验酚红变色图示">
+        <rect x="4" y="4" width="412" height="112" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1.4"/>
+        <!-- Yellow Control Tube -->
+        <rect x="34" y="22" width="38" height="72" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="53" y="64" font-size="10.5" font-weight="800" fill="#854d0e" text-anchor="middle">阴性对照</text>
+        <text x="53" y="108" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">酚红初始(黄)</text>
+
+        <text x="108" y="62" font-size="14" font-weight="800" fill="#475569" text-anchor="middle">+ 胃活检 →</text>
+
+        <!-- Test Tube -->
+        <rect x="150" y="22" width="44" height="72" rx="14" fill="${rutColor}" opacity="0.88" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="172" cy="76" r="6" fill="#7f1d1d" opacity="0.55"/>
+        <text x="172" y="108" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">检测管</text>
+
+        <text x="212" y="48" font-size="13" font-weight="800" fill="${effectiveSignal ? '#dc2626' : '#854d0e'}">${rutLabel}</text>
+        <text x="212" y="68" font-size="11.2" fill="#334155">指示剂：酚红（Phenol red）</text>
+        <text x="212" y="86" font-size="11.2" fill="#334155">机制：尿素 → NH₃ → pH↑ → 黄变红</text>
+      </svg>
+    `;
+  }
+
+  function setStage(idx) { stage = idx; renderStage(); }
+  function setUrease(flag) { ureaseOn = flag; renderStage(); }
+  function setToxin(t) { toxin = t; renderStage(); }
+  function setDiag(k, v) { diagState[k] = v; renderDiag(); }
+
+  function switchMode(m) {
+    document.getElementById('tab-colonize').classList.toggle('active', m === 'colonize');
+    document.getElementById('tab-diag').classList.toggle('active', m === 'diag');
+    document.getElementById('panel-colonize').classList.toggle('active', m === 'colonize');
+    document.getElementById('panel-diag').classList.toggle('active', m === 'diag');
+    document.getElementById('tab-colonize').setAttribute('aria-selected', String(m === 'colonize'));
+    document.getElementById('tab-diag').setAttribute('aria-selected', String(m === 'diag'));
+  }
+
+  // Self-check quiz (3 bilingual MCQs)
+  const QUIZ = [
+    {
+      stem: '1. Which combination accurately describes the gas requirement, surface appendages, and key biochemical test of Helicobacter pylori?（关于幽门螺杆菌的需氧特性、表面结构与主要生化鉴定依据，哪项准确？）',
+      opts: [
+        'A. Strict anaerobe; no pili; ferments glucose and lactose with gas',
+        'B. Microaerophilic (5%–10% CO₂, 85% N₂, 5% O₂); unipolar multiple flagella AND pili; carbohydrate fermentation negative, abundant urease',
+        'C. Obligate aerobe; single polar flagellum without pili; oxidase and urease negative',
+        'D. Facultative anaerobe; peritrichous flagella; grows on TCBS forming yellow colonies'
+      ],
+      ans: 1,
+      expl: 'B 正确。幽门螺杆菌是微需氧菌（5%–10% CO₂、85% N₂、5% O₂），具单极多鞭毛与菌毛，不分解糖类但尿素酶极丰富（主要鉴定依据）。'
+    },
+    {
+      stem: '2. In Helicobacter pylori pathogenesis, how do VacA and CagA differ in their principal cellular effects?（幽门螺杆菌的 VacA 与 CagA 在致病作用上有何明确分工？）',
+      opts: [
+        'A. VacA causes vacuolation of gastric mucosal epithelial cells; CagA participates in cellular malignant transformation',
+        'B. VacA neutralizes gastric acid via ammonia; CagA enables flagellar swimming through mucus',
+        'C. VacA elevates cAMP via GM1 receptors; CagA blocks acetylcholine release at the neuromuscular junction',
+        'D. Both VacA and CagA are heat-stable hemolysins producing β-hemolysis on Wagatsuma agar'
+      ],
+      ans: 0,
+      expl: 'A 正确。VacA（细胞空泡毒素 A）使胃黏膜上皮细胞空泡样变；CagA（细胞毒素相关蛋白 A）参与细胞恶性转化；内毒素直接刺激免疫细胞引发炎症。'
+    },
+    {
+      stem: '3. A 7-year-old child finished a course of amoxicillin 2 days ago. Why is ordering a ¹⁴C urea breath test TODAY inappropriate on TWO counts?（一名 7 岁儿童 2 天前刚停用阿莫西林，今天行 ¹⁴C 尿素呼气试验存在哪两项错误？）',
+      opts: [
+        'A. ¹⁴C is non-radioactive and fails in children; antibiotics cause false-positive readings',
+        'B. ¹⁴C is weakly radioactive and must NOT be used in children (use ¹³C instead); AND the urea breath test cannot be used during or directly after antibiotic therapy (false-negative risk)',
+        'C. Urea breath tests require gastric biopsy tissue; ¹⁴C detects only dead bacteria',
+        'D. Amoxicillin permanently converts H. pylori into spore-forming Gram-positive rods'
+      ],
+      ans: 1,
+      expl: 'B 正确。¹⁴C 具弱放射性，不用于儿童（儿童应选非放射性 ¹³C 配合同位素比值质谱仪）；且抗生素治疗期间或刚结束时不可做呼气试验，以免抑菌致假阴性。'
+    }
+  ];
+
+  let answered = {};
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = answered[qi];
+      const done = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.opts.map((op, oi) => {
+              let cls = 'opt-btn';
+              if (done) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${done ? 'disabled' : ''} onclick="pickOpt(${qi}, ${oi})">${op}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${done ? 'show ' + (isOk ? 'ok' : 'no') : ''}">${done ? (isOk ? '✓ 回答正确！' : '✗ 回答有误。') + q.expl : ''}</div>
+        </div>
+      `;
+    }).join('');
+    const totalDone = Object.keys(answered).length;
+    const totalOk = Object.keys(answered).filter(k => answered[k] === QUIZ[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${totalDone} / ${QUIZ.length} · 答对 ${totalOk}`;
+  }
+
+  function pickOpt(qi, oi) { answered[qi] = oi; renderQuiz(); }
+  function resetQuiz() { answered = {}; renderQuiz(); }
+
+  renderStage();
+  renderDiag();
+  renderQuiz();
+</script>
+</body>
+</html>

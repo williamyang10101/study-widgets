@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>14 破伤风与肉毒毒素神经阻滞对比 · Tetanospasmin vs. Botulinum Toxin</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 45%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #fee2e2; color: #991b1b; }
+
+  .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    box-shadow: var(--shadow); transition: all 0.16s ease;
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--red); background: var(--red-soft); }
+  .mode-btn.active strong { color: var(--red-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .step-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .step-bar { grid-template-columns: 1fr 1fr; } }
+  .step-btn {
+    min-height: 52px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 12.8px; font-weight: 800; cursor: pointer; text-align: left;
+    transition: all 0.14s ease;
+  }
+  .step-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .step-btn.active { border-color: var(--purple); background: var(--purple); color: #fff; }
+  .step-btn.active small { color: rgba(255,255,255,0.88); }
+
+  .side-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) { .side-grid { grid-template-columns: 1fr; } }
+
+  .toxin-col {
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 14px;
+    background: #fcfdff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toxin-col.tet { border-color: #ef4444; background: #fffafa; }
+  .toxin-col.bot { border-color: #2563eb; background: #f8fbff; }
+
+  .col-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .col-title { margin: 0; font-size: 16.5px; font-weight: 800; }
+  .tag-red { background: #dc2626; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 800; }
+  .tag-blue { background: #2563eb; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 800; }
+
+  .svg-box { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px; }
+  svg { width: 100%; height: auto; display: block; }
+
+  @keyframes pulseFire {
+    0%, 100% { stroke-width: 3; opacity: 1; }
+    50% { stroke-width: 5.5; opacity: 0.65; }
+  }
+  @keyframes travelUp {
+    0% { transform: translateY(18px); opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-22px); opacity: 0.3; }
+  }
+  .anim-fire { animation: pulseFire 0.8s ease-in-out infinite; }
+  .anim-up { animation: travelUp 1.8s linear infinite; }
+
+  .detail-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    font-size: 13.3px;
+  }
+  .clinical-strip {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.8px;
+    font-weight: 700;
+  }
+  .strip-red { background: #fee2e2; color: #7f1d1d; border-left: 4px solid #dc2626; }
+  .strip-blue { background: #dbeafe; color: #1e3a8a; border-left: 4px solid #2563eb; }
+
+  .banner-diff {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f5f3ff;
+    border: 1.5px solid #c4b5fd;
+    color: #4c1d95;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.ref { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 620px; }
+  table.ref th, table.ref td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+
+  .memo-card {
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+  }
+  .memo-en {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff;
+    border-left: 4px solid var(--purple);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .score-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #e0f2fe; color: #075985; }
+  .reset-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .q-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: #fcfdff; }
+  .q-stem { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; line-height: 1.45; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 14 厌氧芽胞梭菌 · 互动课件</div>
+    <h1>破伤风痉挛毒素 vs. 肉毒毒素：神经阻滞并排对比台</h1>
+    <p class="subtitle">Tetanospasmin ("Brake Removed" → Spastic Paralysis) vs. Botulinum Toxin ("Accelerator Cut" → Flaccid Paralysis)</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图切换">
+    <button type="button" class="mode-btn active" id="tab-sim" onclick="switchMode('sim')" role="tab" aria-selected="true">
+      <strong>① 脊髓抑制性中间神经元 vs. 外周神经肌肉接头并排对比动画</strong>
+      <small>点击 5 档状态同步对比：正常生理 → 入侵 → 结合转运 → 递质阻断 → 相反瘫痪</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-memo" onclick="switchMode('memo')" role="tab" aria-selected="false">
+      <strong>② 简答题 16 / 17 必背双语速记卡 &amp; 4 同 7 异总对照表</strong>
+      <small>中英考场标准句 + 三大梭菌急救第一顺位一眼速查</small>
+    </button>
+  </div>
+
+  <!-- Mode 1: Side-by-Side Interactive Diagram -->
+  <section class="card mode-panel active" id="panel-sim">
+    <h2 class="section-title">模式一：同一种 150 kDa 锌内肽酶，为何症状完全相反？ <span class="pill">逐步切换看分岔点</span></h2>
+
+    <div class="step-bar" role="group" aria-label="机制步骤切换">
+      <button type="button" class="step-btn" data-step="0" onclick="setStep(0)">0. 正常生理对照<small>刹车与油门平衡</small></button>
+      <button type="button" class="step-btn" data-step="1" onclick="setStep(1)">1. 入侵与稳定性<small>伤口游离 vs 餐桌复合物</small></button>
+      <button type="button" class="step-btn" data-step="2" onclick="setStep(2)">2. 结合与转运分岔<small>逆行入脊髓 vs 留在接头</small></button>
+      <button type="button" class="step-btn" data-step="3" onclick="setStep(3)">3. 轻链锌内肽酶阻滞<small>阻 Gly/GABA vs 阻 ACh</small></button>
+      <button type="button" class="step-btn active" data-step="4" onclick="setStep(4)">4. 临床瘫痪终局<small>痉挛强直 vs 下行软瘫</small></button>
+    </div>
+
+    <div class="side-grid">
+      <!-- Left Column: Tetanospasmin -->
+      <div class="toxin-col tet">
+        <div class="col-head">
+          <h3 class="col-title" style="color:#991b1b;">破伤风痉挛毒素（Tetanospasmin）</h3>
+          <span class="tag-red">拆掉刹车 · 痉挛性瘫痪</span>
+        </div>
+        <div class="svg-box" id="tet-svg-host"></div>
+        <div class="detail-box" id="tet-detail"></div>
+        <div class="clinical-strip strip-red">
+          <strong>典型体征（神志始终清楚）：</strong>咀嚼肌首发 <strong>牙关紧闭（trismus）</strong> → <strong>苦笑面容（risus sardonicus）</strong> → <strong>角弓反张（opisthotonos）</strong>；声/光/触碰诱发抽搐；急救第一顺位：<strong>先给抗毒素（TIG/TAT）再给青霉素/甲硝唑</strong>。
+        </div>
+      </div>
+
+      <!-- Right Column: Botulinum Toxin -->
+      <div class="toxin-col bot">
+        <div class="col-head">
+          <h3 class="col-title" style="color:#1d4ed8;">肉毒毒素（Botulinum Toxin）</h3>
+          <span class="tag-blue">断开油门 · 弛缓性瘫痪</span>
+        </div>
+        <div class="svg-box" id="bot-svg-host"></div>
+        <div class="detail-box" id="bot-detail"></div>
+        <div class="clinical-strip strip-blue">
+          <strong>典型体征（无热、感觉正常、神志清楚）：</strong>对称性脑神经麻痹起始——<strong>眼肌麻痹</strong>（复视、斜视、眼睑下垂、瞳孔固定放大）→ <strong>咽肌麻痹</strong>（吞咽困难、口干）→ <strong>下行性软瘫</strong>累及呼吸肌；急救第一顺位：<strong>机械通气支持</strong> + 三价（A/B/E）抗血清。
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-diff" id="step-summary"></div>
+  </section>
+
+  <!-- Mode 2: Short Answer 16/17 Quick Reference -->
+  <section class="card mode-panel" id="panel-memo">
+    <h2 class="section-title">模式二：简答题 16 / 17 必背速记与 4 同 7 异总表 <span class="pill">考场直接拿满分</span></h2>
+
+    <div class="memo-card">
+      <strong>简答题 16（分别简述破伤风痉挛毒素与肉毒毒素的致病机制）：</strong>
+      <div class="memo-en">
+        <strong>1) Tetanospasmin:</strong> Binds to ganglioside receptors on motor neurons, undergoes retrograde axonal transport to the spinal cord and brainstem, and crosses synapses into inhibitory interneurons in the CNS, where the zinc endopeptidase light chain blocks release of inhibitory neurotransmitters (<strong>glycine and GABA</strong>), leading to unopposed motor firing and <strong>spastic paralysis</strong>.<br><br>
+        <strong>2) Botulinum toxin:</strong> Complexed with non-toxic proteins, survives gastric pepsin and enters blood from the gut, binds receptors on <strong>peripheral cholinergic nerve terminals</strong> (NO retrograde transport), and its zinc endopeptidase light chain blocks release of excitatory <strong>acetylcholine (ACh)</strong> at the neuromuscular junction, leading to <strong>flaccid paralysis</strong> and often death from respiratory failure.
+      </div>
+    </div>
+
+    <div class="memo-card">
+      <strong>简答题 17 · 相同点（4 条，考场绝不能漏写相同点！）：</strong>
+      <ul style="margin:6px 0 6px;padding-left:18px;">
+        <li><strong>结构</strong>：均为蛋白质神经毒素，先合成 <strong>150 kDa 单链 A-B 前体</strong>，裂解为二硫键相连的<strong>重链（B，~100 kDa）与轻链（A，~50 kDa）</strong>。</li>
+        <li><strong>酶活性</strong>：轻链均为<strong>锌内肽酶（zinc endopeptidase）</strong>，裂解突触小泡膜释放核心蛋白。</li>
+        <li><strong>恢复方式</strong>：与神经组织结合均<strong>不可逆</strong>，功能恢复依赖<strong>新神经末梢再生</strong>（病程以周计）。</li>
+        <li><strong>免疫性</strong>：因致死量极微（&lt;1 μg 与 ~0.1 μg），<strong>病后均不产生保护性抗体、可重复感染</strong>，保护只能靠类毒素。</li>
+      </ul>
+      <div class="memo-en">
+        <strong>Similarities:</strong> Both are 150 kDa A-B protein neurotoxins with zinc endopeptidase light chains, irreversible neural binding requiring axonal terminal regeneration, and no protective post-illness immunity.
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="两种神经毒素七处关键区别对照表">
+        <thead>
+          <tr><th>比较维度 Dimension</th><th>破伤风痉挛毒素 Tetanospasmin</th><th>肉毒毒素 Botulinum Toxin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 存在形式</strong></td><td>游离毒素（无保护外衣）</td><td>与<strong>无毒蛋白形成复合物</strong>（护送过消化道）</td></tr>
+          <tr><td><strong>2. 稳定性</strong></td><td>不耐热（65 ℃ 30 min），<strong>易被肠道蛋白酶破坏（口服无效）</strong></td><td>不耐热（100 ℃ 1 min / 60–100 ℃ 10 min），但<strong>耐胃蛋白酶消化</strong></td></tr>
+          <tr><td><strong>3. 入侵途径</strong></td><td>经<strong>厌氧深伤口</strong>进入，菌局限局部</td><td>经<strong>消化道吸收</strong>跨肠黏膜入血（亦见婴儿/创伤/吸入）</td></tr>
+          <tr><td><strong>4. 转运方向</strong></td><td><strong>沿轴突逆行上行</strong>至脊髓前角与脑干</td><td>内化后<strong>留在外周神经肌肉接头，不逆行不上行</strong></td></tr>
+          <tr><td><strong>5. 作用靶细胞</strong></td><td><strong>中枢抑制性中间神经元（CNS）</strong></td><td><strong>外周胆碱能神经末梢（PNS）</strong></td></tr>
+          <tr><td><strong>6. 阻断递质与瘫痪</strong></td><td>阻断 <strong>甘氨酸与 GABA</strong> → <strong>痉挛性麻痹（硬瘫）</strong></td><td>阻断 <strong>乙酰胆碱（ACh）</strong> → <strong>弛缓性麻痹（软瘫）</strong></td></tr>
+          <tr><td><strong>7. 基因定位</strong></td><td><strong>非接合质粒</strong>编码（不能接合传毒）</td><td><strong>染色体编码</strong>（<strong>C、D 两型为噬菌体编码</strong>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语自测：3 道神经毒素高难辨析题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 14 互动课件 · 单文件离线可用 · 破伤风痉挛毒素与肉毒毒素神经阻滞交互对比台</footer>
+</div>
+
+<script>
+  let curStep = 4;
+
+  const STEP_META = [
+    {
+      tet: '<strong>正常生理（脊髓前角）：</strong>抑制性中间神经元正常释放<strong>甘氨酸与 GABA</strong> 踩住「刹车」，平衡皮质与肌梭传来的兴奋信号，使前角运动神经元张力平稳、肌肉收放自如。',
+      bot: '<strong>正常生理（神经肌肉接头）：</strong>运动神经末梢正常将突触小泡中的<strong>乙酰胆碱（ACh）</strong>释放至突触间隙，激活肌膜受体踩下「油门」，肌纤维正常收缩。',
+      summary: '第 0 步对照：肌肉正常运动既需要中枢「刹车」（甘氨酸/GABA 抑制），也需要外周「油门」（ACh 兴奋）。'
+    },
+    {
+      tet: '<strong>入侵与稳定性：</strong>经<strong>窄深厌氧伤口</strong>（Eh 从 +150 mV 降至 &lt;50 mV）芽胞出芽繁殖，稳定期合成游离痉挛毒素（非接合质粒编码，&lt;1 μg 致死）。易被肠道蛋白酶破坏，故<strong>口服无效</strong>。',
+      bot: '<strong>入侵与稳定性：</strong>经污染食物入口（食源性为主，~0.1 μg 致死，A 级战剂）。毒素与<strong>无毒蛋白形成复合物</strong>，<strong>耐胃酸与胃蛋白酶消化</strong>，在小肠跨黏膜吸收入血（染色体编码，C/D 噬菌体编码）。',
+      summary: '第 1 步分水岭：都是不耐热蛋白，但破伤风游离毒素被胃肠蛋白酶破坏（走伤口），肉毒复合物耐胃蛋白酶（走消化道）。'
+    },
+    {
+      tet: '<strong>结合与逆行上行（主途径）：</strong>重链羧基端结合神经肌肉接头运动神经元聚唾液酸神经节苷脂→内吞入内体小泡→<strong>沿轴突逆行上行</strong>至脊髓前角与脑干运动神经元胞体→跨突触进入<strong>抑制性中间神经元</strong>（运输距离决定潜伏期！）。',
+      bot: '<strong>结合外周末梢（不逆行！）：</strong>血中肉毒毒素重链羧基端结合<strong>外周胆碱能神经末梢</strong>唾液酸受体与糖蛋白→触发内吞。关键分岔：<strong>留在神经肌肉接头局部，绝不沿轴突逆行上行！</strong>',
+      summary: '第 2 步核心分岔：破伤风毒素「搭逆行快车上脊髓」，肉毒毒素「就地留在神经肌肉接头」。'
+    },
+    {
+      tet: '<strong>轻链锌内肽酶阻滞（CNS）：</strong>内体酸化→重链 N 端穿膜将 50 kDa 轻链送入胞质→轻链（锌内肽酶）裂解突触小泡核心蛋白（VAMP）→<strong>甘氨酸与 GABA 释放被完全阻断</strong>！结合不可逆。',
+      bot: '<strong>轻链锌内肽酶阻滞（PNS）：</strong>内体酸化→重链成孔将轻链送入外周末梢胞质→轻链（锌内肽酶）裂解突触前释放机器→<strong>乙酰胆碱（ACh）释放被完全阻断</strong>！结合同样不可逆。',
+      summary: '第 3 步共性与异性：同是 150 kDa A-B 毒素与锌内肽酶轻链，却因靶神经元不同，一阻抑制递质（Gly/GABA）、一阻兴奋递质（ACh）！'
+    },
+    {
+      tet: '<strong>终局（痉挛性瘫痪）：</strong>「刹车被拆」→ 前角运动神经元失控高频放电 → 全身肌肉强直性痉挛（牙关紧闭→苦笑面容→角弓反张），<strong>神志清楚</strong>；恢复需等待新轴突终末再生（数周）。',
+      bot: '<strong>终局（弛缓性瘫痪）：</strong>「油门被断」→ 肌纤维收不到兴奋信号 → 从眼肌/咽肌开始的对称性下行软瘫（复视、眼睑下垂、吞咽困难→膈肌麻痹），<strong>无热、神志清楚</strong>；恢复亦靠末梢再生。',
+      summary: '第 4 步一句话定全局：破伤风＝「抑制被解除（拆刹车）」→ 痉挛强直；肉毒中毒＝「兴奋传不出（断油门）」→ 弛缓软瘫！'
+    }
+  ];
+
+  function buildTetSVG(step) {
+    const blocked = step >= 3;
+    const retro = step >= 2;
+    const spastic = step === 4;
+    return `
+      <svg viewBox="0 0 460 296" role="img" aria-label="破伤风痉挛毒素作用于脊髓抑制性中间神经元示意图">
+        <!-- CNS Box -->
+        <rect x="8" y="8" width="444" height="156" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="18" y="27" font-size="11.8" font-weight="800" fill="#991b1b">中枢神经系统 CNS：脊髓前角 / 脑干</text>
+
+        <!-- Inhibitory Interneuron -->
+        <rect x="26" y="42" width="160" height="84" rx="14" fill="${blocked ? '#fee2e2' : '#dcfce7'}" stroke="${blocked ? '#dc2626' : '#16a34a'}" stroke-width="2"/>
+        <text x="106" y="64" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">抑制性中间神经元</text>
+        <text x="106" y="80" font-size="10.2" fill="#475569" text-anchor="middle">Inhibitory Interneuron</text>
+        <text x="106" y="100" font-size="11" font-weight="800" fill="${blocked ? '#dc2626' : '#15803d'}" text-anchor="middle">${blocked ? '轻链锌内肽酶阻断释放!' : '正常释放 Gly / GABA'}</text>
+        <text x="106" y="116" font-size="10" fill="#64748b" text-anchor="middle">${blocked ? '（刹车彻底失灵）' : '（刹车正常踩住）'}</text>
+
+        <!-- Synapse gap between Interneuron & Motor Neuron -->
+        ${blocked ? `
+          <line x1="194" y1="84" x2="254" y2="84" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <line x1="214" y1="70" x2="236" y2="98" stroke="#dc2626" stroke-width="3.2"/>
+          <line x1="236" y1="70" x2="214" y2="98" stroke="#dc2626" stroke-width="3.2"/>
+          <text x="225" y="114" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">无 Gly/GABA</text>
+        ` : `
+          <line x1="190" y1="84" x2="256" y2="84" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="212" cy="76" r="4" fill="#16a34a"/>
+          <circle cx="226" cy="84" r="4" fill="#16a34a"/>
+          <circle cx="240" cy="78" r="4" fill="#16a34a"/>
+          <text x="225" y="106" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Gly + GABA (−)</text>
+        `}
+
+        <!-- Motor Neuron Soma -->
+        <rect x="262" y="42" width="172" height="84" rx="14" fill="${spastic ? '#fecaca' : '#eff6ff'}" stroke="${spastic ? '#dc2626' : '#2563eb'}" stroke-width="2"/>
+        <text x="348" y="64" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">脊髓前角运动神经元</text>
+        <text x="348" y="80" font-size="10.2" fill="#475569" text-anchor="middle">Anterior Horn Motor Neuron</text>
+        <text x="348" y="102" font-size="11.2" font-weight="800" fill="${spastic ? '#dc2626' : '#1d4ed8'}" text-anchor="middle">${spastic ? '失控狂放电 ⚡⚡⚡' : (blocked ? '负反馈解除!' : '兴奋/抑制平衡')}</text>
+
+        <!-- Axon going down to Muscle + Retrograde Transport going UP -->
+        <line x1="348" y1="126" x2="348" y2="216" stroke="${spastic ? '#dc2626' : '#2563eb'}" stroke-width="4" class="${spastic ? 'anim-fire' : ''}"/>
+        <text x="358" y="182" font-size="10.5" font-weight="800" fill="${spastic ? '#dc2626' : '#1d4ed8'}">${spastic ? '高频冲动 ↓' : '正常指令 ↓'}</text>
+
+        ${retro ? `
+          <g class="anim-up">
+            <circle cx="326" cy="184" r="6" fill="#dc2626"/>
+            <text x="314" y="188" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="end">毒素逆行上行 ↑</text>
+          </g>
+        ` : ''}
+
+        <!-- Wound Entry Badge on Left Bottom -->
+        <rect x="14" y="176" width="194" height="44" rx="10" fill="${step >= 1 ? '#fff7ed' : '#f8fafc'}" stroke="${step >= 1 ? '#ea580c' : '#cbd5e1'}" stroke-width="1.5"/>
+        <text x="111" y="195" font-size="11" font-weight="800" fill="#9a3412" text-anchor="middle">${step >= 1 ? '厌氧深伤口（Eh &lt;50 mV）' : '无外源毒素'}</text>
+        <text x="111" y="211" font-size="10" fill="#64748b" text-anchor="middle">${step >= 1 ? '菌留伤口 · 游离毒素入末梢' : '正常生理基线'}</text>
+
+        <!-- Skeletal Muscle -->
+        <rect x="230" y="220" width="214" height="64" rx="12" fill="${spastic ? '#dc2626' : '#e2e8f0'}" stroke="${spastic ? '#7f1d1d' : '#64748b'}" stroke-width="2"/>
+        <text x="337" y="246" font-size="13" font-weight="800" fill="${spastic ? '#fff' : '#0f172a'}" text-anchor="middle">${spastic ? '骨骼肌：持续强直痉挛！' : '骨骼肌 Skeletal Muscle'}</text>
+        <text x="337" y="266" font-size="10.5" font-weight="700" fill="${spastic ? '#fee2e2' : '#475569'}" text-anchor="middle">${spastic ? 'Spastic Paralysis（牙关紧闭/角弓反张）' : '正常肌张力'}</text>
+      </svg>
+    `;
+  }
+
+  function buildBotSVG(step) {
+    const blocked = step >= 3;
+    const flaccid = step === 4;
+    const gutAbs = step >= 1;
+    const boundPns = step >= 2;
+    return `
+      <svg viewBox="0 0 460 296" role="img" aria-label="肉毒毒素阻断外周神经肌肉接头乙酰胆碱释放示意图">
+        <!-- Gut Absorption Box at Top -->
+        <rect x="8" y="8" width="444" height="66" rx="12" fill="${gutAbs ? '#eff6ff' : '#f8fafc'}" stroke="${gutAbs ? '#60a5fa' : '#cbd5e1'}" stroke-width="1.5"/>
+        <text x="20" y="28" font-size="11.8" font-weight="800" fill="#1e3a8a">消化道与血行途径（GI Tract → Blood）</text>
+        <text x="20" y="48" font-size="10.8" font-weight="700" fill="#334155">${gutAbs ? '毒素 + 无毒蛋白复合物 → 耐胃蛋白酶 → 小肠跨黏膜入血 → 达外周神经' : '正常生理基线：无外源肉毒毒素'}</text>
+        <text x="20" y="64" font-size="10" fill="#1d4ed8" font-weight="700">${boundPns ? '★ 关键特征：不沿轴突逆行上行，终站即外周接头！' : ''}</text>
+
+        <!-- Motor Nerve Terminal (PNS NMJ) -->
+        <rect x="18" y="88" width="424" height="114" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+        <text x="30" y="107" font-size="11.5" font-weight="800" fill="#1d4ed8">外周胆碱能神经末梢 / 神经肌肉接头（PNS · NMJ）</text>
+
+        <!-- Axon Terminal Bulb -->
+        <rect x="120" y="116" width="220" height="68" rx="16" fill="${blocked ? '#dbeafe' : '#dcfce7'}" stroke="${blocked ? '#2563eb' : '#16a34a'}" stroke-width="2"/>
+        <text x="230" y="138" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">突触前胆碱能末梢（ACh 小泡）</text>
+        <text x="230" y="156" font-size="10.8" font-weight="800" fill="${blocked ? '#dc2626' : '#15803d'}" text-anchor="middle">${blocked ? '轻链锌内肽酶裂解释放蛋白！' : (boundPns ? '重链结合唾液酸受体并内吞' : '正常释放乙酰胆碱 ACh')}</text>
+        <text x="230" y="172" font-size="10" fill="#475569" text-anchor="middle">${blocked ? '（油门线被剪断 · 无逆行运输）' : '（油门正常传导）'}</text>
+
+        <!-- Synaptic Cleft ACh Release -->
+        ${blocked ? `
+          <line x1="230" y1="184" x2="230" y2="218" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <line x1="216" y1="194" x2="244" y2="212" stroke="#dc2626" stroke-width="3.2"/>
+          <line x1="244" y1="194" x2="216" y2="212" stroke="#dc2626" stroke-width="3.2"/>
+          <text x="318" y="208" font-size="10.8" font-weight="800" fill="#dc2626">ACh 无法释放 ✗</text>
+        ` : `
+          <line x1="230" y1="184" x2="230" y2="218" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="215" cy="202" r="4" fill="#16a34a"/>
+          <circle cx="230" cy="208" r="4" fill="#16a34a"/>
+          <circle cx="245" cy="202" r="4" fill="#16a34a"/>
+          <text x="315" y="208" font-size="10.8" font-weight="800" fill="#15803d">ACh 正常释放 ✓</text>
+        `}
+
+        <!-- Skeletal Muscle -->
+        <rect x="86" y="220" width="288" height="64" rx="12" fill="${flaccid ? '#1e3a8a' : '#e2e8f0'}" stroke="${flaccid ? '#172554' : '#64748b'}" stroke-width="2"/>
+        <text x="230" y="246" font-size="13" font-weight="800" fill="${flaccid ? '#fff' : '#0f172a'}" text-anchor="middle">${flaccid ? '骨骼肌：松软无力、无法收缩！' : '骨骼肌 Skeletal Muscle'}</text>
+        <text x="230" y="266" font-size="10.5" font-weight="700" fill="${flaccid ? '#bfdbfe' : '#475569'}" text-anchor="middle">${flaccid ? 'Flaccid Paralysis（眼睑下垂/复视/吞咽与呼吸麻痹）' : '正常收缩'}</text>
+      </svg>
+    `;
+  }
+
+  function renderSim() {
+    document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === curStep));
+    document.getElementById('tet-svg-host').innerHTML = buildTetSVG(curStep);
+    document.getElementById('bot-svg-host').innerHTML = buildBotSVG(curStep);
+    document.getElementById('tet-detail').innerHTML = STEP_META[curStep].tet;
+    document.getElementById('bot-detail').innerHTML = STEP_META[curStep].bot;
+    document.getElementById('step-summary').textContent = STEP_META[curStep].summary;
+  }
+
+  function setStep(s) { curStep = s; renderSim(); }
+
+  function switchMode(m) {
+    document.getElementById('tab-sim').classList.toggle('active', m === 'sim');
+    document.getElementById('tab-memo').classList.toggle('active', m === 'memo');
+    document.getElementById('panel-sim').classList.toggle('active', m === 'sim');
+    document.getElementById('panel-memo').classList.toggle('active', m === 'memo');
+    document.getElementById('tab-sim').setAttribute('aria-selected', String(m === 'sim'));
+    document.getElementById('tab-memo').setAttribute('aria-selected', String(m === 'memo'));
+  }
+
+  const QUIZ = [
+    {
+      stem: '1. Both tetanospasmin and botulinum toxin have zinc endopeptidase light chains, yet one causes spastic paralysis and the other causes flaccid paralysis. What determines this opposite outcome?（破伤风与肉毒毒素轻链均为锌内肽酶，为何瘫痪类型完全相反？）',
+      opts: [
+        'A. Tetanospasmin travels retrogradely to CNS inhibitory interneurons blocking glycine/GABA ("brake removed"), whereas botulinum toxin stays at peripheral cholinergic terminals blocking acetylcholine ("accelerator cut")',
+        'B. Tetanospasmin acts on skeletal muscle directly, whereas botulinum toxin destroys sensory nerves in the spinal cord',
+        'C. Botulinum toxin travels retrogradely to the brainstem blocking GABA, whereas tetanospasmin blocks ACh at the neuromuscular junction',
+        'D. Tetanospasmin is heat-stable and resists pepsin, whereas botulinum toxin is destroyed by gastric acid'
+      ],
+      ans: 0,
+      expl: 'A 正确。两毒素分岔点在于「走不走（逆行上行 vs 留外周接头）」与「靶细胞/递质不同」：破伤风阻断中枢抑制性递质甘氨酸/GABA → 痉挛性麻痹；肉毒阻断外周兴奋性递质 ACh → 弛缓性麻痹。'
+    },
+    {
+      stem: '2. Why is botulinum toxin able to cause fatal food-borne poisoning after oral ingestion, whereas tetanospasmin is inactive orally?（为何肉毒毒素可经口致死而破伤风痉挛毒素口服无效？）',
+      opts: [
+        'A. Botulinum toxin withstands boiling at 100 °C for 2 hours',
+        'B. Botulinum toxin forms a complex with non-toxic proteins that resists gastric acid and pepsin digestion, whereas free tetanospasmin is rapidly destroyed by intestinal proteases',
+        'C. Tetanospasmin cannot bind any receptor in human cells unless mixed with bile',
+        'D. Botulinum toxin is a lipid polysaccharide rather than a protein'
+      ],
+      ans: 1,
+      expl: 'B 正确。两种毒素本身都不耐热，但肉毒毒素与无毒蛋白形成复合物从而抵抗胃蛋白酶消化并经小肠吸收；破伤风毒素为游离毒素，易被肠道蛋白酶破坏。'
+    },
+    {
+      stem: '3. Which pairing of genetic locus, clinical consciousness, and #1 emergency priority is COMPLETELY ACCURATE for tetanus vs. food-borne botulism?（关于破伤风与食源性肉毒中毒的基因定位、患者意识状态及第一顺位急救，哪项全对？）',
+      opts: [
+        'A. Tetanus: chromosomal, deep coma, penicillin first; Botulism: plasmid, high fever, surgery first',
+        'B. Tetanus: non-conjugative plasmid, clear sensorium, antitoxin before antibiotics; Botulism: chromosomal (types C/D phage), clear sensorium without fever, mechanical ventilation first',
+        'C. Both are phage-encoded, cause rapid coma, and confer lifelong protective antibody after recovery',
+        'D. Both require waiting for anaerobic blood culture before starting antitoxin or ventilation'
+      ],
+      ans: 1,
+      expl: 'B 正确。破伤风毒素为非接合质粒编码、患者神志清楚、先给抗毒素再杀菌；肉毒毒素为染色体编码（C/D 噬菌体编码）、无热且神志清楚、急救第一顺位为机械通气支持（加洗胃/抗菌与 A/B/E 三价抗血清）。'
+    }
+  ];
+
+  let answered = {};
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = answered[qi];
+      const done = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.opts.map((op, oi) => {
+              let cls = 'opt-btn';
+              if (done) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${done ? 'disabled' : ''} onclick="pickOpt(${qi}, ${oi})">${op}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${done ? 'show ' + (isOk ? 'ok' : 'no') : ''}">${done ? (isOk ? '✓ 回答正确！' : '✗ 回答有误。') + q.expl : ''}</div>
+        </div>
+      `;
+    }).join('');
+    const totalDone = Object.keys(answered).length;
+    const totalOk = Object.keys(answered).filter(k => answered[k] === QUIZ[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${totalDone} / ${QUIZ.length} · 答对 ${totalOk}`;
+  }
+
+  function pickOpt(qi, oi) { answered[qi] = oi; renderQuiz(); }
+  function resetQuiz() { answered = {}; renderQuiz(); }
+
+  renderSim();
+  renderQuiz();
+</script>
+</body>
+</html>

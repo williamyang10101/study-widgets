@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch08 抗心律失常药与心肌动作电位 · Antiarrhythmics &amp; Cardiac Action Potential</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #4338ca 0%, #2563eb 55%, #0d9488 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 54px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 10.8px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-green { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 720px; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .metric-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .metric-box .m-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .metric-box .m-val { font-size: 14.2px; font-weight: 800; margin-top: 3px; }
+  .m-up { color: #dc2626; }
+  .m-down { color: #2563eb; }
+  .m-ok { color: #15803d; }
+  .m-warn { color: #b45309; }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .info-panel.theme-red { border-color: var(--red); background: var(--red-soft); }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-green { border-color: var(--green); background: var(--green-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .bridge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .bridge-card {
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 13.3px;
+  }
+  .bridge-card strong { display: block; color: #1e3a8a; margin-bottom: 4px; font-size: 14px; }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch08 心肌电生理与抗心律失常拓展互动图</div>
+    <h1>Ch08 抗心律失常药与心肌动作电位形变</h1>
+    <p class="subtitle">Antiarrhythmic Classes I–IV &amp; Adenosine Action Potential Simulator — 实时观察快反应心室肌（0–4 相）与慢反应窦房结/房室结曲线如何随药物形变，一键串联 Ch08 维拉帕米、β 阻滞剂与伊伐布雷定</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 心室肌快反应 AP（左）+ 窦房结慢反应 AP（右）实时形变对比</span>
+      <span class="pill" id="active-pill">Class IV · 非二氢吡啶 CCB</span>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+    <div class="svg-box" id="svg-host"></div>
+    <div class="metrics-grid" id="metrics-grid"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>代表药与通道靶点 Drugs &amp; Ion Channel</b>
+          <div id="i-drugs"></div>
+        </div>
+        <div class="info-card">
+          <b>动作电位与心电图改变 AP &amp; ECG Effect</b>
+          <div id="i-mech"></div>
+        </div>
+        <div class="info-card">
+          <b>临床适应证与核心不良反应 Uses &amp; Adverse Effects</b>
+          <div id="i-side"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 精准对接 SNU212 Ch08 课件电生理考点</span>
+      <span class="pill">4 个高频考药桥接</span>
+    </div>
+    <div class="bridge-grid">
+      <div class="bridge-card">
+        <strong>Verapamil / Diltiazem（Class IV）</strong>
+        Ch08 §11 必背：心脏选择性 L 型 Ca²⁺ 通道阻滞剂（区别于扩血管的二氢吡啶类 `-dipine`），阻断心肌 2 相平台期并减慢 SA/AV 结传导，故维拉帕米亦作抗心律失常药！
+      </div>
+      <div class="bridge-card">
+        <strong>β-Blockers（Class II）与 Sotalol</strong>
+        Ch08 §13：阻断心脏 β₁ → ↓cAMP → 减慢 SA 结 4 相自发去极化与 AV 结传导（抗交感心律失常）；其中水溶性 CANS 里的 <strong>Sotalol</strong> 还兼有 Class III 阻断 K⁺ 通道延长 QT 效应。
+      </div>
+      <div class="bridge-card">
+        <strong>Ivabradine（SA 结 If 阻断）</strong>
+        Ch08 §26：选择性堵窦房结 f 通道（If 电流），压平 4 相舒张期去极化斜率单纯降心率，不影响收缩力；只对窦性心律（HR &gt; 75, LVEF &lt; 35%）有效，房颤无效！
+      </div>
+      <div class="bridge-card">
+        <strong>Digoxin（迷走神经增强）</strong>
+        Ch08 §23：除抑 Na⁺/K⁺-ATPase 正性肌力外，还增强副交感迷走张力（M₂ → ↓cAMP）减慢 AV 结传导，用于心衰合并房颤控室率；低血钾极易诱发室性心律失常中毒！
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CLASSES = [
+    {
+      id: 'c1a',
+      btnTitle: 'Class Ia（中度 Na⁺）',
+      btnSub: '奎尼丁/普鲁卡因胺 · APD↑',
+      activeCls: 'active-blue',
+      themeCls: '',
+      pill: 'Class Ia · 中度阻断 Na⁺ + 阻 K⁺',
+      title: 'VW Class Ia · 中度 Na⁺ 通道阻滞剂（APD 延长）',
+      role: '快反应心肌 0 相减慢 + 3 相延长',
+      drugs: 'Quinidine（奎尼丁）、Procainamide（普鲁卡因胺）、Disopyramide（丙吡胺）。中度结合开放态电压门控 Na⁺ 通道，同时轻中度阻断延迟整流 K⁺ 通道。',
+      mech: '左图心室肌：0 相去极化斜率中度变缓（传导减慢、QRS 轻度增宽），且因同时阻断 K⁺ 外流，3 相复极延迟 → 动作电位时程（APD）、有效不应期（ERP）与 QT 间期均明显延长！',
+      side: '适应证：房性及室性心律失常。不良反应：延长 QT 诱发尖端扭转型室速（Torsades de Pointes）；奎尼丁金鸡纳反应/血小板减少；普鲁卡因胺可致药物性狼疮；丙吡胺抗胆碱与负性肌力。',
+      ion: '↓ INa（中度）+ ↓ IK', ionCls: 'm-down',
+      p0: '中度减慢（QRS ↑）', p0Cls: 'm-warn',
+      apd: '↑ 延长（QT ↑↑）', apdCls: 'm-up',
+      node: '基本无直接慢反应抑制', nodeCls: 'm-ok',
+      se: '尖端扭转型室速 (TdP)', seCls: 'm-up',
+      accent: '#2563eb',
+      // Ventricular path: x=50..410, y=310 (-90mV) to y=90 (+30mV)
+      ventPath: 'M 55 310 L 105 310 L 146 112 L 160 138 L 285 152 L 352 310 L 420 310',
+      ventNote: '0 相中度变缓 + APD/QT 延长 →',
+      // Nodal path unchanged from baseline
+      nodalPath: 'M 510 280 L 585 225 Q 618 115 645 140 Q 672 175 695 280 L 770 225 Q 803 115 830 140 Q 857 175 880 280',
+      nodalNote: '主要作用于快反应心室/心房肌'
+    },
+    {
+      id: 'c1b',
+      btnTitle: 'Class Ib（轻度 Na⁺）',
+      btnSub: '利多卡因 · APD↓ 缺血优先',
+      activeCls: 'active-teal',
+      themeCls: 'theme-teal',
+      pill: 'Class Ib · 快解离 Na⁺ 阻滞（APD 缩短）',
+      title: 'VW Class Ib · 轻度快解离 Na⁺ 通道阻滞剂（缩短 APD）',
+      role: '缺血室性心律失常首选（心梗后）',
+      drugs: 'Lidocaine（利多卡因，IV；见 Ch10 局麻药同源）、Mexiletine（美西律，口服）。优先结合失活态 Na⁺ 通道且解离极快，选择性靶向除极/缺血心肌。',
+      mech: '左图心室肌：正常心肌 0 相几乎不变，但通过抑制平台期少量持续内向 Na⁺ 电流，使 2–3 相提前复极 → 动作电位时程（APD）和 QT 间期缩短！',
+      side: '适应证：急性心肌梗死或洋地黄中毒后的室性心动过速/室颤（几乎不用于房性心律失常）。不良反应：中枢神经毒性（头晕、嗜睡、抽搐）、心血管抑制（高剂量）。',
+      ion: '↓ INa（失活态/快解离）', ionCls: 'm-down',
+      p0: '正常心肌几乎不变', p0Cls: 'm-ok',
+      apd: '↓ 缩短（不延 QT！）', apdCls: 'm-ok',
+      node: '几乎无影响', nodeCls: 'm-ok',
+      se: '中枢神经毒性（抽搐）', seCls: 'm-warn',
+      accent: '#0d9488',
+      ventPath: 'M 55 310 L 105 310 L 122 104 L 138 134 L 210 154 L 258 310 L 420 310',
+      ventNote: '← APD 明显缩短（选择性作用于缺血组织）',
+      nodalPath: 'M 510 280 L 585 225 Q 618 115 645 140 Q 672 175 695 280 L 770 225 Q 803 115 830 140 Q 857 175 880 280',
+      nodalNote: '对慢反应窦房结影响极小'
+    },
+    {
+      id: 'c1c',
+      btnTitle: 'Class Ic（强效 Na⁺）',
+      btnSub: '氟卡尼 · 0 相最慢 QRS↑↑',
+      activeCls: 'active-red',
+      themeCls: 'theme-red',
+      pill: 'Class Ic · 强效慢解离 Na⁺ 阻滞',
+      title: 'VW Class Ic · 强效 Na⁺ 通道阻滞剂（0 相斜率骤降）',
+      role: '无结构性心脏病之房颤/SVT 转律',
+      drugs: 'Flecainide（氟卡尼）、Propafenone（普罗帕酮）。与 Na⁺ 通道解离最慢，对传导速度抑制最强！',
+      mech: '左图心室肌：0 相上升斜率显著变缓（Vmax 暴跌 → 心电图 QRS 明显增宽），而 3 相复极与动作电位总时程（APD）几乎不变。',
+      side: '适应证：无结构性心脏病患者的阵发性房颤转复与折返性 SVT。严禁用于心肌梗死后或结构性心脏病/心衰患者（CAST 试验致室性心律失常死亡率显著升高！）。',
+      ion: '↓↓ INa（最强最慢解离）', ionCls: 'm-up',
+      p0: '↓↓ 显著变缓（QRS ↑↑）', p0Cls: 'm-up',
+      apd: '↔ 基本不变', apdCls: 'm-ok',
+      node: '轻度减慢传导', nodeCls: 'm-warn',
+      se: '致心律失常（心梗/心衰禁用！）', seCls: 'm-up',
+      accent: '#dc2626',
+      ventPath: 'M 55 310 L 105 310 L 170 124 L 184 146 L 266 154 L 306 310 L 420 310',
+      ventNote: '0 相显著倾斜变慢（QRS↑↑），APD 基本不变',
+      nodalPath: 'M 510 280 L 585 225 Q 618 115 645 140 Q 672 175 695 280 L 770 225 Q 803 115 830 140 Q 857 175 880 280',
+      nodalNote: '主要抑浦肯野/心室肌快 Na⁺ 通道'
+    },
+    {
+      id: 'c2',
+      btnTitle: 'Class II（β 阻滞剂）',
+      btnSub: '阻心脏 β₁ · 压平 4 相斜率',
+      activeCls: 'active-green',
+      themeCls: 'theme-green',
+      pill: 'Class II · β₁ 受体拮抗剂（Ch08 §13）',
+      title: 'VW Class II · β 受体阻滞剂（抑制慢反应节点）',
+      role: '室率控制 · 降低心梗/HFrEF 死亡率',
+      drugs: '℞ Bisoprolol、℞ Metoprolol、℞ Esmolol（极短效 IV）、℞ Atenolol、℞ Propranolol、℞ Carvedilol（Ch08 §13/§22 核心药）。',
+      mech: '右图窦房结/房室结：阻断心脏 β₁ → ↓cAMP → 减少 4 相 If 与 Ca²⁺ 内流 → 显著压平窦房结 4 相自发去极化斜率（心率↓）并延长房室结不应期（PR 间期↑）；左图心室肌 AP 形状基本不变。',
+      side: '适应证：房颤/房扑室率控制、交感亢进型心律失常、心梗后与 HFrEF 降死亡率。副作用（Ch08 §13）：心动过缓、AV 阻滞、支气管收缩（哮喘忌非选择性）、四肢发冷、掩盖低血糖！',
+      ion: 'β₁ 阻断 → ↓cAMP → ↓If / ICa', ionCls: 'm-down',
+      p0: '心室肌基本不变', p0Cls: 'm-ok',
+      apd: '心室肌基本不变', apdCls: 'm-ok',
+      node: '↓↓ 4 相变平 · AV 传导↓ (PR↑)', nodeCls: 'm-down',
+      se: '心动过缓 / 支气管收缩 / 掩盖低血糖', seCls: 'm-warn',
+      accent: '#16a34a',
+      ventPath: 'M 55 310 L 105 310 L 122 100 L 138 132 L 245 148 L 298 310 L 420 310',
+      ventNote: '心室肌动作电位外形基本不变（重点看右图！）',
+      nodalPath: 'M 510 280 L 635 225 Q 672 135 700 152 Q 730 185 756 280 L 882 228',
+      nodalNote: '4 相斜率明显变平 → 达阈延迟、心率↓、PR↑'
+    },
+    {
+      id: 'c3',
+      btnTitle: 'Class III（K⁺ 阻滞）',
+      btnSub: '胺碘酮/索他洛尔 · 3 相显著延长',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: 'Class III · K⁺ 通道阻滞（APD / QT ↑↑）',
+      title: 'VW Class III · K⁺ 通道阻滞剂（延长 3 相复极与不应期）',
+      role: '广谱抗房颤/室速（延长 ERP）',
+      drugs: 'Amiodarone（胺碘酮，极长半衰期且兼有 I/II/IV 效应）、℞ Sotalol（索他洛尔，Ch08 CANS 水溶性 β 阻滞剂兼 Class III 活性）。',
+      mech: '左图心室肌：阻断外向延迟整流 K⁺ 通道（IKr）→ 3 相复极大幅延迟 → 动作电位时程（APD）、有效不应期（ERP）与 QT 间期显著延长（打断折返环），0 相斜率基本不受影响！',
+      side: '适应证：危及生命的室速/室颤、难治性房颤复律与维持。副作用：索他洛尔延长 QT 致尖端扭转型室速（低血钾时剧增！）；胺碘酮 TdP 风险最低，但可致肺纤维化、甲亢/甲减、角膜微沉积、蓝灰光敏皮肤、肝损且抑 P-gp/CYP。',
+      ion: '↓↓ IK（外向 K⁺ 通道阻断）', ionCls: 'm-up',
+      p0: '几乎不变（QRS 不宽）', p0Cls: 'm-ok',
+      apd: '↑↑↑ 显著延长（ERP/QT ↑↑）', apdCls: 'm-up',
+      node: '轻中度减慢（胺碘酮/索他洛尔）', nodeCls: 'm-warn',
+      se: 'QT 延长/TdP · 胺碘酮肺/甲状腺毒', seCls: 'm-up',
+      accent: '#7c3aed',
+      ventPath: 'M 55 310 L 105 310 L 122 100 L 138 132 L 296 154 L 386 310 L 420 310',
+      ventNote: '3 相复极大推迟 → APD、ERP 与 QT 显著拉长 →',
+      nodalPath: 'M 510 280 L 605 225 Q 642 125 674 148 Q 710 185 740 280 L 845 225',
+      nodalNote: '不应期延长，抑制折返冲动'
+    },
+    {
+      id: 'c4',
+      btnTitle: 'Class IV（非 DHP CCB）',
+      btnSub: '维拉帕米/地尔硫䓬 · 阻 L-Ca²⁺',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: 'Class IV · 心脏选择性 CCB（Ch08 §11）',
+      title: 'VW Class IV · 非二氢吡啶钙通道阻滞剂（维拉帕米 / 地尔硫䓬）',
+      role: '减慢 SA/AV 结传导 · SVT/房颤控率',
+      drugs: '℞ Verapamil（维拉帕米，苯烷胺类，Ch08 §11 明标亦作抗心律失常药）、℞ Diltiazem（地尔硫䓬，苯并硫氮䓬类）。注意：二氢吡啶类（氨氯地平）无抗心律失常作用！',
+      mech: '阻断心肌与传导节点 L 型电压门控 Ca²⁺ 通道：① 右图 SA/AV 结（0 相全靠 L 型 Ca²⁺ 内流！）→ 0 相幅低坡缓、4 相变平、AV 传导显著减慢（PR ↑↑）；② 左图心室肌 → 2 相平台期略压低（负性肌力）。',
+      side: '适应证：阵发性室上性心动过速（SVT）预防/控制、房颤/房扑室率控制、高血压与心绞痛。不良反应：心动过缓、房室传导阻滞、便秘（维拉帕米常见）、外周水肿；负性肌力故避免用于 HFrEF，且避免与 β 阻滞剂盲目联用；西柚汁（CYP3A4）增强效应。',
+      ion: '↓↓ ICa-L（L 型 Ca²⁺ 通道）', ionCls: 'm-down',
+      p0: '慢反应节点 0 相显著变缓', p0Cls: 'm-down',
+      apd: '心室 2 相平台期轻度压低', apdCls: 'm-warn',
+      node: '↓↓↓ 强力抑制 SA/AV 结 (PR↑↑)', nodeCls: 'm-down',
+      se: 'AV 阻滞 / 便秘 / 负性肌力（忌 HFrEF）', seCls: 'm-up',
+      accent: '#d97706',
+      ventPath: 'M 55 310 L 105 310 L 122 104 L 138 150 L 236 172 L 284 310 L 420 310',
+      ventNote: '2 相 L 型 Ca²⁺ 平台期略压低（负性肌力）',
+      nodalPath: 'M 510 280 L 632 225 Q 674 155 708 172 Q 742 204 768 280 L 890 232',
+      nodalNote: '节点 0 相坡缓幅低 + 4 相变平 → AV 传导↓↓'
+    },
+    {
+      id: 'aden',
+      btnTitle: '腺苷 Adenosine',
+      btnSub: '开 K⁺ 超极化 · 瞬断 AV 结',
+      activeCls: 'active-blue',
+      themeCls: '',
+      pill: '非 VW 分类 · 腺苷（+ 伊伐布雷定对照）',
+      title: '腺苷 · Adenosine（快速静脉弹丸终止折返性 SVT）',
+      role: '急性折返性 SVT 一线首选（t½ < 10 s）',
+      drugs: 'Adenosine（腺苷，仅限快速静脉推注 + 盐水冲管，半衰期不足 10 秒）。对照 Ch08 §26 的 Ivabradine（伊伐布雷定仅阻断 SA 结 If 压平 4 相，不超极化、不阻 AV 结）。',
+      mech: '右图 AV/SA 结：激动腺苷 A₁ 受体（Gi）→ 开放外向 K⁺ 通道（IK,ACh）同时抑制 cAMP 与 Ca²⁺ 内流 → 细胞膜深度超极化（静息电位下移）并暂时完全阻断房室结传导，一瞬间打断房室折返环！',
+      side: '适应证：急性阵发性室上性心动过速（PSVT）转复为窦律。副作用（极短暂但明显）：面部潮红、胸闷气短、短暂心脏停搏感、低血压、支气管痉挛（哮喘患者禁用！茶碱/咖啡因竞争拮抗腺苷受体使其失效）。',
+      ion: '↑↑ IK(ACh) + ↓ ICa（A₁-Gi）', ionCls: 'm-down',
+      p0: '心室肌无明显作用', p0Cls: 'm-ok',
+      apd: '心房略缩短', apdCls: 'm-ok',
+      node: '↓↓↓ 深度超极化 + 瞬时 AV 阻断', nodeCls: 'm-up',
+      se: '潮红/胸闷/短暂停搏 · 哮喘禁用', seCls: 'm-up',
+      accent: '#0284c7',
+      ventPath: 'M 55 310 L 105 310 L 122 100 L 138 132 L 245 148 L 298 310 L 420 310',
+      ventNote: '对心室肌快反应动作电位几乎无影响',
+      nodalPath: 'M 510 318 L 690 292 L 775 245 Q 815 162 848 180 Q 875 210 895 295',
+      nodalNote: '深度超极化（下移至 −75 mV）→ 瞬时阻断 AV 结！'
+    }
+  ];
+
+  let activeId = 'c4';
+
+  function buildApSvg(c) {
+    const baseVent = 'M 55 310 L 105 310 L 122 100 L 138 132 L 245 148 L 298 310 L 420 310';
+    const baseNodal = 'M 510 280 L 585 225 Q 618 115 645 140 Q 672 175 695 280 L 770 225 Q 803 115 830 140 Q 857 175 880 280';
+
+    return `
+    <svg viewBox="0 0 940 390" aria-label="心室肌快反应与窦房结慢反应动作电位动态对比图">
+      <rect x="0" y="0" width="940" height="390" rx="12" fill="#fbfdff"/>
+
+      <!-- LEFT GRAPH: FAST RESPONSE VENTRICULAR AP -->
+      <rect x="14" y="14" width="444" height="362" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="30" y="38" font-size="13.5" font-weight="800" fill="#0f172a">左图 · 心室肌快反应动作电位 (Phase 0–4)</text>
+      <text x="30" y="56" font-size="10.8" fill="#64748b">灰虚线 = 用药前基线 ｜ 彩实线 = 当前药物形变效果</text>
+
+      <!-- Axes Left -->
+      <line x1="55" y1="80" x2="55" y2="335" stroke="#94a3b8" stroke-width="1.6"/>
+      <line x1="55" y1="335" x2="435" y2="335" stroke="#94a3b8" stroke-width="1.6"/>
+      <line x1="55" y1="150" x2="435" y2="150" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="48" y="102" text-anchor="end" font-size="10" fill="#64748b">+30</text>
+      <text x="48" y="154" text-anchor="end" font-size="10" fill="#64748b">0 mV</text>
+      <text x="48" y="314" text-anchor="end" font-size="10" fill="#64748b">−90</text>
+      <text x="430" y="352" text-anchor="end" font-size="10.5" fill="#64748b">时间 Time (ms)</text>
+
+      <!-- Phase labels -->
+      <text x="92" y="218" font-size="10.5" font-weight="800" fill="#475569">0相 Na⁺内流</text>
+      <text x="142" y="114" font-size="10" font-weight="700" fill="#64748b">1相 Ito</text>
+      <text x="184" y="128" font-size="10.5" font-weight="800" fill="#b45309">2相 L-Ca²⁺平台</text>
+      <text x="278" y="220" font-size="10.5" font-weight="800" fill="#6d28d9">3相 K⁺外流</text>
+      <text x="372" y="298" font-size="10.5" font-weight="700" fill="#475569">4相 静息</text>
+
+      <!-- Baseline & Active Curves Left -->
+      <path d="${baseVent}" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="6 4"/>
+      <path d="${c.ventPath}" fill="none" stroke="${c.accent}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="30" y="344" width="320" height="24" rx="7" fill="#f8fafc" stroke="${c.accent}" stroke-width="1.3"/>
+      <text x="40" y="360" font-size="10.8" font-weight="800" fill="${c.accent}">${c.ventNote}</text>
+
+      <!-- RIGHT GRAPH: SLOW RESPONSE SA/AV NODE AP -->
+      <rect x="474" y="14" width="452" height="362" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="490" y="38" font-size="13.5" font-weight="800" fill="#0f172a">右图 · 窦房结/房室结慢反应 AP (SA / AV Node)</text>
+      <text x="490" y="56" font-size="10.8" fill="#64748b">4 相 If 舒张期去极化 → 0 相 L 型 Ca²⁺ 上升 → 3 相 K⁺ 复极</text>
+
+      <!-- Axes Right -->
+      <line x1="510" y1="80" x2="510" y2="335" stroke="#94a3b8" stroke-width="1.6"/>
+      <line x1="510" y1="335" x2="908" y2="335" stroke="#94a3b8" stroke-width="1.6"/>
+      <line x1="510" y1="225" x2="908" y2="225" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="504" y="140" text-anchor="end" font-size="10" fill="#64748b">+10</text>
+      <text x="504" y="229" text-anchor="end" font-size="10" fill="#dc2626">−40 阈</text>
+      <text x="504" y="284" text-anchor="end" font-size="10" fill="#64748b">−60</text>
+      <text x="904" y="352" text-anchor="end" font-size="10.5" fill="#64748b">时间 Time (ms)</text>
+
+      <!-- Phase labels Right -->
+      <text x="524" y="268" font-size="10" font-weight="800" fill="#16a34a">4相 If/Ca²⁺</text>
+      <text x="598" y="112" font-size="10" font-weight="800" fill="#b45309">0相 L-Ca²⁺</text>
+      <text x="680" y="176" font-size="10" font-weight="800" fill="#6d28d9">3相 K⁺</text>
+
+      <!-- Baseline & Active Curves Right -->
+      <path d="${baseNodal}" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="6 4"/>
+      <path d="${c.nodalPath}" fill="none" stroke="${c.accent}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="490" y="344" width="335" height="24" rx="7" fill="#f8fafc" stroke="${c.accent}" stroke-width="1.3"/>
+      <text x="500" y="360" font-size="10.8" font-weight="800" fill="${c.accent}">${c.nodalNote}</text>
+    </svg>`;
+  }
+
+  function renderMain() {
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    CLASSES.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (c.id === activeId ? ' ' + c.activeCls : '');
+      btn.innerHTML = `<span>${c.btnTitle}</span><small>${c.btnSub}</small>`;
+      btn.onclick = () => { activeId = c.id; renderMain(); };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = CLASSES.find((c) => c.id === activeId) || CLASSES[0];
+    document.getElementById('active-pill').textContent = cur.pill;
+    document.getElementById('svg-host').innerHTML = buildApSvg(cur);
+
+    document.getElementById('metrics-grid').innerHTML = `
+      <div class="metric-box"><div class="m-label">靶离子流 Ion Current</div><div class="m-val ${cur.ionCls}">${cur.ion}</div></div>
+      <div class="metric-box"><div class="m-label">0 相速率 Phase 0</div><div class="m-val ${cur.p0Cls}">${cur.p0}</div></div>
+      <div class="metric-box"><div class="m-label">时程 APD / QT</div><div class="m-val ${cur.apdCls}">${cur.apd}</div></div>
+      <div class="metric-box"><div class="m-label">SA / AV 节点传导</div><div class="m-val ${cur.nodeCls}">${cur.node}</div></div>
+      <div class="metric-box"><div class="m-label">核心警示 Adverse Risk</div><div class="m-val ${cur.seCls}">${cur.se}</div></div>
+    `;
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-drugs').textContent = cur.drugs;
+    document.getElementById('i-mech').textContent = cur.mech;
+    document.getElementById('i-side').textContent = cur.side;
+  }
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why is verapamil (Class IV, Ch08 §11) effective as an anti-dysrhythmic for supraventricular tachycardias whereas amlodipine is NOT?（为何维拉帕米可作抗心律失常药而氨氯地平不能？）',
+      options: [
+        'A. Verapamil is a cardioselective L-type Ca²⁺ channel blocker that slows SA and AV nodal phase 0 depolarisation and conduction, whereas amlodipine is a vascular-selective dihydropyridine CCB',
+        'B. Verapamil blocks fast Na⁺ channels in phase 0 of ventricular myocytes (Class Ic)',
+        'C. Amlodipine blocks cardiac K⁺ channels and prolongs the QT interval',
+        'D. Verapamil activates cardiac β₁ receptors to accelerate AV conduction'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch08 §11）：维拉帕米（苯烷胺类）与地尔硫䓬（苯并硫氮䓬类）具心脏选择性，阻断窦房结/房室结 L 型 Ca²⁺ 通道显著减慢节点传导；氨氯地平等二氢吡啶类主要扩张血管平滑肌，不减慢房室传导！'
+    },
+    {
+      stem: '2. Which antiarrhythmic class (Class I–IV) markedly prolongs Phase 3 repolarisation, APD and the QT interval by blocking outward K⁺ channels (carrying a Torsades de Pointes risk, especially in hypokalaemia)?（哪一类抗心律失常药通过阻断 K⁺ 外流显著延长 3 相复极、APD 与 QT 间期？）',
+      options: [
+        'A. Class Ib (lidocaine — shortens APD)',
+        'B. Class Ic (flecainide — slows phase 0 without changing APD)',
+        'C. Class III (amiodarone, sotalol — K⁺ channel blockade prolonging phase 3, APD, ERP and QT)',
+        'D. Ivabradine (selectively blocks SA node If current only)'
+      ],
+      ans: 2,
+      exp: '正确选 C：Class III（胺碘酮、索他洛尔）阻断复极 K⁺ 通道（IKr）显著延长 3 相复极、APD、ERP 与 QT 间期；注意索他洛尔（亦在 Ch08 水溶性 CANS β 阻滞剂口诀中）在低血钾时极易诱发尖端扭转型室速！'
+    },
+    {
+      stem: '3. Compare ivabradine (Ch08 §26) and adenosine on slow-response nodal cells: which statement is 100% CORRECT?（对比伊伐布雷定与腺苷对慢反应节点细胞的作用，哪项完全正确？）',
+      options: [
+        'A. Both drugs are used first-line to terminate atrial fibrillation',
+        'B. Ivabradine selectively blocks SA node If channels to flatten phase 4 slope (sinus rhythm only, HR > 75 & LVEF < 35%, no contractility loss), whereas adenosine activates A₁ receptors opening K⁺ channels to hyperpolarise and transiently block the AV node (terminating PSVT; avoid in asthma)',
+        'C. Adenosine is an oral maintenance drug for chronic HFrEF lasting 24 hours',
+        'D. Ivabradine markedly depresses myocardial contractility and blood pressure like verapamil'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch08 §26 + 电生理）：伊伐布雷定仅阻窦房结 If 压平 4 相斜率、不降收缩力且房颤无效；腺苷经 A₁-Gi 开 K⁺ 通道深度超极化瞬时阻断房室结（t½ < 10 s），急诊转复折返性 SVT，哮喘禁用！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderMain();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

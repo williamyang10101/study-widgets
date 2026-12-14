@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch08 RAAS 肾素–血管紧张素–醛固酮系统药物靶点 · RAAS Drug Targets</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 58%, #4338ca 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 54px;
+    padding: 9px 11px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-slate { border-color: #475569; background: #f1f5f9; color: #0f172a; }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 720px; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .metric-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .metric-box .m-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .metric-box .m-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .m-up { color: #dc2626; }
+  .m-down { color: #2563eb; }
+  .m-ok { color: #15803d; }
+  .m-warn { color: #b45309; }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-slate { border-color: #64748b; background: #f8fafc; }
+  .info-panel.theme-red { border-color: var(--red); background: var(--red-soft); }
+  .info-panel.theme-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .rule-btn {
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rule-btn strong { display: block; font-size: 13.5px; }
+  .rule-btn small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .rule-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .rule-detail {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 13.8px;
+  }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch08 互动图解（L21–L25）</div>
+    <h1>Ch08 RAAS 肾素–血管紧张素系统药物靶点</h1>
+    <p class="subtitle">RAAS Cascade &amp; Glomerular Arteriole Haemodynamics — 一键切换 5 类 RAAS 阻断药，直观看懂缓激肽干咳、出球小动脉舒张与 GFR、血钾升高及临床安全红线</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. RAAS 级联 + 肾小球入/出球小动脉交互图</span>
+      <span class="pill" id="active-pill">ACE 抑制剂 · ACEi</span>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+    <div class="svg-box" id="svg-host"></div>
+    <div class="metrics-grid" id="metrics-grid"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>代表药与定位 Representative Drugs</b>
+          <div id="i-drugs"></div>
+        </div>
+        <div class="info-card">
+          <b>分子机制与肾小球效应 Mechanism &amp; Renal Effect</b>
+          <div id="i-mech"></div>
+        </div>
+        <div class="info-card">
+          <b>关键不良反应与禁忌 Key Adverse Effects &amp; Contraindications</b>
+          <div id="i-side"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 临床处方与监测四大铁律（NICE NG136 / NG106）</span>
+      <span class="pill">高频病例得分点</span>
+    </div>
+    <div class="rule-grid" id="rule-grid"></div>
+    <div class="rule-detail" id="rule-detail"></div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const MODES = [
+    {
+      id: 'acei',
+      btnTitle: 'ACEi（-pril）',
+      btnSub: '抑 ACE · 缓激肽↑干咳',
+      activeCls: 'active-red',
+      themeCls: 'theme-red',
+      pill: 'ACE 抑制剂 · ACEi',
+      title: '血管紧张素转换酶抑制剂 · ACE Inhibitors (-pril)',
+      role: 'NICE Step 1（T2DM / <55 非黑人）· HFrEF 一线',
+      drugs: '℞ Captopril、℞ Ramipril、℞ Enalapril、℞ Lisinopril、Perindopril（口服；心衰一线与 β 阻滞剂联用降死亡率）。',
+      mech: '抑制肺毛细血管 ACE（阻断 Ang I 切去 His-Leu 生成 Ang II）→ ① 外周小动脉舒张（↓ TPR）；② 肾上腺醛固酮↓（排钠排水、保钾）；③ 扩张肾小球出球小动脉（AT₁ 作用解除）→ 降低肾小球内滤过压（保护糖尿病肾，但肾动脉狭窄或血容量不足时 GFR 下降）。',
+      side: '① 持续性干咳（10–30%，因 ACE = 激肽酶 II，抑制后缓激肽/P 物质蓄积→换 ARB）；② 血管性水肿（舌喉肿胀，非洲加勒比裔多见）；③ 高血钾；④ 肾功能损害（必查 U&Es）；⑤ 首剂体位性低血压（睡前小剂量起步）；⑥ 味觉障碍；孕妇/哺乳期严禁使用！',
+      effWidth: 28,
+      effLabel: '显著舒张（AT₁ 缩血管解除）',
+      gfrText: '轻度 ↓（出球压降）',
+      gfrCls: 'm-warn',
+      kText: '↑↑ 升高（醛固酮↓）',
+      kCls: 'm-up',
+      bkText: '↑↑ 蓄积（干咳/水肿！）',
+      bkCls: 'm-up',
+      bpText: '↓↓ 明显下降（TPR+容量↓）',
+      bpCls: 'm-ok',
+      blockSite: 'ace'
+    },
+    {
+      id: 'arb',
+      btnTitle: 'ARB（-sartan）',
+      btnSub: '阻 AT₁ · 不累缓激肽',
+      activeCls: 'active-blue',
+      themeCls: '',
+      pill: 'AT₁ 受体拮抗剂 · ARB',
+      title: '血管紧张素 II（AT₁）受体阻滞剂 · ARBs (-sartan)',
+      role: '黑人优选 A 药 · ACEi 干咳替代',
+      drugs: '℞ Losartan、℞ Candesartan、℞ Valsartan（Entresto® 组分）、Telmisartan（口服）。',
+      mech: '直接竞争性阻断血管平滑肌和肾上腺皮质的 AT₁ 受体（拦截 Ang II → ↑IP₃/Ca²⁺ 缩血管与促醛固酮释放），同时舒张肾小球出球小动脉降低滤过压；关键优势是不抑制肺 ACE，不影响缓激肽与 P 物质降解！',
+      side: '极少引起持续干咳或血管性水肿（故为 ACEi 干咳替换药及黑人优先用药）；但仍共享低血压、高血钾、肾功能损害（需监测 U&Es）与妊娠/哺乳期绝对禁忌；严禁与 ACEi 合用！',
+      effWidth: 28,
+      effLabel: '显著舒张（阻断 AT₁）',
+      gfrText: '轻度 ↓（出球压降）',
+      gfrCls: 'm-warn',
+      kText: '↑↑ 升高（醛固酮↓）',
+      kCls: 'm-up',
+      bkText: '正常降解（极少干咳）',
+      bkCls: 'm-ok',
+      bpText: '↓↓ 明显下降（TPR+容量↓）',
+      bpCls: 'm-ok',
+      blockSite: 'at1'
+    },
+    {
+      id: 'bb',
+      btnTitle: 'β₁ 阻滞剂（-olol）',
+      btnSub: '阻球旁细胞 β₁ → 抑肾素',
+      activeCls: 'active-teal',
+      themeCls: 'theme-teal',
+      pill: 'β₁ 阻滞剂 · 抑制肾素释放',
+      title: 'β 受体阻滞剂 · β-Blockers（阻断球旁细胞 β₁ 与心脏 β₁）',
+      role: 'HFrEF 一线 · Step 4（K⁺ > 4.5）',
+      drugs: '℞ Bisoprolol、℞ Carvedilol（HFrEF 一线）、℞ Atenolol、Metoprolol、Propranolol、Labetalol（妊娠首选）。',
+      mech: '双路降压：① 阻断入球小动脉壁球旁细胞（JG cells）β₁ 受体 → 减少交感驱动的肾素释放 → 下游 Ang II 与醛固酮均降；② 阻断心脏 β₁ 受体 → 降低心率与心肌收缩力（↓ CO）。',
+      side: '阻断 β₂ 可致支气管收缩（哮喘禁用非选择性）、四肢发冷；乏力、升血脂、噩梦、阳痿；掩盖低血糖报警症状（糖尿病禁与噻嗪类联用）；因抑制肾素亦可轻度升高血钾。',
+      effWidth: 22,
+      effLabel: '轻度舒张（Ang II ↓）',
+      gfrText: '轻度 ↓ / 基本平稳',
+      gfrCls: 'm-ok',
+      kText: '轻度 ↑（肾素/醛固酮↓）',
+      kCls: 'm-warn',
+      bkText: '正常降解（无干咳）',
+      bkCls: 'm-ok',
+      bpText: '↓↓ 下降（CO↓ + RAAS↓）',
+      bpCls: 'm-ok',
+      blockSite: 'jg'
+    },
+    {
+      id: 'mra',
+      btnTitle: '醛固酮拮抗剂 MRA',
+      btnSub: '阻核受体 MR → 降 ENaC',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: '醛固酮拮抗剂 · MRA',
+      title: '盐皮质激素受体拮抗剂 · MRAs（螺内酯 / 依普利酮）',
+      role: 'Conn 综合征 · Step 4（K⁺ ≤ 4.5）· HFrEF',
+      drugs: '℞ Spironolactone（螺内酯）、℞ Eplerenone（依普利酮）；对照直接堵 ENaC 的 Amiloride / Triamterene。',
+      mech: '竞争性拮抗远曲小管末段/集合管主细胞内的盐皮质激素核受体（MR）→ 抑制基因转录，减少顶膜 ENaC 及基底侧 Na⁺/K⁺-ATPase 新合成（起效慢）→ 排钠排水（1–2%）并消除管腔负电位而保钾；在心衰中减轻心肌纤维化降死亡率。',
+      side: '显著高血钾（与 ACEi/ARB 合用及 eGFR 30–45 时高危，必须严密查 U&Es！）；螺内酯还可致男性乳房发育（gynaecomastia）；NICE Step 4 顽固性高血压仅限 K⁺ ≤ 4.5 mmol/L 时加用小剂量螺内酯。',
+      effWidth: 16,
+      effLabel: '无直接出球舒张作用',
+      gfrText: '基本不变（容量微降）',
+      gfrCls: 'm-ok',
+      kText: '↑↑↑ 明显升高（强保钾！）',
+      kCls: 'm-up',
+      bkText: '正常降解（无干咳）',
+      bkCls: 'm-ok',
+      bpText: '↓ 下降（血容量↓）',
+      bpCls: 'm-ok',
+      blockSite: 'mr'
+    },
+    {
+      id: 'renin',
+      btnTitle: '直接肾素抑制剂',
+      btnSub: 'Aliskiren 阻 AGT → Ang I',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: '直接肾素抑制剂 · Aliskiren',
+      title: '直接肾素抑制剂 · Direct Renin Inhibitor (Aliskiren)',
+      role: 'RAAS 最上游酶阻断 · 临床不常用',
+      drugs: '℞ Aliskiren（阿利吉仑，口服；课件注明不常用 not used very often）。',
+      mech: '直接结合血浆肾素的催化活性位点，阻止肝脏合成的无活性球蛋白血管紧张素原（angiotensinogen）转化为十肽 Ang I，从源头切断 Ang II 与醛固酮生成（同样减少出球小动脉 Ang II 收缩）。',
+      side: '课件明确列出的三大不良反应：① 外周水肿（peripheral oedema）；② 高血钾（hyperkalaemia）；③ 急性肾衰竭（acute renal failure）。同样不用于妊娠。',
+      effWidth: 26,
+      effLabel: '舒张（上游 Ang II 切断）',
+      gfrText: '↓ 下降（警惕急性肾衰）',
+      gfrCls: 'm-up',
+      kText: '↑↑ 升高（醛固酮↓）',
+      kCls: 'm-up',
+      bkText: '正常降解（不抑 ACE）',
+      bkCls: 'm-ok',
+      bpText: '↓ 下降（全链切断）',
+      bpCls: 'm-ok',
+      blockSite: 'renin'
+    },
+    {
+      id: 'base',
+      btnTitle: '未用药（RAAS 激活）',
+      btnSub: '高血压/心衰代偿高 Ang II',
+      activeCls: 'active-slate',
+      themeCls: 'theme-slate',
+      pill: '基线对照 · RAAS 过度激活',
+      title: '生理/病理基线 · RAAS 激活态（高血压与心衰恶性循环）',
+      role: '对照基线 Baseline',
+      drugs: '无药物干预（肾灌注下降或交感兴奋激动球旁细胞 β₁ → 全链激活）。',
+      mech: '肾素将肝血管紧张素原切为 Ang I → 肺 ACE 切去 His-Leu 生成 Ang II → ① 激动血管 AT₁（↑IP₃/Ca²⁺）强烈收缩全身小动脉及肾小球出球小动脉（维持滤过压但升后负荷）；② 促肾上腺分泌醛固酮→核受体 MR 上调 ENaC（钠水潴留排钾）；③ 促交感与垂体后叶 ADH。',
+      side: '长期过度激活造成持续高血压、左室肥厚、心肌纤维化与水钠潴留；这也正是阻断 RAAS 的药物既降压又能显著降低 HFrEF 死亡率的根本原因。',
+      effWidth: 12,
+      effLabel: '强收缩（Ang II 保滤过压）',
+      gfrText: '靠出球收缩代偿维持',
+      gfrCls: 'm-warn',
+      kText: '正常或偏 ↓（醛固酮排钾）',
+      kCls: 'm-down',
+      bkText: '被 ACE 正常降解',
+      bkCls: 'm-ok',
+      bpText: '↑↑ 升高（TPR↑ + 血容量↑）',
+      bpCls: 'm-up',
+      blockSite: 'none'
+    }
+  ];
+
+  const RULES = [
+    {
+      id: 'r1',
+      title: '1. 妊娠与哺乳期红线',
+      sub: 'ACEi / ARB 绝对禁用',
+      body: '<strong>妊娠、计划妊娠或哺乳期女性严禁使用 ACEi 与 ARB！</strong>它们具有胎儿毒性并损害胎儿肾脏发育。妊娠高血压首选 <strong>Labetalol（拉贝洛尔）</strong>，备选 <strong>Nifedipine（硝苯地平）</strong>或 <strong>Methyldopa（甲基多巴）</strong>（L21–25 p.42、p.47、p.49、p.78）。'
+    },
+    {
+      id: 'r2',
+      title: '2. 血钾与肾功能监测',
+      sub: 'eGFR 30–45 减量慢加量',
+      body: '凡阻断 RAAS–醛固酮–ENaC 轴的药（<strong>ACEi、ARB、阿利吉仑、螺内酯/依普利酮、阿米洛利</strong>）均升高血钾。<strong>开始用药前后及每次加量后必须查血 Na⁺、K⁺ 与肾功能（U&amp;Es）</strong>；若 <strong>eGFR 为 30–45 mL/min/1.73 m²</strong>，ACEi/ARB、MRA、ARNI 与地高辛均须减量或放慢加量！'
+    },
+    {
+      id: 'r3',
+      title: '3. 两大致命联用禁忌',
+      sub: '禁 ACEi+ARB · 禁 ACEi+ARNI',
+      body: '① <strong>绝不将 ACEi 与 ARB 合用</strong>（肾衰与高血钾风险倍增）；② HFrEF 从 ACEi 换用 <strong>Entresto®（沙库巴曲/缬沙坦 ARNI）</strong>前，必须<strong>先停用 ACEi 满 36 小时</strong>——因 ACE 与脑啡肽酶均降解缓激肽，合用会诱发危及生命的严重血管性水肿！'
+    },
+    {
+      id: 'r4',
+      title: '4. 非洲/加勒比裔黑人原则',
+      sub: '无 T2DM 选 CCB · 需 A 选 ARB',
+      body: '非洲/加勒比裔黑人高血压多为低肾素型，<strong>无 2 型糖尿病时 Step 1 首选 CCB</strong>；若合并 <strong>2 型糖尿病</strong>或 Step 2/3 需用 A 类药时，<strong>必须优先选 ARB 而非 ACEi</strong>，因为 ACEi 在该人群中诱发舌喉血管性水肿（angioedema）的风险显著更高！'
+    }
+  ];
+
+  let activeMode = 'acei';
+  let activeRule = 'r1';
+
+  function buildSvg(m) {
+    const isB = (site) => m.blockSite === site;
+    const effColor = m.effWidth >= 26 ? '#2563eb' : (m.effWidth >= 20 ? '#0d9488' : '#dc2626');
+    const bkHi = isB('ace');
+    const downstreamDim = (isB('jg') || isB('renin') || isB('ace')) ? 0.52 : 1;
+    const at1Dim = (isB('at1') || downstreamDim < 1) ? 0.52 : 1;
+    const mrDim = (isB('mr') || at1Dim < 1) ? 0.52 : 1;
+
+    return `
+    <svg viewBox="0 0 940 435" aria-label="RAAS 级联与肾小球小动脉交互图">
+      <defs>
+        <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="940" height="435" rx="12" fill="#fbfdff"/>
+
+      <!-- LEFT PANEL: RAAS CASCADE -->
+      <rect x="14" y="14" width="600" height="407" rx="14" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="30" y="38" font-size="13.5" font-weight="800" fill="#1e3a8a">左图 · RAAS 分子级联与 5 大药靶位点 (RAAS Cascade)</text>
+
+      <!-- JG cell + Renin -->
+      <rect x="30" y="54" width="156" height="48" rx="10" fill="${isB('jg') ? '#ccfbf1' : '#eff6ff'}" stroke="${isB('jg') ? '#0d9488' : '#2563eb'}" stroke-width="${isB('jg') ? '3' : '2'}"/>
+      <text x="108" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">肾球旁细胞 (JG β₁)</text>
+      <text x="108" y="92" text-anchor="middle" font-size="10.5" fill="#334155">肾灌注↓ / 交感 → 释放肾素</text>
+      ${isB('jg') ? '<rect x="32" y="106" width="152" height="22" rx="6" fill="#0d9488"/><text x="108" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">⊖ β₁ 阻滞剂阻断释放</text>' : ''}
+
+      <!-- Liver AGT -->
+      <rect x="234" y="54" width="144" height="48" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+      <text x="306" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">血管紧张素原 AGT</text>
+      <text x="306" y="92" text-anchor="middle" font-size="10.5" fill="#78350f">肝脏合成无活性球蛋白</text>
+
+      <!-- Renin arrow -->
+      <line x1="186" y1="78" x2="228" y2="140" stroke="#334155" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-dark)"/>
+      <line x1="306" y1="102" x2="306" y2="148" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+      <rect x="242" y="114" width="128" height="24" rx="7" fill="${isB('renin') ? '#dc2626' : '#fef3c7'}" stroke="#d97706" stroke-width="1.8"/>
+      <text x="306" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isB('renin') ? '#fff' : '#92400e'}">${isB('renin') ? '⊖ 阿利吉仑抑制肾素!' : '肾素 Renin 切割'}</text>
+
+      <!-- Ang I -->
+      <rect x="234" y="152" width="144" height="36" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="2" opacity="${isB('renin') || isB('jg') ? 0.55 : 1}"/>
+      <text x="306" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Ang I（十肽）</text>
+
+      <!-- ACE step -->
+      <line x1="306" y1="188" x2="306" y2="234" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+      <rect x="220" y="198" width="172" height="26" rx="7" fill="${isB('ace') ? '#dc2626' : '#fee2e2'}" stroke="#dc2626" stroke-width="2"/>
+      <text x="306" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="${isB('ace') ? '#fff' : '#991b1b'}">${isB('ace') ? '⊖ ACEi 抑制肺 ACE!' : '肺毛细血管 ACE (切 His-Leu)'}</text>
+
+      <!-- Bradykinin side branch -->
+      <line x1="392" y1="211" x2="438" y2="211" stroke="${bkHi ? '#dc2626' : '#94a3b8'}" stroke-width="${bkHi ? '2.8' : '1.8'}" stroke-dasharray="4 2" marker-end="url(#arr-red)"/>
+      <rect x="442" y="168" width="158" height="84" rx="10" fill="${bkHi ? '#fef2f2' : '#f8fafc'}" stroke="${bkHi ? '#dc2626' : '#cbd5e1'}" stroke-width="${bkHi ? '2.8' : '1.5'}"/>
+      <text x="521" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="${bkHi ? '#991b1b' : '#475569'}">激肽酶 II 旁路 (Kinins)</text>
+      <text x="521" y="206" text-anchor="middle" font-size="10.5" fill="${bkHi ? '#b91c1c' : '#64748b'}">${bkHi ? '缓激肽 &amp; P 物质蓄积↑↑' : '缓激肽 → 无活性碎片'}</text>
+      <text x="521" y="224" text-anchor="middle" font-size="10.5" font-weight="800" fill="${bkHi ? '#dc2626' : '#15803d'}">${bkHi ? '⚠️ 干咳(10–30%) / 血管性水肿' : '✓ 正常降解（极少干咳）'}</text>
+      <text x="521" y="242" text-anchor="middle" font-size="9.5" fill="#475569">${bkHi ? '解决：换用 ARB！' : 'ARB/β阻滞/MRA 不影响'}</text>
+
+      <!-- Ang II -->
+      <rect x="234" y="238" width="144" height="38" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2" opacity="${downstreamDim}"/>
+      <text x="306" y="261" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Ang II（八肽）</text>
+
+      <!-- Split from Ang II to AT1 vessel & Adrenal Aldosterone -->
+      <line x1="264" y1="276" x2="148" y2="312" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)" opacity="${downstreamDim}"/>
+      <line x1="348" y1="276" x2="452" y2="312" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)" opacity="${downstreamDim}"/>
+
+      ${isB('at1') ? '<rect x="190" y="280" width="232" height="24" rx="7" fill="#2563eb"/><text x="306" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">⊖ ARB 选择性阻断 AT₁ 受体!</text>' : ''}
+
+      <!-- AT1 Vascular box -->
+      <rect x="28" y="316" width="238" height="88" rx="11" fill="#ffffff" stroke="${isB('at1') ? '#2563eb' : '#ef4444'}" stroke-width="${isB('at1') ? '2.6' : '1.8'}" opacity="${at1Dim}"/>
+      <text x="147" y="337" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">血管平滑肌 AT₁ 受体</text>
+      <text x="147" y="356" text-anchor="middle" font-size="10.8" fill="#334155">↑IP₃ → ↑[Ca²⁺]i → 小动脉收缩</text>
+      <text x="147" y="374" text-anchor="middle" font-size="10.8" fill="#334155">同时收缩肾小球出球小动脉</text>
+      <text x="147" y="393" text-anchor="middle" font-size="10.8" font-weight="800" fill="${at1Dim < 1 ? '#15803d' : '#dc2626'}">${at1Dim < 1 ? '✓ 阻断后：扩血管、TPR ↓' : '→ TPR ↑↑、BP ↑↑'}</text>
+
+      <!-- Aldosterone -> MR -> ENaC box -->
+      <rect x="286" y="316" width="314" height="88" rx="11" fill="${isB('mr') ? '#f5f3ff' : '#ffffff'}" stroke="${isB('mr') ? '#7c3aed' : '#d97706'}" stroke-width="${isB('mr') ? '3' : '1.8'}" opacity="${mrDim}"/>
+      <text x="443" y="336" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">肾上腺皮质 → 醛固酮 → 核受体 MR</text>
+      <text x="443" y="355" text-anchor="middle" font-size="10.8" fill="#334155">${isB('mr') ? '⊖ 螺内酯/依普利酮竞争拮抗胞内 MR!' : '上调远曲小管/集合管顶膜 ENaC 表达'}</text>
+      <text x="443" y="373" text-anchor="middle" font-size="10.8" fill="#334155">正常效应：保 Na⁺/水（血容量↑）、排 K⁺ 入尿</text>
+      <text x="443" y="393" text-anchor="middle" font-size="10.8" font-weight="800" fill="${mrDim < 1 || isB('mr') ? '#dc2626' : '#0f172a'}">${mrDim < 1 || isB('mr') ? '⚠️ 阻断结果：排钠降压，但血钾 K⁺ 升高！' : '→ 钠水潴留、BP↑、K⁺ 排出'}</text>
+
+      <!-- RIGHT PANEL: GLOMERULAR HAEMODYNAMICS -->
+      <rect x="628" y="14" width="298" height="407" rx="14" fill="#fffdf8" stroke="${effColor}" stroke-width="2.4"/>
+      <text x="644" y="38" font-size="13.5" font-weight="800" fill="#0f172a">右图 · 肾小球入/出球小动脉</text>
+      <text x="644" y="56" font-size="11" fill="#475569">观察出球小动脉口径与滤过压（GFR）变化</text>
+
+      <!-- Bowman's capsule -->
+      <path d="M 705 140 C 660 140, 650 245, 705 268 C 742 284, 770 296, 770 336 L 806 336 C 806 294, 834 282, 868 265 C 908 242, 902 140, 855 140" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+      <text x="788" y="318" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">鲍曼囊 → 原尿 (GFR)</text>
+
+      <!-- Afferent arteriole (fixed healthy caliber) -->
+      <line x1="654" y1="112" x2="742" y2="174" stroke="#ef4444" stroke-width="22" stroke-linecap="round"/>
+      <line x1="654" y1="112" x2="742" y2="174" stroke="#fecaca" stroke-width="14" stroke-linecap="round"/>
+      <text x="646" y="92" font-size="11.5" font-weight="800" fill="#991b1b">入球小动脉</text>
+      <text x="646" y="106" font-size="10" fill="#7f1d1d">Afferent (灌注)</text>
+
+      <!-- Glomerular capillary tuft -->
+      <circle cx="778" cy="196" r="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+      <path d="M 748 184 Q 778 158 806 184 Q 778 210 750 202 Q 782 232 810 204" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+      <text x="778" y="256" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">肾小球毛细血管丛</text>
+
+      <!-- Efferent arteriole (DYNAMIC WIDTH!) -->
+      <line x1="816" y1="176" x2="906" y2="112" stroke="${effColor}" stroke-width="${m.effWidth}" stroke-linecap="round"/>
+      <line x1="816" y1="176" x2="906" y2="112" stroke="#ffffff" stroke-width="${Math.max(5, m.effWidth - 8)}" stroke-linecap="round" opacity="0.72"/>
+      <text x="912" y="88" text-anchor="end" font-size="11.5" font-weight="800" fill="${effColor}">出球小动脉 (富含 AT₁)</text>
+      <text x="912" y="103" text-anchor="end" font-size="10" font-weight="700" fill="#334155">${m.effLabel}</text>
+
+      <!-- Filtration arrows inside capsule -->
+      <line x1="778" y1="242" x2="778" y2="294" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+      <text x="788" y="362" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">肾小球滤过压 / GFR：${m.gfrText}</text>
+      <rect x="644" y="374" width="266" height="36" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+      <text x="777" y="390" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e40af">为何 ACEi/ARB 启动前后必查肌酐和 K⁺？</text>
+      <text x="777" y="404" text-anchor="middle" font-size="9.8" fill="#334155">扩出球小动脉降滤过压，肾动脉狭窄时易致肾损</text>
+    </svg>`;
+  }
+
+  function renderMain() {
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    MODES.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (m.id === activeMode ? ' ' + m.activeCls : '');
+      btn.innerHTML = `<span>${m.btnTitle}</span><small>${m.btnSub}</small>`;
+      btn.onclick = () => { activeMode = m.id; renderMain(); };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = MODES.find((m) => m.id === activeMode) || MODES[0];
+    document.getElementById('active-pill').textContent = cur.pill;
+    document.getElementById('svg-host').innerHTML = buildSvg(cur);
+
+    document.getElementById('metrics-grid').innerHTML = `
+      <div class="metric-box"><div class="m-label">出球小动脉 Efferent</div><div class="m-val">${cur.effLabel}</div></div>
+      <div class="metric-box"><div class="m-label">滤过压 / GFR</div><div class="m-val ${cur.gfrCls}">${cur.gfrText}</div></div>
+      <div class="metric-box"><div class="m-label">血钾 Plasma K⁺</div><div class="m-val ${cur.kCls}">${cur.kText}</div></div>
+      <div class="metric-box"><div class="m-label">缓激肽 Bradykinin</div><div class="m-val ${cur.bkCls}">${cur.bkText}</div></div>
+      <div class="metric-box"><div class="m-label">动脉血压 BP</div><div class="m-val ${cur.bpCls}">${cur.bpText}</div></div>
+    `;
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-drugs').textContent = cur.drugs;
+    document.getElementById('i-mech').textContent = cur.mech;
+    document.getElementById('i-side').textContent = cur.side;
+  }
+
+  function renderRules() {
+    const host = document.getElementById('rule-grid');
+    host.innerHTML = '';
+    RULES.forEach((r) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rule-btn' + (r.id === activeRule ? ' active' : '');
+      btn.innerHTML = `<strong>${r.title}</strong><small>${r.sub}</small>`;
+      btn.onclick = () => { activeRule = r.id; renderRules(); };
+      host.appendChild(btn);
+    });
+    const cur = RULES.find((r) => r.id === activeRule) || RULES[0];
+    document.getElementById('rule-detail').innerHTML = cur.body;
+  }
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why does switching a patient with ramipril-induced persistent dry cough to losartan resolve the cough while maintaining BP control?（雷米普利致干咳换用氯沙坦为何能止咳且继续降压？）',
+      options: [
+        'A. Losartan blocks AT₁ receptors without inhibiting ACE (kininase II), so pulmonary bradykinin and substance P continue to be degraded normally',
+        'B. Losartan stimulates pulmonary ACE to destroy aldosterone',
+        'C. Losartan acts on β₂ receptors in the bronchi to suppress cough',
+        'D. Losartan inhibits renin directly and reduces serum K⁺'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch08 §10）：ACE 同时降解肺内刺激性缓激肽和 P 物质（10–30% 患者出现干咳）；ARB 直接阻断 AT₁ 受体而不抑制 ACE，因此不蓄积缓激肽，极少引起干咳和血管性水肿！'
+    },
+    {
+      stem: '2. How does spironolactone differ mechanistically from ramipril and aliskiren, and what key electrolyte effect do ALL THREE share?（螺内酯与雷米普利、阿利吉仑的机制差异及共同的电解质效应是什么？）',
+      options: [
+        'A. Spironolactone directly plugs apical ENaC; all three cause severe hypokalaemia',
+        'B. Spironolactone competitively antagonises intracellular nuclear mineralocorticoid receptors (MRs) to reduce ENaC expression (slow onset); all three inhibit the RAAS–aldosterone axis and raise plasma K⁺ (hyperkalaemia)',
+        'C. Spironolactone inhibits pulmonary ACE; only aliskiren raises plasma K⁺',
+        'D. Spironolactone activates JG cell β₁ receptors; none of the three require U&Es monitoring'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch08 §4、§10、§12）：螺内酯竞争性拮抗胞内核受体 MR 减少新 ENaC 表达（起效慢），雷米普利抑肺 ACE，阿利吉仑直抑肾素；三者均减少醛固酮介导的排钾，都会升高血钾，用药前后必查肾功能和电解质！'
+    },
+    {
+      stem: '3. A 58-year-old Black African man with type 2 diabetes and Stage 2 hypertension needs NICE NG136 Step 1 therapy. Which drug class is preferred and why?（58 岁非裔黑人合并 2 型糖尿病的 2 期高血压，NICE Step 1 优选哪类药及理由？）',
+      options: [
+        'A. An ACE inhibitor (ramipril), because ACEi carry zero risk of angioedema in Black patients',
+        'B. Combined ramipril + valsartan for double RAAS protection',
+        'C. An ARB (e.g. losartan or candesartan) in preference to an ACEi — T2DM directs Step 1 to the A pathway, and ARBs carry a much lower risk of angioedema than ACEi in Black African/African-Caribbean adults',
+        'D. A non-selective β-blocker (propranolol) plus bendroflumethiazide'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch08 §9）：合并 2 型糖尿病不限年龄种族均走 A 路径（ACEi/ARB），而非洲/加勒比裔黑人优先选 ARB 而非 ACEi（避免 ACEi 血管性水肿高风险）；且严禁 ACEi+ARB 合用，糖尿病患者亦禁用 β 阻滞剂+噻嗪类！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderMain();
+  renderRules();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

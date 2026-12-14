@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch08 利尿药在肾单位的作用部位 · Diuretic Sites Along the Nephron</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 58%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 720px; }
+  .seg-click { cursor: pointer; transition: opacity 0.15s ease; }
+  .seg-click:hover { opacity: 0.85; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .metric-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .metric-box .m-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .metric-box .m-val { font-size: 14.5px; font-weight: 800; margin-top: 3px; }
+  .m-up { color: #dc2626; }
+  .m-down { color: #2563eb; }
+  .m-ok { color: #15803d; }
+  .m-warn { color: #b45309; }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--red);
+    background: var(--red-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-blue { border-color: var(--blue); background: var(--blue-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .k-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .k-btn {
+    min-height: 48px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .k-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .k-detail {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 13.8px;
+  }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch08 互动图解（L23–L24）</div>
+    <h1>Ch08 利尿药在肾单位的作用部位与电解质变化</h1>
+    <p class="subtitle">Nephron Diuretic Sites &amp; Electrolyte Explorer — 点击肾单位 4 段或下方按钮，实时对比袢利尿药、噻嗪样/噻嗪类、保钾利尿药与碳酸酐酶抑制剂的靶点、尿钠/血钾/血钙/尿酸/酸碱变化与临床定位</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 肾单位 4 段交互图 + 上皮细胞靶点放大（可直接点图切换）</span>
+      <span class="pill" id="active-pill">髓袢升支粗段 TAL · NKCC2</span>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+    <div class="svg-box" id="svg-host"></div>
+    <div class="metrics-grid" id="metrics-grid"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>代表药与 PK 特点 Representative Drugs &amp; PK</b>
+          <div id="i-drugs"></div>
+        </div>
+        <div class="info-card">
+          <b>靶点机制与附加效应 Molecular Mechanism</b>
+          <div id="i-mech"></div>
+        </div>
+        <div class="info-card">
+          <b>临床适应证与不良反应 Clinical Use &amp; Side-Effects</b>
+          <div id="i-side"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 集合管失钾机制 · 血钾异常 ECG 与地高辛中毒警戒</span>
+      <span class="pill">L23–24 p.66–68 必背联动</span>
+    </div>
+    <div class="k-tabs" id="k-tabs"></div>
+    <div class="k-detail" id="k-detail"></div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SITES = [
+    {
+      id: 'loop',
+      btnTitle: '② 袢利尿药（TAL · NKCC2）',
+      btnSub: '排钠 20–25% 最强 · 心衰水肿主力',
+      activeCls: 'active-red',
+      themeCls: '',
+      pill: '髓袢升支粗段 TAL · NKCC2 抑制',
+      title: '袢利尿药 · Loop Diuretics（髓袢升支粗段 NKCC2）',
+      role: '最强排钠 20–25% · 主治心力衰竭',
+      drugs: '℞ Furosemide（呋塞米）、℞ Bumetanide（布美他尼）。带磺酰胺基的有机阴离子，血中与白蛋白高度结合，不能自由滤过，必须经近曲小管 OATs 主动分泌入管腔！起效快（<1 h），作用短（~6 h）。',
+      mech: '从管腔面抑制髓袢升支粗段（TAL）Na⁺/K⁺/2Cl⁻ 同向转运体（NKCC2），阻止约 20–25% 滤过 Na⁺ 重吸收；同时破坏管腔正电位，使 Ca²⁺/Mg²⁺ 尿排增加；大量 Na⁺ 冲至下游集合管经 ENaC 换出 K⁺ 致失钾。',
+      side: '主要用于心力衰竭消除肺水肿和外周水肿（降前负荷，不降死亡率；通常不用于高血压）。副作用：低血钾（显著增地高辛毒性！）、高尿酸血症（痛风慎用）、高血糖、高血脂、耳毒性（ototoxicity，尤见于呋塞米）。',
+      una: '↑↑↑ 极强（+20–25%）', unaCls: 'm-up',
+      uk: '尿钾 ↑↑ → 血钾 ↓', ukCls: 'm-down',
+      ca: '血钙 ↓（促尿钙排出）', caCls: 'm-down',
+      urate: '↑ 升高（痛风慎用）', urateCls: 'm-up',
+      ab: '代谢性碱中毒', abCls: 'm-warn',
+      ind: '心力衰竭肺/外周水肿', indCls: 'm-ok',
+      cellTitle: '髓袢升支粗段细胞 (TAL)',
+      cellTarget: 'NKCC2 (Na⁺/K⁺/2Cl⁻)',
+      cellAction: '⊖ 呋塞米 / 布美他尼阻断管腔 NKCC2',
+      cellDetail1: '经 PCT OATs 分泌进入管腔起效',
+      cellDetail2: '大量 Na⁺/Cl⁻/水留尿排出（+20–25%）',
+      cellDetail3: '下游集合管 ENaC 加速重吸收 Na⁺ → 排 K⁺↑',
+      accent: '#dc2626'
+    },
+    {
+      id: 'thiazide',
+      btnTitle: '③ 噻嗪样/噻嗪类（早 DCT · NCC）',
+      btnSub: '排钠 3–5% + 开 K_ATP · 高血压首选',
+      activeCls: 'active-blue',
+      themeCls: 'theme-blue',
+      pill: '远曲小管前段 Early DCT · NCC 抑制',
+      title: '噻嗪样与噻嗪类利尿药 · Thiazide-like & Thiazides（早 DCT · NCC）',
+      role: '排钠 3–5% · NICE 高血压首选利尿药',
+      drugs: 'NICE 首选噻嗪样：℞ Chlortalidone（氯噻酮）、℞ Indapamide（吲达帕胺，无苯并噻二嗪二氧化物骨架但带磺酰胺基）；传统噻嗪：Hydrochlorothiazide、Bendroflumethiazide。同样经 OATs 分泌；起效 1–2 h，作用持久（12–24 h）。',
+      mech: '① 抑制早远曲小管（early DCT）顶膜 Na⁺/Cl⁻ 同向转运体（NCC），排钠 3–5% 并促进 Ca²⁺ 重吸收（减少尿钙丢失）；② 长期降压主力：打开血管平滑肌 K_ATP 通道 → 超极化 → 关 VGCC → 扩小动脉降 TPR！',
+      side: '主要用于高血压（NICE Step 2/3）。副作用：① 低血钾（作用长 12–24 h，比袢利尿药更常见！）；② 高血糖（打开胰岛 β 细胞 K_ATP 通道 → 抑胰岛素分泌；糖尿病禁与 β 阻滞剂联用！）；③ 高尿酸（痛风慎用）；④ 血脂升高。',
+      una: '↑↑ 中等（+3–5%）', unaCls: 'm-warn',
+      uk: '尿钾 ↑↑ → 血钾 ↓↓（最常见）', ukCls: 'm-down',
+      ca: '血钙 ↑（减少尿钙丢失）', caCls: 'm-ok',
+      urate: '↑ 升高（痛风慎用）', urateCls: 'm-up',
+      ab: '代谢性碱中毒', abCls: 'm-warn',
+      ind: '高血压（NICE 优选噻嗪样）', indCls: 'm-ok',
+      cellTitle: '远曲小管前段细胞 (Early DCT)',
+      cellTarget: 'NCC (Na⁺/Cl⁻) + VSMC K_ATP',
+      cellAction: '⊖ 氯噻酮 / 吲达帕胺阻断顶膜 NCC',
+      cellDetail1: '促进顶膜 Ca²⁺ 通道与基底 Na⁺/Ca²⁺ 重吸收 Ca²⁺',
+      cellDetail2: '另开 VSMC K_ATP 扩小动脉（长期降压主力）',
+      cellDetail3: '同时开胰岛 β 细胞 K_ATP → 胰岛素↓ → 高血糖',
+      accent: '#2563eb'
+    },
+    {
+      id: 'ksparing',
+      btnTitle: '④ 保钾利尿药（集合管 ENaC / MR）',
+      btnSub: '排钠 1–2% · 保钾（血钾↑）',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: '晚 DCT / 集合管 · ENaC & MR 阻断',
+      title: '保钾利尿药 · Potassium-Sparing Diuretics（ENaC 抑制剂 & MRA）',
+      role: '排钠 1–2% · 保钾 · Conn / Step 4 / 心衰',
+      drugs: 'ENaC 抑制剂：℞ Amiloride（阿米洛利）、℞ Triamterene（氨苯蝶啶）；醛固酮拮抗剂（MRA）：℞ Spironolactone（螺内酯）、℞ Eplerenone（依普利酮）。',
+      mech: '两路在晚 DCT / 集合管主细胞减少 Na⁺ 重吸收并消除管腔负电位，从而阻止 K⁺ 排入尿液：① 阿米洛利/氨苯蝶啶直接从管腔面堵住 ENaC；② 螺内酯/依普利酮竞争性拮抗胞内核受体 MR → 减少新 ENaC 与 Na⁺/K⁺-ATPase 表达（起效慢）。',
+      side: '阿米洛利常配排钾利尿药抵消失钾；螺内酯/依普利酮治 Conn 综合征、Step 4 顽固性高血压（仅限 K⁺ ≤ 4.5 mmol/L）及 HFrEF（抗心肌纤维化降死亡率）。核心风险：高血钾（尤其合用 ACEi/ARB 或 CKD 时）；螺内酯另致男性乳房发育。',
+      una: '↑ 较弱（+1–2%）', unaCls: 'm-ok',
+      uk: '尿钾 ↓↓ → 血钾 ↑↑（高钾！）', ukCls: 'm-up',
+      ca: '基本不变（↔）', caCls: 'm-ok',
+      urate: '基本不变（↔）', urateCls: 'm-ok',
+      ab: '代谢性酸中毒（高钾型）', abCls: 'm-warn',
+      ind: '防低钾 / Conn / Step 4 / HFrEF', indCls: 'm-ok',
+      cellTitle: '集合管主细胞 (Collecting Duct)',
+      cellTarget: '顶膜 ENaC & 胞内核受体 MR',
+      cellAction: '⊖ 阿米洛利直堵 ENaC · 螺内酯拮抗 MR',
+      cellDetail1: 'Na⁺ 重吸收减少 → 管腔负电位下降',
+      cellDetail2: '被动 K⁺ 分泌受抑 → 尿钾↓、血钾↑↑',
+      cellDetail3: 'MRA 经核转录抑制 ENaC 合成，起效较慢',
+      accent: '#7c3aed'
+    },
+    {
+      id: 'cai',
+      btnTitle: '① 碳酸酐酶抑制剂（PCT · CA）',
+      btnSub: '排 HCO₃⁻ 弱利尿 · 治青光眼（非降压）',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: '近曲小管 PCT · 碳酸酐酶抑制',
+      title: '碳酸酐酶抑制剂 · Carbonic Anhydrase Inhibitor (Acetazolamide)',
+      role: '弱利尿 · 主治青光眼（不用于高血压）',
+      drugs: '℞ Acetazolamide（乙酰唑胺）；同组“其他利尿药”还列有渗透性利尿药 ℞ Mannitol（甘露醇），两者均不用于高血压！',
+      mech: '抑制近曲小管（PCT）上皮细胞与刷状缘的碳酸酐酶（carbonic anhydrase），减少 H⁺ 分泌与 HCO₃⁻ 重吸收，大量 NaHCO₃ 和水留在管腔排出（但下游髓袢与远曲小管代偿重吸收大部分 Na⁺，故最终利尿弱）。',
+      side: '临床主要用于治疗青光眼（降低房水生成与眼压），不用于高血压！因尿排大量 HCO₃⁻ 引起代谢性酸中毒，且增加远端 Na⁺ 输送使血钾轻度下降（血钾↓）。',
+      una: '↑ 弱（下游代偿重吸收）', unaCls: 'm-ok',
+      uk: '尿钾 ↑ → 血钾 ↓', ukCls: 'm-down',
+      ca: '基本不变（↔）', caCls: 'm-ok',
+      urate: '基本不变（↔）', urateCls: 'm-ok',
+      ab: '代谢性酸中毒（排 HCO₃⁻）', abCls: 'm-up',
+      ind: '青光眼（不用于高血压）', indCls: 'm-warn',
+      cellTitle: '近曲小管上皮细胞 (PCT)',
+      cellTarget: '碳酸酐酶 Carbonic Anhydrase',
+      cellAction: '⊖ 乙酰唑胺抑制 CA → 减少 HCO₃⁻ 重吸收',
+      cellDetail1: '管腔 NaHCO₃ 与水滞留排出（尿偏碱）',
+      cellDetail2: '血浆 HCO₃⁻ 丢失 → 代谢性酸中毒',
+      cellDetail3: '眼睫状体同样抑 CA → 房水减少治青光眼',
+      accent: '#d97706'
+    }
+  ];
+
+  const K_MODES = [
+    {
+      id: 'mech',
+      label: '为何上游利尿药都在集合管失钾？',
+      body: '<strong>关键考点（L23–24 p.66）：</strong>袢利尿药（TAL）和噻嗪类（早 DCT）的失钾<strong>不在自身作用位点</strong>，而发生在下游<strong>集合管主细胞</strong>——上游阻断后大量 Na⁺ 和小管液冲入集合管，顶膜 <strong>ENaC</strong> 加速重吸收 Na⁺，使管腔电负性显著增强，把胞内 K⁺ 经管腔 K⁺ 通道被动拉入尿液（kaliuresis）。因为<strong>噻嗪类作用长达 12–24 h（袢约 6 h），噻嗪类比袢利尿药更常引发低血钾！</strong>'
+    },
+    {
+      id: 'hypo',
+      label: '低血钾 ECG（< 1.5 mM）与地高辛中毒',
+      body: '<strong>低血钾（Hypokalaemia）：</strong>改变心肌静息膜电位（K⁺ 平衡电位改变）→ 严重肌无力、致命性心律失常；ECG 典型表现为<strong>T 波低平并与明显 U 波融合（flattened T wave merges with prominent U wave）</strong>。更危险的是：<strong>地高辛与 K⁺ 竞争结合 Na⁺/K⁺-ATPase</strong>，合用呋塞米/噻嗪致低血钾会<strong>剧增地高辛中毒风险</strong>！可合用补钾或保钾利尿药预防。'
+    },
+    {
+      id: 'hyper',
+      label: '高血钾 ECG（6 → 8 → 10 mM）分级',
+      body: '<strong>高血钾（Hyperkalaemia，如保钾利尿药 + ACEi/ARB 叠加）：</strong>L23–24 p.68 原图三阶演变——① <strong>≈ 6.0 mM</strong>：<strong>T 波高尖（tented T wave）+ PR 间期延长</strong>；② <strong>≈ 8.0 mM</strong>：<strong>P 波消失 + QRS 波群明显增宽</strong>；③ <strong>≈ 10 mM</strong>：<strong>心室颤动（ventricular fibrillation）致死</strong>！'
+    }
+  ];
+
+  let activeSite = 'loop';
+  let activeK = 'mech';
+
+  function buildNephronSvg(s) {
+    const col = (id, activeColor) => activeSite === id ? activeColor : '#e2e8f0';
+    const str = (id, activeColor) => activeSite === id ? activeColor : '#94a3b8';
+    const sw = (id) => activeSite === id ? '4' : '2';
+
+    return `
+    <svg viewBox="0 0 940 420" aria-label="肾单位四段利尿药作用部位交互图">
+      <rect x="0" y="0" width="940" height="420" rx="12" fill="#fbfdff"/>
+
+      <!-- LEFT PANEL: NEPHRON MAP -->
+      <rect x="14" y="14" width="566" height="392" rx="14" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="30" y="38" font-size="13.5" font-weight="800" fill="#0f172a">左图 · 完整肾单位（点击 4 段管腔直接切换药物）</text>
+
+      <!-- Glomerulus -->
+      <circle cx="76" cy="118" r="34" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+      <path d="M 54 112 Q 76 92 98 114 Q 76 136 56 124" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <text x="76" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">肾小球</text>
+      <text x="76" y="182" text-anchor="middle" font-size="9.5" fill="#64748b">OATs 在 PCT 分泌</text>
+
+      <!-- 1. PCT clickable -->
+      <g class="seg-click" data-site="cai">
+        <path d="M 110 116 C 145 86, 175 148, 212 114 C 228 100, 236 120, 236 150" fill="none" stroke="${str('cai', '#d97706')}" stroke-width="26" stroke-linecap="round"/>
+        <path d="M 110 116 C 145 86, 175 148, 212 114 C 228 100, 236 120, 236 150" fill="none" stroke="${col('cai', '#fef3c7')}" stroke-width="18" stroke-linecap="round"/>
+        <rect x="116" y="48" width="128" height="36" rx="8" fill="${activeSite === 'cai' ? '#d97706' : '#fff'}" stroke="#d97706" stroke-width="${sw('cai')}"/>
+        <text x="180" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="${activeSite === 'cai' ? '#fff' : '#92400e'}">① 近曲小管 PCT</text>
+        <text x="180" y="78" text-anchor="middle" font-size="9.8" fill="${activeSite === 'cai' ? '#fef3c7' : '#78350f'}">乙酰唑胺 (CA)</text>
+      </g>
+
+      <!-- Descending Thin Limb (non-target bridge) -->
+      <path d="M 236 150 L 236 332 C 236 368, 304 368, 304 332" fill="none" stroke="#94a3b8" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 236 150 L 236 332 C 236 368, 304 368, 304 332" fill="none" stroke="#f1f5f9" stroke-width="10" stroke-linecap="round"/>
+      <text x="206" y="254" text-anchor="end" font-size="10.5" fill="#64748b">髓袢降支</text>
+      <text x="206" y="268" text-anchor="end" font-size="9.5" fill="#94a3b8">(水重吸收)</text>
+
+      <!-- 2. Thick Ascending Limb (TAL) clickable -->
+      <g class="seg-click" data-site="loop">
+        <path d="M 304 332 L 304 128" fill="none" stroke="${str('loop', '#dc2626')}" stroke-width="26" stroke-linecap="round"/>
+        <path d="M 304 332 L 304 128" fill="none" stroke="${col('loop', '#fee2e2')}" stroke-width="18" stroke-linecap="round"/>
+        <rect x="326" y="216" width="136" height="44" rx="9" fill="${activeSite === 'loop' ? '#dc2626' : '#fff'}" stroke="#dc2626" stroke-width="${sw('loop')}"/>
+        <text x="394" y="235" text-anchor="middle" font-size="11.2" font-weight="800" fill="${activeSite === 'loop' ? '#fff' : '#991b1b'}">② 升支粗段 TAL</text>
+        <text x="394" y="251" text-anchor="middle" font-size="10" fill="${activeSite === 'loop' ? '#fee2e2' : '#7f1d1d'}">袢利尿药 · NKCC2 (20–25%)</text>
+      </g>
+
+      <!-- 3. Early DCT clickable -->
+      <g class="seg-click" data-site="thiazide">
+        <path d="M 304 128 C 304 98, 344 96, 376 116 C 402 132, 434 102, 468 118" fill="none" stroke="${str('thiazide', '#2563eb')}" stroke-width="26" stroke-linecap="round"/>
+        <path d="M 304 128 C 304 98, 344 96, 376 116 C 402 132, 434 102, 468 118" fill="none" stroke="${col('thiazide', '#dbeafe')}" stroke-width="18" stroke-linecap="round"/>
+        <rect x="312" y="48" width="144" height="40" rx="8" fill="${activeSite === 'thiazide' ? '#2563eb' : '#fff'}" stroke="#2563eb" stroke-width="${sw('thiazide')}"/>
+        <text x="384" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="${activeSite === 'thiazide' ? '#fff' : '#1e3a8a'}">③ 远曲小管前段 DCT</text>
+        <text x="384" y="80" text-anchor="middle" font-size="9.8" fill="${activeSite === 'thiazide' ? '#dbeafe' : '#1d4ed8'}">噻嗪样 · NCC (3–5%)</text>
+      </g>
+
+      <!-- 4. Late DCT & Collecting Duct clickable -->
+      <g class="seg-click" data-site="ksparing">
+        <path d="M 468 118 C 498 130, 508 148, 508 178 L 508 362" fill="none" stroke="${str('ksparing', '#7c3aed')}" stroke-width="28" stroke-linecap="round"/>
+        <path d="M 468 118 C 498 130, 508 148, 508 178 L 508 362" fill="none" stroke="${col('ksparing', '#ede9fe')}" stroke-width="20" stroke-linecap="round"/>
+        <rect x="348" y="316" width="142" height="48" rx="9" fill="${activeSite === 'ksparing' ? '#7c3aed' : '#fff'}" stroke="#7c3aed" stroke-width="${sw('ksparing')}"/>
+        <text x="419" y="336" text-anchor="middle" font-size="11.2" font-weight="800" fill="${activeSite === 'ksparing' ? '#fff' : '#5b21b6'}">④ 晚 DCT / 集合管</text>
+        <text x="419" y="352" text-anchor="middle" font-size="10" fill="${activeSite === 'ksparing' ? '#ede9fe' : '#6d28d9'}">ENaC &amp; MR 保钾 (1–2%)</text>
+      </g>
+
+      <text x="508" y="392" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">↓ 终尿 Urine</text>
+
+      <!-- Potency legend -->
+      <rect x="26" y="346" width="184" height="46" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="118" y="365" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">排钠效力顺序 (越上游越强)</text>
+      <text x="118" y="382" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">袢 20–25% &gt; 噻嗪 3–5% &gt; 保钾 1–2%</text>
+
+      <!-- RIGHT PANEL: CELLULAR MECHANISM ZOOM -->
+      <rect x="594" y="14" width="332" height="392" rx="14" fill="#fffdf8" stroke="${s.accent}" stroke-width="2.6"/>
+      <text x="612" y="40" font-size="13.5" font-weight="800" fill="${s.accent}">右图 · 靶点细胞放大图</text>
+      <text x="612" y="60" font-size="12" font-weight="700" fill="#334155">${s.cellTitle}</text>
+
+      <!-- Lumen / Cell / Blood schematic -->
+      <rect x="612" y="76" width="68" height="170" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.6"/>
+      <text x="646" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">小管腔</text>
+      <text x="646" y="172" text-anchor="middle" font-size="10" fill="#a16207">Urine</text>
+
+      <rect x="692" y="76" width="144" height="170" rx="12" fill="#ffffff" stroke="${s.accent}" stroke-width="2.4"/>
+      <text x="764" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">肾小管上皮细胞</text>
+      <rect x="704" y="114" width="120" height="44" rx="9" fill="${s.accent}"/>
+      <text x="764" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${s.cellTarget}</text>
+      <text x="764" y="150" text-anchor="middle" font-size="9.8" fill="#fff">核心药物作用位点</text>
+
+      <rect x="704" y="176" width="120" height="54" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+      <text x="764" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">基底侧 Na⁺/K⁺-ATPase</text>
+      <text x="764" y="214" text-anchor="middle" font-size="10" fill="#475569">3 Na⁺ 入血 / 2 K⁺ 入胞</text>
+
+      <rect x="848" y="76" width="64" height="170" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.6"/>
+      <text x="880" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">血液</text>
+      <text x="880" y="172" text-anchor="middle" font-size="10" fill="#b91c1c">Blood</text>
+
+      <!-- Action summary card inside SVG -->
+      <rect x="612" y="260" width="298" height="130" rx="11" fill="#f8fafc" stroke="${s.accent}" stroke-width="1.8"/>
+      <text x="626" y="284" font-size="12" font-weight="800" fill="${s.accent}">${s.cellAction}</text>
+      <text x="626" y="310" font-size="11.2" fill="#1e293b">• ${s.cellDetail1}</text>
+      <text x="626" y="336" font-size="11.2" fill="#1e293b">• ${s.cellDetail2}</text>
+      <text x="626" y="362" font-size="11.2" font-weight="700" fill="#0f172a">• ${s.cellDetail3}</text>
+    </svg>`;
+  }
+
+  function renderMain() {
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    SITES.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (s.id === activeSite ? ' ' + s.activeCls : '');
+      btn.innerHTML = `<span>${s.btnTitle}</span><small>${s.btnSub}</small>`;
+      btn.onclick = () => { activeSite = s.id; renderMain(); };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = SITES.find((s) => s.id === activeSite) || SITES[0];
+    document.getElementById('active-pill').textContent = cur.pill;
+    const svgHost = document.getElementById('svg-host');
+    svgHost.innerHTML = buildNephronSvg(cur);
+    svgHost.querySelectorAll('[data-site]').forEach((el) => {
+      el.addEventListener('click', () => {
+        activeSite = el.getAttribute('data-site');
+        renderMain();
+      });
+    });
+
+    document.getElementById('metrics-grid').innerHTML = `
+      <div class="metric-box"><div class="m-label">尿钠排泄 Urinary Na⁺</div><div class="m-val ${cur.unaCls}">${cur.una}</div></div>
+      <div class="metric-box"><div class="m-label">尿钾 / 血钾 K⁺</div><div class="m-val ${cur.ukCls}">${cur.uk}</div></div>
+      <div class="metric-box"><div class="m-label">血钙 Plasma Ca²⁺</div><div class="m-val ${cur.caCls}">${cur.ca}</div></div>
+      <div class="metric-box"><div class="m-label">血尿酸 Serum Urate</div><div class="m-val ${cur.urateCls}">${cur.urate}</div></div>
+      <div class="metric-box"><div class="m-label">酸碱 Acid–Base</div><div class="m-val ${cur.abCls}">${cur.ab}</div></div>
+      <div class="metric-box"><div class="m-label">核心适应证 Indication</div><div class="m-val ${cur.indCls}">${cur.ind}</div></div>
+    `;
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-drugs').textContent = cur.drugs;
+    document.getElementById('i-mech').textContent = cur.mech;
+    document.getElementById('i-side').textContent = cur.side;
+  }
+
+  function renderKSection() {
+    const host = document.getElementById('k-tabs');
+    host.innerHTML = '';
+    K_MODES.forEach((k) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'k-btn' + (k.id === activeK ? ' active' : '');
+      btn.textContent = k.label;
+      btn.onclick = () => { activeK = k.id; renderKSection(); };
+      host.appendChild(btn);
+    });
+    const cur = K_MODES.find((k) => k.id === activeK) || K_MODES[0];
+    document.getElementById('k-detail').innerHTML = cur.body;
+  }
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why are thiazide-like diuretics (chlortalidone, indapamide) MORE likely than furosemide to cause hypokalaemia, and where in the nephron does K⁺ wasting occur?（为何噻嗪样利尿药比呋塞米更常引起低血钾？失钾发生在肾单位哪一段？）',
+      options: [
+        'A. Thiazides directly block K⁺ channels in the proximal tubule; furosemide spares potassium',
+        'B. Both deliver more Na⁺ to the downstream late DCT / collecting duct where ENaC uptake increases lumen negativity to drive passive K⁺ secretion; thiazides cause hypokalaemia more frequently due to their longer duration of action (12–24 h vs ~6 h)',
+        'C. Thiazides are more potent natriuretics (20–25%) than loop diuretics (3–5%)',
+        'D. Both drugs act by antagonising nuclear mineralocorticoid receptors (MRs)'
+      ],
+      ans: 1,
+      exp: '正确选 B（Ch08 §12）：失钾发生在下游集合管（ENaC 重吸收增多的 Na⁺ 使管腔更负 → K⁺ 被动分泌入尿）；噻嗪类/噻嗪样作用长达 12–24 h（袢利尿药约 6 h），因此低血钾更常见！'
+    },
+    {
+      stem: '2. How does indapamide (a thiazide-like diuretic) BOTH lower total peripheral resistance (TPR) chronically AND risk hyperglycaemia in diabetic patients?（吲达帕胺如何同时实现长期扩小动脉降压和升高血糖？）',
+      options: [
+        'A. It opens K_ATP channels → hyperpolarisation → closes VGCCs: relaxing vascular smooth muscle cells (↓ TPR) while inhibiting Ca²⁺-dependent insulin secretion in pancreatic β-cells (hyperglycaemia)',
+        'B. It blocks vascular α₁ receptors and stimulates hepatic glycogenolysis',
+        'C. It inhibits SGLT2 in the proximal tubule to excrete glucose',
+        'D. It blocks NKCC2 in the loop of Henle and destroys pancreatic β-cells'
+      ],
+      ans: 0,
+      exp: '正确选 A（Ch08 §12）：吲达帕胺打开 K_ATP 通道超极化并关闭电压门控 Ca²⁺ 通道——在血管平滑肌表现为舒张小动脉降 TPR，在胰岛 β 细胞表现为胰岛素释放↓致高血糖！'
+    },
+    {
+      stem: '3. Which pairing of diuretic, nephron target, Ca²⁺/K⁺ effect, and primary clinical indication is 100% CORRECT?（下列利尿药的靶点、钙钾效应与适应证配对哪项完全正确？）',
+      options: [
+        'A. Acetazolamide — TAL NKCC2 — raises K⁺ — first-line for essential hypertension',
+        'B. Furosemide — early DCT NCC — lowers urinary Ca²⁺ — NICE preferred antihypertensive',
+        'C. Spironolactone — late DCT/CD intracellular nuclear MR — raises plasma K⁺ — Conn’s syndrome, NICE Step 4 resistant HTN (if K⁺ ≤ 4.5) and HFrEF',
+        'D. Amiloride — proximal tubule carbonic anhydrase — lowers plasma K⁺ — glaucoma only'
+      ],
+      ans: 2,
+      exp: '正确选 C（Ch08 §12）：螺内酯拮抗晚 DCT/集合管胞内核受体 MR 减少 ENaC 表达（保钾升血钾），用于 Conn 综合征、Step 4（血钾 ≤4.5）与 HFrEF；乙酰唑胺在 PCT 治青光眼，呋塞米在 TAL 主治心衰，噻嗪样在早 DCT 减尿钙治高血压。'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      if (answered[qi] !== undefined) {
+        const ok = answered[qi] === q.ans;
+        fb.classList.add('show', ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看一眼解析：') + q.exp;
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(answered).length;
+    const right = Object.keys(answered).filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+    for (const k of Object.keys(answered)) delete answered[k];
+    renderQuiz();
+  });
+
+  renderMain();
+  renderKSection();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

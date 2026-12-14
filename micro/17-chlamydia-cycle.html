@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>17 衣原体原体与始体发育周期 · Chlamydia EB–RB Developmental Cycle</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --blue-deep: #1d4ed8;
+    --red: #dc2626; --red-soft: #fef2f2; --red-deep: #991b1b;
+    --amber: #d97706; --amber-soft: #fffbeb; --amber-deep: #92400e;
+    --teal: #0d9488; --teal-soft: #f0fdfa; --teal-deep: #115e59;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --purple-deep: #5b21b6;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 52%, #2563eb 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .mode-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-btn {
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .mode-btn strong { font-size: 15px; line-height: 1.3; }
+  .mode-btn small { font-size: 12px; color: var(--muted); }
+  .mode-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-btn.active strong { color: var(--teal-deep); }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 780px) { .phase-bar { grid-template-columns: 1fr 1fr; } }
+  .phase-btn {
+    min-height: 54px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.6px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .phase-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .phase-btn.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .phase-btn.active small { color: rgba(255,255,255,0.92); }
+
+  .slider-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .slider-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+  .slider-wrap input[type="range"] { flex: 1; accent-color: var(--teal); height: 6px; }
+  .hour-pill {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #fff;
+    min-width: 82px;
+    text-align: center;
+  }
+  .ctrl-btn {
+    min-height: 44px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ctrl-btn.primary { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+  .cycle-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .cycle-grid { grid-template-columns: 1fr; } }
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .info-box {
+    border-radius: 14px;
+    border: 2px solid var(--teal);
+    padding: 15px;
+    background: #fff;
+  }
+  .p-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .p-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .p-en { margin: 0 0 10px; font-size: 12.8px; font-weight: 600; color: var(--muted); }
+  .v-block {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13.4px;
+  }
+  .v-block ul { margin: 4px 0 0; padding-left: 18px; }
+  .v-block li { margin-bottom: 4px; }
+  .scar-alert {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Mode 2: EB/RB + 4 Atypical Prokaryotes */
+  .atyp-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  @media (max-width: 720px) { .atyp-tabs { grid-template-columns: 1fr 1fr; } }
+  .a-tab {
+    min-height: 54px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.4px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .a-tab small { display: block; font-size: 11.4px; font-weight: 600; color: var(--muted); }
+  .a-tab.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
+
+  .atyp-detail {
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: #f8fbff;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+  table.ref th, table.ref td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.ref th { background: #f1f5f9; font-weight: 800; }
+  .tag-eb { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-weight: 800; font-size: 11.5px; }
+  .tag-rb { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-weight: 800; font-size: 11.5px; }
+
+  .summary-strip {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    font-size: 13.3px;
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q-card {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-weight: 700; font-size: 14.4px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.8px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn:disabled { cursor: default; opacity: 0.96; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.4px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .feedback.no { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">医学微生物学 · 17 支原体、衣原体、立克次体、螺旋体 · 互动课件</div>
+    <h1>衣原体原体（EB）与始体（RB）发育周期时钟</h1>
+    <p class="subtitle">Chlamydia Biphasic Developmental Cycle &amp; Four Atypical Prokaryotes — 拖动 0–96 h 时钟看 EB→RB→包涵体→EB 转化，并一屏速查四类非典型原核病原体</p>
+  </header>
+
+  <div class="mode-bar" role="tablist" aria-label="视图模式切换">
+    <button type="button" class="mode-btn active" id="tab-clock" onclick="switchMode('clock')" role="tab" aria-selected="true">
+      <strong>① 衣原体 0–96 h 二相发育周期交互时钟</strong>
+      <small>原体 EB 吸附入侵 · 逃避溶酶体融合 · 始体 RB 二分裂形成包涵体 · 裂解释放</small>
+    </button>
+    <button type="button" class="mode-btn" id="tab-desk" onclick="switchMode('desk')" role="tab" aria-selected="false">
+      <strong>② EB vs RB 八维对比 &amp; 四类非典型原核病原体速查台</strong>
+      <small>支原体（无壁）/ 立克次体（虫媒血管炎）/ 衣原体（缺能量）/ 螺旋体（内鞭毛）</small>
+    </button>
+  </div>
+
+  <!-- Mode 1 -->
+  <section class="card mode-panel active" id="panel-clock">
+    <h2 class="section-title">模式一：衣原体独特二相发育周期时钟（0–96 小时） <span class="pill">拖动滑块或点五阶段</span></h2>
+
+    <div class="phase-bar" id="phase-bar"></div>
+
+    <div class="slider-bar">
+      <div class="slider-wrap">
+        <span style="font-size:13px; font-weight:800; color:#334155;">发育时刻：</span>
+        <input type="range" id="hour-slider" min="0" max="96" value="4" oninput="onSlideHour(this.value)" aria-label="发育周期小时滑块">
+        <span class="hour-pill" id="hour-pill">4 h</span>
+      </div>
+      <button type="button" class="ctrl-btn primary" id="play-btn" onclick="togglePlay()">▶ 播放 96 h 周期</button>
+    </div>
+
+    <div class="cycle-grid">
+      <div class="svg-box" id="cycle-svg-host"></div>
+      <div class="info-box" id="cycle-info-host"></div>
+    </div>
+  </section>
+
+  <!-- Mode 2 -->
+  <section class="card mode-panel" id="panel-desk">
+    <h2 class="section-title">模式二：EB vs RB 八项对照 &amp; 四类非典型原核病原体速查台 <span class="pill">各自少了一样东西</span></h2>
+
+    <div class="table-wrap" style="margin-top:0; margin-bottom:16px;">
+      <table class="ref" aria-label="原体 EB 与网状体 RB 八项对照表">
+        <thead>
+          <tr>
+            <th>比较项目</th>
+            <th><span class="tag-eb">原体 EB（感染型）</span> Elementary Body</th>
+            <th><span class="tag-rb">网状体 RB / 始体（繁殖型）</span> Reticulate / Initial Body</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>大小与形状</strong></td><td><strong>0.2–0.4 μm</strong>，小而致密；球形、椭圆形或<strong>梨形</strong></td><td><strong>0.5–1.0 μm</strong>，大而疏松；圆形或椭圆形</td></tr>
+          <tr><td><strong>细胞壁</strong></td><td><strong>有细胞壁</strong>（类似 G⁻ 菌，但<strong>无肽聚糖</strong>、仅含微量胞壁酸）</td><td><strong>无细胞壁</strong>（脱壳搞生产）</td></tr>
+          <tr><td><strong>代谢与繁殖</strong></td><td>代谢<strong>不活跃</strong>，<strong>不能繁殖</strong></td><td>代谢<strong>活跃</strong>（借宿主 ATP），<strong>二分裂繁殖</strong></td></tr>
+          <tr><td><strong>感染性与位置</strong></td><td><strong>高度感染性</strong>；位于细胞外（释放后）或包涵体边缘</td><td><strong>无感染性</strong>；仅存在于宿主细胞<strong>包涵体内</strong></td></tr>
+          <tr><td><strong>染色特点</strong></td><td>Giemsa <strong>紫色</strong>；Macchiavello <strong>红色</strong></td><td>Macchiavello <strong>蓝色</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-title" style="font-size:15.5px; margin-bottom:6px;">四类非典型原核病原体速查台（点击切换详情）</h3>
+    <div class="atyp-tabs" id="atyp-tabs"></div>
+    <div class="atyp-detail" id="atyp-detail"></div>
+
+    <div class="table-wrap">
+      <table class="ref" aria-label="四类非典型原核病原体总对照表">
+        <thead>
+          <tr>
+            <th>病原类别</th>
+            <th>它少了什么？</th>
+            <th>细胞壁与人工培养</th>
+            <th>经典诊断与血清学</th>
+            <th>临床用药与禁忌</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>支原体</strong><br>Mycoplasma</td>
+            <td><strong>少了细胞壁</strong></td>
+            <td>无细胞壁（膜含固醇）；<strong>能在无生命培养基生长</strong>（油煎蛋菌落）</td>
+            <td>可过 0.45 μm 滤器；区分细菌 L 型（L 型可回复）</td>
+            <td><strong>β-内酰胺类/万古霉素无效</strong>；首选大环内酯、多西环素、喹诺酮</td>
+          </tr>
+          <tr>
+            <td><strong>立克次体</strong><br>Rickettsia</td>
+            <td><strong>少了独立生活能力</strong>（+ 靠节肢动物传）</td>
+            <td>有 G⁻ 型细胞壁（肽聚糖含量低）；<strong>专性胞内寄生</strong></td>
+            <td><strong>外斐反应</strong>（变形杆菌 OX19/OX2/OXK，恙虫病 OXK+ OX19−）；确诊 IFA / PCR</td>
+            <td>首选四环素（多西环素）、替代氯霉素；<strong>磺胺类绝对禁用（促生长！）</strong></td>
+          </tr>
+          <tr style="background:#f0fdfa;">
+            <td><strong>衣原体</strong><br>Chlamydia</td>
+            <td><strong>少了能量来源</strong>（借宿主 ATP）</td>
+            <td>有细胞壁（<strong>无肽聚糖</strong>、微量胞壁酸）；<strong>专性真核胞内寄生</strong></td>
+            <td>包涵体镜检（EB/RB 染色）、核酸检测；沙眼血清型 A–C / D–K / L1–L3</td>
+            <td>对多种抗生素敏感（四环素/大环内酯），强调<strong>早、足、彻底</strong>防不可逆瘢痕</td>
+          </tr>
+          <tr>
+            <td><strong>螺旋体</strong><br>Spirochetes</td>
+            <td><strong>少了外露鞭毛</strong>（内鞭毛在膜间）</td>
+            <td>类 G⁻ 细胞壁；梅毒螺旋体<strong>不能在人工培养基生长</strong></td>
+            <td><strong>Fontana 银染</strong>（棕褐）+ <strong>暗视野</strong>；钩体 MAT ≥1:400；梅毒 <strong>RPR/TRUST 筛 + TPHA/TPPA 确</strong></td>
+            <td>钩体与梅毒均<strong>首选青霉素</strong>（防<strong>赫氏反应</strong>）；梅毒传染性免疫、无疫苗</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-strip">
+      <strong>沙眼衣原体三组血清型速记：</strong>
+      <strong>A、B、Ba、C</strong> → 眼—眼/眼—手—眼 → <strong>沙眼</strong>（晚期瘢痕、睑内翻、倒睫、角膜血管翳致盲）；
+      <strong>D–K</strong> → 性接触/产道/游泳池 → <strong>非淋菌性尿道炎（最常见）、包涵体结膜炎（无角膜血管翳、无瘢痕）、婴幼儿肺炎</strong>；
+      <strong>L1、L2、L3</strong> → 性接触 → <strong>性病淋巴肉芽肿（LGV，腹股沟淋巴结化脓瘘管 / 直肠狭窄）</strong>。
+    </div>
+  </section>
+
+  <!-- Self-Check Quiz -->
+  <section class="card">
+    <div class="quiz-header">
+      <h2 class="section-title" style="margin:0;">双语实战自测：3 道衣原体与四类病原高频题（点选项即看解析）</h2>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+        <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <footer>医学微生物学 17 互动课件 · 单文件离线可用 · 依据第 18–21 章支原体、立克次体、衣原体与螺旋体要点制作</footer>
+</div>
+
+<script>
+  const PHASES = [
+    {
+      id: 0, range: [0, 8], mid: 4, label: '① 吸附与内吞', time: '0–8 h', color: '#dc2626',
+      title: '原体（EB）吸附并吞饮入侵，逃避溶酶体融合',
+      en: 'EB Attachment (MOMP → Heparan Sulfate) & Endocytosis Without Lysosomal Fusion (6–8 h)',
+      form: '原体 EB（0.2–0.4 μm · 有细胞壁 · 高度感染性 · 代谢不活跃）',
+      bullets: [
+        '<strong>精准吸附</strong>：胞外成熟原体（EB）表面<strong>主要外膜蛋白（MOMP）</strong>结合宿主细胞表面的<strong>硫酸乙酰肝素蛋白聚糖</strong>。',
+        '<strong>受体介导内吞</strong>：6–8 小时内被宿主细胞吞饮进入吞噬体（phagosome）。',
+        '<strong>生存核心</strong>：该吞噬体<strong>避免与宿主溶酶体融合</strong>，使衣原体免被水解，转化为安全的繁殖腔。'
+      ],
+      note: '进去的是 EB（硬壳扛风险），此时无繁殖能力；Macchiavello 染色呈红色、Giemsa 呈紫色。'
+    },
+    {
+      id: 1, range: [8, 12], mid: 10, label: '② 转变为 RB', time: '8–12 h', color: '#2563eb',
+      title: '吞噬体内 EB 脱壳转化为始体/网状体（RB）启动二分裂',
+      en: 'EB-to-RB Conversion & Initiation of Binary Fission (8–12 h)',
+      form: '网状体 RB / 始体（0.5–1.0 μm · 无细胞壁 · 无感染性 · 代谢活跃）',
+      bullets: [
+        '<strong>形态翻转</strong>：小而致密的 EB 脱去致密外壳，膨大为大而疏松的<strong>网状体（RB/始体）</strong>。',
+        '<strong>能量寄生</strong>：衣原体虽有核糖体与独立酶系统，但缺乏能量来源，必须盗取宿主细胞的<strong>三磷酸盐（ATP）与中间代谢产物</strong>。',
+        '<strong>二分裂启动</strong>：RB 开始以细菌典型的<strong>二分裂方式</strong>分裂增殖（Macchiavello 染呈蓝色）。'
+      ],
+      note: '此时衣原体失去感染性（RB 离开宿主即死），但代谢极其活跃——「脱壳搞生产」。'
+    },
+    {
+      id: 2, range: [12, 36], mid: 24, label: '③ 包涵体形成', time: '12–36 h', color: '#0d9488',
+      title: 'RB 大量二分裂增殖，填满吞噬体形成光镜可见包涵体',
+      en: 'Massive RB Proliferation Filling the Phagosome → Inclusion Body (12–36 h)',
+      form: '包涵体（Inclusion body）内充满数百个活跃分裂的 RB',
+      bullets: [
+        '<strong>指数扩张</strong>：12–36 小时内网状体反复二分裂，把不断扩张的吞噬体逐渐填满。',
+        '<strong>诊断标志</strong>：在宿主细胞质内形成光镜下清晰可见的胞内团块——<strong>包涵体（inclusion body）</strong>，将宿主细胞核挤向一侧。',
+        '<strong>绝对胞内</strong>：衣原体绝不能在血琼脂等无生命培养基上生长，须用鸡胚、细胞培养或动物接种。'
+      ],
+      note: '母题库高频考点：能在被感染宿主细胞内形成包涵体的原核生物 = 衣原体！'
+    },
+    {
+      id: 3, range: [36, 72], mid: 52, label: '④ 再分化为 EB', time: '36–72 h', color: '#7c3aed',
+      title: '网状体（RB）重新凝聚分化为成熟原体（EB）',
+      en: 'RB-to-EB Re-differentiation & Cell Wall Reassembly (36–72 h)',
+      form: '包涵体内同时可见残留 RB（蓝）与新成熟的 EB（红）',
+      bullets: [
+        '<strong>重新穿壳</strong>：36–72 小时起，大量网状体缩小致密化，重新合成不含肽聚糖的革兰阴性样细胞壁。',
+        '<strong>功能切换</strong>：代谢趋于静息、停止分裂，重新获得抵抗胞外环境的稳定性与<strong>高度感染性</strong>。',
+        '<strong>同一套基因组</strong>：EB 与 RB 并非两个物种，而是同一套基因组的「传播模式」与「繁殖模式」。'
+      ],
+      note: '口诀：进去的是 EB，中间干活的全是 RB，出来的还是 EB！'
+    },
+    {
+      id: 4, range: [72, 96], mid: 84, label: '⑤ 释放与瘢痕', time: '48–96 h', color: '#d97706',
+      title: '胞吞反作用/细胞裂解释放 EB；反复感染致 IV 型超敏瘢痕',
+      en: 'EB Release via Reverse Endocytosis/Lysis (48–96 h) & HSP60 Type IV Hypersensitivity Scarring',
+      form: '释放的成熟 EB 感染邻近上皮细胞，开启新一轮循环',
+      bullets: [
+        '<strong>释放播散</strong>：48–96 小时，成熟 EB 经<strong>胞吞反作用（reverse endocytosis）</strong>逐出或裂解宿主细胞释放，迅速感染邻近细胞。',
+        '<strong>无外毒素</strong>：沙眼致盲与输卵管阻塞并非细菌毒素直接破坏，而是<strong>持续/反复感染 + 针对 HSP60 的 IV 型超敏反应</strong>引起不可逆纤维化、瘢痕、睑内翻与粘连阻塞。',
+        '<strong>治疗原则</strong>：必须<strong>「早、足、彻底」</strong>，因为一旦形成不可逆瘢痕，单靠抗生素已无法逆转。'
+      ],
+      note: '鉴别：婴儿包涵体结膜炎（D–K）不侵角膜能自愈、成人游泳池结膜炎无血管翳无瘢痕；唯有沙眼（A–C）留瘢痕致盲！'
+    }
+  ];
+
+  const ATYPICALS = [
+    {
+      id: 'myco', name: '一、支原体', sub: '少细胞壁 · 油煎蛋菌落', color: '#2563eb',
+      missing: '少了细胞壁（但细胞膜含固醇，培养须加血清）',
+      bio: '能通过 0.45 μm 滤器、多形性、分枝长丝、<strong>能在无生命培养基繁殖的最小原核微生物</strong>；固培呈<strong>油煎蛋样菌落</strong>。与细菌 L 型区别：支原体生来无壁永不回复，L 型丢壁后可回复且过膜靠高度多形性。',
+      disease: '肺炎支原体 → <strong>原发性非典型肺炎</strong>；穿透支原体 → 仅见于 HIV 感染者；<strong>解脲脲原体</strong> → 分解尿素产 NH₃、IgA1 蛋白酶、磷脂酶、LAMPs；卵磷脂酶 A/C→花生四烯酸→前列腺素→<strong>早产</strong>；阻碍精子运动/干扰结合/共同抗原→<strong>不孕</strong>。',
+      rx: '青霉素/头孢/万古霉素<strong>完全无效</strong>；首选大环内酯类、多西环素、喹诺酮。'
+    },
+    {
+      id: 'rick', name: '二、立克次体', sub: '虫媒 · 血管炎 · 禁磺胺', color: '#dc2626',
+      missing: '少了独立生活能力（专性胞内寄生）+ 必须靠节肢动物搬运',
+      bio: 'G⁻ 球杆状、有低肽聚糖细胞壁、大小介于细菌与病毒之间、二分裂繁殖；不产外毒素，靠 <strong>OmpA/B + 磷脂酶 A + T4SS + LPS</strong> 损伤小血管内皮 → 唯一病理名<strong>血管炎</strong>（皮疹＝皮肤血管炎、剧烈头痛＝脑膜血管炎）。',
+      disease: '普氏（人虱→流行性斑疹伤寒，人唯一宿主）；莫氏（鼠蚤→地方性）；恙虫病东方体（恙螨幼虫→恙虫病，<strong>焦痂</strong>，OXK+ OX19−）；无形体（蜱→中性粒细胞）；埃里希体（蜱→单核巨噬细胞桑葚包涵体）。',
+      rx: '外斐反应仅筛查（变形杆菌 OX19/OX2/OXK，第 2 周出现、假阳性多）；确诊靠 <strong>IFA / PCR</strong>；首选四环素（多西环素）、替代氯霉素；<strong>磺胺类绝对禁用（刺激生长）</strong>！'
+    },
+    {
+      id: 'chla', name: '三、衣原体', sub: '少能量 · EB/RB · 瘢痕', color: '#0d9488',
+      missing: '少了能量来源（借宿主 ATP 和中间代谢物）',
+      bio: '有类似 G⁻ 细胞壁但<strong>无肽聚糖（微量胞壁酸）</strong>，Pmp 为最大属特有蛋白家族，汤飞凡首分离；独特二相周期（EB 感染型 vs RB 繁殖型），形成<strong>包涵体</strong>；对多种抗生素敏感。',
+      disease: '沙眼衣原体（人类宿主、无动物宿主）：<strong>A/B/Ba/C</strong>→沙眼（瘢痕/睑内翻/倒睫/角膜血管翳致盲）；<strong>D–K</strong>→非淋菌性尿道炎（最常见）、包涵体结膜炎（无瘢痕）、婴幼儿肺炎；<strong>L1–L3</strong>→性病淋巴肉芽肿 LGV（腹股沟瘘管/直肠狭窄）。',
+      rx: '无外毒素，瘢痕源自 HSP60 诱发 IV 型超敏反应，故治疗原则必须<strong>早、足、彻底</strong>。'
+    },
+    {
+      id: 'spir', name: '四、螺旋体', sub: '内鞭毛 · 钩体 & 梅毒', color: '#7c3aed',
+      missing: '少了外露鞭毛（内鞭毛包在外膜与原生质柱之间，能钻完整黏膜）',
+      bio: 'G⁻ 细长螺旋菌，Fontana 镀银染呈棕褐色，活菌用<strong>暗视野显微镜</strong>；梅毒螺旋体（8–14 螺旋）<strong>极脆弱</strong>（离体 1–2 h、50 ℃ 5 min、4 ℃ 血 3 天死）且<strong>不能人工培养</strong>。',
+      disease: '<strong>钩体病</strong>（黑线姬鼠/猪牛尿排菌→疫水；稻田/雨水/洪水三型 7–9 月；毛细血管感染中毒性损伤、腓肠肌压痛；前 7–10 天采血、两周后采尿；MAT ≥1:400）；<strong>梅毒</strong>（无内外毒素；先天 4 月后：马鞍鼻/锯齿牙/角膜炎/耳聋；后天一期硬下疳、二期掌跖疹传染最强、三期树胶肿破坏最大）。',
+      rx: '钩体与梅毒均<strong>首选青霉素</strong>（防<strong>赫氏反应</strong>）；梅毒血清学 <strong>RPR/TRUST 初筛 + TPHA/TPPA 确诊</strong>；<strong>传染性免疫</strong>（清菌则免疫消失、无疫苗）。'
+    }
+  ];
+
+  const QUIZ = [
+    {
+      stem: '1. Which row accurately matches the Elementary Body (EB) and Reticulate Body (RB) of Chlamydia?（下列哪项准确匹配衣原体原体 EB 与网状体 RB 的性状？）',
+      options: [
+        'A. EB: 0.2–0.4 μm, cell-walled, non-dividing, highly infectious, Macchiavello RED; RB: 0.5–1.0 μm, wall-less, binary fission, non-infectious, Macchiavello BLUE',
+        'B. EB: 0.5–1.0 μm, wall-less, binary fission, Macchiavello BLUE; RB: 0.2–0.4 μm, cell-walled, highly infectious, Macchiavello RED',
+        'C. Both EB and RB have thick peptidoglycan walls and grow readily on blood agar plates',
+        'D. EB replicates extracellularly in serum broth, while RB enters host lysosomes to divide'
+      ],
+      ans: 0,
+      exp: '正确选 A！EB 小、密、有壁（无肽聚糖）、不繁殖、高度感染性、Macchiavello 染红；RB 大、松、无壁、二分裂繁殖、无感染性、Macchiavello 染蓝；两者均不能在血琼脂等无生命培养基上生长。'
+    },
+    {
+      stem: '2. Why does repeated ocular infection with Chlamydia trachomatis serovars A, B, Ba, or C cause blindness, whereas infant/adult inclusion conjunctivitis (serovars D–K) does NOT?（为何沙眼衣原体 A–C 反复感染可致盲，而 D–K 所致包涵体结膜炎不致盲？）',
+      options: [
+        'A. Serovars A–C secrete an ADP-ribosyltransferase exotoxin that liquefies the retina',
+        'B. Persistent/repeated trachoma triggers type IV hypersensitivity (HSP60) causing conjunctival scarring, entropion, trichiasis, and corneal pannus, whereas inclusion conjunctivitis spares the cornea without scarring or pannus',
+        'C. Serovars D–K are strictly non-infectious reticulate bodies that cannot form inclusions',
+        'D. Serovars A–C are transmitted exclusively by chigger mites and cause ocular vasculitis'
+      ],
+      ans: 1,
+      exp: '正确选 B！衣原体不产外毒素；沙眼致盲源自反复感染诱导针对 HSP60 的 IV 型超敏反应，引发不可逆瘢痕、睑内翻、倒睫与角膜血管翳；而婴儿型包涵体结膜炎不侵角膜能自愈，成人游泳池结膜炎亦无血管翳、无瘢痕。'
+    },
+    {
+      stem: '3. Across the four atypical prokaryote groups (Mycoplasma, Rickettsia, Chlamydia, Spirochetes), which antimicrobial pairing contains a CRITICAL CONTRAINDICATION or INEFFECTIVE choice?（在四类非典型原核病原体用药中，下列哪项准确指出了无效药或绝对禁忌药？）',
+      options: [
+        'A. Penicillin/cephalosporins are INEFFECTIVE against Mycoplasma (no cell wall), and sulfonamides are ABSOLUTELY CONTRAINDICATED in Rickettsia (stimulate growth)',
+        'B. Tetracyclines are contraindicated in Rickettsia, and penicillin is ineffective against Treponema pallidum',
+        'C. Macrolides are completely ineffective against Mycoplasma and Ureaplasma',
+        'D. Sulfonamides are first-line therapy for epidemic typhus and scrub typhus'
+      ],
+      ans: 0,
+      exp: '正确选 A！支原体天生无细胞壁故 β-内酰胺类无效；立克次体对四环素/氯霉素敏感但磺胺类会刺激其生长属绝对禁忌；青霉素恰是钩端螺旋体与梅毒螺旋体的首选药。'
+    }
+  ];
+
+  let curHour = 4;
+  let playTimer = null;
+  let curAtyp = 'chla';
+  let quizState = {};
+
+  function getPhaseIndex(hr) {
+    if (hr < 8) return 0;
+    if (hr < 12) return 1;
+    if (hr < 36) return 2;
+    if (hr < 72) return 3;
+    return 4;
+  }
+
+  function switchMode(mode) {
+    document.getElementById('tab-clock').classList.toggle('active', mode === 'clock');
+    document.getElementById('tab-desk').classList.toggle('active', mode === 'desk');
+    document.getElementById('tab-clock').setAttribute('aria-selected', mode === 'clock');
+    document.getElementById('tab-desk').setAttribute('aria-selected', mode === 'desk');
+    document.getElementById('panel-clock').classList.toggle('active', mode === 'clock');
+    document.getElementById('panel-desk').classList.toggle('active', mode === 'desk');
+    if (mode !== 'clock' && playTimer) togglePlay();
+  }
+
+  function buildCycleSVG(hr) {
+    const pIdx = getPhaseIndex(hr);
+    const p = PHASES[pIdx];
+    const angle = (hr / 96) * 360 - 90;
+    const rad = angle * Math.PI / 180;
+    const handX = 110 + 70 * Math.cos(rad);
+    const handY = 122 + 70 * Math.sin(rad);
+
+    // Inclusion radius scales smoothly from 8h to 72h
+    const incR = pIdx === 0 ? 34 : (pIdx === 1 ? 48 : (pIdx === 2 ? 78 : (pIdx === 3 ? 88 : 92)));
+
+    // Render particles inside inclusion
+    let particles = '';
+    if (pIdx === 0) {
+      particles = `
+        <circle cx="386" cy="198" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+        <circle cx="404" cy="212" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+        <text x="396" y="232" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">EB 入吞噬体</text>
+      `;
+    } else if (pIdx === 1) {
+      particles = `
+        <ellipse cx="382" cy="198" rx="14" ry="12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <ellipse cx="412" cy="208" rx="14" ry="12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="396" y="234" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">RB 脱壳二分裂</text>
+      `;
+    } else if (pIdx === 2) {
+      const coords = [[360,180],[392,172],[424,184],[352,212],[384,208],[416,214],[372,240],[408,242]];
+      particles = coords.map(([cx, cy]) =>
+        `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="10" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3 2"/>`
+      ).join('') + `<text x="392" y="268" font-size="10.2" font-weight="800" fill="#0f766e" text-anchor="middle">包涵体填满大量 RB</text>`;
+    } else if (pIdx === 3) {
+      const rbs = [[352,188],[422,190],[376,242]];
+      const ebs = [[384,174],[408,176],[366,210],[396,210],[424,220],[398,238],[352,226],[414,244]];
+      particles = rbs.map(([cx, cy]) =>
+        `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="9" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>`
+      ).join('') + ebs.map(([cx, cy]) =>
+        `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>`
+      ).join('') + `<text x="392" y="274" font-size="10" font-weight="800" fill="#5b21b6" text-anchor="middle">RB 重新浓缩为成熟 EB</text>`;
+    } else {
+      const ebs = [[366,184],[396,178],[420,196],[372,224],[406,228],[486,106],[514,94],[536,120],[504,136],[546,148]];
+      particles = ebs.map(([cx, cy]) =>
+        `<circle cx="${cx}" cy="${cy}" r="6.8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>`
+      ).join('') + `
+        <line x1="446" y1="158" x2="492" y2="122" stroke="#d97706" stroke-width="3" stroke-dasharray="4 2"/>
+        <polygon points="487,118 499,117 494,128" fill="#d97706"/>
+        <text x="518" y="176" font-size="10.2" font-weight="800" fill="#92400e" text-anchor="middle">胞吞反作用释放 EB</text>
+      `;
+    }
+
+    return `
+      <svg viewBox="0 0 600 390" role="img" aria-label="衣原体 96 小时发育周期时钟与宿主细胞包涵体演变图">
+        <rect x="6" y="6" width="588" height="378" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+        <!-- Left: 96h Radial Clock -->
+        <text x="110" y="30" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">发育周期时钟 (0–96 h)</text>
+        <circle cx="110" cy="122" r="82" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="110" cy="122" r="66" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+        <!-- Hour markers -->
+        <text x="110" y="53" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">0 / 96h</text>
+        <text x="176" y="126" font-size="10" font-weight="800" fill="#0d9488" text-anchor="middle">24h</text>
+        <text x="110" y="198" font-size="10" font-weight="800" fill="#7c3aed" text-anchor="middle">48h</text>
+        <text x="44" y="126" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle">72h</text>
+        <!-- Clock Hand -->
+        <line x1="110" y1="122" x2="${handX.toFixed(1)}" y2="${handY.toFixed(1)}" stroke="${p.color}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="110" cy="122" r="7" fill="${p.color}"/>
+        <rect x="44" y="216" width="132" height="30" rx="15" fill="${p.color}"/>
+        <text x="110" y="236" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">${hr} h · ${p.time}</text>
+
+        <!-- Legend box bottom-left -->
+        <rect x="20" y="262" width="180" height="108" rx="12" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1.3"/>
+        <text x="32" y="282" font-size="11.5" font-weight="800" fill="#0f172a">双形态图例（Macchiavello）</text>
+        <circle cx="38" cy="303" r="6.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+        <text x="52" y="307" font-size="10.5" font-weight="700" fill="#991b1b">原体 EB：小密有壁·染红</text>
+        <ellipse cx="38" cy="328" rx="10" ry="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="52" y="332" font-size="10.5" font-weight="700" fill="#1e40af">始体 RB：大松无壁·染蓝</text>
+        <circle cx="38" cy="353" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+        <text x="52" y="357" font-size="10.5" font-weight="700" fill="#854d0e">溶酶体：融合被阻断 ✖</text>
+
+        <!-- Right: Eukaryotic Host Cell Diagram -->
+        <text x="400" y="30" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">真核宿主细胞内演变（Eukaryotic Host Cell）</text>
+        <!-- Host cell outer membrane -->
+        <ellipse cx="395" cy="212" rx="176" ry="152" fill="#f0f9ff" stroke="${pIdx === 4 ? '#d97706' : '#0284c7'}" stroke-width="2.6" stroke-dasharray="${pIdx === 4 ? '10 5' : '0'}"/>
+        <!-- Host Nucleus pushed aside as inclusion expands -->
+        <ellipse cx="${pIdx >= 2 ? 276 : 300}" cy="274" rx="44" ry="34" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+        <text x="${pIdx >= 2 ? 276 : 300}" y="278" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">宿主细胞核</text>
+
+        <!-- Host ATP donation badge -->
+        <rect x="242" y="100" width="96" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="290" y="115" font-size="10" font-weight="800" fill="#14532d" text-anchor="middle">宿主 ATP 供能</text>
+        <text x="290" y="128" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">能量寄生核心</text>
+
+        <!-- Blocked Lysosome -->
+        <circle cx="272" cy="176" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+        <text x="272" y="180" font-size="10" font-weight="800" fill="#854d0e" text-anchor="middle">溶酶体</text>
+        <line x1="292" y1="184" x2="318" y2="196" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <text x="306" y="182" font-size="13" font-weight="900" fill="#dc2626" text-anchor="middle">✖</text>
+
+        <!-- MOMP attachment on top right for Phase 0 -->
+        ${pIdx === 0 ? `
+          <circle cx="468" cy="82" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <line x1="462" y1="90" x2="438" y2="128" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="518" y="84" font-size="10.2" font-weight="800" fill="#991b1b" text-anchor="middle">EB 表面 MOMP</text>
+          <text x="518" y="98" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">结合硫酸乙酰肝素</text>
+        ` : ''}
+
+        <!-- Inclusion / Phagosome vacuole -->
+        <circle cx="394" cy="208" r="${incR}" fill="#ffffff" stroke="${p.color}" stroke-width="2.6"/>
+        ${particles}
+      </svg>
+    `;
+  }
+
+  function renderClock() {
+    const pIdx = getPhaseIndex(curHour);
+    const p = PHASES[pIdx];
+
+    document.getElementById('hour-slider').value = curHour;
+    document.getElementById('hour-pill').textContent = `${curHour} h`;
+
+    document.getElementById('phase-bar').innerHTML = PHASES.map((ph, idx) => `
+      <button type="button" class="phase-btn ${idx === pIdx ? 'active' : ''}" onclick="jumpPhase(${idx})">
+        ${ph.label}<small>${ph.time}</small>
+      </button>
+    `).join('');
+
+    document.getElementById('cycle-svg-host').innerHTML = buildCycleSVG(curHour);
+
+    const box = document.getElementById('cycle-info-host');
+    box.style.borderColor = p.color;
+    box.innerHTML = `
+      <span class="p-badge" style="background:${p.color}">${p.time} · 当前优势形态</span>
+      <h3 class="p-title">${p.title}</h3>
+      <p class="p-en">${p.en}</p>
+      <div class="v-block" style="background:#f0fdfa; border-color:#99f6e4;">
+        <strong>当前形态：</strong>${p.form}
+      </div>
+      <div class="v-block">
+        <strong>本阶段关键机制：</strong>
+        <ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+      <div class="scar-alert">💡 考场速记：${p.note}</div>
+    `;
+  }
+
+  function onSlideHour(val) { curHour = parseInt(val, 10); renderClock(); }
+  function jumpPhase(idx) { curHour = PHASES[idx].mid; renderClock(); }
+  function togglePlay() {
+    const btn = document.getElementById('play-btn');
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      btn.textContent = '▶ 播放 96 h 周期';
+    } else {
+      btn.textContent = '⏸ 暂停播放';
+      playTimer = setInterval(() => {
+        curHour = curHour >= 96 ? 0 : curHour + 2;
+        renderClock();
+      }, 180);
+    }
+  }
+
+  function renderAtyp() {
+    document.getElementById('atyp-tabs').innerHTML = ATYPICALS.map(a => `
+      <button type="button" class="a-tab ${a.id === curAtyp ? 'active' : ''}" onclick="selectAtyp('${a.id}')">
+        ${a.name}<small>${a.sub}</small>
+      </button>
+    `).join('');
+
+    const a = ATYPICALS.find(x => x.id === curAtyp);
+    const box = document.getElementById('atyp-detail');
+    box.style.borderColor = a.color;
+    box.innerHTML = `
+      <h4 style="margin:0 0 6px; color:${a.color}; font-size:16.5px;">${a.name} — 核心总纲：${a.missing}</h4>
+      <p style="margin:0 0 6px; font-size:13.3px;"><strong>结构与生物学：</strong>${a.bio}</p>
+      <p style="margin:0 0 6px; font-size:13.3px;"><strong>核心疾病与机制：</strong>${a.disease}</p>
+      <p style="margin:0; font-size:13.3px;"><strong>检查与防治禁忌：</strong>${a.rx}</p>
+    `;
+  }
+  function selectAtyp(id) { curAtyp = id; renderAtyp(); }
+
+  function renderQuiz() {
+    const host = document.getElementById('quiz-container');
+    host.innerHTML = QUIZ.map((q, qi) => {
+      const picked = quizState[qi];
+      const answered = picked !== undefined;
+      const isOk = picked === q.ans;
+      return `
+        <div class="q-card">
+          <p class="q-stem">${q.stem}</p>
+          <div class="opts">
+            ${q.options.map((opt, oi) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="feedback ${answered ? 'show ' + (isOk ? 'ok' : 'no') : ''}">
+            ${answered ? (isOk ? '✅ 回答正确！' : '❌ 再核对一下：') + q.exp : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    const done = Object.keys(quizState).length;
+    const right = Object.entries(quizState).filter(([qi, oi]) => QUIZ[qi].ans === oi).length;
+    document.getElementById('score-pill').textContent = `已答 ${done} / ${QUIZ.length} · 答对 ${right}`;
+  }
+  function answerQuiz(qi, oi) { quizState[qi] = oi; renderQuiz(); }
+  function resetQuiz() { quizState = {}; renderQuiz(); }
+
+  renderClock();
+  renderAtyp();
+  renderQuiz();
+</script>
+</body>
+</html>

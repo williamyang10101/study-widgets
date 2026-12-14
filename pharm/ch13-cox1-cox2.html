@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch13 COX-1 与 COX-2 抑制对比 · COX-1 vs COX-2 Inhibition Workbench</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 52%, #b91c1c 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 58px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-slate { border-color: #475569; background: #f1f5f9; color: #0f172a; }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 700px; }
+
+  .meters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .meter-card {
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: #fafcff;
+    padding: 12px 14px;
+  }
+  .meter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .bar-track {
+    height: 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .meter-note { font-size: 12px; color: var(--muted); }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-slate { border-color: #64748b; background: #f8fafc; }
+  .info-panel.theme-red { border-color: var(--red); background: var(--red-soft); }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .toggle-btn {
+    min-height: 42px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toggle-btn.on { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.cmp th { background: #f1f5f9; font-weight: 800; }
+  .table-wrap { overflow-x: auto; }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch13 &amp; Ch10 跨章联动互动台</div>
+    <h1>Ch13 COX-1 与 COX-2 抑制对比</h1>
+    <p class="subtitle">Arachidonic Acid Dual-Pathway Explorer — 切换非选择性 NSAIDs、低剂量阿司匹林、塞来昔布与对乙酰氨基酚，直观看懂胃黏膜保护、TXA₂/PGI₂ 血栓天平与 OA/痛风选药逻辑</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 花生四烯酸双通路交互对比台（COX-1 生理稳态 vs COX-2 炎症/血管内皮）</span>
+      <span class="pill" id="active-pill">非选择性 NSAIDs</span>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+
+    <div class="svg-box" id="svg-host"></div>
+
+    <div class="meters-grid" id="meters-host"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>对 COX-1 / COX-2 的作用 Selectivity &amp; Binding</b>
+          <div id="i-binding"></div>
+        </div>
+        <div class="info-card">
+          <b>OA 与痛风临床定位 OA &amp; Gout Role</b>
+          <div id="i-clinical"></div>
+        </div>
+        <div class="info-card">
+          <b>核心风险与权衡 Key Trade-Offs</b>
+          <div id="i-risk"></div>
+        </div>
+      </div>
+      <div id="sub-box"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 四类镇痛/抗炎药一眼对比表（胃肠 · 血栓 · OA · 痛风）</span>
+      <span class="pill">Exam Quick Matrix</span>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>药物类别</th>
+            <th>COX-1（胃黏膜/血小板）</th>
+            <th>COX-2（炎症/血管内皮）</th>
+            <th>胃肠出血风险</th>
+            <th>血栓/心血管影响</th>
+            <th>OA / 痛风定位</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>非选择性 NSAIDs</strong><br>Ibuprofen, Naproxen, Diclofenac</td>
+            <td>强抑制（可逆竞争）→ 胃 PGE₂/PGI₂↓、血小板 TXA₂↓</td>
+            <td>强抑制（常非竞争不可逆）→ 镇痛消炎、内皮 PGI₂↓</td>
+            <td><strong>高</strong>（消化性溃疡、出血）</td>
+            <td>中度风险（布洛芬/萘普生较低，双氯芬酸偏高）</td>
+            <td>OA 二线（优先外用）；<strong>急性痛风一线</strong></td>
+          </tr>
+          <tr>
+            <td><strong>低剂量阿司匹林</strong><br>Aspirin 75 mg</td>
+            <td><strong>不可逆乙酰化</strong>无核血小板 COX-1（维持 7–10 天）→ TXA₂↓↓</td>
+            <td>低剂量影响弱，有核血管内皮可迅速新生 COX-2 恢复 PGI₂</td>
+            <td>中–高（即使低剂量仍有胃出血风险）</td>
+            <td><strong>抗血栓保护</strong>（TXA₂↓↓ / PGI₂ 保留）</td>
+            <td><strong>痛风禁用！</strong>（抢肾小管转运体降尿酸排泄）</td>
+          </tr>
+          <tr>
+            <td><strong>选择性 COX-2 抑制剂</strong><br>Celecoxib, Etoricoxib</td>
+            <td>基本不抑制 → <strong>保留胃黏膜 PGE₂</strong> 与血小板 TXA₂</td>
+            <td>强选择性抑制 → 强消炎，但<strong>血管内皮 PGI₂↓↓</strong></td>
+            <td><strong>明显降低</strong>（护胃优势）</td>
+            <td><strong>促血栓/心梗卒中风险↑</strong>（TXA₂ 未被阻而 PGI₂↓）</td>
+            <td>OA 胃溃疡高危但低心血管风险者慎选；高 CVD 忌用</td>
+          </tr>
+          <tr>
+            <td><strong>对乙酰氨基酚</strong><br>Paracetamol</td>
+            <td>外周几乎不抑 COX-1 → <strong>不伤胃、不抗血小板</strong></td>
+            <td>主要抑中枢 COX（外周高过氧化物炎症区弱效）</td>
+            <td><strong>极低</strong>（无胃溃疡风险）</td>
+            <td>中性（无显著血栓风险）</td>
+            <td><strong>OA 镇痛阶梯第一步</strong>；痛风非一线（无强抗炎）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DRUGS = [
+    {
+      id: 'baseline',
+      btnTitle: '无药基线 Baseline',
+      btnSub: '正常 COX-1 保护 + 关节 COX-2 炎症',
+      activeCls: 'active-slate',
+      themeCls: 'theme-slate',
+      pill: '无药基线 · 正常平衡 + 关节炎疼痛',
+      title: '基线生理与关节炎状态 · Baseline COX-1 & COX-2 Activity',
+      role: '对照基线 Reference',
+      cox1: 'normal',
+      cox2: 'active',
+      central: 'normal',
+      painBar: { pct: 85, color: '#dc2626', label: '疼痛/炎症高', note: '关节局部 COX-2 高表达产生大量 PGE₂ 敏化痛觉神经' },
+      giBar: { pct: 90, color: '#16a34a', label: '胃黏膜完好', note: 'COX-1 持续生成 PGE₂/PGI₂：黏液↑、碳酸氢盐↑、血流↑、胃酸↓' },
+      cvBar: { pct: 50, color: '#0d9488', label: 'TXA₂ ≈ PGI₂ 平衡', note: '血小板 TXA₂（促凝）与血管内皮 PGI₂（抗凝舒张）动态平衡' },
+      binding: 'COX-1 在胃黏膜、血小板、肾脏呈组成型表达（housekeeping）；COX-2 在炎症关节被 IL-1/TNF-α 强力诱导，并在血管内皮持续合成 PGI₂。',
+      clinical: 'OA 核心症状为动痛歇好、晨僵 <30 min；急性痛风为尿酸盐结晶触发中性粒细胞释放大量前列腺素与细胞因子。',
+      risk: '点击上方四种代表药，实时观察 COX-1 与 COX-2 通路被关停后的胃肠屏障与血栓天平偏移！'
+    },
+    {
+      id: 'nsaid',
+      btnTitle: '非选择性 NSAIDs',
+      btnSub: 'Ibuprofen / Naproxen / Diclofenac',
+      activeCls: 'active-red',
+      themeCls: 'theme-red',
+      pill: '非选择性 NSAIDs · 同时抑制 COX-1 & COX-2',
+      title: '非选择性 NSAIDs · Ibuprofen / Naproxen / Diclofenac',
+      role: '急性痛风一线 · OA 外用/口服',
+      cox1: 'blocked',
+      cox2: 'blocked',
+      central: 'blocked',
+      painBar: { pct: 20, color: '#16a34a', label: '强效镇痛消炎', note: '强力阻断关节局部 COX-2 → PGE₂↓↓，迅速控制急性痛风与 OA 炎症痛' },
+      giBar: { pct: 25, color: '#dc2626', label: '胃黏膜风险高!', note: 'COX-1 受抑 → 胃保护前列腺素丢失 + 血小板 TXA₂ 受抑 → 溃疡/出血' },
+      cvBar: { pct: 58, color: '#d97706', label: '血栓轻-中度偏移', note: '同时抑 TXA₂ 与 PGI₂；其中萘普生心血管风险相对较低，双氯芬酸偏高' },
+      binding: '同时抑制 COX-1（多为竞争可逆）与 COX-2（常呈非竞争不可逆），兼顾外周消炎与中枢镇痛。',
+      clinical: '急性痛风一线用药（阿司匹林除外）；OA 经对乙酰氨基酚/弱阿片缓解不足时选用——老年人优先用外用凝胶（topical NSAIDs）大幅降全身毒副作用！',
+      risk: '消化性溃疡（PUD）、心衰（水钠潴留）、哮喘（白三烯旁路分流致支气管痉挛）及孕晚期（胎儿动脉导管早闭）均属禁忌或高危！'
+    },
+    {
+      id: 'aspirin',
+      btnTitle: '低剂量阿司匹林',
+      btnSub: 'Aspirin 75 mg · 不可逆乙酰化 COX-1',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: '低剂量阿司匹林 · 不可逆阻血小板 COX-1',
+      title: '低剂量阿司匹林 · Low-Dose Aspirin（75 mg 抗血小板，痛风禁用！）',
+      role: '抗血小板保护 · 痛风绝对避开',
+      cox1: 'irreversible',
+      cox2: 'partial',
+      central: 'partial',
+      painBar: { pct: 70, color: '#d97706', label: '75 mg 几乎无抗炎', note: '抗血小板小剂量不足以控制关节炎剧痛（高剂量才抗炎但胃出血极高）' },
+      giBar: { pct: 45, color: '#d97706', label: '胃出血风险中-高', note: '抑制胃黏膜 COX-1 且血小板不可逆失活 7–10 天，合用华法林出血大增' },
+      cvBar: { pct: 18, color: '#16a34a', label: '强抗血栓保护!', note: '无核血小板无法再生 COX-1 → TXA₂↓↓；有核内皮可新生 COX-2 恢复 PGI₂！' },
+      binding: '教材补充核心：阿司匹林通过不可逆乙酰化（irreversible acetylation）丝氨酸残基永久失活血小板 COX-1；因血小板无细胞核，须等 7–10 天新生血小板才恢复聚集！',
+      clinical: '急性痛风与慢性痛风促排药期间严禁使用阿司匹林！原因：小剂量阿司匹林与尿酸竞争肾小管转运体，减少尿酸排泄并抵消丙磺舒/磺吡酮作用。',
+      risk: '还须牢记 16 岁以下儿童禁用阿司匹林（瑞氏综合征 Reye syndrome），以及与华法林合用属间接病理性 PD 胃出血交互（Ch14）。'
+    },
+    {
+      id: 'celecoxib',
+      btnTitle: '塞来昔布 Celecoxib',
+      btnSub: '选择性 COX-2 抑制 · 护胃但促血栓',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: '选择性 COX-2 抑制剂 · 护胃 vs 血栓权衡',
+      title: '选择性 COX-2 抑制剂 · Celecoxib / Etoricoxib（昔布类）',
+      role: '胃高危慎选 · 心血管高危禁用',
+      cox1: 'spared',
+      cox2: 'blocked',
+      central: 'blocked',
+      painBar: { pct: 22, color: '#16a34a', label: '强效镇痛消炎', note: '精准抑制炎症部位 COX-2 → 关节 PGE₂↓↓，疗效与非选择性 NSAIDs 相当' },
+      giBar: { pct: 84, color: '#16a34a', label: '胃黏膜获保护!', note: '避开胃黏膜组成型 COX-1 → 保留保护性 PGE₂/PGI₂，溃疡穿孔风险显著降低' },
+      cvBar: { pct: 90, color: '#dc2626', label: '⚠️ 促血栓失衡!', note: '血管内皮 COX-2 PGI₂↓↓（失抗凝舒张），血小板 COX-1 TXA₂ 毫发无损 → 心梗/卒中↑！' },
+      binding: '庞大侧链正好卡入 COX-2 较宽的疏水侧袋，高选择性抑制 COX-2 而几乎不碰 COX-1。',
+      clinical: '仅适用于消化道溃疡高风险但心血管风险较低的关节炎患者（仍须警惕肾脏水钠潴留与血压升高）。',
+      risk: '经典考题陷阱：有心绞痛、近期心肌梗死、缺血性脑卒中或外周动脉疾病者禁用昔布类，因 TXA₂/PGI₂ 天平严重偏向血栓形成！'
+    },
+    {
+      id: 'paracetamol',
+      btnTitle: '对乙酰氨基酚 Paracetamol',
+      btnSub: '中枢 COX 抑制 · OA 第一步 · 不伤胃',
+      activeCls: 'active-teal',
+      themeCls: 'theme-teal',
+      pill: '非阿片镇痛药 · OA 阶梯一线起步药',
+      title: '对乙酰氨基酚 · Paracetamol（Acetaminophen）',
+      role: 'OA 镇痛一线 · 不伤胃/不抗炎',
+      cox1: 'spared',
+      cox2: 'spared_periph',
+      central: 'blocked',
+      painBar: { pct: 45, color: '#0d9488', label: '中枢镇痛退热', note: '抑制中枢神经系统 COX 减轻 OA 疼痛，但外周高过氧化物炎症区几乎无强抗炎力' },
+      giBar: { pct: 92, color: '#16a34a', label: '不伤胃黏膜!', note: '外周不抑制胃黏膜 COX-1 与血小板 TXA₂，消化性溃疡与出血患者安全首选' },
+      cvBar: { pct: 50, color: '#0d9488', label: '血栓中性平衡', note: '不打破 TXA₂ / PGI₂ 血管内皮平衡，不增加血栓事件' },
+      binding: '主要作用于中枢低过氧化物环境的 COX（抑制中枢前列腺素合成），在炎症关节高过氧化物环境中活性被削弱，故无明显外周抗炎作用。',
+      clinical: 'OA 药物治疗阶梯第一步（L37–38 p.21）：先用对乙酰氨基酚，不够再加弱阿片（可待因/双氢可待因），再考虑外用或口服 NSAIDs。',
+      risk: '治疗剂量极安全，但过量（成人 >4 g/天）经 CYP 生成毒性代谢物 NAPQI 耗竭谷胱甘肽致致命肝坏死——慢性饮酒诱导 CYP 后中毒风险更高（Ch14）！'
+    }
+  ];
+
+  let activeDrug = 'nsaid';
+  let topicalMode = false;
+
+  function buildSvg() {
+    const d = DRUGS.find((x) => x.id === activeDrug) || DRUGS[1];
+    const isTopical = activeDrug === 'nsaid' && topicalMode;
+
+    const cox1Blocked = (d.cox1 === 'blocked' && !isTopical) || d.cox1 === 'irreversible';
+    const cox2EndoBlocked = d.cox2 === 'blocked' && !isTopical;
+    const cox2JointBlocked = d.cox2 === 'blocked';
+    const centralBlocked = d.central === 'blocked';
+
+    const txa2Color = cox1Blocked ? '#16a34a' : '#dc2626';
+    const txa2Txt = d.cox1 === 'irreversible' ? 'TXA₂ ↓↓（不可逆 7–10 天）' : cox1Blocked ? 'TXA₂ ↓（可逆抑制）' : 'TXA₂ 正常（促聚集/缩血管）';
+    const pgi2Color = cox2EndoBlocked ? '#dc2626' : '#16a34a';
+    const pgi2Txt = cox2EndoBlocked ? 'PGI₂ ↓↓（舒张抗凝受损!）' : 'PGI₂ 正常（舒张/抗聚集）';
+
+    let balanceLabel = '⚖️ TXA₂ / PGI₂ 平衡（中性）';
+    let balanceBg = '#f0fdfa';
+    let balanceStroke = '#0d9488';
+    let tiltAngle = 0;
+    if (activeDrug === 'celecoxib') {
+      balanceLabel = '⚠️ 严重右倾：TXA₂ 完好 + PGI₂↓↓ → 促血栓/心梗风险↑!';
+      balanceBg = '#fef2f2'; balanceStroke = '#dc2626'; tiltAngle = 11;
+    } else if (activeDrug === 'aspirin') {
+      balanceLabel = '🛡️ 显著左倾：血小板 TXA₂↓↓ + 内皮 PGI₂ 再生 → 抗血栓保护!';
+      balanceBg = '#f0fdf4'; balanceStroke = '#16a34a'; tiltAngle = -11;
+    } else if (activeDrug === 'nsaid' && !isTopical) {
+      balanceLabel = '⚠️ 双侧均降（胃出血风险高；高剂量或双氯芬酸仍略偏血栓）';
+      balanceBg = '#fffbeb'; balanceStroke = '#d97706'; tiltAngle = 3;
+    } else if (isTopical) {
+      balanceLabel = '✅ 外用凝胶模式：局部关节抑 COX-2 止痛，全身胃/血管影响极小!';
+      balanceBg = '#f0fdf4'; balanceStroke = '#16a34a'; tiltAngle = 0;
+    }
+
+    return `
+    <svg viewBox="0 0 940 455" aria-label="花生四烯酸 COX-1 与 COX-2 抑制对比图">
+      <defs>
+        <marker id="ar-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+        <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="940" height="455" rx="12" fill="#fbfdff"/>
+
+      <!-- Top Hub: Membrane -> AA -->
+      <rect x="330" y="14" width="280" height="34" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="470" y="35" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">膜磷脂 —(PLA₂, ⊖激素)→ 花生四烯酸 AA</text>
+
+      <!-- Branch lines -->
+      <line x1="400" y1="48" x2="235" y2="86" stroke="#475569" stroke-width="2.4" marker-end="url(#ar-s)"/>
+      <line x1="540" y1="48" x2="705" y2="86" stroke="#475569" stroke-width="2.4" marker-end="url(#ar-s)"/>
+
+      <!-- LEFT BRANCH: COX-1 -->
+      <rect x="18" y="88" width="432" height="252" rx="14" fill="${cox1Blocked ? '#fef2f2' : '#f0fdf4'}" stroke="${cox1Blocked ? '#dc2626' : '#16a34a'}" stroke-width="2.4"/>
+      <rect x="114" y="100" width="240" height="42" rx="10" fill="${cox1Blocked ? '#dc2626' : '#16a34a'}"/>
+      <text x="234" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">COX-1（组成型 Housekeeping）</text>
+      <text x="234" y="135" text-anchor="middle" font-size="10.5" fill="#fff">${d.cox1 === 'irreversible' ? '⊖ 低剂量阿司匹林不可逆乙酰化!' : cox1Blocked ? '⊖ 被口服非选择性 NSAIDs 抑制!' : '✅ 保留生理功能（未被全身抑制）'}</text>
+
+      <!-- Gastric mucosa box -->
+      <line x1="165" y1="142" x2="128" y2="174" stroke="${cox1Blocked ? '#dc2626' : '#16a34a'}" stroke-width="2.2" marker-end="url(#ar-s)"/>
+      <rect x="34" y="176" width="194" height="148" rx="11" fill="#fff" stroke="${cox1Blocked ? '#f87171' : '#86efac'}" stroke-width="2"/>
+      <text x="131" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">胃黏膜保护屏障</text>
+      <text x="131" y="218" text-anchor="middle" font-size="11.5" font-weight="800" fill="${cox1Blocked ? '#dc2626' : '#15803d'}">${cox1Blocked ? 'PGE₂ / PGI₂ ↓↓' : 'PGE₂ / PGI₂ 正常'}</text>
+      <text x="131" y="240" text-anchor="middle" font-size="10.8" fill="#334155">• 黏液 &amp; HCO₃⁻ 屏障${cox1Blocked ? '变薄↓' : '完好'}</text>
+      <text x="131" y="259" text-anchor="middle" font-size="10.8" fill="#334155">• 黏膜血流${cox1Blocked ? '↓' : '充足'} · 胃酸${cox1Blocked ? '↑' : '受控'}</text>
+      <rect x="48" y="274" width="166" height="36" rx="8" fill="${cox1Blocked ? '#fee2e2' : '#dcfce7'}"/>
+      <text x="131" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="${cox1Blocked ? '#991b1b' : '#14532d'}">${cox1Blocked ? '⚠️ 胃糜烂/溃疡出血风险↑' : '✅ 胃黏膜安全'}</text>
+
+      <!-- Platelet TXA2 box -->
+      <line x1="305" y1="142" x2="340" y2="174" stroke="${cox1Blocked ? '#16a34a' : '#dc2626'}" stroke-width="2.2" marker-end="url(#ar-s)"/>
+      <rect x="242" y="176" width="194" height="148" rx="11" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="339" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">血小板（无核细胞）</text>
+      <text x="339" y="218" text-anchor="middle" font-size="11.2" font-weight="800" fill="${txa2Color}">${txa2Txt}</text>
+      <text x="339" y="240" text-anchor="middle" font-size="10.8" fill="#334155">• TXA₂ 促血小板聚集</text>
+      <text x="339" y="259" text-anchor="middle" font-size="10.8" fill="#334155">• 促局部血管收缩</text>
+      <rect x="254" y="274" width="170" height="36" rx="8" fill="${d.cox1 === 'irreversible' ? '#dcfce7' : (activeDrug === 'celecoxib' ? '#fee2e2' : '#f1f5f9')}"/>
+      <text x="339" y="296" text-anchor="middle" font-size="10.8" font-weight="800" fill="${d.cox1 === 'irreversible' ? '#14532d' : (activeDrug === 'celecoxib' ? '#991b1b' : '#334155')}">${d.cox1 === 'irreversible' ? '🛡️ 持久抗血栓（护心）' : activeDrug === 'celecoxib' ? '⚡ 未被阻断（单边促凝!）' : cox1Blocked ? '出血时间延长' : '正常止血聚集'}</text>
+
+      <!-- RIGHT BRANCH: COX-2 -->
+      <rect x="490" y="88" width="432" height="252" rx="14" fill="${cox2JointBlocked ? '#eff6ff' : '#fff7ed'}" stroke="${cox2JointBlocked ? '#2563eb' : '#d97706'}" stroke-width="2.4"/>
+      <rect x="576" y="100" width="260" height="42" rx="10" fill="${cox2JointBlocked ? '#2563eb' : '#d97706'}"/>
+      <text x="706" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">COX-2（炎症诱导 + 内皮/中枢）</text>
+      <text x="706" y="135" text-anchor="middle" font-size="10.5" fill="#fff">${cox2JointBlocked ? (isTopical ? '⊖ 局部外用抑制关节 COX-2!' : '⊖ 外周与内皮 COX-2 被强力抑制!') : centralBlocked ? '仅中枢 COX 受抑（外周弱）' : '炎症关节 COX-2 活跃'}</text>
+
+      <!-- Joint Inflammation box -->
+      <line x1="636" y1="142" x2="600" y2="174" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ar-s)"/>
+      <rect x="506" y="176" width="194" height="148" rx="11" fill="#fff" stroke="${(cox2JointBlocked || centralBlocked) ? '#60a5fa' : '#fdba74'}" stroke-width="2"/>
+      <text x="603" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">关节炎症 &amp; 痛觉通路</text>
+      <text x="603" y="218" text-anchor="middle" font-size="11.5" font-weight="800" fill="${cox2JointBlocked ? '#16a34a' : centralBlocked ? '#0d9488' : '#dc2626'}">${cox2JointBlocked ? '关节 PGE₂ ↓↓' : centralBlocked ? '中枢 PGE₂ ↓ / 外周仍高' : '关节 PGE₂ ↑↑（剧痛）'}</text>
+      <text x="603" y="240" text-anchor="middle" font-size="10.8" fill="#334155">• 敏化外周伤害感受器</text>
+      <text x="603" y="259" text-anchor="middle" font-size="10.8" fill="#334155">• 血管扩张水肿红热</text>
+      <rect x="518" y="274" width="170" height="36" rx="8" fill="${cox2JointBlocked ? '#dcfce7' : centralBlocked ? '#ccfbf1' : '#fee2e2'}"/>
+      <text x="603" y="296" text-anchor="middle" font-size="10.8" font-weight="800" fill="${cox2JointBlocked ? '#14532d' : centralBlocked ? '#115e59' : '#991b1b'}">${cox2JointBlocked ? '✅ 强效消炎止痛' : centralBlocked ? '✅ OA 一线止痛（无抗炎）' : '🔥 关节疼痛红肿持续'}</text>
+
+      <!-- Vascular Endothelium PGI2 box -->
+      <line x1="776" y1="142" x2="812" y2="174" stroke="${cox2EndoBlocked ? '#dc2626' : '#16a34a'}" stroke-width="2.2" marker-end="url(#ar-s)"/>
+      <rect x="714" y="176" width="194" height="148" rx="11" fill="#fff" stroke="${cox2EndoBlocked ? '#f87171' : '#86efac'}" stroke-width="2"/>
+      <text x="811" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">血管内皮（有核细胞）</text>
+      <text x="811" y="218" text-anchor="middle" font-size="11.2" font-weight="800" fill="${pgi2Color}">${pgi2Txt}</text>
+      <text x="811" y="240" text-anchor="middle" font-size="10.8" fill="#334155">• PGI₂ 舒张血管</text>
+      <text x="811" y="259" text-anchor="middle" font-size="10.8" fill="#334155">• PGI₂ 强力抑制血小板聚集</text>
+      <rect x="726" y="274" width="170" height="36" rx="8" fill="${cox2EndoBlocked ? '#fee2e2' : '#dcfce7'}"/>
+      <text x="811" y="296" text-anchor="middle" font-size="10.8" font-weight="800" fill="${cox2EndoBlocked ? '#991b1b' : '#14532d'}">${cox2EndoBlocked ? '⚠️ 丧失抗血栓保护!' : '✅ 血管保护保留'}</text>
+
+      <!-- BOTTOM: Thrombotic Seesaw Banner -->
+      <rect x="18" y="354" width="904" height="86" rx="13" fill="${balanceBg}" stroke="${balanceStroke}" stroke-width="2.2"/>
+      <g transform="translate(115, 405)">
+        <polygon points="0,0 -14,22 14,22" fill="${balanceStroke}"/>
+        <g transform="rotate(${tiltAngle})">
+          <line x1="-65" y1="0" x2="65" y2="0" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-58" cy="-10" r="10" fill="#16a34a"/>
+          <text x="-58" y="-6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PGI₂</text>
+          <circle cx="58" cy="-10" r="10" fill="#dc2626"/>
+          <text x="58" y="-6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">TXA₂</text>
+        </g>
+      </g>
+      <text x="210" y="386" font-size="14" font-weight="800" fill="#0f172a">${balanceLabel}</text>
+      <text x="210" y="410" font-size="12" fill="#334155">规律口诀：胃靠 COX-1（PGE₂）护，血栓靠「血小板 COX-1 TXA₂」vs「内皮 COX-2 PGI₂」互相对抗！</text>
+      <text x="210" y="429" font-size="11.2" fill="#475569">痛风特例：低剂量阿司匹林虽护心，但与尿酸抢肾小管转运体降排泄 → 痛风禁用阿司匹林！</text>
+    </svg>`;
+  }
+
+  function renderMain() {
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    DRUGS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (d.id === activeDrug ? ' ' + d.activeCls : '');
+      btn.innerHTML = `<span>${d.btnTitle}</span><small>${d.btnSub}</small>`;
+      btn.onclick = () => {
+        activeDrug = d.id;
+        if (d.id !== 'nsaid') topicalMode = false;
+        renderMain();
+      };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = DRUGS.find((d) => d.id === activeDrug) || DRUGS[1];
+    const isTopical = activeDrug === 'nsaid' && topicalMode;
+
+    document.getElementById('active-pill').textContent = isTopical ? '外用 NSAIDs（OA 局部优选 · 低全身风险）' : cur.pill;
+    document.getElementById('svg-host').innerHTML = buildSvg();
+
+    const giData = isTopical
+      ? { pct: 86, color: '#16a34a', label: '外用胃肠安全!', note: '局部凝胶全身吸收极少，几乎不抑制胃黏膜与肾脏 COX-1' }
+      : cur.giBar;
+    const cvData = isTopical
+      ? { pct: 50, color: '#0d9488', label: '全身血栓影响极小', note: '显著优于老年合并溃疡/心肾病患者口服 NSAIDs' }
+      : cur.cvBar;
+
+    document.getElementById('meters-host').innerHTML = [
+      { title: '关节疼痛 / 炎症负荷', data: cur.painBar },
+      { title: '胃黏膜保护屏障完好度', data: giData },
+      { title: '促血栓倾向（越高越易血栓）', data: cvData }
+    ].map((m) => `
+      <div class="meter-card">
+        <div class="meter-head">
+          <span>${m.title}</span>
+          <span style="color:${m.data.color};">${m.data.label}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${m.data.pct}%;background:${m.data.color};"></div></div>
+        <div class="meter-note">${m.data.note}</div>
+      </div>
+    `).join('');
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-binding').textContent = cur.binding;
+    document.getElementById('i-clinical').textContent = cur.clinical;
+    document.getElementById('i-risk').textContent = cur.risk;
+
+    const sub = document.getElementById('sub-box');
+    if (activeDrug === 'nsaid') {
+      sub.innerHTML = `
+        <div class="sub-controls">
+          <span style="font-size:13px;font-weight:800;color:#991b1b;">OA 给药途径演练（L37–38 p.21）：</span>
+          <button type="button" class="toggle-btn ${topicalMode ? 'on' : ''}" id="btn-topical">
+            ${topicalMode ? '✅ 当前：外用凝胶 Topical NSAID（点击切回口服）' : '点击切换：外用凝胶 Topical NSAID（看胃肠/血管变化）'}
+          </button>
+        </div>
+      `;
+      document.getElementById('btn-topical').onclick = () => { topicalMode = !topicalMode; renderMain(); };
+    } else {
+      sub.innerHTML = '';
+    }
+  }
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why do selective COX-2 inhibitors (e.g. celecoxib) lower gastric ulcer risk YET increase cardiovascular thrombotic risk?（为何选择性 COX-2 抑制剂能护胃，却会升高心血管血栓风险？）',
+      options: [
+        'A. They irreversibly acetylate platelet COX-1 while stimulating gastric acid secretion',
+        'B. They spare gastric mucosal COX-1 (preserving cytoprotective PGE₂), but inhibit vascular endothelial COX-2-derived PGI₂ (vasodilator/anti-aggregatory) while leaving platelet COX-1-derived TXA₂ (pro-aggregatory) unopposed',
+        'C. They inhibit renal URAT1 causing urate crystals in coronary arteries',
+        'D. They act exclusively in the CNS like paracetamol'
+      ],
+      ans: 1,
+      exp: '正确选 B：塞来昔布避开胃黏膜 COX-1 从而减少胃溃疡，但抑掉了血管内皮 COX-2 生成的抗血栓 PGI₂，却不抑制血小板 COX-1 生成的促聚集 TXA₂，导致天平倒向血栓形成（心梗/卒中风险↑）！'
+    },
+    {
+      stem: '2. Why does low-dose aspirin (75 mg) achieve long-lasting cardioprotection without abolishing endothelial PGI₂, AND why must aspirin be avoided in gout?（低剂量阿司匹林为何持久护心？又为何严禁用于痛风？）',
+      options: [
+        'A. Aspirin selectively activates COX-2; in gout it increases xanthine oxidase activity',
+        'B. Aspirin irreversibly acetylates COX-1 in anucleate platelets (TXA₂ suppressed for 7–10 days until new platelets form) while nucleated endothelium resynthesises COX-2/PGI₂; in gout, low-dose aspirin competes for renal tubular urate transport, reducing uric acid excretion',
+        'C. Aspirin only blocks central COX-3; in gout it causes severe diarrhoea via microtubules',
+        'D. Aspirin is a prodrug requiring CYP2D6 activation; in gout it dissolves bone'
+      ],
+      ans: 1,
+      exp: '正确选 B：血小板无细胞核，被阿司匹林不可逆乙酰化失活 COX-1 后须等 7–10 天新生血小板恢复；血管内皮细胞有核可快速合成新酶恢复 PGI₂；但在痛风中，小剂量阿司匹林与尿酸抢肾小管转运体减少尿酸排泄（且拮抗丙磺舒），故痛风禁用！'
+    },
+    {
+      stem: '3. A 73-year-old man with knee OA, a history of peptic ulcer disease AND prior myocardial infarction gets inadequate pain control from paracetamol. Which next pharmacological option is SAFEST?（73 岁膝关节 OA 伴胃溃疡史 + 既往心梗，对乙酰氨基酚止痛不足，下一步最安全的药物是？）',
+      options: [
+        'A. High-dose oral celecoxib (despite prior myocardial infarction)',
+        'B. High-dose oral indomethacin without gastroprotection',
+        'C. Topical NSAID gel applied locally to the knee (and/or careful addition of a weak opioid per analgesic ladder), minimising systemic COX-1 gastric and COX-2 cardiovascular exposure',
+        'D. Oral colchicine 500 µg every 2 hours'
+      ],
+      ans: 2,
+      exp: '正确选 C（L37–38 p.21 + COX 权衡）：胃溃疡禁忌口服非选择性 NSAIDs，心梗史禁忌口服塞来昔布；**外用 NSAIDs（topical NSAIDs）**全身吸收极少，既缓解膝 OA 局部疼痛又避开全身胃肠与心血管双重雷区！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      const isAns = answered[qi] !== undefined;
+      const ok = answered[qi] === q.ans;
+      fb.className = 'feedback' + (isAns ? ' show ' + (ok ? 'ok' : 'no') : '');
+      fb.textContent = isAns ? ((ok ? '✅ 回答正确！' : '❌ 再核对一下：') + q.exp) : '';
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const keys = Object.keys(answered);
+    const right = keys.filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${keys.length} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').onclick = () => {
+    Object.keys(answered).forEach((k) => delete answered[k]);
+    renderQuiz();
+  };
+
+  renderMain();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

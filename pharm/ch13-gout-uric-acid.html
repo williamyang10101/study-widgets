@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch13 痛风尿酸代谢通路与药物靶点 · Gout Uric Acid Pathway &amp; Drug Targets</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #991b1b 0%, #c2410c 52%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .phase-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .phase-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .phase-btn.active-acute { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .phase-btn.active-ult { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drug-btn {
+    min-height: 54px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .drug-btn small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .drug-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .drug-btn.active-amber { border-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+  .drug-btn.active-purple { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .drug-btn.active-blue { border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .drug-btn.active-teal { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+  .drug-btn.active-green { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 8px;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 700px; }
+
+  .info-panel {
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    padding: 15px 16px;
+  }
+  .info-panel.theme-red { border-color: var(--red); background: var(--red-soft); }
+  .info-panel.theme-amber { border-color: var(--amber); background: var(--amber-soft); }
+  .info-panel.theme-purple { border-color: var(--purple); background: var(--purple-soft); }
+  .info-panel.theme-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .info-panel.theme-green { border-color: var(--green); background: var(--green-soft); }
+  .info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .info-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+  .role-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid currentColor;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(23,32,51,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .info-card b { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; }
+
+  .flare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .flare-btn {
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    transition: all 0.15s ease;
+  }
+  .flare-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .flare-btn.active-bad { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .flare-btn.active-good { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .flare-detail {
+    padding: 14px 16px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+    font-size: 13.8px;
+  }
+  .flare-detail.bad { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
+  .flare-detail.good { border-color: #86efac; background: #f0fdf4; color: #14532d; }
+
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafcff;
+  }
+  .q-stem { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .feedback.no { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--blue-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU212 Pharmacology · Ch13 互动图解（L37–L38）</div>
+    <h1>Ch13 痛风尿酸代谢通路与药物靶点</h1>
+    <p class="subtitle">Purine → Uric Acid Pathway &amp; Gout Drug Target Explorer — 一键切换急性期消炎药 vs 慢性降尿酸 ULT，直观演练为何急性发作期严禁新启别嘌醇</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <span>1. 嘌呤代谢 → 尿酸排泄/结晶炎症 全通路交互图</span>
+      <span class="pill" id="active-pill">急性期 · NSAIDs（除阿司匹林）</span>
+    </div>
+
+    <div class="phase-bar">
+      <button type="button" class="phase-btn active-acute" id="btn-phase-acute">🔥 急性发作期 Acute Flare（消炎止痛）</button>
+      <button type="button" class="phase-btn" id="btn-phase-ult">🛡️ 慢性预防期 Prophylaxis / ULT（降尿酸）</button>
+    </div>
+
+    <div class="drug-tabs" id="drug-tabs"></div>
+
+    <div class="svg-box" id="svg-host"></div>
+
+    <div class="info-panel" id="info-panel">
+      <div class="info-head">
+        <h2 class="info-title" id="i-title"></h2>
+        <span class="role-badge" id="i-role"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <b>代表药与定位 Drugs &amp; Line</b>
+          <div id="i-drugs"></div>
+        </div>
+        <div class="info-card">
+          <b>精确作用靶点 Molecular Target</b>
+          <div id="i-mech"></div>
+        </div>
+        <div class="info-card">
+          <b>副作用与核心禁忌 Side-Effects &amp; Cautions</b>
+          <div id="i-caution"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>2. 核心陷阱演练：为什么急性痛风发作期不能突然启别嘌醇？</span>
+      <span class="pill">Mobilisation Flare Mechanism</span>
+    </div>
+    <div class="flare-grid">
+      <button type="button" class="flare-btn active-bad" id="btn-flare-bad">
+        ❌ 错误做法：急性发作第 1 天立即新启别嘌醇
+        <small>血尿酸骤降 → 结晶动员 → 反弹/延长痛风！</small>
+      </button>
+      <button type="button" class="flare-btn" id="btn-flare-good">
+        ✅ 正确做法：先消炎止痛，发作平息 2–4 周后再启
+        <small>平稳降尿酸至 &lt;0.36 mmol/L（痛风石 &lt;0.30）</small>
+      </button>
+    </div>
+    <div class="svg-box" id="flare-svg-host" style="margin-bottom:12px;"></div>
+    <div class="flare-detail bad" id="flare-detail"></div>
+  </div>
+
+  <div class="card">
+    <div class="quiz-foot">
+      <div class="section-title" style="margin:0;">
+        <span>3. 双语自测（3 题）</span>
+        <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span>
+      </div>
+      <button type="button" class="reset-btn" id="btn-reset-quiz">重置自测 Reset Quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DRUGS = [
+    {
+      id: 'nsaid',
+      phase: 'acute',
+      btnTitle: 'NSAIDs（除阿司匹林）',
+      btnSub: '急性一线 · 抑 COX → ↓前列腺素',
+      activeCls: 'active-red',
+      themeCls: 'theme-red',
+      pill: '急性期 · NSAIDs（一线，阿司匹林除外）',
+      title: '非甾体抗炎药 · NSAIDs（急性痛风一线，严禁阿司匹林！）',
+      role: '急性消炎一线 Acute First-Line',
+      drugs: '口服非选择性 NSAIDs（如 Ibuprofen 布洛芬、Naproxen 萘普生）。绝对避开 Aspirin（阿司匹林）：小剂量阿司匹林与尿酸抢肾小管转运体，减少尿酸排泄！',
+      mech: '抑制关节滑膜与中性粒细胞炎症中的 COX，阻断前列腺素（PGs）生成，快速缓解急性剧痛与红肿；注意：不降低血尿酸水平。',
+      caution: '禁忌人群：消化性溃疡（PUD）、心衰（heart failure）、哮喘（asthma）→ 上述人群改用秋水仙碱或激素！同时注意胃肠出血、肾损与心血管风险。'
+    },
+    {
+      id: 'colchicine',
+      phase: 'acute',
+      btnTitle: '秋水仙碱 Colchicine',
+      btnSub: '急性替补 · 纺锤体毒素破坏微管',
+      activeCls: 'active-amber',
+      themeCls: 'theme-amber',
+      pill: '急性期 · ℞ Colchicine（纺锤体毒素）',
+      title: '秋水仙碱 · Colchicine（NSAIDs 不耐受或禁忌时的急性替补）',
+      role: '急性替补 Acute Second-Line · ℞ 药',
+      drugs: '℞ Colchicine（提取自秋水仙 Colchicum autumnale 的生物碱，官方清单类别：Spindle poison 纺锤体毒素；口服吸收快）。',
+      mech: '破坏细胞微管组装（microtubule assembly），降低细胞运动力 → 抑制中性粒细胞向关节炎症部位迁移及吞噬尿酸盐结晶，打断炎症放大环；高剂量抑制有丝分裂。不降血尿酸！',
+      caution: '治疗指数极窄（narrow TI）！常见：恶心呕吐、腹痛、高剂量严重腹泻；高剂量或长期使用：胃肠出血、肾损伤、骨髓抑制。'
+    },
+    {
+      id: 'steroid',
+      phase: 'acute',
+      btnTitle: '糖皮质激素 Steroids',
+      btnSub: '单关节腔注射 / 难治发作口服',
+      activeCls: 'active-purple',
+      themeCls: 'theme-purple',
+      pill: '急性期 · Corticosteroids（注射/口服）',
+      title: '糖皮质激素 · Corticosteroids（单关节精准注射或难治发作）',
+      role: '急性备选 Acute Alternative',
+      drugs: '单关节受累：关节腔内注射（intra-articular injection，极有效）；多关节/难治发作（resistant episodes）：口服泼尼松龙（Prednisolone）。',
+      mech: '结合胞内核受体（GR），全面抑制 PLA₂ 及促炎细胞因子（IL-1、IL-6、前列腺素、白三烯）转录，强力压制中性粒细胞急性滑膜炎。',
+      caution: '短期使用有效；避免长期全身口服导致库欣样副作用、高血糖、高血压、骨质疏松与肾上腺抑制。不降低血尿酸。'
+    },
+    {
+      id: 'xo',
+      phase: 'ult',
+      btnTitle: '别嘌醇 / 非布司他',
+      btnSub: '降尿酸一线/替补 · 抑制黄嘌呤氧化酶',
+      activeCls: 'active-blue',
+      themeCls: '',
+      pill: '慢性 ULT · ℞ Allopurinol / Febuxostat',
+      title: '黄嘌呤氧化酶抑制剂 · Allopurinol（一线）& Febuxostat（替补）',
+      role: '慢性预防一线/替补 · ℞ 药',
+      drugs: '℞ Allopurinol（别嘌醇，慢性预防一线）；℞ Febuxostat（非布司他，留给不能耐受别嘌醇者）。每年发作 ≥2 次才长期用，通常终身服用。',
+      mech: '别嘌醇为次黄嘌呤类似物，竞争性抑制黄嘌呤氧化酶（XO），其代谢物别黄嘌呤（alloxanthine）非竞争性持久抑制 XO，并部分抑制从头嘌呤合成；非布司他直接抑制 XO → 减少尿酸生成。',
+      caution: '急性发作期绝不新启，须等发作结束 2–4 周后开始！目标血尿酸 <0.36 mmol/L（有痛风石 <0.30 mmol/L）。副作用（耐受好）：胃肠不适、过敏皮疹；与硫唑嘌呤合用致骨髓抑制！'
+    },
+    {
+      id: 'uricosuric',
+      phase: 'ult',
+      btnTitle: '丙磺舒 / 磺吡酮',
+      btnSub: '促排药 · 竞争阻断近端小管 URAT1',
+      activeCls: 'active-teal',
+      themeCls: 'theme-teal',
+      pill: '慢性 ULT · ℞ Probenecid / Sulfinpyrazone',
+      title: '促尿酸排泄药 · Uricosuric Agents（阻断 URAT1 促肾排）',
+      role: '慢性预防替补 · ℞ 药',
+      drugs: '℞ Probenecid（丙磺舒）、℞ Sulfinpyrazone（磺吡酮）——留给不能耐受别嘌醇的慢性痛风预防患者。',
+      mech: '正常滤过尿酸约 90% 在近端小管被重吸收、仅 ~10% 排出。促排药竞争性抑制近端小管尿酸阴离子转运体 URAT1，阻止重吸收，大幅增加尿尿酸排泄（对比：丙磺舒阻 OAT 却减少青霉素分泌）。',
+      caution: '尿中尿酸骤增易在肾内析出结晶损肾 → 必须多喝水 + 碱化尿液（枸橼酸钾或碳酸氢钠）！严禁与阿司匹林/水杨酸合用（抵消促排作用）；另有胃肠不适与皮疹。'
+    },
+    {
+      id: 'rasburicase',
+      phase: 'ult',
+      btnTitle: '拉布立酶 Rasburicase',
+      btnSub: '拓展 ULT · 尿酸氧化酶 → 尿囊素',
+      activeCls: 'active-green',
+      themeCls: 'theme-green',
+      pill: '拓展降尿酸 · Rasburicase（尿酸氧化酶）',
+      title: '重组尿酸氧化酶 · Rasburicase（临床拓展：直接分解尿酸）',
+      role: '拓展 ULT（肿瘤溶解综合征/重度高尿酸）',
+      drugs: 'Rasburicase（拉布立酶，静脉注射重组尿酸氧化酶；注：SNU212 课件未列为痛风常规 ℞ 药，属经典拓展降尿酸靶点对比）。',
+      mech: '人类进化中缺失尿酸氧化酶（uricase）。拉布立酶直接催化难溶的尿酸氧化为水溶性高 5–10 倍的尿囊素（allantoin），经肾极速排出。',
+      caution: '氧化反应生成过氧化氢（H₂O₂），因此在 G6PD 缺乏症患者中禁用（可诱发急性溶血性贫血，串联 Ch14 药物基因组学！）；亦具免疫原性/过敏风险。'
+    }
+  ];
+
+  let activePhase = 'acute';
+  let activeDrug = 'nsaid';
+  let flareMode = 'bad';
+
+  function buildPathwaySvg() {
+    const hiNsaid = activeDrug === 'nsaid';
+    const hiCol = activeDrug === 'colchicine';
+    const hiSter = activeDrug === 'steroid';
+    const hiXo = activeDrug === 'xo';
+    const hiUri = activeDrug === 'uricosuric';
+    const hiRas = activeDrug === 'rasburicase';
+    const isAcute = activePhase === 'acute';
+
+    return `
+    <svg viewBox="0 0 940 480" aria-label="痛风尿酸代谢与药物靶点交互流程图">
+      <defs>
+        <marker id="ar-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+        <marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="ar-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+        </marker>
+        <marker id="ar-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="940" height="480" rx="12" fill="#fbfdff"/>
+
+      <!-- Left Zone: Purine to Uric Acid Synthesis -->
+      <rect x="16" y="14" width="320" height="452" rx="14" fill="#f8fbff" stroke="${(hiXo || hiRas) ? '#2563eb' : '#cbd5e1'}" stroke-width="${(hiXo || hiRas) ? '3' : '1.6'}"/>
+      <text x="32" y="38" font-size="13.5" font-weight="800" fill="#1e3a8a">① 尿酸来源与合成通路（L37–38 p.24 / p.37）</text>
+
+      <!-- Two Sources -->
+      <rect x="28" y="52" width="140" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <text x="98" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">饮食动物蛋白 + 酒</text>
+      <text x="98" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">约 30%（低嘌呤降≤15%）</text>
+
+      <rect x="180" y="52" width="144" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="252" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">体内核酸分解</text>
+      <text x="252" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">约 70%（细胞破坏↑）</text>
+
+      <line x1="98" y1="98" x2="155" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#ar-slate)"/>
+      <line x1="252" y1="98" x2="195" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#ar-slate)"/>
+
+      <rect x="92" y="126" width="166" height="32" rx="9" fill="#fff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="175" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">核苷酸 → 嘌呤 Purines</text>
+
+      <line x1="175" y1="158" x2="175" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#ar-slate)"/>
+      <rect x="104" y="186" width="142" height="32" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+      <text x="175" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">次黄嘌呤 Hypoxanthine</text>
+
+      <!-- XO Step 1 -->
+      <line x1="175" y1="218" x2="175" y2="262" stroke="${hiXo ? '#dc2626' : '#475569'}" stroke-width="2.4" marker-end="url(#ar-slate)"/>
+      <rect x="192" y="226" width="132" height="28" rx="8" fill="${hiXo ? '#fee2e2' : '#fff7ed'}" stroke="${hiXo ? '#dc2626' : '#d97706'}" stroke-width="${hiXo ? '2.4' : '1.5'}"/>
+      <text x="258" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="${hiXo ? '#991b1b' : '#9a3412'}">黄嘌呤氧化酶 XO</text>
+
+      <rect x="114" y="264" width="122" height="32" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+      <text x="175" y="284" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">黄嘌呤 Xanthine</text>
+
+      <!-- XO Step 2 -->
+      <line x1="175" y1="296" x2="175" y2="340" stroke="${hiXo ? '#dc2626' : '#475569'}" stroke-width="2.4" marker-end="url(#ar-slate)"/>
+      <rect x="192" y="304" width="132" height="28" rx="8" fill="${hiXo ? '#fee2e2' : '#fff7ed'}" stroke="${hiXo ? '#dc2626' : '#d97706'}" stroke-width="${hiXo ? '2.4' : '1.5'}"/>
+      <text x="258" y="322" text-anchor="middle" font-size="11" font-weight="800" fill="${hiXo ? '#991b1b' : '#9a3412'}">黄嘌呤氧化酶 XO</text>
+
+      <!-- XO Drug Callout -->
+      <g opacity="${hiXo ? 1 : 0.42}">
+        <rect x="24" y="232" width="136" height="92" rx="10" fill="${hiXo ? '#2563eb' : '#e2e8f0'}" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="92" y="253" text-anchor="middle" font-size="11.5" font-weight="800" fill="${hiXo ? '#fff' : '#1e3a8a'}">⊖ 别嘌醇 / 非布司他</text>
+        <text x="92" y="271" text-anchor="middle" font-size="10" fill="${hiXo ? '#dbeafe' : '#334155'}">Allopurinol 竞争抑 XO</text>
+        <text x="92" y="287" text-anchor="middle" font-size="10" fill="${hiXo ? '#dbeafe' : '#334155'}">→ 别黄嘌呤非竞争抑 XO</text>
+        <text x="92" y="303" text-anchor="middle" font-size="10" fill="${hiXo ? '#dbeafe' : '#334155'}">Febuxostat 直接抑 XO</text>
+        <text x="92" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="${hiXo ? '#fef08a' : '#64748b'}">（同时降 AZA 6-MP 灭活!）</text>
+      </g>
+
+      <!-- Uric Acid Hub -->
+      <rect x="86" y="342" width="178" height="44" rx="11" fill="#dc2626"/>
+      <text x="175" y="361" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">血尿酸 Uric Acid</text>
+      <text x="175" y="378" text-anchor="middle" font-size="10.5" fill="#fee2e2">高值：男 &gt;0.42 · 女 &gt;0.36 mmol/L</text>
+
+      <!-- Rasburicase branch -->
+      <g opacity="${hiRas ? 1 : 0.42}">
+        <line x1="175" y1="386" x2="175" y2="416" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ar-green)"/>
+        <rect x="44" y="418" width="262" height="36" rx="9" fill="${hiRas ? '#dcfce7' : '#f8fafc'}" stroke="#16a34a" stroke-width="2"/>
+        <text x="175" y="434" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">⊕ 拉布立酶 Rasburicase → 水溶性尿囊素 Allantoin</text>
+        <text x="175" y="448" text-anchor="middle" font-size="9.8" fill="#15803d">（拓展 ULT · 经肾速排 · G6PD 缺乏禁用）</text>
+      </g>
+
+      <!-- Middle Zone: Excretion & URAT1 -->
+      <rect x="350" y="14" width="264" height="452" rx="14" fill="#f0fdfa" stroke="${hiUri ? '#0d9488' : '#cbd5e1'}" stroke-width="${hiUri ? '3' : '1.6'}"/>
+      <text x="366" y="38" font-size="13.5" font-weight="800" fill="#115e59">② 去路：肾排 70% 与肠排 30%</text>
+
+      <!-- Arrow from Uric Acid to Excretion -->
+      <path d="M 264 364 L 358 364 L 358 140 L 372 140" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#ar-teal)"/>
+
+      <!-- Renal box -->
+      <rect x="374" y="54" width="224" height="198" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+      <text x="486" y="75" text-anchor="middle" font-size="12.5" font-weight="800" fill="#115e59">肾脏排泄（~70% 去路）</text>
+      <text x="486" y="93" text-anchor="middle" font-size="10.8" fill="#334155">肾排减少占高尿酸病因的 80%！</text>
+
+      <rect x="388" y="106" width="196" height="44" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="486" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">近端小管 URAT1 重吸收</text>
+      <text x="486" y="141" text-anchor="middle" font-size="10.5" fill="#0f766e">滤过尿酸 90% 重吸收 · 仅 10% 排出</text>
+
+      <g opacity="${hiUri ? 1 : 0.5}">
+        <rect x="388" y="158" width="196" height="46" rx="9" fill="${hiUri ? '#0d9488' : '#f1f5f9'}" stroke="#0d9488" stroke-width="1.8"/>
+        <text x="486" y="177" text-anchor="middle" font-size="11.5" font-weight="800" fill="${hiUri ? '#fff' : '#0f766e'}">⊖ 丙磺舒 / 磺吡酮 阻 URAT1</text>
+        <text x="486" y="194" text-anchor="middle" font-size="10" fill="${hiUri ? '#ccfbf1' : '#475569'}">阻重吸收 → 尿排↑（多喝水+碱化尿）</text>
+      </g>
+
+      <rect x="388" y="212" width="196" height="30" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.4"/>
+      <text x="486" y="231" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">⚠️ 噻嗪/袢利尿·环孢素·小剂量阿司匹林↓排</text>
+
+      <!-- Intestinal box -->
+      <rect x="374" y="268" width="224" height="58" rx="12" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
+      <text x="486" y="291" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">肠道排泄（~30% 去路）</text>
+      <text x="486" y="311" text-anchor="middle" font-size="10.5" fill="#475569">口诀：来源 30吃/70内；去路 70肾/30肠</text>
+
+      <!-- Target box -->
+      <rect x="374" y="342" width="224" height="108" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="486" y="364" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">🎯 慢性降尿酸 ULT 达标线</text>
+      <text x="486" y="385" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d4ed8">常规目标：&lt; 0.36 mmol/L</text>
+      <text x="486" y="404" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e">有痛风石：&lt; 0.30 mmol/L（促溶解）</text>
+      <text x="486" y="424" text-anchor="middle" font-size="10.2" fill="#334155">指征：每年 ≥2 次发作 · 通常终身用药</text>
+      <text x="486" y="440" text-anchor="middle" font-size="10" fill="#64748b">仅 ~10% 高尿酸血症者发展为痛风</text>
+
+      <!-- Right Zone: Crystal & Acute Inflammation -->
+      <rect x="628" y="14" width="296" height="452" rx="14" fill="#fff8f8" stroke="${isAcute ? '#dc2626' : '#cbd5e1'}" stroke-width="${isAcute ? '3' : '1.6'}"/>
+      <text x="644" y="38" font-size="13.5" font-weight="800" fill="#991b1b">③ 关节单钠尿酸盐结晶与急性炎症</text>
+
+      <!-- Crystal box -->
+      <rect x="650" y="54" width="252" height="52" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="776" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">多余尿酸 → 单钠尿酸盐针状结晶</text>
+      <text x="776" y="94" text-anchor="middle" font-size="10.5" fill="#7f1d1d">偏振光见细长针晶 · 脱落入关节腔 + 抗体包裹</text>
+
+      <line x1="776" y1="106" x2="776" y2="142" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red)"/>
+
+      <!-- Neutrophil phagocytosis -->
+      <rect x="650" y="144" width="252" height="62" rx="11" fill="${hiCol ? '#fef3c7' : '#fff'}" stroke="${hiCol ? '#d97706' : '#dc2626'}" stroke-width="${hiCol ? '3' : '1.8'}"/>
+      <text x="776" y="166" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">中性粒细胞迁移 &amp; 吞噬结晶</text>
+      <text x="776" y="185" text-anchor="middle" font-size="10.5" fill="#475569">依赖完整微管骨架（microtubules）运动</text>
+      <text x="776" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">${hiCol ? '⊖ 秋水仙碱破坏微管 → 阻断迁移与吞噬！' : '靶点：秋水仙碱（Spindle poison）'}</text>
+
+      <line x1="776" y1="206" x2="776" y2="244" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red)"/>
+
+      <!-- Inflammatory Mediators -->
+      <rect x="650" y="246" width="252" height="94" rx="11" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="776" y="267" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">释放 6 类急性炎症介质（p.28）</text>
+      <text x="776" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="${hiNsaid ? '#dc2626' : '#334155'}">• 前列腺素 PGs ${hiNsaid ? '← ⊖ NSAIDs 阻 COX!' : ''}</text>
+      <text x="776" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="${hiSter ? '#7c3aed' : '#334155'}">• 白三烯 LTs · IL-1 · IL-6 ${hiSter ? '← ⊖ 激素全面抑炎!' : ''}</text>
+      <text x="776" y="322" text-anchor="middle" font-size="11" fill="#334155">• 溶酶体酶 · 趋化因子（招更多中性粒）</text>
+
+      <line x1="776" y1="340" x2="776" y2="374" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red)"/>
+
+      <!-- Clinical flare outcome -->
+      <rect x="650" y="376" width="252" height="74" rx="12" fill="${isAcute ? '#16a34a' : '#ef4444'}"/>
+      <text x="776" y="399" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${hiNsaid ? '✅ NSAIDs 扑灭前列腺素剧痛' : hiCol ? '✅ 秋水仙碱切断中性粒招募' : hiSter ? '✅ 激素强力压制关节炎症' : '🔥 急性痛风剧痛红肿（24h 达峰）'}</text>
+      <text x="776" y="419" text-anchor="middle" font-size="10.5" fill="#fff">${isAcute ? '急性期仅治标消炎 · 绝不在此阶段新启 ULT' : 'ULT 长期降尿酸溶解结晶 · 预防未来发作'}</text>
+      <text x="776" y="437" text-anchor="middle" font-size="10" fill="#fee2e2">慢性痛风石 X 线：打孔样侵蚀 · 无骨质疏松</text>
+    </svg>`;
+  }
+
+  function buildFlareSvg() {
+    const isBad = flareMode === 'bad';
+    return `
+    <svg viewBox="0 0 900 185" aria-label="急性痛风期启别嘌醇动员结晶演示图">
+      <rect x="0" y="0" width="900" height="185" rx="12" fill="${isBad ? '#fff5f5' : '#f0fdf4'}"/>
+      <rect x="18" y="20" width="205" height="145" rx="12" fill="#fff" stroke="${isBad ? '#dc2626' : '#16a34a'}" stroke-width="2.2"/>
+      <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Step 1 · 血尿酸浓度变化</text>
+      <text x="120" y="78" text-anchor="middle" font-size="22" font-weight="800" fill="${isBad ? '#dc2626' : '#16a34a'}">${isBad ? '0.56 ↘↘ 0.34' : '0.56 → 平稳期'}</text>
+      <text x="120" y="102" text-anchor="middle" font-size="11" fill="#475569">${isBad ? '急性期突然启别嘌醇 → 血尿酸骤降' : '先用 NSAIDs / 秋水仙碱完全止痛'}</text>
+      <text x="120" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="${isBad ? '#b91c1c' : '#15803d'}">${isBad ? '形成巨大血-关节浓度差！' : '等待发作完全平息后 2–4 周'}</text>
+      <text x="120" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">（注：原已规律服别嘌醇者勿骤停）</text>
+
+      <line x1="223" y1="92" x2="275" y2="92" stroke="${isBad ? '#dc2626' : '#16a34a'}" stroke-width="3"/>
+      <polygon points="275,85 289,92 275,99" fill="${isBad ? '#dc2626' : '#16a34a'}"/>
+
+      <rect x="292" y="20" width="286" height="145" rx="12" fill="#fff" stroke="${isBad ? '#dc2626' : '#16a34a'}" stroke-width="2.2"/>
+      <text x="435" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Step 2 · 关节与软组织尿酸盐结晶动态</text>
+      <text x="435" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="${isBad ? '#dc2626' : '#0f766e'}">${isBad ? '⚡ 结晶大量松动脱落 (Mobilisation!)' : '🫧 发作间期缓慢溶解结晶'}</text>
+      <text x="435" y="108" text-anchor="middle" font-size="11.2" fill="#334155">${isBad ? '软骨/痛风石表层结晶崩解落入正在发炎的关节腔' : '无急性炎症背景，逐步将血尿酸降至 <0.36 mmol/L'}</text>
+      <text x="435" y="128" text-anchor="middle" font-size="11.2" fill="#334155">${isBad ? '抗体包裹新游离结晶 → 招募更多中性粒细胞' : '有痛风石者降至 <0.30 mmol/L 促痛风石吸收'}</text>
+      <text x="435" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isBad ? '#991b1b' : '#15803d'}">${isBad ? '火上浇油：炎症介质 IL-1/PGs 再次暴涨！' : '小幅初期波动风险也更易管控'}</text>
+
+      <line x1="578" y1="92" x2="628" y2="92" stroke="${isBad ? '#dc2626' : '#16a34a'}" stroke-width="3"/>
+      <polygon points="628,85 642,92 628,99" fill="${isBad ? '#dc2626' : '#16a34a'}"/>
+
+      <rect x="646" y="20" width="236" height="145" rx="12" fill="${isBad ? '#dc2626' : '#16a34a'}"/>
+      <text x="764" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${isBad ? '❌ 延长或诱发反弹痛风' : '✅ 长期预防达标'}</text>
+      <text x="764" y="84" text-anchor="middle" font-size="11.5" fill="#fff">${isBad ? 'Prolongs current attack' : 'Prevents crystal formation'}</text>
+      <text x="764" y="104" text-anchor="middle" font-size="11.5" fill="#fff">${isBad ? 'or precipitates another flare!' : '& dissolves existing crystals'}</text>
+      <text x="764" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="${isBad ? '#fef08a' : '#dcfce7'}">${isBad ? '考试必背原因：mobilisation' : '每年 ≥2 次发作 · 终身坚持'}</text>
+      <text x="764" y="153" text-anchor="middle" font-size="10.5" fill="${isBad ? '#fee2e2' : '#dcfce7'}">${isBad ? 'of uric acid stores!' : '配合减重/限酒/停噻嗪利尿剂'}</text>
+    </svg>`;
+  }
+
+  function renderMain() {
+    document.getElementById('btn-phase-acute').className = 'phase-btn' + (activePhase === 'acute' ? ' active-acute' : '');
+    document.getElementById('btn-phase-ult').className = 'phase-btn' + (activePhase === 'ult' ? ' active-ult' : '');
+
+    const tabHost = document.getElementById('drug-tabs');
+    tabHost.innerHTML = '';
+    DRUGS.filter((d) => d.phase === activePhase).forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'drug-btn' + (d.id === activeDrug ? ' ' + d.activeCls : '');
+      btn.innerHTML = `<span>${d.btnTitle}</span><small>${d.btnSub}</small>`;
+      btn.onclick = () => { activeDrug = d.id; renderMain(); };
+      tabHost.appendChild(btn);
+    });
+
+    const cur = DRUGS.find((d) => d.id === activeDrug) || DRUGS[0];
+    document.getElementById('active-pill').textContent = cur.pill;
+    document.getElementById('svg-host').innerHTML = buildPathwaySvg();
+
+    const panel = document.getElementById('info-panel');
+    panel.className = 'info-panel ' + cur.themeCls;
+    document.getElementById('i-title').textContent = cur.title;
+    document.getElementById('i-role').textContent = cur.role;
+    document.getElementById('i-drugs').textContent = cur.drugs;
+    document.getElementById('i-mech').textContent = cur.mech;
+    document.getElementById('i-caution').textContent = cur.caution;
+  }
+
+  function renderFlare() {
+    const isBad = flareMode === 'bad';
+    document.getElementById('btn-flare-bad').className = 'flare-btn' + (isBad ? ' active-bad' : '');
+    document.getElementById('btn-flare-good').className = 'flare-btn' + (!isBad ? ' active-good' : '');
+    document.getElementById('flare-svg-host').innerHTML = buildFlareSvg();
+    const box = document.getElementById('flare-detail');
+    box.className = 'flare-detail ' + (isBad ? 'bad' : 'good');
+    box.innerHTML = isBad
+      ? '<strong>❌ 考试最高频陷阱（L37–38 p.34 / p.37）：</strong>在急性痛风发作期间绝不可新启别嘌醇、非布司他或丙磺舒！血尿酸骤降会使软骨与痛风石中储存的尿酸盐结晶被动员（<em>mobilisation of uric acid stores</em>）脱落入关节腔，反而<strong>延长本次发作或诱发新一轮反弹痛风</strong>。同理，已经在长期规律服用别嘌醇的患者急性发作时也不要随意骤停，以免血尿酸剧烈波动。'
+      : '<strong>✅ 临床规范流程：</strong>急性发作期立刻给予 <strong>NSAIDs（除阿司匹林）</strong>、<strong>秋水仙碱</strong>（NSAIDs 禁忌时）或<strong>糖皮质激素</strong>（单关节腔注射 / 难治口服）；待发作完全平息后 <strong>2–4 周</strong>，对每年发作 ≥2 次的患者启动一线预防药<strong>别嘌醇</strong>（目标 &lt;0.36 mmol/L，有痛风石 &lt;0.30 mmol/L）并长期终身维持。';
+  }
+
+  document.getElementById('btn-phase-acute').onclick = () => {
+    activePhase = 'acute';
+    activeDrug = 'nsaid';
+    renderMain();
+  };
+  document.getElementById('btn-phase-ult').onclick = () => {
+    activePhase = 'ult';
+    activeDrug = 'xo';
+    renderMain();
+  };
+  document.getElementById('btn-flare-bad').onclick = () => { flareMode = 'bad'; renderFlare(); };
+  document.getElementById('btn-flare-good').onclick = () => { flareMode = 'good'; renderFlare(); };
+
+  const QUESTIONS = [
+    {
+      stem: '1. Why must allopurinol NOT be newly initiated during an acute gout attack, and when should it be started?（为何急性痛风发作期不能新启别嘌醇？何时启动？）',
+      options: [
+        'A. It activates neutrophils directly; start 24 hours before pain peaks',
+        'B. Lowering serum urate abruptly mobilises tissue urate crystal stores, prolonging the current flare or precipitating another; start 2–4 weeks after the acute attack settles',
+        'C. It is inactivated by stomach acid during inflammation; start immediately with aspirin',
+        'D. It blocks URAT1 only when serum urate is <0.20 mmol/L; start only after joint surgery'
+      ],
+      ans: 1,
+      exp: '正确选 B（L37–38 p.34/p.37）：血尿酸骤降会动员组织内储存的尿酸盐（mobilisation of uric acid stores），延长或诱发新的急性发作；须在急性发作完全平息后 2–4 周再启动。'
+    },
+    {
+      stem: '2. Which pair of mechanisms accurately matches colchicine and probenecid in gout management?（秋水仙碱与丙磺舒的作用机制配对哪项完全正确？）',
+      options: [
+        'A. Colchicine inhibits xanthine oxidase; probenecid disrupts neutrophil microtubules',
+        'B. Colchicine disrupts microtubule assembly (spindle poison) to inhibit neutrophil migration & phagocytosis; probenecid competitively inhibits proximal tubular URAT1 to block urate reabsorption',
+        'C. Both drugs competitively inhibit xanthine oxidase in the liver',
+        'D. Colchicine blocks COX-2 selectively; probenecid accelerates OAT secretion of penicillin'
+      ],
+      ans: 1,
+      exp: '正确选 B（L37–38 p.35/p.38）：秋水仙碱是纺锤体毒素，破坏微管组装抑制中性粒迁移与吞噬（急性期）；丙磺舒竞争性抑制近端小管 URAT1 阻止尿酸重吸收（慢性预防，须多喝水+碱化尿液、禁配阿司匹林）。'
+    },
+    {
+      stem: '3. A 56-year-old man with recurrent gout (3 flares/year) and a visible elbow tophus has a history of peptic ulcer disease. Which acute drug + long-term prophylaxis + target urate combination is MOST appropriate?（56 岁男、年发 3 次伴肘部痛风石、有消化性溃疡史：急性选药 + 预防一线 + 目标血尿酸最佳组合是？）',
+      options: [
+        'A. Acute aspirin + lifelong colchicine + target <0.42 mmol/L',
+        'B. Acute oral ibuprofen + immediate probenecid on Day 1 + target <0.36 mmol/L',
+        'C. Acute colchicine (NSAIDs contraindicated in PUD) + allopurinol started 2–4 weeks after flare settles + target <0.30 mmol/L (for tophus reabsorption)',
+        'D. Acute allopurinol + lifelong naproxen + target <0.50 mmol/L'
+      ],
+      ans: 2,
+      exp: '正确选 C（L37–38 p.34/p.36）：有消化性溃疡禁用 NSAIDs，故急性期选秋水仙碱（单关节亦可腔内注射激素）；每年 ≥2 次且有痛风石，平息 2–4 周后启一线别嘌醇，目标需更严格至 <0.30 mmol/L 才能促使痛风石溶解吸收！'
+    }
+  ];
+
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container');
+    box.innerHTML = '';
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const stem = document.createElement('p');
+      stem.className = 'q-stem';
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        if (answered[qi] !== undefined) {
+          btn.disabled = true;
+          if (oi === q.ans) btn.classList.add('correct');
+          else if (oi === answered[qi]) btn.classList.add('wrong');
+        }
+        btn.onclick = () => {
+          if (answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      const isAns = answered[qi] !== undefined;
+      const ok = answered[qi] === q.ans;
+      fb.className = 'feedback' + (isAns ? ' show ' + (ok ? 'ok' : 'no') : '');
+      fb.textContent = isAns ? ((ok ? '✅ 回答正确！' : '❌ 再核对一下：') + q.exp) : '';
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const keys = Object.keys(answered);
+    const right = keys.filter((k) => answered[k] === QUESTIONS[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${keys.length} / ${QUESTIONS.length} · 答对 ${right}`;
+  }
+
+  document.getElementById('btn-reset-quiz').onclick = () => {
+    Object.keys(answered).forEach((k) => delete answered[k]);
+    renderQuiz();
+  };
+
+  renderMain();
+  renderFlare();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
