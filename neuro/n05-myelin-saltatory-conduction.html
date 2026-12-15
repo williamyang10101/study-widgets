@@ -415,11 +415,11 @@
   <section class="card" style="padding:14px 16px;">
     <div class="formula-strip">
       <div class="f-box focus">
-        <strong>① 长度常数 λ = √(r<sub>m</sub> / r<sub>i</sub>)（Length Constant）</strong>
-        决定被动局部电流沿轴突能传多远（衰减至 36.8% 的距离）。<strong>增大 r<sub>m</sub>（包髓鞘防漏电）</strong>或<strong>减小 r<sub>i</sub>（加粗直径）</strong>均可增大 λ。
+        <strong>① 长度常数 λ = √(r<sub>m</sub> / r<sub>i</sub>)（公式属教材/实验拓展）</strong>
+        决定被动局部电流沿轴突能传多远（衰减至 36.8% 的距离）。2026 T2a 重点掌握<strong>增大 r<sub>m</sub>（包髓鞘防漏电）</strong>或<strong>减小 r<sub>i</sub>（加粗直径）</strong>均可加快传导。
       </div>
       <div class="f-box">
-        <strong>② 膜电容 C<sub>m</sub> 与时间常数 τ = r<sub>m</sub> · C<sub>m</sub></strong>
+        <strong>② 膜电容 C<sub>m</sub> 与时间常数 τ = r<sub>m</sub> · C<sub>m</sub>（公式属教材/实验拓展）</strong>
         髓鞘多层脂质大幅<strong>降低结间膜电容 C<sub>m</sub></strong>，改变膜电位所需电荷极少，加速局部电流向下一郎飞结传播。
       </div>
       <div class="f-box">
@@ -580,7 +580,7 @@
 
   <!-- Quick Comparison Summary Table -->
   <section class="card">
-    <h2 class="section-title">第二步：四种模式电缆常数与传导机制速查表 <span class="pill">一目了然</span></h2>
+    <h2 class="section-title">第二步：四种模式电缆常数与传导机制速查表 <span class="pill">含定量公式教材/实验拓展</span></h2>
     <div class="cmp-wrap">
       <table class="cmp-tbl">
         <thead>
@@ -589,7 +589,7 @@
             <th>膜电阻 r<sub>m</sub></th>
             <th>轴向电阻 r<sub>i</sub></th>
             <th>膜电容 C<sub>m</sub></th>
-            <th>长度常数 λ</th>
+            <th>长度常数 λ（教材/实验拓展）</th>
             <th>典型传导速度</th>
             <th>Na⁺ 通道与机制</th>
           </tr>
@@ -607,7 +607,7 @@
           <tr data-row="giant">
             <td><strong>乌贼巨轴突</strong>（~500 µm）</td>
             <td>低（仍无髓鞘）</td>
-            <td>极低（∝ 1/a²）</td>
+            <td>极低（∝ 1/a² · 教材/实验拓展）</td>
             <td>高</td>
             <td>较长（~5 mm）</td>
             <td>~20–25 m/s（~90 km/h）</td>
@@ -639,7 +639,7 @@
   <!-- Step 3: 3 Bilingual Self-Test MCQs -->
   <section class="card">
     <div class="quiz-header">
-      <h2 class="section-title" style="margin:0;">自测小练：3 道双语核心机制推理题（点选项即看解析）</h2>
+      <h2 class="section-title" style="margin:0;">自测小练：3 道双语核心机制推理题 <span class="pill">含 λ/√a 教材/实验拓展</span></h2>
       <div style="display:flex; align-items:center; gap:10px;">
         <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
         <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
@@ -679,7 +679,7 @@
       vel: { txt: '~1 m/s (~4 km/h)', pct: 5, col: '#d97706' },
       points: [
         '<strong>全膜连续再生</strong>：整个轴突表面均匀分布电压门控 Na⁺ 通道，局部电流边走边从膜上漏出，只能紧挨着下一小段膜逐点重新产生 AP。',
-        '<strong>双瓶颈限速</strong>：既没有髓鞘隔绝漏电（r<sub>m</sub> 低、C<sub>m</sub> 高），管径又极细导致轴浆内阻 r<sub>i</sub> 极高，因此长度常数 λ = √(r<sub>m</sub>/r<sub>i</sub>) 极短。',
+        '<strong>双瓶颈限速</strong>：既没有髓鞘隔绝漏电（r<sub>m</sub> 低、C<sub>m</sub> 高），管径又极细导致轴浆内阻 r<sub>i</sub> 极高，因此长度常数 λ = √(r<sub>m</sub>/r<sub>i</sub>)（公式属教材/实验拓展）极短。',
         '<strong>代表纤维</strong>：外周无髓痛觉 C 纤维（传递慢痛/钝痛），传导速度仅约 0.5–2 m/s。'
       ],
       quote: 'In thin unmyelinated axons, high axial resistance (r_i) and membrane current leakage (low r_m, high C_m) keep the length constant λ short, requiring slow continuous action potential regeneration along every patch of membrane.'
@@ -696,7 +696,7 @@
       lam: { txt: '较长 ~5 mm', pct: 52, col: '#0d9488' },
       vel: { txt: '~25 m/s (~90 km/h)', pct: 32, col: '#0d9488' },
       points: [
-        '<strong>管径降内阻原理</strong>：轴向电阻 r<sub>i</sub> 与半径平方成反比（1/a²），而膜电阻 r<sub>m</sub> 与半径成反比（1/a），故 λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a——直径放大 4 倍，λ 增至 2 倍。',
+        '<strong>管径降内阻原理（教材/实验拓展）</strong>：轴向电阻 r<sub>i</sub> 与半径平方成反比（1/a²），而膜电阻 r<sub>m</sub> 与半径成反比（1/a），故 λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a（定量标度律属教材/实验拓展；2026 T2a 定性考「粗轴突内阻低、传导更快」）。',
         '<strong>仍属连续传导</strong>：无脊椎动物乌贼没有髓鞘，仍需沿整条膜不断打开 Na⁺ 通道，虽然速度提升到 ~25 m/s（逃避捕食者），但极其占空间且耗 ATP。',
         '<strong>历史意义</strong>：正因为它粗达 500–1000 µm，1940 年代 Hodgkin 与 Huxley 才能把金属电极插进去完成经典电压钳实验！'
       ],
@@ -1146,7 +1146,7 @@
         'D. Reverses the Na⁺/K⁺ pump so it drives passive current down the axon（使 Na⁺/K⁺ 泵反转以驱动被动电流）'
       ],
       ans: 1,
-      exp: '正确选 B：髓鞘起到高效电绝缘作用，使结间膜电阻 <strong>r<sub>m</sub> 大幅升高</strong>（阻止局部电流漏出）、膜电容 <strong>C<sub>m</sub> 大幅降低</strong>（少耗电荷即可改变电位），由此使长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>)</strong> 显著增大；同时电压门控 Na⁺ 通道仅聚集于郎飞结，实现高速跳跃传导。'
+      exp: '正确选 B：髓鞘起到高效电绝缘作用，使结间膜电阻 <strong>r<sub>m</sub> 大幅升高</strong>（阻止局部电流漏出）、膜电容 <strong>C<sub>m</sub> 大幅降低</strong>（少耗电荷即可改变电位），由此使长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>)</strong> 显著增大；同时电压门控 Na⁺ 通道仅聚集于郎飞结，实现高速跳跃传导。（注：定量公式 λ = √(r<sub>m</sub>/r<sub>i</sub>) 属教材/实验拓展。）'
     },
     {
       stem: '2. Comparing the squid giant unmyelinated axon (~500 µm) with a thin unmyelinated axon (~1 µm), why does the squid giant axon conduct action potentials much faster despite having NO myelin?（乌贼巨轴突没有髓鞘，为何仍比无髓细轴突传导快得多？）',
@@ -1157,7 +1157,7 @@
         'D. Thicker axons have much higher axial resistance r_i, which traps the current（更粗的轴突 rᵢ 更高从而锁住电流）'
       ],
       ans: 0,
-      exp: '正确选 A：对于无髓轴突，轴向内阻 r<sub>i</sub> ∝ 1/a²、膜电阻 r<sub>m</sub> ∝ 1/a，因此长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a</strong>。管径增粗至 500 µm 显著降低 r<sub>i</sub>、延长 λ，使乌贼无髓巨轴突也能达到约 20–25 m/s 的快速逃逸传导。'
+      exp: '正确选 A：对于无髓轴突，轴向内阻 r<sub>i</sub> ∝ 1/a²、膜电阻 r<sub>m</sub> ∝ 1/a，因此长度常数 <strong>λ = √(r<sub>m</sub>/r<sub>i</sub>) ∝ √a</strong>。管径增粗至 500 µm 显著降低 r<sub>i</sub>、延长 λ，使乌贼无髓巨轴突也能达到约 20–25 m/s 的快速逃逸传导。（注：1/a² 与 √a 定量标度律属教材/实验拓展，2026 T2a 重点掌握定性降内阻加速。）'
     },
     {
       stem: '3. In a demyelinating disease such as multiple sclerosis (MS), why does stripping myelin from an internode often cause complete conduction block rather than simply reverting smoothly to unmyelinated conduction?（在多发性硬化等脱髓鞘病变中，为何结间髓鞘脱失常导致传导阻滞，而不能立刻平稳退回普通无髓连续传导？）',

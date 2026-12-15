@@ -372,7 +372,7 @@
       </div>
       <div class="axis-box">
         <strong>② 前后轴（A–P Axis）</strong>
-        后脑分为 8 个<strong>菱脑节（Rhombomeres r1–r8）</strong>；<strong>Hox 基因共线性组合编码（Hox code）</strong>与 RA 决定各节脑神经身份。
+        后脑分为 8 个<strong>菱脑节（Rhombomeres r1–r8）</strong>；<strong>Hox 基因共线性组合编码（Hox code）</strong>决定各节脑神经身份（注：2026 T5a p.38/41 将视黄酸 RA 标于背腹轴图，此处串联 RA 属教材/实验拓展）。
       </div>
       <div class="axis-box focus">
         <strong>③ 背腹轴（D–V Axis · 本实验台核心）</strong>
@@ -383,7 +383,7 @@
 
   <!-- Interactive Experiment Bench -->
   <section class="card">
-    <h2 class="section-title">第一步：选择经典发育操控实验 <span class="pill">点击切换 4 种操控模式</span></h2>
+    <h2 class="section-title">第一步：选择经典发育操控实验 <span class="pill">模式 ① 为 2026 T5a 主线；模式 ②–④ 属教材/实验拓展</span></h2>
     <div class="exp-grid" role="tablist" aria-label="神经管发育实验模式">
       <button type="button" class="exp-btn active" data-exp="normal" onclick="setExpMode('normal')" role="tab" aria-selected="true">
         <span class="tag">模式 ①</span>
@@ -391,17 +391,17 @@
         <small>Normal · BMP/Wnt 与 Shh 双向平衡</small>
       </button>
       <button type="button" class="exp-btn" data-exp="remove_noto" onclick="setExpMode('remove_noto')" role="tab" aria-selected="false">
-        <span class="tag">模式 ②</span>
+        <span class="tag">模式 ② · 教材/实验拓展</span>
         <strong>切除脊索</strong>
         <small>Remove Notochord → 失 Shh 背侧化</small>
       </button>
       <button type="button" class="exp-btn" data-exp="ectopic" onclick="setExpMode('ectopic')" role="tab" aria-selected="false">
-        <span class="tag">模式 ③</span>
+        <span class="tag">模式 ③ · 教材/实验拓展</span>
         <strong>背侧异位移植脊索</strong>
         <small>Ectopic Notochord → 异位底板 + MN</small>
       </button>
       <button type="button" class="exp-btn" data-exp="block_bmp" onclick="setExpMode('block_bmp')" role="tab" aria-selected="false">
-        <span class="tag">模式 ④</span>
+        <span class="tag">模式 ④ · 教材/实验拓展</span>
         <strong>阻断背侧 BMP 信号</strong>
         <small>Block BMP → 背侧感觉命运受阻</small>
       </button>
@@ -612,7 +612,7 @@
   <!-- Step 3: 3 Developmental Transplantation Reasoning MCQs -->
   <section class="card">
     <div class="quiz-header">
-      <h2 class="section-title" style="margin:0;">自测小练：3 道经典发育实验推理题（点选项即看解析）</h2>
+      <h2 class="section-title" style="margin:0;">自测小练：3 道经典发育实验推理题 <span class="pill">Q1–Q2 属教材/实验拓展；Q3 为 2026 主线</span></h2>
       <div style="display:flex; align-items:center; gap:10px;">
         <span class="score-pill" id="score-pill">已答 0 / 3 · 答对 0</span>
         <button type="button" class="reset-btn" onclick="resetQuiz()">重置小测</button>
@@ -642,36 +642,36 @@
       quote: 'Signalling gradients from the roof plate (BMP/Wnt) and floor plate/notochord (Shh) induce or repress transcription factors, forming progenitor zones that develop into dorsal sensory neurons, interneurons, and ventral motor neurons.'
     },
     remove_noto: {
-      badge: '模式 ② · Notochord Ablation',
+      badge: '模式 ② · Notochord Ablation（教材/实验拓展）',
       color: '#e11d48',
       title: '切除脊索：失去 Shh → 腹侧运动神经元消失、全管背侧化',
       en: 'Removing the notochord eliminates ventral Shh → loss of floor plate & motor neurons (dorsalisation)',
       mechanism: [
-        '<strong>实验操作</strong>：在神经管刚闭合前切除腹侧中线的<strong>脊索（Notochord）</strong>，切断 <strong>Shh</strong> 信号源。',
+        '<strong>实验操作（教材/实验拓展）</strong>：在神经管刚闭合前切除腹侧中线的<strong>脊索（Notochord）</strong>，切断 <strong>Shh</strong> 信号源。',
         '<strong>核心表型</strong>：缺乏高浓度 Shh 诱导，<strong>底板（Floor plate）和腹侧运动神经元（MN）均无法形成</strong>（OLIG2 / Nkx6.1 表达丧失）。',
         '<strong>命运转变</strong>：顶板 BMP/Wnt 信号不再受腹侧 Shh 拮抗，神经管呈现整体<strong>背侧化（Dorsalization）</strong>，腹侧细胞转而表达 PAX7 等背侧感觉神经元命运标志。'
       ],
       quote: 'Without the notochord (the primary ventral source of Shh), neither the floor plate nor ventral motor neurons are induced, and the neural tube becomes dorsalised under roof plate BMP/Wnt influence.'
     },
     ectopic: {
-      badge: '模式 ③ · Ectopic Dorsal Notochord Graft',
+      badge: '模式 ③ · Ectopic Dorsal Notochord Graft（教材/实验拓展）',
       color: '#7c3aed',
       title: '背侧异位移植脊索：诱导出第二个底板与异位运动神经元',
       en: 'Transplanting a second notochord dorsally induces an ectopic floor plate & ectopic motor neurons',
       mechanism: [
-        '<strong>实验操作</strong>：在发育中神经管的<strong>背侧紧邻处</strong>移植第二根脊索（或 Shh 缓释微珠）。',
+        '<strong>实验操作（教材/实验拓展）</strong>：在发育中神经管的<strong>背侧紧邻处</strong>移植第二根脊索（或 Shh 缓释微珠）。',
         '<strong>核心表型</strong>：背侧出现局部极高浓度 <strong>Shh</strong>，压倒原本的背侧 BMP/Wnt 身份，在背侧中线诱导出<strong>第二个异位底板（Ectopic floor plate）</strong>！',
         '<strong>经典推理</strong>：在异位底板两侧的中等 Shh 浓度区，细胞激活 <strong>OLIG2</strong> 等腹侧转录因子，分化出<strong>异位运动神经元（Ectopic motor neurons）</strong>并伸出运动轴突，证明 <strong>Shh 对腹侧命运具有充分诱导作用</strong>！'
       ],
       quote: 'Grafting an ectopic notochord next to the dorsal neural tube creates a second dorsal source of Shh, inducing an ectopic floor plate flanked by ectopic motor neurons.'
     },
     block_bmp: {
-      badge: '模式 ④ · Dorsal BMP Blockade',
+      badge: '模式 ④ · Dorsal BMP Blockade（教材/实验拓展）',
       color: '#0d9488',
       title: '阻断背侧 BMP 信号：背侧感觉神经元命运受阻',
       en: 'Blocking roof plate BMP signalling impairs dorsal sensory progenitor specification',
       mechanism: [
-        '<strong>实验操作</strong>：在背侧过表达 BMP 拮抗剂（如 <strong>Noggin / Chordin</strong>）或阻断顶板 BMP/TGF-β 受体信号。',
+        '<strong>实验操作（教材/实验拓展）</strong>：在背侧过表达 BMP 拮抗剂（如 <strong>Noggin / Chordin</strong>）或阻断顶板 BMP/TGF-β 受体信号。',
         '<strong>核心表型</strong>：缺乏高浓度 BMP 诱导，<strong>背侧最上层的感觉中间神经元（dI1–dI3）命运受阻/严重缩减</strong>，PAX7 等背侧转录因子域明显萎缩。',
         '<strong>双向平衡启示</strong>：背侧信号减弱使中间神经元与腹侧 Shh 依赖区相对向背侧扩张，说明正常脊髓分区依赖<strong>背侧 BMP 与腹侧 Shh 的精确相互拮抗</strong>。'
       ],
@@ -942,7 +942,7 @@
         'D. Hox genes switch off, causing the spinal cord to turn into the prosencephalon（Hox 基因关闭使脊髓变成前脑泡）'
       ],
       ans: 1,
-      exp: '正确选 B：脊索分泌 <strong>Sonic hedgehog（Shh）</strong>，是腹侧身份的充分诱导信号。背侧异位移植脊索后，背侧产生局部高浓度 Shh 梯度，诱导出<strong>第二个异位底板（ectopic floor plate）</strong>及两侧的<strong>异位运动神经元（ectopic motor neurons）</strong>。'
+      exp: '正确选 B：脊索分泌 <strong>Sonic hedgehog（Shh）</strong>，是腹侧身份的充分诱导信号。背侧异位移植脊索后，背侧产生局部高浓度 Shh 梯度，诱导出<strong>第二个异位底板（ectopic floor plate）</strong>及两侧的<strong>异位运动神经元（ectopic motor neurons）</strong>。（注：背侧脊索移植属教材/实验拓展，用于加深理解 2026 T5a 的 Shh 腹侧诱导机制。）'
     },
     {
       stem: '2. If the notochord is surgically removed before floor plate induction (eliminating ventral Shh signalling), which phenotype is expected in the developing spinal cord?（若在底板诱导前手术切除脊索以消除腹侧 Shh 信号，发育中的脊髓最可能出现何种表型？）',
@@ -953,7 +953,7 @@
         'D. Disappearance of rhombomeres in the hindbrain without affecting dorsoventral identity（仅后脑菱脑节消失，不影响背腹身份）'
       ],
       ans: 0,
-      exp: '正确选 A：脊索是腹侧 Shh 的初始来源；切除脊索后失去 Shh 诱导，无法激活 <strong>OLIG2 / Nkx6.1</strong> 等腹侧转录因子，导致<strong>底板和腹侧运动神经元（MN）均无法形成</strong>，神经管在顶板 BMP/Wnt 主导下发生<strong>背侧化（dorsalisation）</strong>。'
+      exp: '正确选 A：脊索是腹侧 Shh 的初始来源；切除脊索后失去 Shh 诱导，无法激活 <strong>OLIG2 / Nkx6.1</strong> 等腹侧转录因子，导致<strong>底板和腹侧运动神经元（MN）均无法形成</strong>，神经管在顶板 BMP/Wnt 主导下发生<strong>背侧化（dorsalisation）</strong>。（注：脊索切除属教材/实验拓展，用来巩固 2026 T5a 脊索/底板 Shh 信号源作用。）'
     },
     {
       stem: '3. Which pairing accurately matches the neural tube axis, its key organising signals/genes, and its developmental outcome?（下列关于神经管轴向模式化机制与结局的配对，哪一项完全正确？）',

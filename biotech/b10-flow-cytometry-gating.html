@@ -144,7 +144,7 @@
 
   <!-- PART 2: 4-QUADRANT CD4/CD8 + COMPENSATION SLIDER + CLINICAL PRESETS -->
   <section class="card">
-    <h2 class="section-title">第二部分：四象限荧光散点图（CD4 vs CD8）与荧光补偿滑块 <span class="pill">光谱溢出修正 + 临床案例</span></h2>
+    <h2 class="section-title">第二部分：四象限荧光散点图（CD4 vs CD8）与荧光补偿滑块 <span class="pill">光谱溢出修正（原理/手册拓展，考纲外参考）+ 临床案例</span></h2>
 
     <div class="chip-row">
       <button type="button" class="chip-btn active" id="cl-normal" onclick="setClin('normal')">健康对照：CD4 (FITC) vs CD8 (PE)</button>
@@ -175,7 +175,7 @@
 
   <!-- PART 3: CONTROLS & FACS ELECTROSTATIC SORTING -->
   <section class="card">
-    <h2 class="section-title">第三部分：流式关键对照（FMO / 同型 / 活力）与 FACS 静电液滴分选 <span class="pill">点选切换对照与分选机制</span></h2>
+    <h2 class="section-title">第三部分：流式关键对照（FMO / 同型 / 活力）与 FACS 静电液滴分选 <span class="pill">点选切换对照（FMO 为原理/手册拓展，考纲外参考）与分选机制</span></h2>
 
     <div class="chip-row">
       <button type="button" class="chip-btn active-purple" id="ct-fmo" onclick="setCtrlTab('fmo')">FMO 对照 (Fluorescence Minus One)</button>
@@ -376,7 +376,7 @@
       document.getElementById('ct-' + t).className = 'chip-btn' + (t === k ? ' active-purple' : '');
     });
     const texts = {
-      fmo: '<strong>FMO 对照（Fluorescence Minus One，荧光减一对照）：</strong>多色流式设阴/阳性门的金标准！把全部荧光抗体都加上，唯独<b>少加某一个通道的抗体</b>（如不加 CD8-PE，其余照加），从而精确看到其他通道光谱溢出后在该通道造成的真实背景上限，据此划线划分阳性门最准！',
+      fmo: '<strong>FMO 对照（Fluorescence Minus One，荧光减一对照；原理/手册拓展，考纲外参考）：</strong>多色流式设阴/阳性门的金标准！把全部荧光抗体都加上，唯独<b>少加某一个通道的抗体</b>（如不加 CD8-PE，其余照加），从而精确看到其他通道光谱溢出后在该通道造成的真实背景上限，据此划线划分阳性门最准！',
       iso: '<strong>同型对照（Isotype Control）：</strong>与目标一抗同宿主、同亚类（如小鼠 IgG1）、偶联相同荧光团，但针对样本里<b>根本不存在的抗原</b>的抗体。用于评估抗体通过 Fc 受体或粘附引起的<b>非特异性结合</b>背景。',
       viab: '<strong>活力染料（Viability Stain，如碘化丙啶 PI）：</strong>PI 无法穿过完整的活细胞膜，只能进入膜破裂的<b>死细胞</b>并结合 DNA 发红光。死细胞极易非特异吸附抗体变成假阳性，因此分析前必须先圈除 PI⁺ 死细胞！',
       unst: '<strong>未染色对照（Unstained Control）：</strong>不加任何染料和抗体的同批细胞，用于测定细胞本身的<b>自发荧光（Autofluorescence）</b>基线并调节 PMT 电压。'
@@ -462,7 +462,7 @@
       <div class="stat-box good"><div class="k">FSC vs SSC 考场铁律</div><div class="v">FSC = 大小 · SSC = 颗粒度</div><div class="s">SSC 与激光成 90°，绝对不测细胞大小！</div></div>
       <div class="stat-box warn"><div class="k">为什么要做双粘体排除？</div><div class="v">防「假双阳性」假象</div><div class="s">1 个 CD4⁺ + 1 个 CD8⁺ 粘在一起会被误读成 CD4⁺CD8⁺！</div></div>
     `;
-    exp.innerHTML = `<strong>圈门与光路易错点：</strong>${gateInfo.next} 另牢记课件高频题：前向散射由光束正前方的 <b>FS detector</b> 收集，90° 侧向散射与各色荧光则经滤光片/二向色镜分光后由各自的 <b>光电倍增管（PMT）</b> 将光子转为成正比的电脉冲！`;
+    exp.innerHTML = `<strong>圈门与光路易错点：</strong>${gateInfo.next} 另牢记课件高频题：前向散射由光束正前方的 <b>FS detector</b> 收集，90° 侧向散射与各色荧光则经滤光片/二向色镜分光后由各自的 <b>光电倍增管（PMT）</b> 将光子转为成正比的电脉冲！<br><span style="color:#52607a;font-size:12.5px;">注：图中椭圆标签（28% / 12% / 52%）为外周血白细胞典型临床参考占比，仅作设门示意；本图 302 个模拟散点（<code>fscData</code>）实计占比为淋巴细胞 31.5%、单核细胞 13.9%、粒细胞 43.0%、碎片 11.6%。</span>`;
   }
 
   function renderFluor() {
@@ -616,7 +616,7 @@
         'D. 荧光强度坐标轴会自动从对数刻度变成线性刻度'
       ],
       ans: 1,
-      exp: '正确选 B：光谱溢出（spillover）未补偿会让 CD4-FITC 阳性团斜向上翘入 PE 阳性区；同时 1 个 CD4⁺ 细胞与 1 个 CD8⁺ 细胞粘成双粘体（doublet）一起过激光也会被记作双阳性。需用单染对照做补偿、FMO 设阳性门，并用 FSC-A vs FSC-H 剔除双粘体。'
+      exp: '正确选 B：光谱溢出（spillover）未补偿会让 CD4-FITC 阳性团斜向上翘入 PE 阳性区；同时 1 个 CD4⁺ 细胞与 1 个 CD8⁺ 细胞粘成双粘体（doublet）一起过激光也会被记作双阳性。需用单染对照做补偿、FMO 设阳性门，并用 FSC-A vs FSC-H 剔除双粘体。（注：荧光补偿与 FMO 为原理/手册拓展，考纲外参考）'
     },
     {
       stem: '3. 关于流式细胞术的临床应用与 FACS（荧光激活细胞分选），哪项表述正确？',

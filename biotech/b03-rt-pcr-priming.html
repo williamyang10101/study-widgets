@@ -333,7 +333,7 @@
 
   <!-- Part 2: Exon-Exon Junction vs gDNA Contamination Simulator -->
   <section class="card">
-    <h2 class="section-title">第二步：跨外显子引物设计 &amp; 基因组 DNA（gDNA）污染跑胶模拟 <span class="pill">切换引物位置与污染开关</span></h2>
+    <h2 class="section-title">第二步：跨外显子引物设计 &amp; 基因组 DNA（gDNA）污染跑胶模拟 <span class="pill">切换引物位置与污染开关 · 原理/手册拓展，考纲外参考</span></h2>
 
     <div class="btn-grid-3" role="group" aria-label="PCR 引物定位策略">
       <button type="button" class="choice-btn active-blue" id="ex-same" onclick="setExonMode('same')">
@@ -733,10 +733,10 @@
       expEl.innerHTML = '<strong>⚠ 同一外显子引物 + gDNA 污染（最危险陷阱！）：</strong>cDNA 与 gDNA 扩增出的都是 <strong>180 bp</strong>！如果不设 <strong>No-RT 对照</strong>，你根本分不清 <code>+RT</code> 的 180 bp 亮带到底来自 mRNA 还是残留 gDNA！幸好 <code>No-RT</code> 亮起 180 bp 警报，提示必须用 <strong>DNase</strong> 消化去除 gDNA。';
     } else if (exonMode === 'span') {
       expEl.className = 'explain-box';
-      expEl.innerHTML = '<strong>✓ 跨内含子引物（Intron-Spanning）成功识别 gDNA：</strong>cDNA 已剪接掉 450 bp 内含子，出 <strong>180 bp</strong> 小带；残留 gDNA 保留内含子，在 <code>+RT</code> 和 <code>No-RT</code> 均出 <strong>630 bp</strong> 大带，肉眼瞬间区分两者！但仍建议 DNase 处理，以免 gDNA 竞争反应原料。';
+      expEl.innerHTML = '<strong>✓ 跨内含子引物（Intron-Spanning）成功识别 gDNA（原理/手册拓展，考纲外参考）：</strong>cDNA 已剪接掉 450 bp 内含子，出 <strong>180 bp</strong> 小带；残留 gDNA 保留内含子，在 <code>+RT</code> 和 <code>No-RT</code> 均出 <strong>630 bp</strong> 大带，肉眼瞬间区分两者！但仍建议 DNase 处理，以免 gDNA 竞争反应原料。';
     } else {
       expEl.className = 'explain-box';
-      expEl.innerHTML = '<strong>✓ 跨外显子接头引物（Exon–Exon Junction）：</strong>一条引物横跨 Exon 1–Exon 2 剪接位点，在 gDNA 上被 450 bp 内含子隔开而<strong>无法退火结合</strong>，因此即便混有少量 gDNA，<code>No-RT</code> 也无产物，仅特异扩增成熟 mRNA 来源的 180 bp cDNA！';
+      expEl.innerHTML = '<strong>✓ 跨外显子接头引物（Exon–Exon Junction，原理/手册拓展，考纲外参考）：</strong>一条引物横跨 Exon 1–Exon 2 剪接位点，在 gDNA 上被 450 bp 内含子隔开而<strong>无法退火结合</strong>，因此即便混有少量 gDNA，<code>No-RT</code> 也无产物，仅特异扩增成熟 mRNA 来源的 180 bp cDNA！';
     }
   }
 
@@ -773,7 +773,7 @@
         'D. 省略 No-RT 对照以避免看到多余条带'
       ],
       ans: 1,
-      exp: '正确选 B：跨内含子引物会使 gDNA 产物比 cDNA 多出内含子长度（肉眼可分）；横跨外显子接头的引物在含内含子的 gDNA 上无法连续配对，可直接屏蔽 gDNA 扩增。'
+      exp: '正确选 B：跨内含子引物会使 gDNA 产物比 cDNA 多出内含子长度（肉眼可分）；横跨外显子接头的引物在含内含子的 gDNA 上无法连续配对，可直接屏蔽 gDNA 扩增。（原理/手册拓展，考纲外参考）'
     }
   ];
 
