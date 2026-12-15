@@ -517,7 +517,7 @@
         <!-- ORGAN 1: LIVER (Top Left) -->
         <rect id="org-liver" x="14" y="72" width="280" height="178" rx="14" fill="#0d9488"/>
         <text x="30" y="98" font-size="15" font-weight="700" fill="#fff">肝脏 Liver（全身代谢调度中心）</text>
-        <text id="liv-1" x="30" y="122" font-size="11" fill="#ccfbf1">• GLUT2 + glucokinase 摄糖 → glucose 6-phosphate</text>
+        <text id="liv-1" x="30" y="122" font-size="10.5" fill="#ccfbf1">• glucose transporter 2 + glucokinase 摄糖</text>
         <text id="liv-2" x="30" y="142" font-size="11" fill="#ccfbf1">• 糖原合成 ↑ · 糖酵解 ↑（fructose 2,6-bisphosphate ↑）</text>
         <text id="liv-3" x="30" y="162" font-size="11" fill="#ccfbf1">• 造脂：acetyl-CoA → 脂肪酸 → 极低密度脂蛋白</text>
         <text id="liv-4" x="30" y="182" font-size="11.5" fill="#fef08a">• 磷酸戊糖途径供 NADPH</text>
@@ -526,7 +526,7 @@
         <!-- ORGAN 2: ADIPOSE (Bottom Left) -->
         <rect id="org-adipose" x="14" y="274" width="280" height="182" rx="14" fill="#d97706"/>
         <text x="30" y="300" font-size="15" font-weight="700" fill="#fff">脂肪组织 Adipose Tissue</text>
-        <text id="adi-1" x="30" y="324" font-size="11.5" fill="#fef3c7">• GLUT4 受胰岛素上调摄糖</text>
+        <text id="adi-1" x="30" y="324" font-size="10.5" fill="#fef3c7">• glucose transporter 4 受胰岛素上调摄糖</text>
         <text id="adi-2" x="30" y="344" font-size="11" fill="#fef3c7">• lipoprotein lipase 拆脂蛋白存入三酰甘油</text>
         <text id="adi-3" x="30" y="366" font-size="11.5" fill="#fef08a">• hormone-sensitive lipase 被抑制</text>
         <text id="adi-4" x="30" y="388" font-size="11" fill="#fffbeb">• 净结果：储存三酰甘油（triacylglycerol）</text>
@@ -547,13 +547,13 @@
         <!-- ORGAN 5: SKELETAL MUSCLE (Bottom Right) -->
         <rect id="org-muscle" x="586" y="296" width="280" height="160" rx="14" fill="#7c3aed"/>
         <text x="602" y="320" font-size="15" font-weight="700" fill="#fff">骨骼肌 Skeletal Muscle</text>
-        <text id="mus-1" x="602" y="344" font-size="11.5" fill="#ede9fe">• GLUT4 摄糖 → 合成肌糖原储备</text>
+        <text id="mus-1" x="602" y="344" font-size="10.5" fill="#ede9fe">• glucose transporter 4 摄糖 → 存肌糖原</text>
         <text id="mus-2" x="602" y="364" font-size="11.5" fill="#ede9fe">• 氨基酸合成肌蛋白</text>
         <text id="mus-3" x="602" y="384" font-size="11.5" fill="#fef08a">• 运动时走 Cori 循环与葡萄糖-丙氨酸循环</text>
         <text id="mus-4" x="602" y="406" font-size="11" fill="#ddd6fe">• 静息与禁食期可大量氧化游离脂肪酸</text>
 
         <!-- DYNAMIC FLOW ARROWS ACROSS BLOODSTREAM -->
-        <!-- 1. Glucose Liver -> Brain/RBC -->
+        <!-- 1. Glucose Liver -> Brain/Erythrocytes -->
         <line id="f-glu-brain" x1="294" y1="126" x2="582" y2="126" stroke="#2563eb" stroke-width="5" class="flow-dash" marker-end="url(#arr-b)"/>
         <rect x="366" y="114" width="148" height="22" rx="6" fill="#fff" stroke="#93c5fd"/>
         <text id="lbl-f-glu" x="440" y="129" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">葡萄糖 Glucose → 脑/红细胞</text>
@@ -563,11 +563,11 @@
         <rect id="tag-keto" x="362" y="156" width="156" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
         <text id="lbl-f-keto" x="440" y="171" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="middle">酮体 Ketone bodies（关闭）</text>
 
-        <!-- 3. VLDL Liver -> Adipose (Fed) -->
+        <!-- 3. Very-low-density lipoprotein Liver -> Adipose (Fed) -->
         <path id="f-vldl" d="M 110 250 L 110 272" fill="none" stroke="#16a34a" stroke-width="5" class="flow-dash" marker-end="url(#arr-g)"/>
         <text id="lbl-vldl" x="18" y="266" font-size="10" font-weight="700" fill="#15803d">极低密度脂蛋白 ↓</text>
 
-        <!-- 4. FFA + Glycerol Adipose -> Liver & Muscle -->
+        <!-- 4. Free fatty acids + Glycerol Adipose -> Liver & Muscle -->
         <path id="f-ffa-liv" d="M 210 274 L 210 252" fill="none" stroke="#cbd5e1" stroke-width="2" marker-end="url(#arr-m)"/>
         <text id="lbl-ffa-liv" x="218" y="266" font-size="9.5" font-weight="700" fill="#94a3b8">脂肪酸 + 甘油 ↑</text>
 
@@ -575,7 +575,7 @@
         <rect id="tag-ffa" x="356" y="324" width="168" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
         <text id="lbl-f-ffa" x="440" y="339" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="middle">游离脂肪酸 → 肌肉/肝</text>
 
-        <!-- 5. Cori Cycle: Muscle/RBC Lactate -> Liver -->
+        <!-- 5. Cori Cycle: Muscle/Erythrocytes Lactate -> Liver -->
         <path id="f-cori" d="M 584 374 L 296 218" fill="none" stroke="#cbd5e1" stroke-width="2" marker-end="url(#arr-m)"/>
         <rect id="tag-cori" x="356" y="252" width="168" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
         <text id="lbl-f-cori" x="440" y="267" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Cori 循环：乳酸 → 肝造糖</text>
@@ -660,13 +660,13 @@
       ratio.setAttribute('fill', '#1e3a8a');
       bg.textContent = '血糖：餐后升高 (~6–8 mM)';
 
-      document.getElementById('liv-1').textContent = '• GLUT2 + glucokinase 摄糖 → glucose 6-phosphate';
+      document.getElementById('liv-1').textContent = '• glucose transporter 2 + glucokinase 摄糖';
       document.getElementById('liv-2').textContent = '• 糖原合成 ↑ · 糖酵解 ↑（fructose 2,6-bisphosphate ↑）';
       document.getElementById('liv-3').textContent = '• 造脂：acetyl-CoA → 脂肪酸 → 极低密度脂蛋白';
       document.getElementById('liv-4').textContent = '• 磷酸戊糖途径产 NADPH 供合成代谢';
       document.getElementById('liv-5').textContent = '• 糖异生与生酮全面关闭';
 
-      document.getElementById('adi-1').textContent = '• GLUT4 受胰岛素上调大量摄糖';
+      document.getElementById('adi-1').textContent = '• glucose transporter 4 受胰岛素上调摄糖';
       document.getElementById('adi-2').textContent = '• lipoprotein lipase 水解脂蛋白存入三酰甘油';
       document.getElementById('adi-3').textContent = '• hormone-sensitive lipase 被强烈抑制';
       document.getElementById('adi-4').textContent = '• 净效应：合成储存三酰甘油（triacylglycerol）';
@@ -674,7 +674,7 @@
       document.getElementById('brn-1').textContent = '• 100% 依赖葡萄糖有氧氧化';
       document.getElementById('brn-3').textContent = '• 血中无酮体，不需替代燃料';
 
-      document.getElementById('mus-1').textContent = '• GLUT4 摄糖 → 合成肌糖原储存';
+      document.getElementById('mus-1').textContent = '• glucose transporter 4 摄糖 → 存肌糖原';
       document.getElementById('mus-2').textContent = '• 胰岛素促进氨基酸入肌合成蛋白';
       document.getElementById('mus-3').textContent = '• 氧化葡萄糖产 ATP';
       document.getElementById('mus-4').textContent = '• 脂解关闭，血中游离脂肪酸低';
@@ -694,7 +694,7 @@
       setArrow('f-ala', false, '#7c3aed', 'arr-p');
       setTag('tag-ala', 'lbl-f-ala', false, '#f5f3ff', '#7c3aed', '#6d28d9', '葡萄糖-丙氨酸循环：关闭');
 
-      exp.innerHTML = '<strong>① 饱食状态（Well-fed, 0–2 h）：</strong>葡萄糖经 GLUT2 进入胰岛 β 细胞 → ATP 升高关闭 ATP-sensitive K⁺ 通道 → 膜去极化 → Ca²⁺ 内流触发<strong>胰岛素胞吐</strong>。胰岛素上调肌肉/脂肪的 <strong>GLUT4</strong>，在肝脏激活 glycogen synthase、phosphofructokinase-1（经 fructose 2,6-bisphosphate）与 acetyl-CoA carboxylase，多余能量全部打包成<strong>极低密度脂蛋白（very-low-density lipoprotein）</strong>送入脂肪组织储存！';
+      exp.innerHTML = '<strong>① 饱食状态（Well-fed, 0–2 h）：</strong>葡萄糖经 <strong>glucose transporter 2（葡萄糖转运体 2）</strong>进入胰岛 β 细胞 → 经 <strong>glucokinase（葡萄糖激酶）</strong>生成 glucose 6-phosphate 产 ATP → 关闭 ATP-sensitive K⁺ 通道 → 膜去极化 → Ca²⁺ 内流触发<strong>胰岛素胞吐</strong>。胰岛素上调肌肉/脂肪的 <strong>glucose transporter 4（葡萄糖转运体 4）</strong>，在肝脏激活 glycogen synthase、phosphofructokinase-1（经 fructose 2,6-bisphosphate）与 acetyl-CoA carboxylase，多余能量全部打包成<strong>极低密度脂蛋白（very-low-density lipoprotein）</strong>送入脂肪组织储存！';
     } else if (state === 'early') {
       hdr.setAttribute('fill', '#fffbeb'); hdr.setAttribute('stroke', '#fcd34d');
       ratio.textContent = '胰岛激素比值（Insulin / Glucagon）：下降 ↓（胰高血糖素接管）';
@@ -715,7 +715,7 @@
       document.getElementById('brn-1').textContent = '• 仍几乎 100% 使用肝脏释放的葡萄糖';
       document.getElementById('brn-3').textContent = '• 葡萄糖优先省给脑与红细胞';
 
-      document.getElementById('mus-1').textContent = '• 胰岛素低 → GLUT4 内化，少抢血糖';
+      document.getElementById('mus-1').textContent = '• 胰岛素低 → glucose transporter 4 内化';
       document.getElementById('mus-2').textContent = '• 改烧血中游离脂肪酸为主燃料';
       document.getElementById('mus-3').textContent = '• 肌糖原不动（肌肉无胰高血糖素受体！）';
       document.getElementById('mus-4').textContent = '• 开始缓慢经丙氨酸向肝输糖异生原料';
@@ -832,13 +832,13 @@
 
       document.getElementById('adi-1').textContent = '• 无胰岛素刹车 → 脂解完全失控！';
       document.getElementById('adi-2').textContent = '• 极高浓度游离脂肪酸涌向肝脏';
-      document.getElementById('adi-3').textContent = '• GLUT4 无法上膜 → 脂肪细胞挨饿';
+      document.getElementById('adi-3').textContent = '• glucose transporter 4 无法上膜 → 挨饿';
       document.getElementById('adi-4').textContent = '• 临床表现：体重急剧暴瘦！';
 
       document.getElementById('brn-1').textContent = '• 严重酸中毒与脱水危及中枢意识（昏迷）';
       document.getElementById('brn-3').textContent = '• 高渗透压引发多尿、剧渴（osmotic diuresis）';
 
-      document.getElementById('mus-1').textContent = '• 无胰岛素 → GLUT4 停摆，肌肉吃不到血里的糖';
+      document.getElementById('mus-1').textContent = '• 无胰岛素 → glucose transporter 4 停摆';
       document.getElementById('mus-2').textContent = '• 蛋白分解加速 → 消瘦乏力';
       document.getElementById('mus-3').textContent = '• 尿糖阳性 + 尿酮阳性';
       document.getElementById('mus-4').textContent = '• 急诊救治：胰岛素 + 补液纠酸！';

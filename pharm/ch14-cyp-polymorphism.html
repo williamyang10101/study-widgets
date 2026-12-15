@@ -413,16 +413,16 @@
       if (!isProdrug) {
         // Active parent drug: elimination rate ke scales with enzymeActivity
         const ka = 0.9;
-        const ke = Math.max(0.035, 0.18 * enzymeActivity);
-        // Normalized so EM (enzymeActivity=1.0) peaks around ~58 (comfortably inside 35..75)
-        const scale = 86;
+        const ke = Math.max(0.035, 0.22 * enzymeActivity);
+        // Normalized so EM (enzymeActivity=1.0) peaks ~51 (center of 35..75) while inducer/UM drop < MEC 35
+        const scale = 80;
         if (Math.abs(ka - ke) < 0.001) {
           c = scale * ke * t * Math.exp(-ke * t);
         } else {
           c = scale * (ka / (ka - ke)) * (Math.exp(-ke * t) - Math.exp(-ka * t));
         }
-        // Slight steady-state accumulation boost when clearance is very low
-        c = c * (0.65 + 0.35 / Math.pow(Math.max(0.18, enzymeActivity), 0.55));
+        // Steady-state accumulation boost at low clearance and reduced exposure at induced/UM clearance
+        c = c * (0.48 + 0.52 / Math.pow(Math.max(0.18, enzymeActivity), 0.70));
       } else {
         // Prodrug: formation of active metabolite scales with enzymeActivity
         const kf = Math.min(2.6, 0.45 * enzymeActivity);

@@ -552,7 +552,7 @@
         <text x="606" y="418" font-size="12" font-weight="700" fill="#9a3412">能荷与乙酰辅酶 A 互反调节：</text>
         <text x="606" y="438" font-size="11" fill="#7c2d12">• AMP / ADP ↑：开糖酵解、关糖异生</text>
         <text x="606" y="456" font-size="11" fill="#7c2d12">• ATP / citrate ↑：关糖酵解、开糖异生</text>
-        <text x="606" y="474" font-size="11" fill="#7c2d12">• acetyl-CoA ↑：激活 pyruvate carboxylase</text>
+        <text x="606" y="474" font-size="11" fill="#7c2d12">• acetyl coenzyme A ↑：激活 pyruvate carboxylase</text>
         <text x="606" y="492" font-size="11" fill="#7c2d12">• fructose 1,6-bisphosphate：前馈激活</text>
         <text x="616" y="507" font-size="11" fill="#7c2d12">pyruvate kinase</text>
 
@@ -711,7 +711,9 @@
     const boxF = document.getElementById('box-f26bp');
     const tFlvl = document.getElementById('txt-f26bp-lvl');
     const tPfk = document.getElementById('txt-eff-pfk');
+    const tPfkSub = document.getElementById('txt-eff-pfk-sub');
     const tFbp = document.getElementById('txt-eff-fbp');
+    const tFbpSub = document.getElementById('txt-eff-fbp-sub');
 
     if (preset === 'fed') {
       boxH.setAttribute('fill', '#2563eb');
@@ -720,7 +722,9 @@
       boxF.setAttribute('fill', '#dcfce7'); boxF.setAttribute('stroke', '#16a34a');
       tFlvl.textContent = '浓度：极高 ↑↑↑'; tFlvl.setAttribute('fill', '#15803d');
       tPfk.textContent = '⊕ 强力激活 phosphofructokinase-1'; tPfk.setAttribute('fill', '#16a34a');
+      tPfkSub.textContent = '提高对 fructose 6-phosphate 亲和力';
       tFbp.textContent = '⊖ 强力抑制 fructose 1,6-bisphosphatase'; tFbp.setAttribute('fill', '#dc2626');
+      tFbpSub.textContent = '避免与糖酵解同时运转浪费 ATP';
     } else if (preset === 'fast') {
       boxH.setAttribute('fill', '#d97706');
       tH1.textContent = '胰高血糖素主导（空腹低血糖）';
@@ -728,7 +732,9 @@
       boxF.setAttribute('fill', '#fef2f2'); boxF.setAttribute('stroke', '#dc2626');
       tFlvl.textContent = '浓度：极低 ↓↓↓'; tFlvl.setAttribute('fill', '#b91c1c');
       tPfk.textContent = '○ 失去激活 → phosphofructokinase-1 减速'; tPfk.setAttribute('fill', '#64748b');
+      tPfkSub.textContent = '对 fructose 6-phosphate 亲和力下降';
       tFbp.textContent = '⊕ 解除抑制 → fructose 1,6-bisphosphatase 全开'; tFbp.setAttribute('fill', '#d97706');
+      tFbpSub.textContent = '肝脏输出血糖（无双磷酸果糖刹车）';
     } else {
       boxH.setAttribute('fill', '#0d9488');
       tH1.textContent = '骨骼肌剧烈运动（低能荷）';
@@ -736,7 +742,9 @@
       boxF.setAttribute('fill', '#eff6ff'); boxF.setAttribute('stroke', '#2563eb');
       tFlvl.textContent = '肌肉主要看 AMP / ATP 信号'; tFlvl.setAttribute('fill', '#1d4ed8');
       tPfk.textContent = '⊕ AMP 强力激活 phosphofructokinase-1'; tPfk.setAttribute('fill', '#16a34a');
+      tPfkSub.textContent = '拮抗 ATP 抑制（肌肉不靠双磷酸果糖）';
       tFbp.textContent = '⊖ AMP 抑制 fructose 1,6-bisphosphatase'; tFbp.setAttribute('fill', '#dc2626');
+      tFbpSub.textContent = '骨骼肌仅分解供能，不做糖异生';
     }
 
     // Compute fluxes
@@ -790,7 +798,7 @@
     if (preset === 'fed') {
       exp.innerHTML = '<strong>饱食状态（Insulin ↑）：</strong>血糖升高促使肝脏中 <strong>fructose 6-phosphate</strong> 上升，同时胰岛素使双功能酶去磷酸化，开启 <strong>phosphofructokinase-2</strong> 活性，生成大量 <strong>fructose 2,6-bisphosphate</strong>。它一方面强力激活 <strong>phosphofructokinase-1</strong>（加速糖酵解），另一方面抑制 <strong>fructose 1,6-bisphosphatase</strong>（关闭糖异生）。尝试拖高 <strong>citrate</strong> 或 <strong>ATP</strong> 滑块，可看到三羧酸循环原料充沛时糖酵解也会自动减速！';
     } else if (preset === 'fast') {
-      exp.innerHTML = '<strong>空腹状态（Glucagon ↑）：</strong>胰高血糖素经 cAMP → protein kinase A 磷酸化肝脏双功能酶，开启 <strong>fructose 2,6-bisphosphatase-2</strong> 水解掉 <strong>fructose 2,6-bisphosphate</strong>。糖酵解刹车的同时，<strong>fructose 1,6-bisphosphatase</strong> 解除抑制；线粒体中的 <strong>pyruvate carboxylase</strong>（受 acetyl-CoA 激活、需 biotin）与胞质 <strong>phosphoenolpyruvate carboxykinase</strong>（耗 GTP）联手绕过丙酮酸激酶，最终由内质网 <strong>glucose 6-phosphatase</strong> 释放游离葡萄糖入血！';
+      exp.innerHTML = '<strong>空腹状态（Glucagon ↑）：</strong>胰高血糖素经环腺苷酸（cyclic adenosine monophosphate）→ protein kinase A 磷酸化肝脏双功能酶，开启 <strong>fructose 2,6-bisphosphatase-2</strong> 水解掉 <strong>fructose 2,6-bisphosphate</strong>。糖酵解刹车的同时，<strong>fructose 1,6-bisphosphatase</strong> 解除抑制；线粒体中的 <strong>pyruvate carboxylase</strong>（受 acetyl coenzyme A 激活、需 biotin）与胞质 <strong>phosphoenolpyruvate carboxykinase</strong>（耗 GTP）联手绕过丙酮酸激酶，最终由内质网 <strong>glucose 6-phosphatase</strong> 释放游离葡萄糖入血！';
     } else {
       exp.innerHTML = '<strong>骨骼肌剧烈运动（AMP ↑，ATP ↓）：</strong>肌肉糖酵解只为满足收缩供能，不响应胰高血糖素。ATP 急剧消耗时，adenylate kinase 将 2 ADP 转为 ATP + AMP，<strong>AMP</strong> 作为灵敏的低能荷信号强力激活 <strong>phosphofructokinase-1</strong>，其产物 <strong>fructose 1,6-bisphosphate</strong> 进一步前馈激活（feedforward activation）下游 <strong>pyruvate kinase</strong>！';
     }
@@ -806,7 +814,7 @@
         'D. 抑制 pyruvate carboxylase 并激活 pyruvate kinase'
       ],
       ans: 1,
-      exp: '胰高血糖素经 cAMP → protein kinase A 磷酸化双功能酶，使 fructose 2,6-bisphosphate 水平急剧下降，从而同步关闭糖酵解（phosphofructokinase-1 活性降）并打开糖异生（fructose 1,6-bisphosphatase 解除抑制）。'
+      exp: '胰高血糖素经环腺苷酸（cyclic adenosine monophosphate）→ protein kinase A 磷酸化双功能酶，使 fructose 2,6-bisphosphate 水平急剧下降，从而同步关闭糖酵解（phosphofructokinase-1 活性降）并打开糖异生（fructose 1,6-bisphosphatase 解除抑制）。'
     },
     {
       stem: '2. 糖异生绕过 pyruvate kinase 不可逆步骤（绕过①）时，两个绕过酶的亚细胞定位与能量/辅基需求完全正确的是哪一项？',
@@ -817,7 +825,7 @@
         'D. pyruvate carboxylase 耗 FADH₂；phosphoenolpyruvate carboxykinase 耗 AMP'
       ],
       ans: 1,
-      exp: '绕过①跨两个区室：线粒体基质中 pyruvate carboxylase（需 biotin、耗 ATP、被 acetyl-CoA 激活）将 pyruvate 羧化为 oxaloacetate，经苹果酸穿梭出线粒体后，由胞质 phosphoenolpyruvate carboxykinase（耗 GTP、放 CO₂）生成 phosphoenolpyruvate。'
+      exp: '绕过①跨两个区室：线粒体基质中 pyruvate carboxylase（需 biotin、耗 ATP、被 acetyl coenzyme A 激活）将 pyruvate 羧化为 oxaloacetate，经苹果酸穿梭出线粒体后，由胞质 phosphoenolpyruvate carboxykinase（耗 GTP、放 CO₂）生成 phosphoenolpyruvate。'
     },
     {
       stem: '3. 为什么骨骼肌不能直接将肌糖原分解产生的 glucose 6-phosphate 释放为游离葡萄糖补充血糖？',

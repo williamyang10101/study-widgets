@@ -836,6 +836,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  function fmtHtml(str) {
+    return esc(str)
+      .replace(/GABA_(A|B)/g, "GABA<sub>$1</sub>")
+      .replace(/(G|α)_(s|i|q)/g, "$1<sub>$2</sub>");
+  }
+
+  function fmtSvg(str) {
+    return esc(str)
+      .replace(/GABA_(A|B)/g, 'GABA<tspan baseline-shift="sub" font-size="75%">$1</tspan>')
+      .replace(/(G|α)_(s|i|q)/g, '$1<tspan baseline-shift="sub" font-size="75%">$2</tspan>');
+  }
+
   function renderTabs() {
     var btns = tabGrid.querySelectorAll(".tab-btn");
     for (var i = 0; i < btns.length; i++) {
@@ -850,7 +862,7 @@
     var html = "";
     for (var i = 0; i < d.steps.length; i++) {
       var cls = i === curStep ? "step-pill active" : "step-pill";
-      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + esc(d.steps[i].label) + "</button>";
+      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + fmtHtml(d.steps[i].label) + "</button>";
     }
     stepBar.innerHTML = html;
   }
@@ -898,7 +910,7 @@
 
       /* Presynaptic terminal shell */
       '<rect x="20" y="16" width="386" height="258" rx="28" fill="#ffffff" stroke="' + c + '" stroke-width="2.4"/>' +
-      '<text x="213" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="' + d.accentText + '">' + esc(n.preTitle) + '</text>' +
+      '<text x="213" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="' + d.accentText + '">' + fmtSvg(n.preTitle) + '</text>' +
 
       /* Astrocyte or Clearance zone */
       astroSvg +
@@ -909,7 +921,7 @@
 
       /* Postsynaptic membrane */
       '<path d="M 24 352 Q 213 336 402 352 L 402 414 L 24 414 Z" fill="' + s + '" stroke="' + c + '" stroke-width="2.4"/>' +
-      '<text x="213" y="388" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + d.accentText + '">' + esc(n.postLabel) + '</text>' +
+      '<text x="213" y="388" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + d.accentText + '">' + fmtSvg(n.postLabel) + '</text>' +
 
       /* Connecting cycle arrows */
       '<path d="M 192 92 L 236 92" stroke="' + c + '" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>' +
@@ -922,15 +934,15 @@
       /* Step 1: Synthesis */
       '<g class="' + b0.cls + '" data-hit="0">' +
         '<rect x="38" y="60" width="150" height="68" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
-        '<text x="113" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + esc(n.s1[0]) + '</text>' +
-        '<text x="113" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b0.t2 + '">' + esc(n.s1[1]) + '</text>' +
+        '<text x="113" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + fmtSvg(n.s1[0]) + '</text>' +
+        '<text x="113" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b0.t2 + '">' + fmtSvg(n.s1[1]) + '</text>' +
       '</g>' +
 
       /* Step 2: Vesicular Loading */
       '<g class="' + b1.cls + '" data-hit="1">' +
         '<rect x="242" y="60" width="146" height="68" rx="12" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
-        '<text x="315" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b1.t1 + '">② ' + esc(n.s2[0]) + '</text>' +
-        '<text x="315" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b1.t2 + '">' + esc(n.s2[1]) + '</text>' +
+        '<text x="315" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b1.t1 + '">② ' + fmtSvg(n.s2[0]) + '</text>' +
+        '<text x="315" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b1.t2 + '">' + fmtSvg(n.s2[1]) + '</text>' +
       '</g>' +
 
       /* Vesicle visual inside terminal */
@@ -943,22 +955,22 @@
       /* Step 3: Release & Receptors */
       '<g class="' + b2.cls + '" data-hit="2">' +
         '<rect x="234" y="186" width="160" height="66" rx="12" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
-        '<text x="314" y="213" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b2.t1 + '">③ ' + esc(n.s3[0]) + '</text>' +
-        '<text x="314" y="235" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">' + esc(n.s3[1]) + '</text>' +
+        '<text x="314" y="213" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b2.t1 + '">③ ' + fmtSvg(n.s3[0]) + '</text>' +
+        '<text x="314" y="235" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">' + fmtSvg(n.s3[1]) + '</text>' +
       '</g>' +
 
       /* Step 4: Clearance / Termination */
       '<g class="' + b3.cls + '" data-hit="3">' +
         '<rect x="444" y="238" width="166" height="60" rx="12" fill="' + b3.fill + '" stroke="' + b3.stroke + '" stroke-width="' + b3.sw + '"/>' +
-        '<text x="527" y="263" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b3.t1 + '">④ ' + esc(n.s4[0]) + '</text>' +
-        '<text x="527" y="283" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b3.t2 + '">' + esc(n.s4[1]) + '</text>' +
+        '<text x="527" y="263" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b3.t1 + '">④ ' + fmtSvg(n.s4[0]) + '</text>' +
+        '<text x="527" y="283" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b3.t2 + '">' + fmtSvg(n.s4[1]) + '</text>' +
       '</g>' +
 
       /* Step 5: Recycling / Breakdown */
       '<g class="' + b4.cls + '" data-hit="4">' +
         '<rect x="444" y="168" width="166" height="60" rx="12" fill="' + b4.fill + '" stroke="' + b4.stroke + '" stroke-width="' + b4.sw + '"/>' +
-        '<text x="527" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b4.t1 + '">⑤ ' + esc(n.s5[0]) + '</text>' +
-        '<text x="527" y="213" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b4.t2 + '">' + esc(n.s5[1]) + '</text>' +
+        '<text x="527" y="193" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b4.t1 + '">⑤ ' + fmtSvg(n.s5[0]) + '</text>' +
+        '<text x="527" y="213" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b4.t2 + '">' + fmtSvg(n.s5[1]) + '</text>' +
       '</g>' +
 
       /* Interactive hint */
@@ -975,26 +987,26 @@
 
     var lis = "";
     for (var i = 0; i < st.points.length; i++) {
-      lis += "<li>" + esc(st.points[i]) + "</li>";
+      lis += "<li>" + fmtHtml(st.points[i]) + "</li>";
     }
 
     detailPanel.innerHTML =
-      '<span class="detail-badge" style="background:' + d.color + ';">' + esc(d.name) + '</span>' +
-      '<h3 class="detail-title">' + esc(st.title) + '</h3>' +
-      '<p class="detail-en">' + esc(st.en) + '</p>' +
+      '<span class="detail-badge" style="background:' + d.color + ';">' + fmtHtml(d.name) + '</span>' +
+      '<h3 class="detail-title">' + fmtHtml(st.title) + '</h3>' +
+      '<p class="detail-en">' + fmtHtml(st.en) + '</p>' +
       '<div class="kv-grid">' +
-        '<div class="kv-chip"><span>限速 / 关键合成酶</span><strong>' + esc(d.keyEnzyme) + '</strong></div>' +
-        '<div class="kv-chip"><span>囊泡转运体</span><strong>' + esc(d.vesicleTrans) + '</strong></div>' +
-        '<div class="kv-chip"><span>信号终止方式</span><strong>' + esc(d.termination) + '</strong></div>' +
-        '<div class="kv-chip"><span>主要受体</span><strong>' + esc(d.receptors) + '</strong></div>' +
+        '<div class="kv-chip"><span>限速 / 关键合成酶</span><strong>' + fmtHtml(d.keyEnzyme) + '</strong></div>' +
+        '<div class="kv-chip"><span>囊泡转运体</span><strong>' + fmtHtml(d.vesicleTrans) + '</strong></div>' +
+        '<div class="kv-chip"><span>信号终止方式</span><strong>' + fmtHtml(d.termination) + '</strong></div>' +
+        '<div class="kv-chip"><span>主要受体</span><strong>' + fmtHtml(d.receptors) + '</strong></div>' +
       '</div>' +
       '<div class="detail-block">' +
         '<h3>本步机制解析</h3>' +
-        '<div>' + esc(st.summary) + '</div>' +
+        '<div>' + fmtHtml(st.summary) + '</div>' +
         '<ul>' + lis + '</ul>' +
       '</div>' +
       '<div class="en-quote" style="border-left-color:' + d.color + ';background:' + d.soft + ';color:' + d.accentText + ';">' +
-        '<strong>考试英文表达：</strong>' + esc(st.quote) +
+        '<strong>考试英文表达：</strong>' + fmtHtml(st.quote) +
       '</div>';
   }
 
@@ -1035,10 +1047,10 @@
       var q = QUIZ[i];
       var lines = q.stem.split("\n");
       html += '<div class="q-card" data-qi="' + i + '">' +
-        '<p class="q-stem">' + esc(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + esc(lines[1]) + '</span></p>' +
+        '<p class="q-stem">' + fmtHtml(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + fmtHtml(lines[1]) + '</span></p>' +
         '<div class="opts">';
       for (var j = 0; j < q.opts.length; j++) {
-        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + esc(q.opts[j]) + '</button>';
+        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + fmtHtml(q.opts[j]) + '</button>';
       }
       html += '</div><div class="feedback" id="fb-' + i + '"></div></div>';
     }
@@ -1064,7 +1076,7 @@
     }
     var fb = document.getElementById("fb-" + qi);
     fb.className = "feedback show " + (oi === q.ans ? "ok" : "no");
-    fb.textContent = (oi === q.ans ? "回答正确！" : "答错了。") + q.exp;
+    fb.innerHTML = esc(oi === q.ans ? "回答正确！" : "答错了。") + fmtHtml(q.exp);
     var score = 0;
     for (var m = 0; m < QUIZ.length; m++) {
       if (answered[m] === QUIZ[m].ans) score++;

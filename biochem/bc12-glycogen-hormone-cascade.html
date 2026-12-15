@@ -457,7 +457,7 @@
 <div class="wrap">
   <header>
     <div class="badge">SNU213 生物化学 · BC12 糖原分解与合成 · 互动课件</div>
-    <h1>糖原分解与合成：cAMP 磷酸化级联与蛋白磷酸酶 1 互反切换</h1>
+    <h1>糖原分解与合成：环腺苷酸磷酸化级联与蛋白磷酸酶 1 互反切换</h1>
     <p class="subtitle">Reciprocal Regulation of Glycogen Degradation &amp; Synthesis: Glucagon, Adrenaline, Insulin, Ca²⁺/AMP &amp; Protein Phosphatase 1</p>
   </header>
 
@@ -500,7 +500,7 @@
   </section>
 
   <section class="card">
-    <h2 class="section-title">第二步：实时追踪 cAMP 放大级联与双向互反开关</h2>
+    <h2 class="section-title">第二步：实时追踪环腺苷酸放大级联与双向互反开关</h2>
     <div class="svg-box">
       <svg class="svg-wide" viewBox="0 0 860 470" role="img" aria-label="糖原分解与合成的激素磷酸化级联与蛋白磷酸酶1互反调节图">
         <defs>
@@ -513,18 +513,18 @@
         <!-- Plasma membrane strip -->
         <rect x="8" y="10" width="844" height="58" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
         <text x="22" y="34" font-size="12.5" font-weight="700" fill="#1e3a8a">细胞质膜 Plasma Membrane</text>
-        <text id="lbl-tissue-tag" x="22" y="54" font-size="11.5" fill="#1d4ed8">当前组织：肝脏 Liver（GLUT2 双向转运葡萄糖）</text>
+        <text id="lbl-tissue-tag" x="22" y="54" font-size="11.5" fill="#1d4ed8">当前组织：肝脏 Liver（glucose transporter 2 双向转运葡萄糖）</text>
 
         <!-- 7TM Receptor -->
         <rect id="node-rec" x="285" y="16" width="175" height="46" rx="10" fill="#d97706"/>
-        <text id="txt-rec-1" x="372" y="36" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7TM 受体 + 三聚体 G 蛋白</text>
+        <text id="txt-rec-1" x="372" y="36" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">七次跨膜受体 + 三聚体 G 蛋白</text>
         <text id="txt-rec-2" x="372" y="53" font-size="10.5" fill="#fef3c7" text-anchor="middle">glucagon receptor → Gα-GTP</text>
 
         <!-- Adenylate cyclase -->
         <line id="edge-rec-ac" x1="460" y1="39" x2="528" y2="39" stroke="#dc2626" stroke-width="5" class="flow-dash" marker-end="url(#arr-r)"/>
         <rect id="node-ac" x="534" y="16" width="166" height="46" rx="10" fill="#dc2626"/>
         <text x="617" y="36" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">adenylate cyclase</text>
-        <text x="617" y="53" font-size="10.5" fill="#fee2e2" text-anchor="middle">ATP → cAMP（第二信使）</text>
+        <text x="617" y="53" font-size="10.5" fill="#fee2e2" text-anchor="middle">ATP → cyclic adenosine monophosphate（第二信使）</text>
 
         <!-- Insulin Receptor right -->
         <rect id="node-ins" x="716" y="16" width="124" height="46" rx="10" fill="#94a3b8"/>
@@ -533,7 +533,7 @@
 
         <!-- cAMP -> PKA -->
         <line id="edge-ac-pka" x1="617" y1="62" x2="430" y2="112" stroke="#dc2626" stroke-width="5" class="flow-dash" marker-end="url(#arr-r)"/>
-        <text id="txt-camp" x="560" y="92" font-size="12" font-weight="700" fill="#b91c1c">cAMP ↑↑</text>
+        <text id="txt-camp" x="546" y="92" font-size="11" font-weight="700" fill="#b91c1c">环腺苷酸 ↑↑</text>
 
         <rect id="node-pka" x="302" y="114" width="236" height="48" rx="12" fill="#dc2626"/>
         <text x="420" y="135" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle">蛋白激酶 A · protein kinase A</text>
@@ -556,7 +556,7 @@
         <text x="371" y="256" font-size="9.5" fill="#64748b" text-anchor="middle">部分激活</text>
 
         <line id="edge-pk-gp" x1="181" y1="270" x2="181" y2="308" stroke="#dc2626" stroke-width="5" class="flow-dash" marker-end="url(#arr-r)"/>
-        <text x="192" y="295" font-size="10.5" font-weight="700" fill="#b91c1c">Ser14 磷酸化：b → a</text>
+        <text x="192" y="295" font-size="10.5" font-weight="700" fill="#b91c1c">serine 14 磷酸化：b → a</text>
 
         <rect id="node-gp" x="36" y="312" width="290" height="56" rx="10" fill="#16a34a"/>
         <text x="181" y="335" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">glycogen phosphorylase</text>
@@ -581,7 +581,7 @@
 
         <rect id="node-gs" x="462" y="230" width="360" height="62" rx="10" fill="#94a3b8"/>
         <text x="642" y="255" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle">糖原合酶 · glycogen synthase</text>
-        <text id="txt-gs-state" x="642" y="277" font-size="11" font-weight="700" fill="#f1f5f9" text-anchor="middle">磷酸化 b 态 = 关闭 OFF（停止用 UDP-glucose 合成）</text>
+        <text id="txt-gs-state" x="642" y="277" font-size="11" font-weight="700" fill="#f1f5f9" text-anchor="middle">磷酸化 b 态 = 关闭 OFF（停止用 uridine diphosphate glucose 合成）</text>
 
         <!-- PP1 Box -->
         <rect id="node-pp1" x="462" y="330" width="360" height="58" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
@@ -592,7 +592,7 @@
         <path id="edge-pp1-gp" d="M 462 359 L 424 359 L 424 390 L 328 390 L 328 368" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-m)"/>
 
         <rect x="462" y="402" width="360" height="44" rx="10" fill="#ffffff" stroke="#86efac"/>
-        <text id="txt-out-right" x="642" y="421" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">合成供体：UDP-glucose → 延长 α-1,4 链 + 分支酶做 α-1,6</text>
+        <text id="txt-out-right" x="642" y="421" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">合成供体：uridine diphosphate glucose → 延长 α-1,4 链 + 分支酶做 α-1,6</text>
         <text id="txt-out-right2" x="642" y="438" font-size="11" fill="#15803d" text-anchor="middle">当前状态：暂停合成，避免拆建同时空转</text>
       </svg>
     </div>
@@ -663,8 +663,8 @@
     warn.style.display = blockedGlucagon ? 'block' : 'none';
 
     document.getElementById('lbl-tissue-tag').textContent = isLiver
-      ? '当前组织：肝脏 Liver（GLUT2 双向转运，含 glucose 6-phosphatase）'
-      : '当前组织：骨骼肌 Skeletal Muscle（GLUT4 受胰岛素调控，无 glucagon receptor、无 glucose 6-phosphatase）';
+      ? '当前组织：肝脏 Liver（glucose transporter 2 双向转运，含 glucose 6-phosphatase）'
+      : '当前组织：骨骼肌 Skeletal Muscle（glucose transporter 4 受胰岛素调控，无 glucagon receptor、无 glucose 6-phosphatase）';
 
     const cAMPActive = (!blockedGlucagon && (signal === 'glucagon' || signal === 'adrenaline'));
     const insulinActive = (signal === 'insulin');
@@ -688,21 +688,21 @@
       rec2.textContent = '信号无法传入 · 肌糖原保持静息';
     } else if (signal === 'glucagon') {
       rec.setAttribute('fill', '#d97706');
-      rec1.textContent = '7TM 胰高血糖素受体 + G 蛋白';
+      rec1.textContent = '七次跨膜胰高血糖素受体 + G 蛋白';
       rec2.textContent = 'glucagon receptor → Gα-GTP 激活';
     } else if (signal === 'adrenaline') {
       rec.setAttribute('fill', '#dc2626');
-      rec1.textContent = '7TM β-肾上腺素受体 + G 蛋白';
+      rec1.textContent = '七次跨膜 β-肾上腺素受体 + G 蛋白';
       rec2.textContent = 'β-adrenergic receptor → Gα-GTP 激活';
     } else {
       rec.setAttribute('fill', '#94a3b8');
-      rec1.textContent = '7TM 受体 + 三聚体 G 蛋白';
-      rec2.textContent = '当前未受 cAMP 激素激动';
+      rec1.textContent = '七次跨膜受体 + 三聚体 G 蛋白';
+      rec2.textContent = '当前未受环腺苷酸激素激动';
     }
 
     document.getElementById('node-ac').setAttribute('fill', cAMPActive ? '#dc2626' : '#94a3b8');
     document.getElementById('node-pka').setAttribute('fill', cAMPActive ? '#dc2626' : '#94a3b8');
-    document.getElementById('txt-camp').textContent = cAMPActive ? 'cAMP ↑↑（放大级联）' : 'cAMP 低';
+    document.getElementById('txt-camp').textContent = cAMPActive ? '环腺苷酸 ↑↑（放大级联）' : '环腺苷酸低';
     document.getElementById('txt-camp').setAttribute('fill', cAMPActive ? '#b91c1c' : '#64748b');
     document.getElementById('txt-pka-sub').textContent = cAMPActive ? '状态：高度活跃（给下游靶酶挂磷酸 P）' : '状态：静息无活性';
 
@@ -741,7 +741,7 @@
     // Glycogen synthase & PP1
     document.getElementById('node-gs').setAttribute('fill', insulinActive ? '#16a34a' : '#94a3b8');
     document.getElementById('txt-gs-state').textContent = insulinActive
-      ? '去磷酸化 a 态 = 开启 ON（用 UDP-glucose 合成糖原！）'
+      ? '去磷酸化 a 态 = 开启 ON（用 uridine diphosphate glucose 合成糖原！）'
       : cAMPActive ? '磷酸化 b 态 = 关闭 OFF（protein kinase A 与 glycogen synthase kinase 挂磷酸）'
       : '未激活合成';
 
@@ -758,7 +758,7 @@
       ? '肝脏：经 glucose 6-phosphatase 释放游离葡萄糖入血稳血糖'
       : '骨骼肌：无 glucose 6-phosphatase，直接进糖酵解供肌肉收缩 ATP';
     document.getElementById('txt-out-right2').textContent = insulinActive
-      ? '当前状态：高速合成糖原储存能量（GLUT2 / GLUT4 摄糖）'
+      ? '当前状态：高速合成糖原储存能量（glucose transporter 2 / 4 摄糖）'
       : '当前状态：暂停合成，防止与糖原分解同时空转';
 
     // Stats & explanation
@@ -772,7 +772,7 @@
     document.getElementById('st-pp1').textContent = insulinActive ? '激活（去磷酸化）' : '抑制 / 静息';
     sPp.className = 'stat-box ' + (insulinActive ? 'teal' : '');
     document.getElementById('st-fate').textContent = insulinActive
-      ? (isLiver ? '肝摄糖存肝糖原' : '肌肉 GLUT4 摄糖存肌糖原')
+      ? (isLiver ? '肝摄糖存肝糖原' : '肌肉 glucose transporter 4 摄糖存肌糖原')
       : gpOn ? (isLiver ? '释放游离葡萄糖入血' : '肌肉糖酵解自用产 ATP')
       : '无响应（肌糖原不动）';
 
@@ -780,19 +780,21 @@
     if (blockedGlucagon) {
       exp.innerHTML = '<strong>骨骼肌 + 胰高血糖素（无响应）：</strong>骨骼肌细胞没有 glucagon receptor，只响应 <strong>adrenaline</strong>（β-adrenergic receptor）与局部收缩信号 <strong>Ca²⁺ / AMP</strong>。所以饿肚子时肌糖原不会拆给血液！';
     } else if (signal === 'glucagon') {
-      exp.innerHTML = '<strong>肝脏 + 胰高血糖素（cAMP-dependent signalling cascade）：</strong>胰高血糖素结合肝 7TM 受体 → 激活三聚体 G 蛋白 → 激活 <strong>adenylate cyclase</strong> 生成 cAMP → 激活 <strong>protein kinase A</strong> → ① 磷酸化激活 <strong>phosphorylase kinase</strong> → 将 <strong>glycogen phosphorylase b</strong> 磷酸化成活跃的 <strong>a</strong> 态（拆糖原）；② 同时直接磷酸化 <strong>glycogen synthase a → b</strong>（关合成）。';
+      exp.innerHTML = '<strong>肝脏 + 胰高血糖素（cyclic adenosine monophosphate-dependent signalling cascade）：</strong>胰高血糖素结合肝七次跨膜受体 → 激活三聚体 G 蛋白 → 激活 <strong>adenylate cyclase</strong> 生成 cyclic adenosine monophosphate → 激活 <strong>protein kinase A</strong> → ① 磷酸化激活 <strong>phosphorylase kinase</strong> → 将 <strong>glycogen phosphorylase b</strong> 磷酸化成活跃的 <strong>a</strong> 态（拆糖原）；② 同时直接磷酸化 <strong>glycogen synthase a → b</strong>（关合成）。';
     } else if (signal === 'adrenaline') {
-      exp.innerHTML = `<strong>${isLiver ? '肝脏' : '骨骼肌'} + 肾上腺素（Fight-or-Flight）：</strong>肾上腺髓质释放 adrenaline 结合 β-adrenergic receptor，同样启动 <strong>cAMP → protein kinase A</strong> 放大级联（1 分子激素可放大约 10 万倍），一边开启糖原分解、一边关闭糖原合成。${isLiver ? '肝拆出的葡萄糖入血供全身应急' : '肌肉拆出的 glucose 6-phosphate 立刻进入糖酵解高速产 ATP'}！`;
+      exp.innerHTML = `<strong>${isLiver ? '肝脏' : '骨骼肌'} + 肾上腺素（Fight-or-Flight）：</strong>肾上腺髓质释放 adrenaline 结合 β-adrenergic receptor，同样启动 <strong>cyclic adenosine monophosphate → protein kinase A</strong> 放大级联（1 分子激素可放大约 10 万倍），一边开启糖原分解、一边关闭糖原合成。${isLiver ? '肝拆出的葡萄糖入血供全身应急' : '肌肉拆出的 glucose 6-phosphate 立刻进入糖酵解高速产 ATP'}！`;
     } else if (signal === 'insulin') {
       exp.innerHTML = `<strong>${isLiver ? '肝脏' : '骨骼肌'} + 胰岛素与高血糖（合成模式）：</strong>胰岛素激活受体酪氨酸激酶通路，磷酸化并<strong>失活 glycogen synthase kinase</strong>；同时激活 <strong>protein phosphatase 1</strong>（在肝脏中，高浓度游离葡萄糖直接结合 glycogen phosphorylase a 促其从 R 态转为 T 态并从调节亚基释放出 protein phosphatase 1），摘除磷酸使 <strong>glycogen phosphorylase</strong> 失活（b 态）、<strong>glycogen synthase</strong> 激活（a 态），丝滑切入糖原合成！`;
     } else {
-      exp.innerHTML = `<strong>肌肉收缩局部信号（Ca²⁺ + AMP）：</strong>神经冲动引发肌浆网释放 <strong>Ca²⁺</strong>，直接结合 <strong>phosphorylase kinase</strong> 的 δ 亚基（calmodulin）实现<strong>部分激活</strong>；同时剧烈收缩使 <strong>AMP</strong> 升高，AMP 无需磷酸化就能直接别构结合骨骼肌默认的 <strong>glycogen phosphorylase b</strong>，将其从非活性 T 态推向活性 R 态，实现“一收缩即供能”！`;
+      exp.innerHTML = isLiver
+        ? `<strong>肝脏 Ca²⁺ 途径（α-肾上腺素能信号对照）：</strong>在肝细胞中，epinephrine 除结合 β 受体升高环腺苷酸外，还可结合 α-肾上腺素受体升高胞质 <strong>Ca²⁺</strong>，结合 <strong>phosphorylase kinase</strong> 的 δ 亚基（calmodulin）促进糖原分解并经 <strong>glucose 6-phosphatase</strong> 释放葡萄糖入血（注意：AMP 别构激活 b 态主要是骨骼肌收缩时的局部供能机制，并非肝脏主控）。`
+        : `<strong>肌肉收缩局部信号（Ca²⁺ + AMP）：</strong>神经冲动引发肌浆网释放 <strong>Ca²⁺</strong>，直接结合 <strong>phosphorylase kinase</strong> 的 δ 亚基（calmodulin）实现<strong>部分激活</strong>；同时剧烈收缩使 <strong>AMP</strong> 升高，AMP 无需磷酸化就能直接别构结合骨骼肌默认的 <strong>glycogen phosphorylase b</strong>，将其从非活性 T 态推向活性 R 态，实现“一收缩即供能”！`;
     }
   }
 
   const questions = [
     {
-      stem: '1. 糖原分解的经典 cAMP 信号级联中，紧接在 protein kinase A 下游、直接磷酸化 glycogen phosphorylase b 使其变为 a 的酶是什么？',
+      stem: '1. 糖原分解的经典环腺苷酸（cyclic adenosine monophosphate）信号级联中，紧接在 protein kinase A 下游、直接磷酸化 glycogen phosphorylase b 使其变为 a 的酶是什么？',
       options: [
         'A. adenylate cyclase（腺苷酸环化酶）',
         'B. phosphorylase kinase（磷酸化酶激酶）',
@@ -800,10 +802,10 @@
         'D. glycogen synthase kinase（糖原合酶激酶）'
       ],
       ans: 1,
-      exp: '绝对不能漏中间这一步！正确顺序：激素 → 7TM 受体 → 三聚体 G 蛋白 → adenylate cyclase → cAMP → protein kinase A → phosphorylase kinase → glycogen phosphorylase (b → a)。protein kinase A 不直接磷酸化 glycogen phosphorylase。'
+      exp: '绝对不能漏中间这一步！正确顺序：激素 → 七次跨膜受体 → 三聚体 G 蛋白 → adenylate cyclase → cyclic adenosine monophosphate → protein kinase A → phosphorylase kinase → glycogen phosphorylase (b → a)。protein kinase A 不直接磷酸化 glycogen phosphorylase。'
     },
     {
-      stem: '2. 同一条 cAMP → protein kinase A 信号通路对 glycogen phosphorylase 与 glycogen synthase 的磷酸化效应分别是？',
+      stem: '2. 同一条 cyclic adenosine monophosphate → protein kinase A 信号通路对 glycogen phosphorylase 与 glycogen synthase 的磷酸化效应分别是？',
       options: [
         'A. 磷酸化同时激活两个酶',
         'B. 磷酸化激活 glycogen phosphorylase（变 a 态），同时抑制 glycogen synthase（变 b 态）',

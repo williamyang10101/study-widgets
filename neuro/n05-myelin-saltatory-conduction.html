@@ -917,6 +917,18 @@
     };
   }
 
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtHtml(str) {
+    return esc(str).replace(/(^|[^A-Za-z0-9_])([rC])_([mi])(?![A-Za-z0-9_])/g, '$1$2<sub>$3</sub>');
+  }
+
   function renderPanel() {
     const cfg = modeConfig[currentMode];
     const dyn = getDynamicMetrics();
@@ -941,7 +953,7 @@
     panel.innerHTML = `
       <span class="detail-badge" style="background:${cfg.color}">${cfg.badge}</span>
       <h3 class="detail-title">${cfg.title}</h3>
-      <p class="detail-en">${cfg.en}</p>
+      <p class="detail-en">${fmtHtml(cfg.en)}</p>
 
       <div class="metric-card" style="background:#f8fafc; margin-bottom:10px;">
         <div class="metric-head"><span>当前估计传导速度 Conduction Speed</span><span class="metric-val" style="color:${dyn.vel.col}">${dyn.vel.txt}</span></div>
@@ -952,7 +964,7 @@
         <h3>核心生物物理机制解析</h3>
         <ul>${cfg.points.map(p => `<li>${p}</li>`).join('')}</ul>
       </div>
-      <div class="en-quote"><strong>Exam Scoring Sentence (T2a LO3):</strong> ${cfg.quote}</div>
+      <div class="en-quote"><strong>Exam Scoring Sentence (T2a LO3):</strong> ${fmtHtml(cfg.quote)}</div>
     `;
   }
 
@@ -1170,7 +1182,7 @@
       card.className = 'q-card';
       const stem = document.createElement('p');
       stem.className = 'q-stem';
-      stem.textContent = q.stem;
+      stem.innerHTML = fmtHtml(q.stem);
       card.appendChild(stem);
 
       const opts = document.createElement('div');
@@ -1179,7 +1191,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'opt-btn';
-        btn.textContent = opt;
+        btn.innerHTML = fmtHtml(opt);
         if (answered[qi] !== undefined) {
           btn.disabled = true;
           if (oi === q.ans) btn.classList.add('correct');

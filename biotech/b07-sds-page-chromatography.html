@@ -454,7 +454,7 @@
     <section class="card">
       <h2 class="section-title">第一步：SDS-PAGE 变性与还原条件模拟 <span class="pill">观察二硫键二聚体如何裂带</span></h2>
       <p style="margin:0 0 10px;font-size:13.8px;color:var(--muted)">
-        混合样品含 3 种蛋白：<b>① 二硫键异源二聚体 P1（100 kDa = 60 kDa α链 −S−S− 40 kDa β链，pI 6.2）</b>、<b>② 单体酸性蛋白 P2（75 kDa，pI 4.5，强负电）</b>、<b>③ 单体碱性蛋白 P3（30 kDa，pI 9.5，pH 8.8 时仍弱负电/近中性）</b>。切换电泳条件看条带如何剧变：
+        混合样品含 3 种蛋白：<b>① 二硫键异源二聚体 P1（100 kDa = 60 kDa α链 −S−S− 40 kDa β链，pI 6.2）</b>、<b>② 单体酸性蛋白 P2（75 kDa，pI 4.5，强负电）</b>、<b>③ 单体碱性蛋白 P3（30 kDa，pI 9.5，pH 8.8 时带净正电）</b>。切换电泳条件看条带如何剧变：
       </p>
 
       <div class="btn-row">
@@ -722,9 +722,12 @@
       if (secBead === 'g200') { hbEnters = true; casEnters = true; medEnters = true; beadInfo = 'Sephadex G-200（5–250 kDa · 孔太大！）'; }
       if (secBead === 'g15')  { hbEnters = false; casEnters = false; medEnters = false; beadInfo = 'Sephadex G-15（0.05–1 kDa · 孔太小！）'; }
 
-      const hbSpeed = hbEnters ? 0.62 : 1.0;
-      const medSpeed = medEnters ? 0.76 : 1.0;
-      const casSpeed = casEnters ? 0.56 : 1.0;
+      let hbSpeed = hbEnters ? 0.62 : 1.0;
+      let medSpeed = medEnters ? 0.76 : 1.0;
+      let casSpeed = casEnters ? 0.56 : 1.0;
+      if (secBead === 'g200') {
+        hbSpeed = 0.63; medSpeed = 0.59; casSpeed = 0.55;
+      }
 
       const hbY = Math.min(340, 74 + prog * 2.75 * hbSpeed);
       const medY = Math.min(340, 74 + prog * 2.75 * medSpeed);
@@ -746,9 +749,14 @@
 
       // Chromatogram
       const x0 = 365, y0 = 310, w = 460, h = 230;
-      const hbPeak = hbEnters ? x0 + 280 : x0 + 105;
-      const medPeak = medEnters ? x0 + 215 : x0 + 115;
-      const casPeak = casEnters ? x0 + 345 : x0 + 125;
+      let hbPeak = hbEnters ? x0 + 280 : x0 + 105;
+      let medPeak = medEnters ? x0 + 215 : x0 + 115;
+      let casPeak = casEnters ? x0 + 345 : x0 + 125;
+      if (secBead === 'g200') {
+        hbPeak = x0 + 295; medPeak = x0 + 312; casPeak = x0 + 328;
+      } else if (secBead === 'g15') {
+        hbPeak = x0 + 105; medPeak = x0 + 111; casPeak = x0 + 117;
+      }
 
       function gaussPath(pkX, pkH, sigma) {
         const pts = [];
@@ -905,7 +913,7 @@
     if (gelCond === 'native') {
       // Migration depends on charge AND folded shape! P2 (75 kDa, very acidic pI 4.5) runs FASTEST; P1 (100 kDa dimer) medium; P3 (30 kDa, basic pI 9.5) barely enters or stays at top!
       sampleBands = [
-        { y: 112, label: 'P3 (30 kDa, pI 9.5 碱性，几乎不动!)', color: '#dc2626', h: 9 },
+        { y: 112, label: 'P3 (30 kDa, pI 9.5 带正电，几乎不动!)', color: '#dc2626', h: 9 },
         { y: 192, label: 'P1 完整二聚体 (100 kDa, 折叠态)', color: '#7c3aed', h: 11 },
         { y: 268, label: 'P2 (75 kDa, pI 4.5 强负电反而跑最快!)', color: '#2563eb', h: 10 }
       ];

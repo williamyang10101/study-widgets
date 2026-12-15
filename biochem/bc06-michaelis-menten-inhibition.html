@@ -476,7 +476,7 @@
       </button>
       <button type="button" class="preset-btn" id="mode-uncomp" onclick="setMode('uncomp')">
         <span>③ 反竞争性抑制</span>
-        <small>Uncompetitive inhibition · 只结合 ES</small>
+        <small>Uncompetitive inhibition · 只结合酶-底物复合物</small>
       </button>
       <button type="button" class="preset-btn" id="mode-noncomp" onclick="setMode('noncomp')">
         <span>④ 纯非竞争性抑制</span>
@@ -814,7 +814,7 @@
       exp.innerHTML = `<strong>竞争性抑制（Competitive inhibition）：</strong>抑制剂结构类似底物，与底物竞争结合活性位点（active site）。表观 Km 升高 α 倍（变为 <strong>${app.km.toFixed(2)} mM</strong>），但加大底物浓度 [S] 最终仍能达到原有 <strong>Vmax = 100.0 µM/min</strong>。因此双倒数图上两线<strong>交于纵轴 y-axis</strong>（1/Vmax 不变），斜率变陡，横截距 −1/Km 向 0 靠近。`;
     } else if (currentMode === 'uncomp') {
       ovBox.className = 'stat-box bad';
-      ovVal.textContent = '不能克服（底物越多 ES 越多）';
+      ovVal.textContent = '不能克服（底物越多酶-底物复合物越多）';
       exp.innerHTML = `<strong>反竞争性抑制（Uncompetitive inhibition）：</strong>抑制剂<strong>只结合酶-底物复合物（enzyme–substrate complex）</strong>，形成无活性的死胡同复合物，反而把平衡拉向底物结合侧。结果表观 Vmax（<strong>${app.vmax.toFixed(1)} µM/min</strong>）和表观 Km（<strong>${app.km.toFixed(2)} mM</strong>）<strong>按相同倍数 α 同比例下降</strong>，斜率 Km/Vmax 保持不变，双倒数图呈现<strong>两条平行线</strong>！`;
     } else {
       ovBox.className = 'stat-box bad';

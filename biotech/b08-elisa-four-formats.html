@@ -328,7 +328,12 @@
     ['direct', 'indirect', 'sandwich', 'competitive'].forEach(k => {
       document.getElementById('ef-' + k).className = 'fmt-btn' + (k === f ? (k === 'competitive' ? ' active-red' : ' active') : '');
     });
-    // Auto-reset incompatible fault if user switches formats
+    if ((trouble === 'samemab' && f !== 'sandwich') || (trouble === 'wrongsp' && f !== 'indirect')) {
+      trouble = 'ok';
+      ['ok', 'samemab', 'noblock', 'wrongsp'].forEach(k => {
+        document.getElementById('tr-' + k).className = 'chip-btn' + (k === 'ok' ? ' active' : '');
+      });
+    }
     renderElisa();
   }
 
@@ -410,11 +415,9 @@
 
     if (elisaFmt === 'direct') {
       xs.forEach((x, i) => {
-        if (i < Math.max(1, boundCount)) {
+        if (i < boundCount) {
           molSvg += `<circle cx="${x}" cy="296" r="11" fill="#dc2626"/>`;
-          if (conc > 0 && i < boundCount) {
-            molSvg += drawY(x, 264, '#2563eb', true, true);
-          }
+          molSvg += drawY(x, 264, '#2563eb', true, true);
         }
       });
     } else if (elisaFmt === 'indirect') {
@@ -490,7 +493,7 @@
       } else if (trouble === 'noblock') {
         yv = 1.95 + 0.15 * (c / 100);
       } else {
-        yv = 0.07;
+        yv = (trouble === 'wrongsp') ? 0.06 : 0.07;
       }
       const px = cx0 + (c / 100) * cw;
       const py = cy0 - (yv / 2.4) * ch;

@@ -679,6 +679,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  function fmtHtml(str) {
+    return esc(str)
+      .replace(/GABA_(A|B)/g, "GABA<sub>$1</sub>")
+      .replace(/(G|α)_(s|i|q)/g, "$1<sub>$2</sub>");
+  }
+
+  function fmtSvg(str) {
+    return esc(str)
+      .replace(/GABA_(A|B)/g, 'GABA<tspan baseline-shift="sub" font-size="75%">$1</tspan>')
+      .replace(/(G|α)_(s|i|q)/g, '$1<tspan baseline-shift="sub" font-size="75%">$2</tspan>');
+  }
+
   function renderModeBtns() {
     var btns = modeGrid.querySelectorAll(".mode-btn");
     for (var i = 0; i < btns.length; i++) {
@@ -692,7 +704,7 @@
     var html = "";
     for (var i = 0; i < m.steps.length; i++) {
       var cls = i === curStep ? "step-pill active" : "step-pill";
-      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + esc(m.steps[i].label) + "</button>";
+      html += '<button class="' + cls + '" data-step="' + i + '" type="button">' + fmtHtml(m.steps[i].label) + "</button>";
     }
     stepBar.innerHTML = html;
   }
@@ -772,12 +784,12 @@
         /* 7TM GPCR */
         '<g class="node-hit" data-hit="0">' +
           '<ellipse cx="122" cy="44" rx="56" ry="16" fill="' + c + '" class="pulse"/>' +
-          '<text x="122" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">' + esc(ligText) + '</text>' +
+          '<text x="122" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">' + fmtSvg(ligText) + '</text>' +
           draw7TM(62, 74, c) +
           '<text x="122" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + m.dark + '">7TM GPCR</text>' +
           /* Heterotrimeric G-protein */
           '<rect x="52" y="176" width="144" height="62" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
-          '<text x="124" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + esc(gLabel) + '</text>' +
+          '<text x="124" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① ' + fmtSvg(gLabel) + '</text>' +
           '<text x="124" y="222" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b0.t2 + '">GDP→GTP · α 与 βγ 解离</text>' +
         '</g>' +
 
@@ -785,9 +797,9 @@
         '<g class="node-hit" data-hit="1">' +
           '<rect x="294" y="68" width="122" height="74" rx="14" fill="#e2e8f0" stroke="' + c + '" stroke-width="2.2"/>' +
           '<text x="355" y="100" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">腺苷酸环化酶 AC</text>' +
-          '<text x="355" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="' + m.dark + '">' + esc(acAct) + '</text>' +
+          '<text x="355" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="' + m.dark + '">' + fmtSvg(acAct) + '</text>' +
           '<rect x="258" y="176" width="194" height="64" rx="12" fill="' + b1.fill + '" stroke="' + b1.stroke + '" stroke-width="' + b1.sw + '"/>' +
-          '<text x="355" y="202" text-anchor="middle" font-size="12.8" font-weight="800" fill="' + b1.t1 + '">② ' + esc(campTxt) + '</text>' +
+          '<text x="355" y="202" text-anchor="middle" font-size="12.8" font-weight="800" fill="' + b1.t1 + '">② ' + fmtSvg(campTxt) + '</text>' +
           '<text x="355" y="223" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b1.t2 + '">ATP → cAMP（第一级放大）</text>' +
         '</g>' +
 
@@ -802,7 +814,7 @@
         /* PKA & Kinase/Phosphatase balance */
         '<g class="node-hit" data-hit="2">' +
           '<rect x="195" y="286" width="320" height="78" rx="14" fill="' + b2.fill + '" stroke="' + b2.stroke + '" stroke-width="' + b2.sw + '"/>' +
-          '<text x="355" y="315" text-anchor="middle" font-size="13.2" font-weight="800" fill="' + b2.t1 + '">③ ' + esc(pkaTxt) + '</text>' +
+          '<text x="355" y="315" text-anchor="middle" font-size="13.2" font-weight="800" fill="' + b2.t1 + '">③ ' + fmtSvg(pkaTxt) + '</text>' +
           '<text x="355" y="337" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + b2.t2 + '">靶底物：离子通道 · 代谢酶 · 核内 CREB（第二级放大）</text>' +
           '<text x="355" y="354" text-anchor="middle" font-size="11" font-weight="600" fill="' + b2.t2 + '">激酶（+PO₄） vs 磷酸酶（−PO₄）动态开关</text>' +
         '</g>' +
@@ -811,7 +823,7 @@
         '<rect x="52" y="384" width="548" height="36" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
         '<text x="326" y="406" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">' +
           (isGs ? "两级放大：1 个 AC 造出大量 cAMP → 1 个 PKA 磷酸化大量靶蛋白（点击 ①–③ 查看详解）"
-                : "双向调控：同一递质多巴胺借 D1(G_s) 与 D2(G_i) 产生相反的 cAMP 与兴奋性效果") +
+                : fmtSvg("双向调控：同一递质多巴胺借 D1(G_s) 与 D2(G_i) 产生相反的 cAMP 与兴奋性效果")) +
         '</text>';
     } else if (curMode === "gq") {
       body =
@@ -821,7 +833,7 @@
           '<text x="118" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Glutamate → mGluR</text>' +
           draw7TM(58, 74, c) +
           '<rect x="46" y="176" width="148" height="58" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
-          '<text x="120" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">① G_q (α_q-GTP)</text>' +
+          '<text x="120" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">' + fmtSvg("① G_q (α_q-GTP)") + '</text>' +
           '<text x="120" y="220" text-anchor="middle" font-size="11.2" font-weight="600" fill="' + b0.t2 + '">激活膜结合磷脂酶 C</text>' +
           '<rect x="268" y="70" width="144" height="68" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
           '<text x="340" y="99" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + b0.t1 + '">磷脂酶 C (PLC)</text>' +
@@ -860,7 +872,7 @@
           /* GPCR -> PKA */
           '<rect x="34" y="64" width="166" height="84" rx="12" fill="' + b0.fill + '" stroke="' + b0.stroke + '" stroke-width="' + b0.sw + '"/>' +
           '<text x="117" y="92" text-anchor="middle" font-size="12.2" font-weight="800" fill="' + b0.t1 + '">①a GPCR (7TM)</text>' +
-          '<text x="117" y="114" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b0.t2 + '">G_s → cAMP → PKA</text>' +
+          '<text x="117" y="114" text-anchor="middle" font-size="11.4" font-weight="600" fill="' + b0.t2 + '">' + fmtSvg("G_s → cAMP → PKA") + '</text>' +
           '<text x="117" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="' + b0.t2 + '">递质 / 激素入口</text>' +
 
           /* Ca2+ channel -> CaMKIV */
@@ -912,25 +924,25 @@
     detailPanel.style.borderColor = m.color;
     var lis = "";
     for (var i = 0; i < st.points.length; i++) {
-      lis += "<li>" + esc(st.points[i]) + "</li>";
+      lis += "<li>" + fmtHtml(st.points[i]) + "</li>";
     }
     detailPanel.innerHTML =
-      '<span class="detail-badge" style="background:' + m.color + ';">' + esc(m.name) + '</span>' +
-      '<h3 class="detail-title">' + esc(st.title) + '</h3>' +
-      '<p class="detail-en">' + esc(st.en) + '</p>' +
+      '<span class="detail-badge" style="background:' + m.color + ';">' + fmtHtml(m.name) + '</span>' +
+      '<h3 class="detail-title">' + fmtHtml(st.title) + '</h3>' +
+      '<p class="detail-en">' + fmtHtml(st.en) + '</p>' +
       '<div class="kv-grid">' +
-        '<div class="kv-chip"><span>G 蛋白 / 入口</span><strong>' + esc(m.gType) + '</strong></div>' +
-        '<div class="kv-chip"><span>效应蛋白 / 激酶</span><strong>' + esc(m.effector) + '</strong></div>' +
-        '<div class="kv-chip"><span>第二信使变化</span><strong>' + esc(m.messenger) + '</strong></div>' +
-        '<div class="kv-chip"><span>下游生理结果</span><strong>' + esc(m.downstream) + '</strong></div>' +
+        '<div class="kv-chip"><span>G 蛋白 / 入口</span><strong>' + fmtHtml(m.gType) + '</strong></div>' +
+        '<div class="kv-chip"><span>效应蛋白 / 激酶</span><strong>' + fmtHtml(m.effector) + '</strong></div>' +
+        '<div class="kv-chip"><span>第二信使变化</span><strong>' + fmtHtml(m.messenger) + '</strong></div>' +
+        '<div class="kv-chip"><span>下游生理结果</span><strong>' + fmtHtml(m.downstream) + '</strong></div>' +
       '</div>' +
       '<div class="detail-block">' +
         '<h3>本步机制详解</h3>' +
-        '<div>' + esc(st.summary) + '</div>' +
+        '<div>' + fmtHtml(st.summary) + '</div>' +
         '<ul>' + lis + '</ul>' +
       '</div>' +
       '<div class="en-quote" style="border-left-color:' + m.color + ';background:' + m.soft + ';color:' + m.dark + ';">' +
-        '<strong>考试英文表达：</strong>' + esc(st.quote) +
+        '<strong>考试英文表达：</strong>' + fmtHtml(st.quote) +
       '</div>';
   }
 
@@ -970,10 +982,10 @@
       var q = QUIZ[i];
       var lines = q.stem.split("\n");
       html += '<div class="q-card" data-qi="' + i + '">' +
-        '<p class="q-stem">' + esc(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + esc(lines[1]) + '</span></p>' +
+        '<p class="q-stem">' + fmtHtml(lines[0]) + '<br><span style="font-weight:500;color:#475569;">' + fmtHtml(lines[1]) + '</span></p>' +
         '<div class="opts">';
       for (var j = 0; j < q.opts.length; j++) {
-        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + esc(q.opts[j]) + '</button>';
+        html += '<button class="opt-btn" data-qi="' + i + '" data-oi="' + j + '" type="button">' + fmtHtml(q.opts[j]) + '</button>';
       }
       html += '</div><div class="feedback" id="fb-' + i + '"></div></div>';
     }
@@ -999,7 +1011,7 @@
     }
     var fb = document.getElementById("fb-" + qi);
     fb.className = "feedback show " + (oi === q.ans ? "ok" : "no");
-    fb.textContent = (oi === q.ans ? "回答正确！" : "答错了。") + q.exp;
+    fb.innerHTML = esc(oi === q.ans ? "回答正确！" : "答错了。") + fmtHtml(q.exp);
     var score = 0;
     for (var m = 0; m < QUIZ.length; m++) {
       if (answered[m] === QUIZ[m].ans) score++;

@@ -444,8 +444,8 @@
     <h3 style="margin:0 0 8px; font-size:15.5px;">高频真题陷阱实验室：个别劳动生产率对比社会（部门）劳动生产率</h3>
     <div class="chip-row">
       <button type="button" class="chip-btn active" id="prod-base" onclick="setProd('base')">基准状态（1 小时产 1 件）</button>
-      <button type="button" class="chip-btn" id="prod-social" onclick="setProd('social')">全行业（社会）劳动生产率提高 2 倍</button>
-      <button type="button" class="chip-btn" id="prod-indiv" onclick="setProd('indiv')">仅甲企业（个别）劳动生产率提高 2 倍</button>
+      <button type="button" class="chip-btn" id="prod-social" onclick="setProd('social')">全行业（社会）劳动生产率提高到 2 倍（提高 1 倍）</button>
+      <button type="button" class="chip-btn" id="prod-indiv" onclick="setProd('indiv')">仅甲企业（个别）劳动生产率提高到 2 倍（提高 1 倍）</button>
     </div>
     <div class="stat-grid" id="prod-stats"></div>
     <div class="tip-bar" id="prod-explain"></div>
@@ -611,7 +611,7 @@
       total: '100 元（＝ 不变！）',
       uNote: '与部门劳动生产率成反比',
       tNote: '20 件 × 5 元 = 100 元',
-      exp: '<strong>【超级高频考坑】部门（社会）劳动生产率提高 2 倍：</strong>社会必要劳动时间缩短为 0.5 小时，单位商品价值量<strong>降低一半</strong>（反比），虽然商品数量（使用价值量）翻倍，但单位时间内创造的<strong>价值总量始终不变</strong>（仍为 100 元）！'
+      exp: '<strong>【超级高频考坑】部门（社会）劳动生产率提高到 2 倍（即提高 1 倍）：</strong>社会必要劳动时间缩短为 0.5 小时，单位商品价值量<strong>降低一半</strong>（反比），虽然商品数量（使用价值量）翻倍，但单位时间内创造的<strong>价值总量始终不变</strong>（仍为 100 元）！'
     },
     indiv: {
       qty: '20 件 / 10h（↑ 翻倍）',
@@ -619,7 +619,7 @@
       total: '200 元（↑ 翻倍！）',
       uNote: '仍按社会必要劳动时间出售',
       tNote: '多赚 100 元超额剩余价值',
-      exp: '<strong>【对比破局】仅个别企业劳动生产率提高 2 倍：</strong>由于全行业社会必要劳动时间未变，商品仍按 10 元的社会价值出售；该企业单位时间产出翻倍，因此<strong>个别价值低于社会价值</strong>，获得的<strong>价值总量翻倍</strong>，赚取<strong>超额剩余价值</strong>！'
+      exp: '<strong>【对比破局】仅个别企业劳动生产率提高到 2 倍（即提高 1 倍）：</strong>由于全行业社会必要劳动时间未变，商品仍按 10 元的社会价值出售；该企业单位时间产出翻倍，因此<strong>个别价值低于社会价值</strong>，获得的<strong>价值总量翻倍</strong>，赚取<strong>超额剩余价值</strong>！'
     }
   };
 
