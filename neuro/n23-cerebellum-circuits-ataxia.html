@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>N23 小脑全景环路、三区定位与共济失调 · Cerebellum Circuits &amp; Ataxia</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #dbe3ef;
+    --cerebro: #2563eb; --cerebro-soft: #eff6ff;
+    --spino: #0f766e; --spino-soft: #f0fdfa;
+    --vermis: #0d9488; --vermis-soft: #ccfbf1;
+    --vestib: #d97706; --vestib-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --red: #dc2626; --red-soft: #fef2f2;
+    --green: #16a34a; --green-soft: #f0fdf4;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 14px 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 48%, #0f766e 100%);
+    color: #fff;
+    padding: 22px 22px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 14px; color: rgba(255,255,255,0.92); }
+  .formula-strip {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .formula-chip {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Main 4-Tab Nav */
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .tab-bar { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .tab-bar { grid-template-columns: 1fr; } }
+  .tab-btn {
+    min-height: 60px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tab-btn strong { font-size: 14px; line-height: 1.3; }
+  .tab-btn small { font-size: 11.5px; color: var(--muted); }
+  .tab-btn.active {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+  }
+  .tab-btn.active strong { color: #5b21b6; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  .pill-warn { background: var(--vestib-soft); color: #b45309; border: 1px solid #fde68a; }
+  .pill-red { background: var(--red-soft); color: #b91c1c; border: 1px solid #fecaca; }
+  .pill-green { background: var(--green-soft); color: #15803d; border: 1px solid #bbf7d0; }
+
+  .sub-bar {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-label { font-size: 13px; font-weight: 700; color: #334155; margin-right: 4px; }
+  .chip-btn {
+    min-height: 44px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: #94a3b8; }
+  .chip-btn.active { border-color: var(--purple); background: var(--purple-soft); color: #5b21b6; }
+  .chip-btn.active-blue { border-color: var(--cerebro); background: var(--cerebro-soft); color: #1d4ed8; }
+  .chip-btn.active-teal { border-color: var(--spino); background: var(--spino-soft); color: #0f766e; }
+  .chip-btn.active-amber { border-color: var(--vestib); background: var(--vestib-soft); color: #b45309; }
+  .chip-btn.active-red { border-color: var(--red); background: var(--red-soft); color: #b91c1c; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+
+  .svg-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 10px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; user-select: none; }
+  .svg-click { cursor: pointer; transition: opacity 0.16s ease, filter 0.16s ease; }
+  .svg-click:hover { filter: brightness(0.95); }
+
+  @keyframes flowDash {
+    to { stroke-dashoffset: -28; }
+  }
+  .flow-line {
+    stroke-dasharray: 8 6;
+    animation: flowDash 1.1s linear infinite;
+  }
+  @keyframes pulseNode {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .pulse { animation: pulseNode 1.3s ease-in-out infinite; }
+
+  .detail-panel {
+    border-radius: 14px;
+    border: 2px solid var(--cerebro);
+    padding: 15px 16px;
+    background: #fff;
+  }
+  .detail-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .detail-title { margin: 0 0 2px; font-size: 17.5px; font-weight: 800; }
+  .detail-en { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .info-row {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .info-row b { color: var(--ink); }
+  .info-row .en-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+  .mnemonic-box {
+    margin-top: 10px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.8px;
+    color: #4c1d95;
+  }
+  .trap-box {
+    margin-top: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.8px;
+    color: #92400e;
+  }
+  .analogy-box {
+    margin-top: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.8px;
+    color: #166534;
+    display: none;
+  }
+  .analogy-box.open { display: block; }
+
+  /* Simulator Controls */
+  .sim-panel {
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+    padding: 14px;
+    margin-top: 14px;
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .slider-row label { font-size: 13px; font-weight: 700; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+    height: 28px;
+    cursor: pointer;
+  }
+  .meter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) { .meter-grid { grid-template-columns: 1fr; } }
+  .meter-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .meter-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .bar-bg {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.22s ease;
+  }
+  .meter-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+  /* Two-column experiment layout */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .exp-grid { grid-template-columns: 1fr; } }
+
+  .status-banner {
+    margin-top: 10px;
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+  }
+  .status-ok { background: var(--green-soft); color: #166534; border-color: #86efac; }
+  .status-err { background: var(--red-soft); color: #991b1b; border-color: #fca5a5; }
+
+  /* Causes & Drawing */
+  .cause-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .cause-tag {
+    font-size: 12px;
+    font-weight: 600;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .cause-tag.hl { background: var(--red-soft); border-color: #fca5a5; color: #b91c1c; font-weight: 700; }
+
+  .draw-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.2px;
+  }
+  .draw-steps li { margin-bottom: 7px; }
+
+  /* Quiz */
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .score-pill {
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--purple-soft);
+    color: #5b21b6;
+    border: 1px solid #ddd6fe;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .q-item {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .q-stem { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    font-size: 13.2px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--cerebro); background: #f8fafc; }
+  .q-opt.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; font-weight: 700; }
+  .q-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .q-exp {
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--cerebro);
+    font-size: 12.8px;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU209 神经生物学 · Topic 4e 互动学习工作台</div>
+    <h1>N23 小脑全景环路、三区定位与共济失调 · Cerebellum Circuits &amp; Ataxia</h1>
+    <p class="subtitle">一次理顺「三分区 · 三小脑脚 · 三深部核 · 三输入三输出 · 皮层三层与浦肯野刹车 · 实时纠错与 VOR 学习 · 共济失调定位」</p>
+    <div class="formula-strip">
+      <div class="formula-chip">核心工作：运动误差 Motor Error = 计划 Intended − 实际 Actual</div>
+      <div class="formula-chip">两大方式：实时纠错 Real-time Error Correction ＋ 长期学习 Motor Learning</div>
+      <div class="formula-chip">核心记忆：中脚进计划 · 下脚进实际/学习 · 上脚出结果</div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="t1" onclick="switchTab('t1')">
+      <strong>① 三区、小脑脚与进出全景</strong>
+      <small>Zones · Peduncles · Deep Nuclei</small>
+    </button>
+    <button class="tab-btn" data-tab="t2" onclick="switchTab('t2')">
+      <strong>② 皮层三层与浦肯野「刹车」</strong>
+      <small>3 Layers · 3 Fibres · GABA Brake</small>
+    </button>
+    <button class="tab-btn" data-tab="t3" onclick="switchTab('t3')">
+      <strong>③ 腕动纠错与猴子 VOR 实验</strong>
+      <small>Wrist Recording · Monkey VOR Gain</small>
+    </button>
+    <button class="tab-btn" data-tab="t4" onclick="switchTab('t4')">
+      <strong>④ 共济失调定位与 Q4 画图</strong>
+      <small>Ataxia Clinic · 2021 Q4 Sketches</small>
+    </button>
+  </nav>
+
+  <!-- ==================== TAB 1 ==================== -->
+  <section id="tab-t1" class="tab-panel active">
+    <div class="card">
+      <h2 class="section-title">
+        一、小脑三分区、小脑脚、深部核与进出环路
+        <span class="pill">解开「谁进谁出、谁连哪个核」核心难点</span>
+        <span class="pill pill-red">2021 Q4a–d 高频 17 分</span>
+      </h2>
+
+      <div class="sub-bar">
+        <span class="sub-label">视图切换：</span>
+        <button class="chip-btn active" id="t1-view-zones" onclick="setT1View('zones')">按三大分区看完整链路 (By 3 Zones)</button>
+        <button class="chip-btn" id="t1-view-inputs" onclick="setT1View('inputs')">拆解三条输入通路 (3 Inputs)</button>
+        <button class="chip-btn" id="t1-view-crossing" onclick="setT1View('crossing')">为什么坏了同侧出症状？(Double Crossing · 课本补充)</button>
+      </div>
+
+      <div class="sub-bar" id="t1-zone-btns">
+        <span class="sub-label">点击分区（也可直接点左图）：</span>
+        <button class="chip-btn active-blue" id="zbtn-cerebro" onclick="selectZone('cerebro')">大脑小脑 Cerebrocerebellum</button>
+        <button class="chip-btn" id="zbtn-spino_para" onclick="selectZone('spino_para')">脊髓小脑·旁正中带 Paramedian</button>
+        <button class="chip-btn" id="zbtn-spino_vermis" onclick="selectZone('spino_vermis')">脊髓小脑·蚓部 Vermis</button>
+        <button class="chip-btn" id="zbtn-vestibulo" onclick="selectZone('vestibulo')">前庭小脑 Vestibulocerebellum</button>
+      </div>
+
+      <div class="sub-bar" id="t1-input-btns" style="display:none;">
+        <span class="sub-label">选择输入线：</span>
+        <button class="chip-btn active-blue" id="ibtn-plan" onclick="selectInput('plan')">① 计划线 Motor Plan（脑桥核→中脚）</button>
+        <button class="chip-btn" id="ibtn-teach" onclick="selectInput('teach')">② 教学线 Learning（红核→下橄榄核→下脚）</button>
+        <button class="chip-btn" id="ibtn-actual" onclick="selectInput('actual')">③ 实际线 Actual Position（脊髓/前庭→下脚）</button>
+      </div>
+
+      <div class="stage">
+        <div class="svg-box" id="t1-svg-wrap"></div>
+        <div class="detail-panel" id="t1-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section id="tab-t2" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">
+        二、小脑皮层三层、三种纤维与浦肯野「刹车」环路
+        <span class="pill">2021 Q4e–h (16 分) + 2026 复习课 SAQ 3 (6 分)</span>
+      </h2>
+
+      <div class="sub-bar">
+        <span class="sub-label">点击细胞或纤维查看考点：</span>
+        <button class="chip-btn active" id="cbtn-purkinje" onclick="selectCell('purkinje')">Purkinje 细胞（− 抑制）</button>
+        <button class="chip-btn" id="cbtn-granule" onclick="selectCell('granule')">颗粒细胞 &amp; 平行纤维（+）</button>
+        <button class="chip-btn" id="cbtn-mossy" onclick="selectCell('mossy')">苔藓纤维 Mossy（+）</button>
+        <button class="chip-btn" id="cbtn-climbing" onclick="selectCell('climbing')">攀缘纤维 Climbing（+）</button>
+        <button class="chip-btn" id="cbtn-dcn" onclick="selectCell('dcn')">深部核 DCN（输出出口）</button>
+        <button class="chip-btn" id="cbtn-other" onclick="selectCell('other')">⚪ 篮状/星形/Golgi</button>
+      </div>
+
+      <div class="stage">
+        <div class="svg-box" id="t2-svg-wrap"></div>
+        <div class="detail-panel" id="t2-detail"></div>
+      </div>
+
+      <div class="sim-panel">
+        <div class="section-title" style="margin-bottom:8px;">
+          🎛️ 浦肯野「GABA 刹车」实时模拟器 · Purkinje Inhibition Brake Simulator
+          <span class="pill pill-green">秒懂：为什么抑制性细胞能调节运动输出？</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+          深部核（DCN）本身会持续自发放电，还接收苔藓/攀缘纤维的兴奋性侧支。Purkinje 细胞像<strong>精准的刹车踏板</strong>：踩紧刹车（多放 GABA）→ DCN 输出减小；松开刹车（暂停放电）→ DCN 输出爆发！
+        </p>
+
+        <div class="sub-bar" style="margin-bottom:12px;">
+          <span class="sub-label">一键场景：</span>
+          <button class="chip-btn" onclick="applyBrakePreset('normal')">① 正常基线 Baseline</button>
+          <button class="chip-btn" onclick="applyBrakePreset('high_brake')">② 刹车踩紧 High Brake</button>
+          <button class="chip-btn" onclick="applyBrakePreset('release')">③ 松开刹车 Release → DCN 爆发</button>
+          <button class="chip-btn" onclick="applyBrakePreset('ltd')">④ 模拟 LTD 学习（课本补充）</button>
+          <button class="chip-btn" onclick="applyBrakePreset('lesion')">⑤ Purkinje 受损 → 共济失调</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="sl-mossy">苔藓纤维 → 平行纤维输入强度（Mossy → Parallel Fibre Drive）：<span id="val-mossy">50%</span></label>
+          <input type="range" id="sl-mossy" min="0" max="100" value="50" oninput="updateBrakeSim()">
+        </div>
+        <div class="slider-row">
+          <label for="sl-weight">平行纤维 → Purkinje 突触权重（PF Synapse Weight · 课本补充 LTD 可调弱）：<span id="val-weight">100%</span></label>
+          <input type="range" id="sl-weight" min="35" max="100" value="100" oninput="updateBrakeSim()">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px;">
+          <button class="chip-btn" id="btn-cf" onclick="toggleCF()">⚡ 触发攀缘纤维误差脉冲（Climbing Fibre Error）</button>
+          <button class="chip-btn" id="btn-dmg" onclick="togglePurkinjeDmg()">🧪 模拟 Purkinje 细胞受损（失去刹车）</button>
+        </div>
+
+        <div class="meter-grid">
+          <div class="meter-card">
+            <div class="meter-head"><span>Purkinje 放电率（GABA 刹车）</span><span id="m-pk-val" style="color:var(--red);">53%</span></div>
+            <div class="bar-bg"><div id="m-pk-bar" class="bar-fill" style="width:53%;background:var(--red);"></div></div>
+            <div class="meter-sub">GABAergic inhibitory → 压制深部核</div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-head"><span>DCN 净输出（送往丘脑/皮层）</span><span id="m-dcn-val" style="color:var(--cerebro);">45%</span></div>
+            <div class="bar-bg"><div id="m-dcn-bar" class="bar-fill" style="width:45%;background:var(--cerebro);"></div></div>
+            <div class="meter-sub">自发放电 ＋ 兴奋侧支 − Purkinje 刹车</div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-head"><span>当前环路状态判定</span><span id="m-state-tag" style="color:var(--spino);">平衡调节</span></div>
+            <div id="m-state-desc" class="meter-sub" style="color:var(--ink);font-weight:600;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section id="tab-t3" class="tab-panel">
+    <div class="exp-grid">
+      <!-- Wrist Recording -->
+      <div class="card">
+        <h2 class="section-title">
+          实验 1：实时纠错 · 腕关节屈伸放电
+          <span class="pill">课件 p.34 · Real-time</span>
+        </h2>
+        <div class="sub-bar">
+          <button class="chip-btn active" id="wbtn-rest" onclick="setWrist('rest')">静止 Rest</button>
+          <button class="chip-btn" id="wbtn-flex" onclick="setWrist('flex')">屈腕 Flexion</button>
+          <button class="chip-btn" id="wbtn-extend" onclick="setWrist('extend')">伸腕 Extension</button>
+        </div>
+        <div class="svg-box" id="wrist-svg-wrap"></div>
+        <div class="info-row" style="margin-top:10px;" id="wrist-desc"></div>
+      </div>
+
+      <!-- Monkey VOR Learning -->
+      <div class="card">
+        <h2 class="section-title">
+          实验 2：长期运动学习 · 猴子戴缩小镜 VOR
+          <span class="pill pill-warn">课件 p.35–36 · Motor Learning</span>
+        </h2>
+        <div class="sub-bar">
+          <button class="chip-btn active-teal" id="vbtn-normal" onclick="setVorStage('normal')">① 正常 VOR</button>
+          <button class="chip-btn" id="vbtn-initial" onclick="setVorStage('glasses_initial')">② 刚戴缩小镜（转过头）</button>
+          <button class="chip-btn" id="vbtn-learned" onclick="setVorStage('glasses_learned')">③ 学习几小时后（增益重调）</button>
+          <button class="chip-btn" id="vbtn-lesion" onclick="setVorStage('lesion')">④ 小脑损伤猴（无法调整）</button>
+        </div>
+        <div class="slider-row">
+          <label for="sl-head">拖动让猴子转头（Head Rotation Angle）：<span id="val-head">+20°（向右转）</span></label>
+          <input type="range" id="sl-head" min="-30" max="30" step="2" value="20" oninput="renderVor()">
+        </div>
+        <div class="svg-box" id="vor-svg-wrap"></div>
+        <div id="vor-status" class="status-banner status-ok"></div>
+        <div class="info-row" style="margin-top:10px;" id="vor-desc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section id="tab-t4" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">
+        四、小脑性共济失调定位诊断室 · Cerebellar Ataxia Clinic
+        <span class="pill pill-red">课件 p.39–45 · 复习课点名</span>
+      </h2>
+      <div class="sub-bar">
+        <span class="sub-label">点击损伤部位：</span>
+        <button class="chip-btn active-blue" id="abtn-cerebro" onclick="selectAtaxia('cerebro')">大脑小脑损伤 Cerebrocerebellum</button>
+        <button class="chip-btn" id="abtn-spino" onclick="selectAtaxia('spino')">脊髓小脑损伤 Spinocerebellum（含酗酒前蚓部）</button>
+        <button class="chip-btn" id="abtn-vestibulo" onclick="selectAtaxia('vestibulo')">前庭小脑损伤 Vestibulocerebellum</button>
+      </div>
+      <div class="stage">
+        <div class="svg-box" id="ataxia-svg-wrap"></div>
+        <div class="detail-panel" id="ataxia-detail"></div>
+      </div>
+      <div class="trap-box">
+        <strong>🎯 所有共济失调的共同特征（Common Denominator · 必背英文原句）：</strong>
+        无论坏在哪一区，共同点都是<strong>做不出平滑、方向准确的动作</strong> — <em>The common denominator of all these signs, regardless of the site of the lesion, is the inability to perform smooth, precisely directed movements.</em><br>
+        <strong>⚠️ 最高频区分陷阱：</strong>「<strong>走路宽基拖沓步态（wide-based, shuffling gait）</strong>＋快速交替动作困难＋震颤」＝<strong>脊髓小脑</strong>；「<strong>站不直（stand upright）</strong>＋<strong>盯不住（maintain gaze）</strong>」＝<strong>前庭小脑</strong>！
+      </div>
+      <div style="margin-top:12px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">常见病因清单（课件 p.40 · Causes of Cerebellar Ataxia）：</div>
+        <div class="cause-cloud">
+          <span class="cause-tag">头部外伤 Head injury</span>
+          <span class="cause-tag">细菌/病毒脑感染 Bacterial &amp; viral infections</span>
+          <span class="cause-tag">卒中/出血 Stroke / haemorrhage</span>
+          <span class="cause-tag">脑瘫 Cerebral palsy</span>
+          <span class="cause-tag">多发性硬化 Multiple sclerosis (CNS nerve fibres)</span>
+          <span class="cause-tag hl">长期酗酒 Chronic alcohol（前蚓部变性 anterior vermis）</span>
+          <span class="cause-tag">维生素 B<sub>12</sub> 缺乏 Vitamin B<sub>12</sub> deficiency</span>
+          <span class="cause-tag">脑肿瘤/癌症 Brain tumours &amp; cancer</span>
+          <span class="cause-tag">有毒化学物（如汞）Toxins (e.g. mercury)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        ✏️ 2021 Q4 三张必考手绘图分步模板 · Exam Drawing Cheat-Sheet
+        <span class="pill">考场照着画直接拿满分图分</span>
+      </h2>
+      <div class="sub-bar">
+        <button class="chip-btn active" id="dbtn-q4a" onclick="selectDrawing('q4a')">图 1：Q4a 小脑三分区摊平图（2 分）</button>
+        <button class="chip-btn" id="dbtn-q4e" onclick="selectDrawing('q4e')">图 2：Q4e 小脑皮层三层横切图（1 分）</button>
+        <button class="chip-btn" id="dbtn-q4f" onclick="selectDrawing('q4f')">图 3：Q4f Purkinje 细胞与三大连接（1 分）</button>
+      </div>
+      <div class="stage">
+        <div class="svg-box" id="draw-svg-wrap"></div>
+        <div class="detail-panel" id="draw-detail" style="border-color:var(--purple);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUIZ (ALWAYS ACCESSIBLE) ==================== -->
+  <section class="card" id="quiz-card">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">
+        ✅ 考场高频 5 题即时自测 · Quick Bilingual Self-Check
+      </h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="score-pill" id="quiz-score">已答 0 / 5 · 正确 0</span>
+        <button class="chip-btn" style="min-height:38px;padding:5px 12px;" onclick="resetQuiz()">重置自测 Reset</button>
+      </div>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+
+  <p class="footer-note">依据 2026 版 Topic 4e Cerebellum &amp; Ataxia 课件（46 页）与 2021 样卷 Q4 / 2026 复习课 SAQ 3 编写 · 单文件离线互动课件 · 零外部依赖</p>
+</div>
+
+<script>
+// ==================== PURE COMPUTATION FUNCTIONS ====================
+function computeBrakeState(mossyDrive, pfWeight, cfFiring, purkinjeDamaged) {
+  var pfEffective = mossyDrive * (pfWeight / 100);
+  var purkinjeRate = purkinjeDamaged
+    ? 0
+    : Math.min(100, Math.round(15 + pfEffective * 0.75 + (cfFiring ? 25 : 0)));
+  var dcnDrive = 80 + Math.round(mossyDrive * 0.12) + (cfFiring ? 8 : 0);
+  var gabaBrake = Math.round(purkinjeRate * 0.78);
+  var dcnOut = Math.max(6, Math.min(100, dcnDrive - gabaBrake));
+  var tag = "平衡调节 Balanced";
+  var desc = "Purkinje 适度释放 GABA，对深部核（DCN）施加平稳抑制，输出精准协调信号至丘脑 VL 与运动皮层。";
+  if (purkinjeDamaged) {
+    tag = "刹车失灵 → 共济失调";
+    desc = "Purkinje 细胞受损失去 GABA 刹车，深部核输出不受精细调制而过度失控 → 动作不协调（Cerebellar ataxia）。";
+  } else if (cfFiring) {
+    tag = "攀缘纤维报错脉冲！";
+    desc = "下橄榄核经攀缘纤维发出强兴奋脉冲（1对1缠绕），Purkinje 猛烈放电。若同时伴随活跃平行纤维，将诱导小脑 LTD 调弱该 PF 突触权重（课本补充）。";
+  } else if (pfWeight <= 60) {
+    tag = "LTD 学习重塑后";
+    desc = "经 LTD 调弱平行纤维突触后（课本补充），同样计划输入下 Purkinje 刹车变轻，深部核纠错输出增强，动作被长期改准！";
+  } else if (purkinjeRate >= 75) {
+    tag = "刹车踩紧 → 压低 DCN";
+    desc = "高强度平行纤维兴奋推高 Purkinje 放电，强 GABA 抑制把深部核输出压低，及时收住过度动作。";
+  } else if (purkinjeRate <= 30) {
+    tag = "松开刹车 → DCN 爆发";
+    desc = "Purkinje 放电暂停/减弱，深部核解除抑制（disinhibition），立刻向丘脑和运动皮层发出高输出纠错指令。";
+  }
+  return { purkinjeRate: purkinjeRate, dcnDrive: dcnDrive, gabaBrake: gabaBrake, dcnOut: dcnOut, tag: tag, desc: desc };
+}
+
+function computeVorState(stage, headDeg) {
+  var requiredFactor = (stage === "normal") ? 1.0 : 0.5;
+  var actualGain = (stage === "glasses_learned") ? 0.5 : 1.0;
+  var requiredEyeDeg = +( -headDeg * requiredFactor ).toFixed(1);
+  var actualEyeDeg = +( -headDeg * actualGain ).toFixed(1);
+  var retinalSlip = +( Math.abs(actualEyeDeg - requiredEyeDeg) ).toFixed(1);
+  return {
+    stage: stage,
+    headDeg: headDeg,
+    requiredFactor: requiredFactor,
+    actualGain: actualGain,
+    requiredEyeDeg: requiredEyeDeg,
+    actualEyeDeg: actualEyeDeg,
+    retinalSlip: retinalSlip,
+    steady: retinalSlip < 0.5
+  };
+}
+
+// ==================== TAB NAVIGATION ====================
+function switchTab(id) {
+  var panels = document.querySelectorAll(".tab-panel");
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove("active");
+  var btns = document.querySelectorAll(".tab-btn");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.toggle("active", btns[j].getAttribute("data-tab") === id);
+  }
+  var target = document.getElementById("tab-" + id);
+  if (target) target.classList.add("active");
+}
+
+// ==================== TAB 1: ZONES / PEDUNCLES / INPUTS / CROSSING ====================
+var t1State = { view: "zones", zone: "cerebro", input: "plan", analogyOpen: false };
+
+var ZONE_DATA = {
+  cerebro: {
+    color: "#2563eb",
+    badge: "最大分区 · Largest Subdivision",
+    title: "大脑小脑（外侧半球）",
+    en: "Cerebrocerebellum (Lateral Hemispheres)",
+    input: "大脑皮层（额叶/顶叶）<strong>间接</strong>输入 → 脑桥核（pontine nuclei）→ <strong>中小脑脚</strong> → 苔藓纤维。",
+    inputEn: "Receives indirect input from many parts of the cerebral cortex via pontine nuclei and middle cerebellar peduncle.",
+    nucleus: "<strong>齿状核（Dentate nucleus）</strong>（最外、最大，配最大分区）。",
+    output: "齿状核 → <strong>上小脑脚（交叉过中线）</strong>→ <strong>丘脑 VL</strong> → <strong>前运动皮层（Premotor cortex）</strong>（上运动神经元）。",
+    outputEn: "Cerebrocerebellum → dentate nucleus → VL thalamus → premotor cortex (controls contralateral musculature).",
+    func: "高度熟练的动作：复杂动作序列在空间和时间上的<strong>计划与执行</strong>（包括<strong>说话 speech</strong>）。",
+    funcEn: "Highly skilled movement: planning and execution of complex spatial and temporal sequences of movement, including speech.",
+    mnemonic: "口诀：「大脑想 · 齿→计划」；最大的核（齿状核）配最大的区（大脑小脑）。",
+    trap: "注意「间接 indirect」指的是皮层不直接进小脑，必须先在脑桥核换元；输出只到皮层上运动神经元，不直接连脊髓。"
+  },
+  spino_para: {
+    color: "#0f766e",
+    badge: "脊髓小脑 · 外侧部（远端肌）",
+    title: "脊髓小脑 — 旁正中带",
+    en: "Spinocerebellum — Paramedian Zone",
+    input: "<strong>直接</strong>来自脊髓本体感觉（肌梭，下肢经 Clarke 核）→ <strong>下小脑脚</strong> → 苔藓纤维。",
+    inputEn: "Direct input from the spinal cord (muscle spindles / proprioception via Clarke's column & inferior peduncle).",
+    nucleus: "<strong>中间核（Interposed nucleus）</strong>（配旁正中带）。",
+    output: "两路执行：① 上小脑脚 → 丘脑 VL → <strong>初级运动皮层</strong>；② 上小脑脚 → 脑干<strong>红核/上丘/网状结构</strong>。",
+    outputEn: "Spinocerebellum → interposed & fastigial nuclei → motor cortex (via VL thalamus) and brainstem (superior colliculus, reticular formation).",
+    func: "控制<strong>远端肌（distal muscles，手脚肢体）</strong>的运动执行与实时纠错。",
+    funcEn: "Paramedian zone controls movements of distal muscles; executes movement and controls limb musculature.",
+    mnemonic: "口诀：「越靠中线管越近躯干，偏外管手脚」→ 旁正中 = 远端肌！",
+    trap: "2021 Q4a 必考区分：旁正中带 = 远端肌（distal muscles）[1 分]；正中蚓部 = 近端肌（proximal muscles）[1 分]，切勿写反！"
+  },
+  spino_vermis: {
+    color: "#0d9488",
+    badge: "脊髓小脑 · 正中带（近端肌）",
+    title: "脊髓小脑 — 蚓部（正中带）",
+    en: "Spinocerebellum — Median Zone (Vermis)",
+    input: "<strong>直接</strong>来自脊髓（近端/躯干本体感觉）→ <strong>下小脑脚</strong> → 苔藓纤维。",
+    inputEn: "Direct input from the spinal cord via the inferior cerebellar peduncle.",
+    nucleus: "<strong>顶核（Fastigial nucleus）</strong>（最靠中线，配蚓部）。",
+    output: "顶核 → 脑干<strong>网状结构（reticular formation）与前庭核</strong> → 脊髓前内侧白质 → 内侧前角下运动神经元（并协同中间核经 VL 到运动皮层）。",
+    outputEn: "Projects via fastigial/interposed nuclei to brainstem reticular formation, superior colliculus and motor cortex for motor execution.",
+    func: "控制<strong>近端肌（proximal muscles）</strong>、<strong>某些眼动（certain eye movements）</strong>和<strong>说话（speech）</strong>。",
+    funcEn: "Median zone (vermis) controls movements of proximal muscles, certain eye movements and speech.",
+    mnemonic: "口诀：「蚓部在正中，连两半球，管躯干近端＋眼动＋说话」；长期酗酒专伤前蚓部！",
+    trap: "别忘了蚓部除了近端肌，课件 p.10 和 2021 Q4a 评分点还明确列了「certain eye movements」和「speech」！"
+  },
+  vestibulo: {
+    color: "#d97706",
+    badge: "唯一绕过深部核！ · Bypasses DCN",
+    title: "前庭小脑（绒球 ＋ 小结）",
+    en: "Vestibulocerebellum (Flocculus + Nodulus)",
+    input: "来自内耳<strong>前庭系统（vestibular system）</strong>→ <strong>下小脑脚</strong> → 苔藓纤维。",
+    inputEn: "Receives input from the vestibular system (balance & head rotation).",
+    nucleus: "<strong>不经深部核！</strong>Purkinje 轴突直接出下小脑脚终止于脑干<strong>前庭核（Vestibular nuclei）</strong>。",
+    output: "前庭小脑 → <strong>前庭核</strong> → 脑干与脊髓的<strong>下运动神经元（LMNs，经前庭脊髓束）</strong>。",
+    outputEn: "Vestibulocerebellum axons terminate in vestibular nuclei in the brainstem, which then project to lower motor neurons.",
+    func: "<strong>平衡、姿势与前庭眼反射调节（balance, posture and vestibulo-ocular regulation）</strong>。",
+    funcEn: "Function: balance, posture and vestibulo-ocular reflex (VOR) regulation.",
+    mnemonic: "口诀：「前庭稳 · 直接连前庭核 → 下运动神经元」。",
+    trap: "小脑**从不直接**连到脊髓下运动神经元！即使是前庭小脑，也必须先经过脑干的「前庭核」中转，再由前庭脊髓束下行。"
+  }
+};
+
+var INPUT_DATA = {
+  plan: {
+    color: "#2563eb",
+    badge: "输入线 ① · 最大一路输入",
+    title: "计划线：皮层 → 脑桥核 → 中小脑脚 → 苔藓纤维",
+    en: "Motor Plan: Frontal/Parietal Cortex → Pontine Nuclei → Middle Peduncle → Mossy Fibres",
+    input: "额叶、顶叶皮层发令的同时，把「打算怎么动」抄送给脑干的<strong>脑桥核（pontine nuclei）</strong>。",
+    inputEn: "Input to the cerebellum comes mostly from the cortex via the pontine nuclei and middle cerebellar peduncle.",
+    nucleus: "进入小脑后成为<strong>苔藓纤维（mossy fibres）</strong>→ 兴奋颗粒细胞 → 平行纤维铺满大片 Purkinje 树突。",
+    output: "主要送往<strong>大脑小脑（外侧半球）</strong>，告诉小脑「计划蓝图是什么」。",
+    outputEn: "Carries information about the MOTOR PLAN (intended movement).",
+    func: "把大脑皮层的<strong>运动计划（MOTOR PLAN）</strong>实时抄送给小脑做比较基准。",
+    funcEn: "Provides the intended movement blueprint for comparison with actual sensory feedback.",
+    mnemonic: "三脚口诀：<strong>中脚进计划 · 下脚进实际/学习 · 上脚出结果</strong>。",
+    trap: "2021 Q4b 要求背三脚三核定义与名称；2021 Q4d（Name three input pathways，3 分）写齐这三条完整线路最稳拿满分！"
+  },
+  teach: {
+    color: "#dc2626",
+    badge: "输入线 ② · 红笔教学信号",
+    title: "教学线：皮层 → 红核 → 下橄榄核 → 下小脑脚 → 攀缘纤维",
+    en: "Learning / Error Signal: Cortex → Red Nucleus → Inferior Olive → Inferior Peduncle → Climbing Fibres",
+    input: "大脑皮层经中脑<strong>红核（red nucleus）</strong>到延髓<strong>下橄榄核（inferior olive）</strong>，下橄榄核同时也收脊髓躯体感觉与视觉信息。",
+    inputEn: "Climbing fibres originate from the inferior olivary nucleus and convey somatosensory, visual or cerebral cortical information.",
+    nucleus: "下橄榄核轴突经<strong>下小脑脚</strong>进入，直接变成<strong>攀缘纤维（climbing fibres）</strong>，1 对 1 强力缠绕 Purkinje 细胞。",
+    output: "课件流程图上明确标注为 <strong>LEARNING（学习）</strong>。",
+    outputEn: "Thought to carry an error (teaching) signal that drives motor learning (textbook supplement).",
+    func: "当计划与实际对不上时，像老师红笔一样给 Purkinje 一记强脉冲「这次错了，要改！」。",
+    funcEn: "Signals mismatch so the cerebellum adjusts future motor commands over repeated practice.",
+    mnemonic: "记法：凡是从<strong>下橄榄核</strong>进来的就是<strong>攀缘纤维</strong>；其他地方来的都是苔藓纤维（课本补充）。",
+    trap: "课件 p.16 把脑桥核线和红核/下橄榄核线合写在同一句「MOTOR PLAN」里，别以为两条线干同一件事：前者送计划蓝图，后者送学习纠错！"
+  },
+  actual: {
+    color: "#0f766e",
+    badge: "输入线 ③ · 身体实时汇报",
+    title: "实际线：脊髓（肌梭/Clarke 核）、前庭核 → 下小脑脚 → 苔藓纤维",
+    en: "Actual Position & Motion: Spinal Cord & Vestibular System → Inferior Peduncle → Mossy Fibres",
+    input: "<strong>肌梭</strong>报告肌肉长度/肢体位置（下肢经脊髓 <strong>Clarke 核</strong>），<strong>前庭核</strong>报告头部平衡与旋转。",
+    inputEn: "Lower inputs from the vestibular system and spinal cord carry information about actual BODY POSITION and MOTION.",
+    nucleus: "经<strong>下小脑脚（inferior cerebellar peduncle）</strong>进入，变成<strong>苔藓纤维</strong> → 颗粒细胞 → 平行纤维。",
+    output: "主要送往<strong>脊髓小脑</strong>与<strong>前庭小脑</strong>（课件流程图红框标 <strong>LIMBS – BALANCE</strong>）。",
+    outputEn: "Spinal cord input reaches the cerebellum via the inferior cerebellar peduncle.",
+    func: "向小脑实时汇报身体「<strong>实际动成什么样</strong>」，和小脑里的运动计划相减得出运动误差。",
+    funcEn: "Monitors the actual course of the movement so motor error = intended − actual can be computed.",
+    mnemonic: "2026 复习课 2 点名：肌肉位置要和感觉系统（肌梭、Clarke 核、本体感觉）联系起来！",
+    trap: "小脑协调运动用到的 4 类感觉信息（课件 p.4 课堂讨论）：本体感觉（proprioception）、其他躯体感觉（touch/pressure）、前庭（vestibular）、视觉（visual）。"
+  }
+};
+
+function setT1View(v) {
+  t1State.view = v;
+  document.getElementById("t1-view-zones").className = "chip-btn" + (v === "zones" ? " active" : "");
+  document.getElementById("t1-view-inputs").className = "chip-btn" + (v === "inputs" ? " active" : "");
+  document.getElementById("t1-view-crossing").className = "chip-btn" + (v === "crossing" ? " active" : "");
+  document.getElementById("t1-zone-btns").style.display = (v === "zones") ? "flex" : "none";
+  document.getElementById("t1-input-btns").style.display = (v === "inputs") ? "flex" : "none";
+  renderT1();
+}
+
+function selectZone(z) {
+  t1State.view = "zones";
+  t1State.zone = z;
+  document.getElementById("t1-view-zones").className = "chip-btn active";
+  document.getElementById("t1-view-inputs").className = "chip-btn";
+  document.getElementById("t1-view-crossing").className = "chip-btn";
+  document.getElementById("t1-zone-btns").style.display = "flex";
+  document.getElementById("t1-input-btns").style.display = "none";
+  renderT1();
+}
+
+function selectInput(inp) {
+  t1State.input = inp;
+  renderT1();
+}
+
+function toggleAnalogy() {
+  t1State.analogyOpen = !t1State.analogyOpen;
+  var box = document.getElementById("t1-analogy-box");
+  if (box) box.classList.toggle("open", t1State.analogyOpen);
+}
+
+function renderT1() {
+  if (t1State.view === "zones") {
+    var z = t1State.zone;
+    document.getElementById("zbtn-cerebro").className = "chip-btn" + (z === "cerebro" ? " active-blue" : "");
+    document.getElementById("zbtn-spino_para").className = "chip-btn" + (z === "spino_para" ? " active-teal" : "");
+    document.getElementById("zbtn-spino_vermis").className = "chip-btn" + (z === "spino_vermis" ? " active-teal" : "");
+    document.getElementById("zbtn-vestibulo").className = "chip-btn" + (z === "vestibulo" ? " active-amber" : "");
+    renderT1ZonesSvg(z);
+    renderT1Detail(ZONE_DATA[z], true);
+  } else if (t1State.view === "inputs") {
+    var inp = t1State.input;
+    document.getElementById("ibtn-plan").className = "chip-btn" + (inp === "plan" ? " active-blue" : "");
+    document.getElementById("ibtn-teach").className = "chip-btn" + (inp === "teach" ? " active-red" : "");
+    document.getElementById("ibtn-actual").className = "chip-btn" + (inp === "actual" ? " active-teal" : "");
+    renderT1InputsSvg(inp);
+    renderT1Detail(INPUT_DATA[inp], true);
+  } else {
+    renderT1CrossingSvg();
+    renderT1CrossingDetail();
+  }
+}
+
+function renderT1ZonesSvg(z) {
+  var isC = z === "cerebro", isP = z === "spino_para", isV = z === "spino_vermis", isVe = z === "vestibulo";
+  var isS = isP || isV;
+  var svg = ''
+  + '<svg viewBox="0 0 640 430" role="img" aria-label="小脑三大分区与输出全景图">'
+  + '<defs>'
+  + '  <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563eb"/></marker>'
+  + '  <marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0f766e"/></marker>'
+  + '  <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker>'
+  + '  <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/></marker>'
+  + '</defs>'
+  // Top: Cortex & Thalamus
+  + '<rect x="20" y="14" width="275" height="54" rx="12" fill="' + (isC || isS ? '#eff6ff' : '#f8fafc') + '" stroke="' + (isC || isS ? '#2563eb' : '#cbd5e1') + '" stroke-width="2"/>'
+  + '<text x="157" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">大脑皮层 · Cerebral Cortex</text>'
+  + '<text x="157" y="55" text-anchor="middle" font-size="11" fill="#475569">前运动皮层 Premotor（计划）｜初级运动皮层（执行）</text>'
+
+  + '<rect x="330" y="14" width="290" height="54" rx="12" fill="' + (isC || isS ? '#f5f3ff' : '#f8fafc') + '" stroke="' + (isC || isS ? '#7c3aed' : '#cbd5e1') + '" stroke-width="2"/>'
+  + '<text x="475" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">丘脑 VL 核 · VL Thalamus</text>'
+  + '<text x="475" y="55" text-anchor="middle" font-size="11" fill="#475569">上小脑脚交叉后在此换元 → 反馈皮层上运动神经元</text>'
+
+  // Mid: Brainstem Relay & Peduncles
+  + '<rect x="20" y="96" width="175" height="58" rx="11" fill="' + (isC ? '#dbeafe' : '#f8fafc') + '" stroke="' + (isC ? '#2563eb' : '#cbd5e1') + '" stroke-width="1.8"/>'
+  + '<text x="107" y="119" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">脑桥核 Pontine Nuclei</text>'
+  + '<text x="107" y="138" text-anchor="middle" font-size="10.5" fill="#475569">经【中小脑脚】进计划</text>'
+
+  + '<rect x="215" y="96" width="190" height="58" rx="11" fill="' + (isS ? '#ccfbf1' : '#f8fafc') + '" stroke="' + (isS ? '#0f766e' : '#cbd5e1') + '" stroke-width="1.8"/>'
+  + '<text x="310" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">脑干运动核 Brainstem</text>'
+  + '<text x="310" y="137" text-anchor="middle" font-size="10.5" fill="#475569">上丘 Superior Colliculus · 网状结构</text>'
+
+  + '<rect x="425" y="96" width="195" height="58" rx="11" fill="' + (isVe ? '#fef3c7' : '#f8fafc') + '" stroke="' + (isVe ? '#d97706' : '#cbd5e1') + '" stroke-width="1.8"/>'
+  + '<text x="522" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">前庭核 Vestibular Nuclei</text>'
+  + '<text x="522" y="137" text-anchor="middle" font-size="10.5" fill="#475569">前庭脊髓束 → 脑干/脊髓 LMNs</text>'
+
+  // Peduncles Strip ("3 Cables")
+  + '<rect x="20" y="176" width="600" height="34" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 3"/>'
+  + '<text x="120" y="197" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isC ? '#1d4ed8' : '#475569') + '">📥 中小脑脚 Middle（进计划）</text>'
+  + '<text x="320" y="197" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isC || isS ? '#7c3aed' : '#475569') + '">📤 上小脑脚 Superior（主输出）</text>'
+  + '<text x="520" y="197" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isS || isVe ? '#0f766e' : '#475569') + '">📥 下小脑脚 Inferior（进实际/前庭）</text>'
+
+  // Deep Cerebellar Nuclei Strip
+  + '<g>'
+  + '  <rect x="48" y="226" width="160" height="44" rx="10" fill="' + (isC ? '#2563eb' : '#e2e8f0') + '" opacity="' + (isC ? '1' : '0.65') + '"/>'
+  + '  <text x="128" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isC ? '#fff' : '#334155') + '">齿状核 Dentate</text>'
+  + '  <text x="128" y="262" text-anchor="middle" font-size="10.5" fill="' + (isC ? '#dbeafe' : '#475569') + '">大脑小脑出口 → VL 丘脑</text>'
+
+  + '  <rect x="235" y="226" width="155" height="44" rx="10" fill="' + (isP ? '#0f766e' : '#e2e8f0') + '" opacity="' + (isP ? '1' : '0.65') + '"/>'
+  + '  <text x="312" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isP ? '#fff' : '#334155') + '">中间核 Interposed</text>'
+  + '  <text x="312" y="262" text-anchor="middle" font-size="10.5" fill="' + (isP ? '#ccfbf1' : '#475569') + '">旁正中带出口（远端）</text>'
+
+  + '  <rect x="415" y="226" width="175" height="44" rx="10" fill="' + (isV ? '#0d9488' : '#e2e8f0') + '" opacity="' + (isV ? '1' : '0.65') + '"/>'
+  + '  <text x="502" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isV ? '#fff' : '#334155') + '">顶核 Fastigial</text>'
+  + '  <text x="502" y="262" text-anchor="middle" font-size="10.5" fill="' + (isV ? '#ccfbf1' : '#475569') + '">蚓部出口（近端）</text>'
+  + '</g>'
+
+  // Flattened Cerebellum (Clickable!)
+  + '<rect x="20" y="286" width="600" height="132" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>'
+  + '<text x="320" y="304" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">👇 摊平的小脑皮层（直接点击任意分区切换环路）</text>'
+
+  // Left & Right Lateral Hemispheres (Cerebrocerebellum)
+  + '<rect class="svg-click" onclick="selectZone(\'cerebro\')" x="36" y="314" width="150" height="62" rx="14" fill="' + (isC ? '#2563eb' : '#dbeafe') + '" stroke="#1d4ed8" stroke-width="' + (isC ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'cerebro\')" x="111" y="341" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (isC ? '#fff' : '#1e3a8a') + '">大脑小脑（左）</text>'
+  + '<text class="svg-click" onclick="selectZone(\'cerebro\')" x="111" y="359" text-anchor="middle" font-size="10.5" fill="' + (isC ? '#dbeafe' : '#1d4ed8') + '">Cerebrocerebellum</text>'
+
+  + '<rect class="svg-click" onclick="selectZone(\'cerebro\')" x="454" y="314" width="150" height="62" rx="14" fill="' + (isC ? '#2563eb' : '#dbeafe') + '" stroke="#1d4ed8" stroke-width="' + (isC ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'cerebro\')" x="529" y="341" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (isC ? '#fff' : '#1e3a8a') + '">大脑小脑（右）</text>'
+  + '<text class="svg-click" onclick="selectZone(\'cerebro\')" x="529" y="359" text-anchor="middle" font-size="10.5" fill="' + (isC ? '#dbeafe' : '#1d4ed8') + '">Cerebrocerebellum</text>'
+
+  // Paramedian zones
+  + '<rect class="svg-click" onclick="selectZone(\'spino_para\')" x="192" y="314" width="84" height="62" rx="10" fill="' + (isP ? '#0f766e' : '#ccfbf1') + '" stroke="#0f766e" stroke-width="' + (isP ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_para\')" x="234" y="341" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isP ? '#fff' : '#115e59') + '">旁正中带</text>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_para\')" x="234" y="358" text-anchor="middle" font-size="10" fill="' + (isP ? '#ccfbf1' : '#0f766e') + '">远端肌</text>'
+
+  + '<rect class="svg-click" onclick="selectZone(\'spino_para\')" x="364" y="314" width="84" height="62" rx="10" fill="' + (isP ? '#0f766e' : '#ccfbf1') + '" stroke="#0f766e" stroke-width="' + (isP ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_para\')" x="406" y="341" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isP ? '#fff' : '#115e59') + '">旁正中带</text>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_para\')" x="406" y="358" text-anchor="middle" font-size="10" fill="' + (isP ? '#ccfbf1' : '#0f766e') + '">远端肌</text>'
+
+  // Vermis
+  + '<rect class="svg-click" onclick="selectZone(\'spino_vermis\')" x="282" y="314" width="76" height="62" rx="10" fill="' + (isV ? '#0d9488' : '#99f6e4') + '" stroke="#0f766e" stroke-width="' + (isV ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_vermis\')" x="320" y="341" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isV ? '#fff' : '#134e4a') + '">蚓部</text>'
+  + '<text class="svg-click" onclick="selectZone(\'spino_vermis\')" x="320" y="358" text-anchor="middle" font-size="10" fill="' + (isV ? '#ccfbf1' : '#115e59') + '">近端肌</text>'
+
+  // Vestibulocerebellum (Flocculus + Nodulus)
+  + '<rect class="svg-click" onclick="selectZone(\'vestibulo\')" x="196" y="382" width="248" height="28" rx="10" fill="' + (isVe ? '#d97706' : '#fef3c7') + '" stroke="#d97706" stroke-width="' + (isVe ? '3' : '1.5') + '"/>'
+  + '<text class="svg-click" onclick="selectZone(\'vestibulo\')" x="320" y="400" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (isVe ? '#fff' : '#92400e') + '">前庭小脑 Vestibulocerebellum（绒球 Flocculus ＋ 小结 Nodulus）</text>';
+
+  // Dynamic Animated Signal Arrows
+  if (isC) {
+    svg += ''
+      + '<path class="flow-line" d="M107,68 L107,93" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrB)"/>'
+      + '<path class="flow-line" d="M107,154 L107,282" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrB)"/>'
+      + '<path class="flow-line" d="M138,314 L138,274" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrB)"/>'
+      + '<path class="flow-line" d="M158,226 C210,170 360,155 445,72" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arrB)"/>'
+      + '<path class="flow-line" d="M330,41 L299,41" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arrB)"/>';
+  } else if (isP) {
+    svg += ''
+      + '<path class="flow-line" d="M234,314 L290,273" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrT)"/>'
+      + '<path class="flow-line" d="M312,226 L312,158" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrT)"/>'
+      + '<path class="flow-line" d="M335,226 C380,150 430,115 465,72" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrT)"/>'
+      + '<path class="flow-line" d="M330,41 L299,41" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrT)"/>';
+  } else if (isV) {
+    svg += ''
+      + '<path class="flow-line" d="M335,314 L470,273" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>'
+      + '<path class="flow-line" d="M480,226 L355,158" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>'
+      + '<path class="flow-line" d="M510,226 L518,158" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>';
+  } else if (isVe) {
+    svg += ''
+      + '<path class="flow-line" d="M444,396 C575,396 606,300 568,158" fill="none" stroke="#d97706" stroke-width="3.5" marker-end="url(#arrA)"/>'
+      + '<rect x="466" y="274" width="144" height="24" rx="7" fill="#fef3c7" stroke="#d97706"/>'
+      + '<text x="538" y="290" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">⚡ 绕过深部核直接输出!</text>';
+  }
+  svg += '</svg>';
+  document.getElementById("t1-svg-wrap").innerHTML = svg;
+}
+
+function renderT1InputsSvg(inp) {
+  var p = inp === "plan", t = inp === "teach", a = inp === "actual";
+  var svg = ''
+  + '<svg viewBox="0 0 640 430" role="img" aria-label="小脑三条输入通路示意图">'
+  + '<defs>'
+  + '  <marker id="iB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563eb"/></marker>'
+  + '  <marker id="iR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#dc2626"/></marker>'
+  + '  <marker id="iT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0f766e"/></marker>'
+  + '</defs>'
+  // Left Sources
+  + '<rect x="18" y="28" width="168" height="72" rx="12" fill="' + (p || t ? '#eff6ff' : '#f8fafc') + '" stroke="' + (p || t ? '#2563eb' : '#cbd5e1') + '" stroke-width="2"/>'
+  + '<text x="102" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">大脑皮层 Cortex</text>'
+  + '<text x="102" y="75" text-anchor="middle" font-size="11" fill="#475569">额叶/顶叶：想怎么动</text>'
+  + '<text x="102" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">MOTOR PLAN</text>'
+
+  + '<rect x="18" y="300" width="168" height="84" rx="12" fill="' + (a ? '#f0fdfa' : '#f8fafc') + '" stroke="' + (a ? '#0f766e' : '#cbd5e1') + '" stroke-width="2"/>'
+  + '<text x="102" y="328" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">脊髓 &amp; 前庭核</text>'
+  + '<text x="102" y="347" text-anchor="middle" font-size="10.8" fill="#475569">肌梭 (Clarke 核) · 平衡</text>'
+  + '<text x="102" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">实际位置 LIMBS-BALANCE</text>'
+
+  // Mid Relays
+  + '<rect class="svg-click" onclick="selectInput(\'plan\')" x="228" y="28" width="165" height="64" rx="12" fill="' + (p ? '#2563eb' : '#f1f5f9') + '" stroke="#2563eb" stroke-width="' + (p ? '3' : '1.4') + '"/>'
+  + '<text class="svg-click" onclick="selectInput(\'plan\')" x="310" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (p ? '#fff' : '#1e293b') + '">① 脑桥核 Pontine</text>'
+  + '<text class="svg-click" onclick="selectInput(\'plan\')" x="310" y="74" text-anchor="middle" font-size="10.8" fill="' + (p ? '#dbeafe' : '#475569') + '">中小脑脚 → 苔藓纤维</text>'
+
+  + '<rect class="svg-click" onclick="selectInput(\'teach\')" x="228" y="158" width="165" height="92" rx="12" fill="' + (t ? '#dc2626' : '#fef2f2') + '" stroke="#dc2626" stroke-width="' + (t ? '3' : '1.4') + '"/>'
+  + '<text class="svg-click" onclick="selectInput(\'teach\')" x="310" y="185" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (t ? '#fff' : '#991b1b') + '">② 红核 → 下橄榄核</text>'
+  + '<text class="svg-click" onclick="selectInput(\'teach\')" x="310" y="205" text-anchor="middle" font-size="10.8" fill="' + (t ? '#fee2e2' : '#7f1d1d') + '">Red Nucleus / Inferior Olive</text>'
+  + '<text class="svg-click" onclick="selectInput(\'teach\')" x="310" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="' + (t ? '#fff' : '#b91c1c') + '">下小脑脚 → 攀缘纤维 (LEARNING)</text>'
+
+  + '<rect class="svg-click" onclick="selectInput(\'actual\')" x="228" y="310" width="165" height="64" rx="12" fill="' + (a ? '#0f766e' : '#f0fdfa') + '" stroke="#0f766e" stroke-width="' + (a ? '3' : '1.4') + '"/>'
+  + '<text class="svg-click" onclick="selectInput(\'actual\')" x="310" y="336" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (a ? '#fff' : '#115e59') + '">③ 下小脑脚 Inferior</text>'
+  + '<text class="svg-click" onclick="selectInput(\'actual\')" x="310" y="356" text-anchor="middle" font-size="10.8" fill="' + (a ? '#ccfbf1' : '#0f766e') + '">苔藓纤维（本体/前庭）</text>'
+
+  // Right Cerebellar Cortex Target
+  + '<rect x="444" y="40" width="178" height="346" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>'
+  + '<text x="533" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">小脑皮层</text>'
+  + '<rect x="462" y="92" width="142" height="58" rx="10" fill="#fff" stroke="' + (p || a ? '#2563eb' : '#cbd5e1') + '" stroke-width="2"/>'
+  + '<text x="533" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">颗粒细胞 → 平行纤维</text>'
+  + '<text x="533" y="136" text-anchor="middle" font-size="10.5" fill="#475569">铺满计划 ＋ 实际信息</text>'
+
+  + '<rect x="462" y="196" width="142" height="66" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>'
+  + '<text x="533" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">Purkinje 细胞</text>'
+  + '<text x="533" y="245" text-anchor="middle" font-size="10.5" fill="#6b21a8">汇总比较 · GABA (−)</text>'
+
+  + '<rect x="462" y="302" width="142" height="58" rx="10" fill="#fff" stroke="#475569" stroke-width="2"/>'
+  + '<text x="533" y="327" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">深部核 DCN</text>'
+  + '<text x="533" y="346" text-anchor="middle" font-size="10.5" fill="#475569">上小脑脚 → 输出纠错</text>'
+
+  // Lines
+  + '<path class="' + (p ? 'flow-line' : '') + '" d="M186,60 L224,60" fill="none" stroke="#2563eb" stroke-width="' + (p ? '3.5' : '1.5') + '" opacity="' + (p ? '1' : '0.35') + '" marker-end="url(#iB)"/>'
+  + '<path class="' + (p ? 'flow-line' : '') + '" d="M393,60 L458,112" fill="none" stroke="#2563eb" stroke-width="' + (p ? '3.5' : '1.5') + '" opacity="' + (p ? '1' : '0.35') + '" marker-end="url(#iB)"/>'
+
+  + '<path class="' + (t ? 'flow-line' : '') + '" d="M186,86 L224,185" fill="none" stroke="#dc2626" stroke-width="' + (t ? '3.5' : '1.5') + '" opacity="' + (t ? '1' : '0.35') + '" marker-end="url(#iR)"/>'
+  + '<path class="' + (t ? 'flow-line' : '') + '" d="M186,310 L224,225" fill="none" stroke="#dc2626" stroke-width="' + (t ? '2.5' : '1.2') + '" stroke-dasharray="4 4" opacity="' + (t ? '0.9' : '0.25') + '" marker-end="url(#iR)"/>'
+  + '<path class="' + (t ? 'flow-line' : '') + '" d="M393,210 L458,225" fill="none" stroke="#dc2626" stroke-width="' + (t ? '3.5' : '1.5') + '" opacity="' + (t ? '1' : '0.35') + '" marker-end="url(#iR)"/>'
+
+  + '<path class="' + (a ? 'flow-line' : '') + '" d="M186,342 L224,342" fill="none" stroke="#0f766e" stroke-width="' + (a ? '3.5' : '1.5') + '" opacity="' + (a ? '1' : '0.35') + '" marker-end="url(#iT)"/>'
+  + '<path class="' + (a ? 'flow-line' : '') + '" d="M393,342 C430,342 426,138 458,132" fill="none" stroke="#0f766e" stroke-width="' + (a ? '3.5' : '1.5') + '" opacity="' + (a ? '1' : '0.35') + '" marker-end="url(#iT)"/>'
+
+  // Internal Cortical links
+  + '<path d="M533,150 L533,192" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#iB)"/>'
+  + '<path d="M533,262 L533,298" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#iR)"/>'
+  + '</svg>';
+  document.getElementById("t1-svg-wrap").innerHTML = svg;
+}
+
+function renderT1CrossingSvg() {
+  var svg = ''
+  + '<svg viewBox="0 0 640 430" role="img" aria-label="小脑双重交叉导致同侧症状示意图">'
+  + '<defs>'
+  + '  <marker id="cP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed"/></marker>'
+  + '  <marker id="cB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563eb"/></marker>'
+  + '</defs>'
+  + '<line x1="320" y1="16" x2="320" y2="414" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>'
+  + '<text x="160" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">左侧 LEFT</text>'
+  + '<text x="480" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">右侧 RIGHT</text>'
+
+  // Left Motor Cortex & VL Thalamus
+  + '<rect x="55" y="48" width="210" height="52" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>'
+  + '<text x="160" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">左侧运动皮层 Left Motor Cortex</text>'
+  + '<text x="160" y="89" text-anchor="middle" font-size="10.8" fill="#1d4ed8">控制右侧肢体（对侧）</text>'
+
+  + '<rect x="70" y="132" width="180" height="44" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>'
+  + '<text x="160" y="158" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">左侧丘脑 VL 核</text>'
+
+  // Right Cerebellum
+  + '<rect x="385" y="198" width="200" height="62" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>'
+  + '<text x="485" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">右侧小脑（若受损）</text>'
+  + '<text x="485" y="244" text-anchor="middle" font-size="11" fill="#b91c1c">Right Cerebellum Lesion</text>'
+
+  // Right Limb
+  + '<rect x="385" y="348" width="200" height="54" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>'
+  + '<text x="485" y="372" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">右侧肢体出现共济失调！</text>'
+  + '<text x="485" y="390" text-anchor="middle" font-size="11" fill="#b91c1c">Ipsilateral（同侧）症状</text>'
+
+  // Crossing #1: Right Cerebellum -> Superior Peduncle -> Left VL -> Left Cortex
+  + '<path class="flow-line" d="M385,222 C330,222 300,158 254,154" fill="none" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#cP)"/>'
+  + '<path class="flow-line" d="M160,132 L160,104" fill="none" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#cP)"/>'
+  + '<rect x="250" y="182" width="140" height="24" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>'
+  + '<text x="320" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">第 1 次交叉：上小脑脚</text>'
+
+  // Crossing #2: Left Motor Cortex -> Medullary Pyramids -> Right Limb
+  + '<path class="flow-line" d="M110,100 C85,240 250,285 320,304 C370,318 440,324 465,345" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#cB)"/>'
+  + '<rect x="242" y="294" width="156" height="24" rx="8" fill="#eff6ff" stroke="#2563eb"/>'
+  + '<text x="320" y="310" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">第 2 次交叉：延髓锥体交叉</text>'
+  + '</svg>';
+  document.getElementById("t1-svg-wrap").innerHTML = svg;
+}
+
+function renderT1Detail(d, showAnalogyBtn) {
+  var html = ''
+    + '<span class="detail-tag" style="background:' + d.color + ';">' + d.badge + '</span>'
+    + '<h3 class="detail-title">' + d.title + '</h3>'
+    + '<p class="detail-en">' + d.en + '</p>'
+    + '<div class="info-grid">'
+    + '  <div class="info-row"><b>📥 输入来源 Input：</b>' + d.input + '<span class="en-sub">' + d.inputEn + '</span></div>'
+    + '  <div class="info-row"><b>🏛️ 经过核团 / 纤维：</b>' + d.nucleus + '</div>'
+    + '  <div class="info-row"><b>📤 输出去向 Output：</b>' + d.output + '<span class="en-sub">' + d.outputEn + '</span></div>'
+    + '  <div class="info-row"><b>🎯 核心功能 Function：</b>' + d.func + '<span class="en-sub">' + d.funcEn + '</span></div>'
+    + '</div>'
+    + '<div class="mnemonic-box"><strong>💡 速记口诀：</strong>' + d.mnemonic + '</div>'
+    + '<div class="trap-box"><strong>⚠️ 考场易错点：</strong>' + d.trap + '</div>';
+  if (showAnalogyBtn) {
+    html += '<div style="margin-top:10px;"><button class="chip-btn" style="min-height:40px;font-size:12.5px;" onclick="toggleAnalogy()">🏀 展开 / 收起「练投篮」大白话串讲（课本辅助理解）</button></div>'
+      + '<div id="t1-analogy-box" class="analogy-box' + (t1State.analogyOpen ? ' open' : '') + '">'
+      + '<strong>🏀 把小脑想成练投篮的「质检站」：</strong><br>'
+      + '1) <b>出手前（计划线）</b>：大脑皮层发令同时抄一份计划给<b>脑桥核 → 中脚 → 苔藓/平行纤维</b>。<br>'
+      + '2) <b>出手中（实际线）</b>：肌梭与前庭经<b>下脚 → 苔藓/平行纤维</b>实时汇报手臂位置，小脑边投边经<b>深部核 → 上脚</b>微调（实时纠错）。<br>'
+      + '3) <b>球偏左没进（教学线）</b>：<b>下橄榄核 → 下脚 → 攀缘纤维</b>给 Purkinje 一记「错了！」，调弱出错时的平行纤维突触（LTD 运动学习）。'
+      + '</div>';
+  }
+  var panel = document.getElementById("t1-detail");
+  panel.style.borderColor = d.color;
+  panel.innerHTML = html;
+}
+
+function renderT1CrossingDetail() {
+  var panel = document.getElementById("t1-detail");
+  panel.style.borderColor = "#7c3aed";
+  panel.innerHTML = ''
+    + '<span class="detail-tag" style="background:#7c3aed;">课本补充 · 帮助理解</span>'
+    + '<h3 class="detail-title">为什么小脑坏了，症状出现在「同侧」身体？</h3>'
+    + '<p class="detail-en">Double Crossing = Ipsilateral Cerebellar Control</p>'
+    + '<div class="info-grid">'
+    + '  <div class="info-row"><b>① 第一次交叉（上行）：</b>右侧小脑深部核的输出，经<strong>上小脑脚（superior cerebellar peduncle）</strong>越过中线，送到<strong>左侧</strong>丘脑 VL 与<strong>左侧</strong>运动皮层。</div>'
+    + '  <div class="info-row"><b>② 第二次交叉（下行）：</b>左侧运动皮层发出的皮质脊髓束，在<strong>延髓锥体交叉（pyramidal decussation）</strong>再交叉回<strong>右侧</strong>脊髓，支配右侧肢体。</div>'
+    + '  <div class="info-row"><b>③ 结论：</b>交叉两次等于没交叉！所以<strong>一侧小脑管的是同侧（ipsilateral）身体</strong>（对比大脑皮层或内囊 UMN 损伤是对侧症状）。</div>'
+    + '</div>'
+    + '<div class="trap-box"><strong>📌 2026 课件衔接（p.18）：</strong>课件原句写 <em>Cerebrocerebellum projects to the cortex via the VL complex of the thalamus, which controls contralateral musculature.</em> 结合双交叉就能一眼看懂：小脑先跨去管对侧皮层，对侧皮层又跨回来管原侧肌肉！</div>';
+}
+
+// ==================== TAB 2: 3 LAYERS & PURKINJE BRAKE ====================
+var t2State = { cell: "purkinje", cf: false, dmg: false };
+
+var CELL_DATA = {
+  purkinje: {
+    color: "#dc2626",
+    badge: "2026 复习课 SAQ 3 原题（6 分）· 2021 Q4f",
+    title: "浦肯野细胞 · Purkinje Neuron",
+    en: "Amongst the largest neurons in the brain · GABAergic & Inhibitory",
+    layer: "胞体排成一排在<strong>浦肯野细胞层（Purkinje cell layer）</strong>；巨大的扇形树突（带大量树突棘 spines）伸入<strong>分子层（Molecular layer）</strong>。",
+    conn: "<strong>输入：</strong>平行纤维（颗粒细胞轴突，间接转达苔藓纤维信息）＋ 来自下橄榄核的攀缘纤维。<br><strong>输出：</strong>唯一离开小脑皮层的神经元，<strong>抑制性（GABAergic）</strong>投射到<strong>深部核团（DCN）</strong>。",
+    func: "通过<strong>抑制（via inhibition）</strong>精细调节运动输出（<em>modulation of movement via inhibition</em>）。",
+    trap: "2026 复习课 SAQ 3 评分点把输入并列写为 <em>granule cells, mossy fibres, climbing fibres</em> [2 分]；考试建议写全 <code>mossy fibres (via granule cells and their parallel fibres) and climbing fibres</code>，既严密又稳拿 2 分！"
+  },
+  granule: {
+    color: "#2563eb",
+    badge: "全脑数量最多！>50% · 2021 Q4g",
+    title: "颗粒细胞与平行纤维 · Granule Cells &amp; Parallel Fibres",
+    en: "Granule cells (>50% of brain neurons) → axons are Parallel Fibres (+)",
+    layer: "胞体挤满<strong>内颗粒层（Inner granule layer）</strong>；轴突往上进入<strong>分子层</strong>后 T 形分叉横走，就是<strong>平行纤维</strong>。",
+    conn: "<strong>起点 Origin：</strong>颗粒细胞（granule cells）[1 分]。<br><strong>终点 Target：</strong>分子层中 Purkinje 细胞的树突（Purkinje cell dendrites）[1 分]。",
+    func: "<strong>兴奋性（excitatory, +）</strong>；每颗 Purkinje 可接约 20 万根平行纤维（课本补充），把苔藓纤维带来的计划与感觉铺满皮层。",
+    trap: "<strong>平行纤维不是外来纤维！</strong>它就是小脑本地颗粒细胞自己的轴突（axons of granule cells）。"
+  },
+  mossy: {
+    color: "#0f766e",
+    badge: "2021 Q4h 原题（6 分）",
+    title: "苔藓纤维 · Mossy Fibres",
+    en: "Origin: Spinal cord & brainstem → Target: Granule cell dendrites (+)",
+    layer: "从白质进入<strong>内颗粒层</strong>，在颗粒细胞树突上形成<strong>兴奋性突触</strong>（同时分出兴奋侧支给深部核）。",
+    conn: "<strong>起自 Origin：</strong>脊髓 [1] 和脑干核团（含脑桥核、前庭核）[1]。<br><strong>携带：</strong>来自外周的感觉信息 [2]（及经脑桥核的大脑皮层计划信息）。<br><strong>终止于：</strong>颗粒细胞树突（excitatory synapses on dendrites of granule cells）[2]。",
+    func: "<strong>兴奋性（+）</strong>；必须「绕道」颗粒细胞 → 平行纤维，才间接影响 Purkinje 细胞。",
+    trap: "<strong>苔藓纤维不直接接 Purkinje 细胞！</strong>必须先接颗粒细胞（granule cells）。"
+  },
+  climbing: {
+    color: "#d97706",
+    badge: "1 对 1 强力缠绕 · Error / Teaching",
+    title: "攀缘纤维 · Climbing Fibres",
+    en: "Origin: Inferior olivary nucleus → Wrap around Purkinje cell (+)",
+    layer: "从白质直上，像藤蔓一样直接<strong>缠绕</strong>在 Purkinje 细胞的胞体与近端树突上。",
+    conn: "<strong>起自 Origin：</strong>延髓<strong>下橄榄核（inferior olivary nucleus）</strong>。<br><strong>携带：</strong>躯体感觉、视觉或大脑皮层信息（somatosensory, visual or cerebral cortical information）。",
+    func: "<strong>兴奋性（+）</strong>；每颗 Purkinje 只收 <strong>1 根</strong>攀缘纤维，但力量极大，传递「出错了」的教学信号驱动运动学习（课本补充）。",
+    trap: "2021 Q4f 官方评分点曾简写为「from cortex and brainstem」，因为下橄榄核就在延髓（脑干），答题把「inferior olive (brainstem)」写全最稳！"
+  },
+  dcn: {
+    color: "#7c3aed",
+    badge: "小脑的唯一出口 · 2021 Q4b",
+    title: "小脑深部核 · Deep Cerebellar Nuclei (DCN)",
+    en: "Fastigial · Interposed · Dentate — Output Projection Neurons",
+    layer: "埋藏在小脑皮层下方的<strong>白质（White matter）</strong>深处（从内到外：顶核 → 中间核 → 齿状核）。",
+    conn: "<strong>输入：</strong>接收 Purkinje 细胞的<strong>抑制性（− GABA）</strong>输入，以及苔藓/攀缘纤维的<strong>兴奋性（+）</strong>侧支。<br><strong>输出：</strong>经<strong>上小脑脚</strong>送往丘脑 VL 与运动皮层（及脑干）。",
+    func: "装着小脑的<strong>输出投射神经元（output projection neurons）</strong>，把被 Purkinje 刹车精雕后的纠错信号送出小脑。",
+    trap: "记忆：白质（white matter）位于三层皮层下方，<strong>白质不是小脑皮层的第四层！</strong>"
+  },
+  other: {
+    color: "#64748b",
+    badge: "⚪ 了解认名即可 · Optional",
+    title: "其他皮层中间神经元：篮状、星形、Golgi 细胞",
+    en: "Basket cells · Stellate cells · Golgi cells",
+    layer: "星形细胞（stellate）与篮状细胞（basket）位于分子层；高尔基细胞（Golgi）位于内颗粒层。",
+    conn: "均为局部抑制性中间神经元，帮助精细修剪皮层内信号时空范围。",
+    func: "2026 课件仅在细胞总图列出名称，考试认得这三个英文名字即可，不必深背。",
+    trap: "答题写核心细胞优先写 <strong>Purkinje cells</strong> 和 <strong>Granule cells</strong>。"
+  }
+};
+
+function selectCell(c) {
+  t2State.cell = c;
+  var keys = ["purkinje", "granule", "mossy", "climbing", "dcn", "other"];
+  for (var i = 0; i < keys.length; i++) {
+    var b = document.getElementById("cbtn-" + keys[i]);
+    if (b) b.className = "chip-btn" + (keys[i] === c ? " active" : "");
+  }
+  renderT2Svg(c);
+  var d = CELL_DATA[c];
+  var panel = document.getElementById("t2-detail");
+  panel.style.borderColor = d.color;
+  panel.innerHTML = ''
+    + '<span class="detail-tag" style="background:' + d.color + ';">' + d.badge + '</span>'
+    + '<h3 class="detail-title">' + d.title + '</h3>'
+    + '<p class="detail-en">' + d.en + '</p>'
+    + '<div class="info-grid">'
+    + '  <div class="info-row"><b>📍 所在层次 Location：</b>' + d.layer + '</div>'
+    + '  <div class="info-row"><b>🔗 连接方向 Connections：</b>' + d.conn + '</div>'
+    + '  <div class="info-row"><b>⚙️ 核心功能 Function：</b>' + d.func + '</div>'
+    + '</div>'
+    + '<div class="trap-box"><strong>⚠️ 考场得分提醒：</strong>' + d.trap + '</div>';
+}
+
+function renderT2Svg(c) {
+  var isPk = c === "purkinje", isGr = c === "granule", isMo = c === "mossy", isCl = c === "climbing", isDcn = c === "dcn", isO = c === "other";
+  var svg = ''
+  + '<svg viewBox="0 0 640 400" role="img" aria-label="小脑皮层三层与三种纤维环路图">'
+  + '<defs>'
+  + '  <marker id="t2R" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#dc2626"/></marker>'
+  + '  <marker id="t2B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563eb"/></marker>'
+  + '  <marker id="t2T" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0f766e"/></marker>'
+  + '  <marker id="t2A" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker>'
+  + '</defs>'
+  // 3 Layers + White Matter
+  + '<rect x="14" y="10" width="612" height="118" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>'
+  + '<text x="26" y="30" font-size="12" font-weight="800" fill="#1e3a8a">① 分子层 Molecular Layer</text>'
+  + '<text x="26" y="46" font-size="10.5" fill="#3b82f6">平行纤维 ＋ Purkinje 扇形树突</text>'
+
+  + '<rect x="14" y="132" width="612" height="54" rx="10" fill="#fef2f2" stroke="#fecaca"/>'
+  + '<text x="26" y="155" font-size="12" font-weight="800" fill="#991b1b">② Purkinje 细胞层</text>'
+  + '<text x="26" y="172" font-size="10.5" fill="#dc2626">单排大胞体 Single row</text>'
+
+  + '<rect x="14" y="190" width="612" height="96" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>'
+  + '<text x="26" y="212" font-size="12" font-weight="800" fill="#115e59">③ 内颗粒层 Inner Granule Layer</text>'
+  + '<text x="26" y="229" font-size="10.5" fill="#0f766e">挤满颗粒细胞（&gt;50% 脑内神经元）</text>'
+
+  + '<rect x="14" y="292" width="612" height="98" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>'
+  + '<text x="26" y="313" font-size="12" font-weight="800" fill="#475569">白质 White Matter（⚠️ 不算第四层！）</text>'
+
+  // Parallel Fibres (T-shaped from granule cell)
+  + '<g class="svg-click" onclick="selectCell(\'granule\')" opacity="' + (isGr || isPk ? '1' : '0.45') + '">'
+  + '  <circle cx="240" cy="246" r="13" fill="#2563eb" stroke="#1e3a8a" stroke-width="' + (isGr ? '3' : '1.5') + '"/>'
+  + '  <text x="240" y="250" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Gr</text>'
+  + '  <text x="240" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">颗粒细胞</text>'
+  + '  <path class="' + (isGr ? 'flow-line' : '') + '" d="M240,233 L240,66" fill="none" stroke="#2563eb" stroke-width="' + (isGr ? '3.5' : '2.2') + '"/>'
+  + '  <path class="' + (isGr ? 'flow-line' : '') + '" d="M165,66 L545,66" fill="none" stroke="#2563eb" stroke-width="' + (isGr ? '3.8' : '2.4') + '" marker-end="url(#t2B)"/>'
+  + '  <path d="M195,88 L525,88" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 3"/>'
+  + '  <text x="530" y="57" text-anchor="end" font-size="11.5" font-weight="800" fill="#1d4ed8">平行纤维 Parallel Fibres (+)</text>'
+  + '</g>'
+
+  // Purkinje Cell (Fan Dendrites + Soma + Inhibitory Axon to DCN)
+  + '<g class="svg-click" onclick="selectCell(\'purkinje\')" opacity="' + (isPk || isCl || isDcn ? '1' : '0.55') + '">'
+  + '  <path d="M385,142 L385,105 M385,105 L345,45 M385,105 L385,32 M385,105 L428,45 M362,72 L332,58 M408,72 L442,58 M385,68 L366,34 M385,68 L406,34" fill="none" stroke="#dc2626" stroke-width="' + (isPk ? '4' : '2.6') + '" stroke-linecap="round"/>'
+  + '  <ellipse cx="385" cy="158" rx="18" ry="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="' + (isPk ? '3.2' : '1.6') + '"/>'
+  + '  <text x="385" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Pk</text>'
+  + '  <text x="458" y="162" font-size="11.5" font-weight="800" fill="#991b1b">Purkinje 胞体</text>'
+  + '  <path class="' + (isPk || isDcn ? 'flow-line' : '') + '" d="M385,174 L385,320" fill="none" stroke="#dc2626" stroke-width="' + (isPk ? '3.8' : '2.5') + '" marker-end="url(#t2R)"/>'
+  + '  <rect x="394" y="254" width="110" height="22" rx="6" fill="#fef2f2" stroke="#dc2626"/>'
+  + '  <text x="449" y="269" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">− GABA 抑制刹车</text>'
+  + '</g>'
+
+  // Mossy Fibre -> Granule + Collateral to DCN
+  + '<g class="svg-click" onclick="selectCell(\'mossy\')" opacity="' + (isMo || isGr ? '1' : '0.45') + '">'
+  + '  <path class="' + (isMo ? 'flow-line' : '') + '" d="M90,375 C130,335 190,285 228,255" fill="none" stroke="#0f766e" stroke-width="' + (isMo ? '3.8' : '2.4') + '" marker-end="url(#t2T)"/>'
+  + '  <path d="M148,325 C215,342 270,348 318,348" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#t2T)"/>'
+  + '  <text x="26" y="368" font-size="11.5" font-weight="800" fill="#0f766e">苔藓纤维 Mossy (+)</text>'
+  + '  <text x="26" y="383" font-size="10" fill="#115e59">脊髓/脑干 → 颗粒细胞</text>'
+  + '  <text x="242" y="362" font-size="10" font-weight="700" fill="#0f766e">兴奋侧支 (+)</text>'
+  + '</g>'
+
+  // Climbing Fibre -> Wraps Purkinje + Collateral to DCN
+  + '<g class="svg-click" onclick="selectCell(\'climbing\')" opacity="' + (isCl || isPk ? '1' : '0.45') + '">'
+  + '  <path class="' + (isCl ? 'flow-line' : '') + '" d="M555,375 C540,295 450,235 403,166 C392,150 375,134 396,105" fill="none" stroke="#d97706" stroke-width="' + (isCl ? '3.8' : '2.4') + '" marker-end="url(#t2A)"/>'
+  + '  <path d="M535,332 C495,340 468,346 448,348" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#t2A)"/>'
+  + '  <text x="615" y="368" text-anchor="end" font-size="11.5" font-weight="800" fill="#b45309">攀缘纤维 Climbing (+)</text>'
+  + '  <text x="615" y="383" text-anchor="end" font-size="10" fill="#92400e">下橄榄核 → 1对1直缠 Purkinje</text>'
+  + '</g>'
+
+  // Deep Cerebellar Nuclei
+  + '<g class="svg-click" onclick="selectCell(\'dcn\')">'
+  + '  <rect x="322" y="324" width="124" height="52" rx="12" fill="' + (isDcn ? '#7c3aed' : '#ede9fe') + '" stroke="#6d28d9" stroke-width="' + (isDcn ? '3' : '2') + '"/>'
+  + '  <text x="384" y="346" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isDcn ? '#fff' : '#4c1d95') + '">深部核 DCN</text>'
+  + '  <text x="384" y="364" text-anchor="middle" font-size="10.2" fill="' + (isDcn ? '#ede9fe' : '#6d28d9') + '">→ 上脚 → 丘脑/皮层</text>'
+  + '</g>'
+
+  // Optional interneurons
+  + '<g class="svg-click" onclick="selectCell(\'other\')" opacity="' + (isO ? '1' : '0.45') + '">'
+  + '  <circle cx="535" cy="108" r="9" fill="#64748b"/>'
+  + '  <text x="550" y="112" font-size="10" font-weight="700" fill="#475569">星形/篮状</text>'
+  + '  <circle cx="152" cy="252" r="9" fill="#64748b"/>'
+  + '  <text x="166" y="256" font-size="10" font-weight="700" fill="#475569">Golgi</text>'
+  + '</g>'
+  + '</svg>';
+  document.getElementById("t2-svg-wrap").innerHTML = svg;
+}
+
+function updateBrakeSim() {
+  var mossy = parseInt(document.getElementById("sl-mossy").value, 10);
+  var weight = parseInt(document.getElementById("sl-weight").value, 10);
+  document.getElementById("val-mossy").textContent = mossy + "%";
+  document.getElementById("val-weight").textContent = weight + "%";
+  var st = computeBrakeState(mossy, weight, t2State.cf, t2State.dmg);
+  document.getElementById("m-pk-val").textContent = st.purkinjeRate + "%";
+  document.getElementById("m-pk-bar").style.width = st.purkinjeRate + "%";
+  document.getElementById("m-dcn-val").textContent = st.dcnOut + "%";
+  document.getElementById("m-dcn-bar").style.width = st.dcnOut + "%";
+  document.getElementById("m-state-tag").textContent = st.tag;
+  document.getElementById("m-state-desc").textContent = st.desc;
+  document.getElementById("btn-cf").className = "chip-btn" + (t2State.cf ? " active-amber" : "");
+  document.getElementById("btn-dmg").className = "chip-btn" + (t2State.dmg ? " active-red" : "");
+}
+
+function toggleCF() {
+  t2State.cf = !t2State.cf;
+  updateBrakeSim();
+}
+
+function togglePurkinjeDmg() {
+  t2State.dmg = !t2State.dmg;
+  updateBrakeSim();
+}
+
+function applyBrakePreset(p) {
+  t2State.cf = false;
+  t2State.dmg = false;
+  if (p === "normal") {
+    document.getElementById("sl-mossy").value = 50;
+    document.getElementById("sl-weight").value = 100;
+  } else if (p === "high_brake") {
+    document.getElementById("sl-mossy").value = 95;
+    document.getElementById("sl-weight").value = 100;
+  } else if (p === "release") {
+    document.getElementById("sl-mossy").value = 10;
+    document.getElementById("sl-weight").value = 100;
+  } else if (p === "ltd") {
+    document.getElementById("sl-mossy").value = 50;
+    document.getElementById("sl-weight").value = 45;
+  } else if (p === "lesion") {
+    document.getElementById("sl-mossy").value = 50;
+    document.getElementById("sl-weight").value = 100;
+    t2State.dmg = true;
+  }
+  updateBrakeSim();
+}
+
+// ==================== TAB 3: WRIST RECORDING & MONKEY VOR ====================
+var wristMode = "rest";
+var vorStage = "normal";
+
+function setWrist(m) {
+  wristMode = m;
+  document.getElementById("wbtn-rest").className = "chip-btn" + (m === "rest" ? " active" : "");
+  document.getElementById("wbtn-flex").className = "chip-btn" + (m === "flex" ? " active-blue" : "");
+  document.getElementById("wbtn-extend").className = "chip-btn" + (m === "extend" ? " active-teal" : "");
+
+  var angle = m === "rest" ? 0 : (m === "flex" ? -34 : 30);
+  var pkSpikes = m === "rest"
+    ? [30,62,94,126,158,190,222,254,286,318,350,382]
+    : (m === "flex"
+      ? [25,40,54,68,82,96,110,126,142,165,240,295,345,385]
+      : [35,88,140,210,226,242,256,270,284,298,312,328,346,372]);
+  var dcnSpikes = m === "rest"
+    ? [38,76,114,152,190,228,266,304,342,380]
+    : (m === "flex"
+      ? [45,105,170,192,210,226,240,254,268,284,302,326,360]
+      : [26,42,56,70,84,98,112,128,150,215,280,340,382]);
+
+  function drawRaster(arr, y, color) {
+    var out = '<line x1="20" y1="' + (y + 18) + '" x2="410" y2="' + (y + 18) + '" stroke="#e2e8f0" stroke-width="1.5"/>';
+    for (var i = 0; i < arr.length; i++) {
+      out += '<line x1="' + arr[i] + '" y1="' + y + '" x2="' + arr[i] + '" y2="' + (y + 22) + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    return out;
+  }
+
+  var svg = ''
+    + '<svg viewBox="0 0 430 270" role="img" aria-label="腕关节运动与小脑放电记录">'
+    + '<rect x="14" y="12" width="402" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>'
+    + '<text x="26" y="32" font-size="12" font-weight="800" fill="#334155">手腕姿势示意图：' + (m === "rest" ? "静止 Rest" : (m === "flex" ? "屈腕 Flexion" : "伸腕 Extension")) + '</text>'
+    // Forearm
+    + '<rect x="55" y="54" width="150" height="24" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>'
+    + '<circle cx="205" cy="66" r="10" fill="#7c3aed"/>'
+    // Hand rotating around (205,66)
+    + '<g transform="rotate(' + angle + ' 205 66)">'
+    + '  <rect x="205" y="53" width="96" height="26" rx="11" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>'
+    + '  <text x="253" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">手掌 Hand</text>'
+    + '</g>'
+    // Spike traces
+    + '<text x="20" y="132" font-size="11.5" font-weight="800" fill="#dc2626">Purkinje 细胞放电（Spikes）</text>'
+    + drawRaster(pkSpikes, 140, "#dc2626")
+    + '<text x="20" y="196" font-size="11.5" font-weight="800" fill="#2563eb">深部核 DCN 细胞放电（Spikes）</text>'
+    + drawRaster(dcnSpikes, 204, "#2563eb")
+    + '<text x="215" y="256" text-anchor="middle" font-size="11" fill="#64748b">时间轴 Time →（注意 Purkinje 密时 DCN 疏，反之亦然）</text>'
+    + '</svg>';
+
+  document.getElementById("wrist-svg-wrap").innerHTML = svg;
+  var msg = m === "rest"
+    ? "<b>静止基线：</b>手腕不动时，Purkinje 细胞与深部核细胞都在稳定持续地自发放电（tonic firing）。"
+    : "<b>动作调制（实时纠错）：</b>手腕" + (m === "flex" ? "屈曲" : "伸展") + "瞬间，Purkinje 与深部核的放电疏密立刻随动作实时起伏——证明小脑在动作<b>进行中</b>就持续处理运动误差！";
+  document.getElementById("wrist-desc").innerHTML = msg
+    + '<span class="en-sub">Wrist movements modulate the activity of Purkinje cells and cells of the deep cerebellar nuclei → real-time error correction.</span>';
+}
+
+function setVorStage(st) {
+  vorStage = st;
+  document.getElementById("vbtn-normal").className = "chip-btn" + (st === "normal" ? " active-teal" : "");
+  document.getElementById("vbtn-initial").className = "chip-btn" + (st === "glasses_initial" ? " active-red" : "");
+  document.getElementById("vbtn-learned").className = "chip-btn" + (st === "glasses_learned" ? " active-blue" : "");
+  document.getElementById("vbtn-lesion").className = "chip-btn" + (st === "lesion" ? " active-amber" : "");
+  renderVor();
+}
+
+function renderVor() {
+  var headDeg = parseInt(document.getElementById("sl-head").value, 10);
+  var dirText = headDeg === 0 ? "正前方" : (headDeg > 0 ? "向右转" : "向左转");
+  document.getElementById("val-head").textContent = (headDeg > 0 ? "+" : "") + headDeg + "°（" + dirText + "）";
+  var v = computeVorState(vorStage, headDeg);
+  var hasGlasses = vorStage !== "normal";
+  var gazeWorldDeg = headDeg + v.actualEyeDeg;
+  var targetWorldDeg = headDeg + v.requiredEyeDeg;
+  // Visual offset of gaze ray at target wall
+  var slipPx = (v.actualEyeDeg - v.requiredEyeDeg) * 2.2;
+
+  var svg = ''
+    + '<svg viewBox="0 0 460 250" role="img" aria-label="猴子前庭眼反射 VOR 模拟器">'
+    // Target wall at top
+    + '<rect x="30" y="14" width="400" height="28" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>'
+    + '<circle cx="230" cy="28" r="8" fill="#16a34a"/>'
+    + '<text x="230" y="32" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">★</text>'
+    + '<text x="42" y="32" font-size="10.5" font-weight="700" fill="#475569">凝视目标 Target</text>'
+    + '<text x="418" y="32" text-anchor="end" font-size="10.5" font-weight="700" fill="' + (v.steady ? '#15803d' : '#b91c1c') + '">' + (v.steady ? '物像稳定 Steady' : '滑像误差 Slip!') + '</text>'
+
+    // Gaze line from monkey center to target wall
+    + '<line x1="230" y1="158" x2="' + (230 + slipPx).toFixed(1) + '" y2="42" stroke="' + (v.steady ? '#16a34a' : '#dc2626') + '" stroke-width="3" stroke-dasharray="6 4"/>'
+    + '<circle cx="' + (230 + slipPx).toFixed(1) + '" cy="42" r="5.5" fill="' + (v.steady ? '#16a34a' : '#dc2626') + '"/>'
+
+    // Monkey Head rotating by headDeg around (230,168)
+    + '<g transform="rotate(' + headDeg + ' 230 168)">'
+    + '  <circle cx="176" cy="168" r="14" fill="#d6b48c" stroke="#92400e" stroke-width="1.8"/>'
+    + '  <circle cx="284" cy="168" r="14" fill="#d6b48c" stroke="#92400e" stroke-width="1.8"/>'
+    + '  <ellipse cx="230" cy="172" rx="52" ry="46" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>'
+    // Left & Right eyeballs counter-rotating by actualEyeDeg
+    + '  <g transform="translate(208,146) rotate(' + v.actualEyeDeg + ')">'
+    + '    <circle cx="0" cy="0" r="12" fill="#fff" stroke="#334155" stroke-width="1.8"/>'
+    + '    <circle cx="0" cy="-6" r="5" fill="#0f172a"/>'
+    + '  </g>'
+    + '  <g transform="translate(252,146) rotate(' + v.actualEyeDeg + ')">'
+    + '    <circle cx="0" cy="0" r="12" fill="#fff" stroke="#334155" stroke-width="1.8"/>'
+    + '    <circle cx="0" cy="-6" r="5" fill="#0f172a"/>'
+    + '  </g>'
+    + (hasGlasses
+      ? '  <rect x="190" y="122" width="36" height="10" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>'
+      + '  <rect x="234" y="122" width="36" height="10" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>'
+      + '  <line x1="226" y1="127" x2="234" y2="127" stroke="#1d4ed8" stroke-width="2"/>'
+      + '  <text x="230" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">0.5× 缩小镜 Minifying Glasses</text>'
+      : '')
+    + '  <text x="230" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">头转 ' + (headDeg > 0 ? '+' : '') + headDeg + '°</text>'
+    + '</g>'
+
+    // Bottom readout strip
+    + '<rect x="20" y="220" width="420" height="24" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>'
+    + '<text x="230" y="236" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e293b">'
+    + 'VOR 增益 Gain = ' + v.actualGain.toFixed(1) + ' ｜ 眼球实际反偏 ' + v.actualEyeDeg + '° ｜ 需要反偏 ' + v.requiredEyeDeg + '° ｜ 滑像误差 = ' + v.retinalSlip + '°'
+    + '</text>'
+    + '</svg>';
+
+  document.getElementById("vor-svg-wrap").innerHTML = svg;
+
+  var statusEl = document.getElementById("vor-status");
+  var descEl = document.getElementById("vor-desc");
+  statusEl.className = "status-banner " + (v.steady ? "status-ok" : "status-err");
+
+  if (vorStage === "normal") {
+    statusEl.textContent = "✅ 正常 VOR（Gain = 1.0）：头转多少，眼反方向转同样多，物像稳稳停在视网膜上！";
+    descEl.innerHTML = '<b>正常机制：</b>前庭眼反射（vestibulo-ocular reflex, VOR）让眼球向头的反方向转动同等角度。<span class="en-sub">The vestibulo-ocular reflex moves the eyes opposite to the head so that the image stays still on the retina.</span>';
+  } else if (vorStage === "glasses_initial") {
+    statusEl.textContent = v.steady ? "👆 请拖动上方「转头滑块」离开 0°，立刻看到眼球转过头！" : "🚨 VOR 失准（Out of Register）：戴上缩小镜后眼球转得太多，产生 " + v.retinalSlip + "° 视网膜滑像误差！";
+    descEl.innerHTML = '<b>刚戴缩小镜：</b>视野缩小一半，原本只需要反偏一半角度，但旧的 VOR 增益仍为 1.0 → 眼睛转过头了（eyes move too far）！攀缘纤维把「看不稳」的误差送进前庭小脑绒球（课本补充）。<span class="en-sub">When the monkey observes the world through minifying glasses, the eyes move too far.</span>';
+  } else if (vorStage === "glasses_learned") {
+    statusEl.textContent = "✅ 学习几小时后（VOR Gain Reset = 0.5）：小脑把增益调低，眼球转动距离重新对准！";
+    descEl.innerHTML = '<b>长期运动学习完成：</b>经过几小时适应，小脑重新校准了 VOR 增益，头一转眼球只反偏恰好合适的距离，物像再次稳住。<span class="en-sub">After learning (hours), the VOR gain is reset and the eyes move an appropriate distance in relation to head movement.</span>';
+  } else {
+    statusEl.textContent = v.steady ? "👆 请拖动「转头滑块」观察：小脑损伤的猴子增益永远卡在 1.0，学不会调低！" : "❌ 小脑损伤对照（Cerebellar Lesion）：学习再久也无法调低增益，始终存在 " + v.retinalSlip + "° 误差！";
+    descEl.innerHTML = '<b>因果铁证：</b>小脑受损的猴子无法完成这种增益重调，证明<strong>小脑负责长期运动学习</strong>。<span class="en-sub">A monkey with a cerebellar lesion cannot adjust the distance, so the cerebellum mediates long-term motor learning.</span>';
+  }
+}
+
+// ==================== TAB 4: ATAXIA & 2021 Q4 DRAWINGS ====================
+var ATAXIA_DATA = {
+  cerebro: {
+    color: "#2563eb",
+    badge: "外侧半球受损 · 课件 p.41",
+    title: "大脑小脑损伤 · Cerebrocerebellum Damage",
+    en: "Impaired planning & execution of highly skilled learned sequences",
+    normal: "正常功能：控制高度熟练动作、复杂时空动作序列的计划与执行（包括说话）。",
+    signs: "<strong>典型症状：</strong>高度熟练的习得动作序列受损，例如<strong>说话（speech）</strong>不连贯或<strong>弹奏乐器（playing a musical instrument）</strong>失调。",
+    signsEn: "Damage causes impairments in highly skilled sequences of learned movements, such as speech or playing a musical instrument.",
+    mnemonic: "口诀：「大脑：弹琴说话乱」。"
+  },
+  spino: {
+    color: "#0f766e",
+    badge: "蚓部 / 旁正中带受损 · 课件 p.39, p.42",
+    title: "脊髓小脑损伤 · Spinocerebellum Damage",
+    en: "Wide-based shuffling gait · Rapid alternating movements · Tremor",
+    normal: "正常功能：直接收脊髓输入，协调肢体肌肉运动（蚓部管近端、旁正中管远端）并实时纠错。",
+    signs: "<strong>三大表现：</strong>① <strong>宽基步态、小步拖沓</strong>（wide-based, shuffling gait）；② <strong>快速交替动作困难</strong>（如快速翻手掌，rapid alternating movements）；③ <strong>震颤（tremors）</strong>（因发现和纠正运动误差的机制坏了）。<br><strong>临床特例：</strong>长期酗酒导致<strong>前蚓部（anterior vermis）</strong>变性萎缩！",
+    signsEn: "Wide-based gait with small shuffling movements; difficulty performing rapid alternating movements; tremors due to disruption of error detection and correction.",
+    mnemonic: "口诀：「脊髓：走路宽、翻手难、手发抖」（区别于帕金森的静止性震颤！）。"
+  },
+  vestibulo: {
+    color: "#d97706",
+    badge: "绒球 / 小结受损 · 课件 p.43",
+    title: "前庭小脑损伤 · Vestibulocerebellum Damage",
+    en: "Impaired ability to stand upright and maintain gaze",
+    normal: "正常功能：收前庭输入，直接投射前庭核控制平衡、姿势和前庭眼反射。",
+    signs: "<strong>两大表现：</strong>① <strong>站不直</strong>（impaired ability to stand upright）；② <strong>眼睛盯不住一个方向</strong>（impaired ability to maintain the direction of gaze）。",
+    signsEn: "Damage results in impaired ability to stand upright and maintain the direction of gaze.",
+    mnemonic: "口诀：「前庭：站不稳、看不准」（注意走路步态属脊髓小脑，站立和凝视属前庭小脑！）。"
+  }
+};
+
+function selectAtaxia(k) {
+  document.getElementById("abtn-cerebro").className = "chip-btn" + (k === "cerebro" ? " active-blue" : "");
+  document.getElementById("abtn-spino").className = "chip-btn" + (k === "spino" ? " active-teal" : "");
+  document.getElementById("abtn-vestibulo").className = "chip-btn" + (k === "vestibulo" ? " active-amber" : "");
+  var d = ATAXIA_DATA[k];
+  var isC = k === "cerebro", isS = k === "spino", isV = k === "vestibulo";
+
+  var svg = ''
+    + '<svg viewBox="0 0 460 245" role="img" aria-label="小脑共济失调三区损伤定位图">'
+    + '<rect x="14" y="14" width="432" height="218" rx="16" fill="#fcfdff" stroke="#cbd5e1"/>'
+    + '<text x="230" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">红色脉冲区 ＝ 当前模拟受损部位（点击可切换）</text>'
+    + '<rect class="svg-click ' + (isC ? 'pulse' : '') + '" onclick="selectAtaxia(\'cerebro\')" x="32" y="56" width="118" height="106" rx="14" fill="' + (isC ? '#dc2626' : '#dbeafe') + '" stroke="' + (isC ? '#7f1d1d' : '#2563eb') + '" stroke-width="2.2"/>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'cerebro\')" x="91" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isC ? '#fff' : '#1e3a8a') + '">大脑小脑</text>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'cerebro\')" x="91" y="125" text-anchor="middle" font-size="10" fill="' + (isC ? '#fee2e2' : '#1d4ed8') + '">说话·弹乐器</text>'
+
+    + '<rect class="svg-click ' + (isC ? 'pulse' : '') + '" onclick="selectAtaxia(\'cerebro\')" x="310" y="56" width="118" height="106" rx="14" fill="' + (isC ? '#dc2626' : '#dbeafe') + '" stroke="' + (isC ? '#7f1d1d' : '#2563eb') + '" stroke-width="2.2"/>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'cerebro\')" x="369" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isC ? '#fff' : '#1e3a8a') + '">大脑小脑</text>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'cerebro\')" x="369" y="125" text-anchor="middle" font-size="10" fill="' + (isC ? '#fee2e2' : '#1d4ed8') + '">说话·弹乐器</text>'
+
+    + '<rect class="svg-click ' + (isS ? 'pulse' : '') + '" onclick="selectAtaxia(\'spino\')" x="158" y="56" width="144" height="106" rx="12" fill="' + (isS ? '#dc2626' : '#ccfbf1') + '" stroke="' + (isS ? '#7f1d1d' : '#0f766e') + '" stroke-width="2.2"/>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'spino\')" x="230" y="98" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (isS ? '#fff' : '#115e59') + '">脊髓小脑</text>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'spino\')" x="230" y="117" text-anchor="middle" font-size="10.2" fill="' + (isS ? '#fee2e2' : '#0f766e') + '">蚓部 ＋ 旁正中带</text>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'spino\')" x="230" y="136" text-anchor="middle" font-size="10" fill="' + (isS ? '#fef2f2' : '#0f766e') + '">宽基步态·交替难·震颤</text>'
+
+    + '<rect class="svg-click ' + (isV ? 'pulse' : '') + '" onclick="selectAtaxia(\'vestibulo\')" x="128" y="172" width="204" height="44" rx="12" fill="' + (isV ? '#dc2626' : '#fef3c7') + '" stroke="' + (isV ? '#7f1d1d' : '#d97706') + '" stroke-width="2.2"/>'
+    + '<text class="svg-click" onclick="selectAtaxia(\'vestibulo\')" x="230" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isV ? '#fff' : '#92400e') + '">前庭小脑（站不直 · 盯不住）</text>'
+    + '</svg>';
+  document.getElementById("ataxia-svg-wrap").innerHTML = svg;
+
+  var panel = document.getElementById("ataxia-detail");
+  panel.style.borderColor = d.color;
+  panel.innerHTML = ''
+    + '<span class="detail-tag" style="background:' + d.color + ';">' + d.badge + '</span>'
+    + '<h3 class="detail-title">' + d.title + '</h3>'
+    + '<p class="detail-en">' + d.en + '</p>'
+    + '<div class="info-grid">'
+    + '  <div class="info-row"><b>✅ 正常功能：</b>' + d.normal + '</div>'
+    + '  <div class="info-row"><b>🚨 损伤表现：</b>' + d.signs + '<span class="en-sub">' + d.signsEn + '</span></div>'
+    + '</div>'
+    + '<div class="mnemonic-box"><strong>💡 速记：</strong>' + d.mnemonic + '</div>';
+}
+
+function selectDrawing(key) {
+  document.getElementById("dbtn-q4a").className = "chip-btn" + (key === "q4a" ? " active" : "");
+  document.getElementById("dbtn-q4e").className = "chip-btn" + (key === "q4e" ? " active" : "");
+  document.getElementById("dbtn-q4f").className = "chip-btn" + (key === "q4f" ? " active" : "");
+  var svg = "", title = "", steps = [];
+  if (key === "q4a") {
+    title = "2021 Q4a：小脑三分区摊平简图（图 2 分 ＋ 描述 4 分）";
+    svg = '<svg viewBox="0 0 460 250">'
+      + '<rect x="16" y="16" width="428" height="218" rx="12" fill="#fff" stroke="#cbd5e1"/>'
+      + '<path d="M55,60 C110,32 350,32 405,60 C432,95 426,155 395,172 C340,188 120,188 65,172 C34,155 28,95 55,60 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>'
+      + '<line x1="205" y1="39" x2="205" y2="184" stroke="#0f766e" stroke-width="2"/>'
+      + '<line x1="255" y1="39" x2="255" y2="184" stroke="#0f766e" stroke-width="2"/>'
+      + '<line x1="158" y1="42" x2="158" y2="181" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>'
+      + '<line x1="302" y1="42" x2="302" y2="181" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>'
+      + '<text x="104" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Lateral Hemisphere</text>'
+      + '<text x="104" y="124" text-anchor="middle" font-size="11" fill="#1d4ed8">Cerebrocerebellum</text>'
+      + '<text x="358" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Cerebrocerebellum</text>'
+      + '<text x="230" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Vermis</text>'
+      + '<text x="181" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Paramedian</text>'
+      + '<text x="279" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Paramedian</text>'
+      + '<ellipse cx="230" cy="202" rx="34" ry="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
+      + '<ellipse cx="152" cy="202" rx="30" ry="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
+      + '<ellipse cx="308" cy="202" rx="30" ry="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
+      + '<text x="230" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Nodulus</text>'
+      + '<text x="152" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Flocculus</text>'
+      + '<text x="308" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Flocculus</text>'
+      + '<text x="230" y="228" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">Vestibulocerebellum (Balance &amp; Posture)</text>'
+      + '</svg>';
+    steps = [
+      "画一个左右对称的「摊平蝴蝶/椭圆」轮廓。",
+      "正中画窄带标 <b>Vermis</b>（proximal muscles, eye movements, speech）；紧挨两侧用虚线标 <b>Paramedian zone</b>（distal muscles），两者合括为 <b>Spinocerebellum</b>。",
+      "两侧最宽大的外侧半球标 <b>Lateral hemisphere — Cerebrocerebellum</b>（planning &amp; execution of complex movements incl. speech）。",
+      "最底部正中画 <b>Nodulus</b>、两侧画 <b>Flocculus</b>，合括为 <b>Vestibulocerebellum</b>（balance &amp; posture）。"
+    ];
+  } else if (key === "q4e") {
+    title = "2021 Q4e：小脑皮层三层横切简图（图 1 分 ＋ 三层名 3 分）";
+    svg = '<svg viewBox="0 0 460 250">'
+      + '<rect x="30" y="20" width="235" height="62" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>'
+      + '<line x1="45" y1="45" x2="250" y2="45" stroke="#2563eb" stroke-width="2"/><line x1="45" y1="62" x2="250" y2="62" stroke="#2563eb" stroke-width="2"/>'
+      + '<text x="280" y="55" font-size="12.5" font-weight="800" fill="#1e3a8a">1. Molecular layer [1]</text>'
+      + '<rect x="30" y="82" width="235" height="40" fill="#fef2f2" stroke="#1e293b" stroke-width="2"/>'
+      + '<circle cx="80" cy="102" r="10" fill="#dc2626"/><circle cx="145" cy="102" r="10" fill="#dc2626"/><circle cx="210" cy="102" r="10" fill="#dc2626"/>'
+      + '<text x="280" y="106" font-size="12.5" font-weight="800" fill="#991b1b">2. Purkinje cell layer [1]</text>'
+      + '<rect x="30" y="122" width="235" height="58" fill="#f0fdfa" stroke="#1e293b" stroke-width="2"/>'
+      + '<circle cx="65" cy="142" r="4" fill="#0f766e"/><circle cx="95" cy="158" r="4" fill="#0f766e"/><circle cx="128" cy="140" r="4" fill="#0f766e"/><circle cx="162" cy="160" r="4" fill="#0f766e"/><circle cx="195" cy="144" r="4" fill="#0f766e"/><circle cx="228" cy="156" r="4" fill="#0f766e"/>'
+      + '<text x="280" y="155" font-size="12.5" font-weight="800" fill="#0f766e">3. Inner granule layer [1]</text>'
+      + '<rect x="30" y="180" width="235" height="44" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4"/>'
+      + '<text x="148" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">White matter（白质，不算一层）</text>'
+      + '</svg>';
+    steps = [
+      "画一个长方形切成三层，最底下单独画虚线区标 <b>White matter</b>（切记：白质不是第四层！）。",
+      "最上层标 <b>Molecular layer</b>，画横穿的平行纤维与 Purkinje 树突。",
+      "中间层画一排大梨形胞体，标 <b>Purkinje cell layer</b>。",
+      "最里层画密集小圆点，写全名 <b>Inner granule layer</b>（别漏写 Inner）。"
+    ];
+  } else {
+    title = "2021 Q4f：Purkinje 细胞结构与三大连接（图 1 分 ＋ 三连接 3 分）";
+    svg = '<svg viewBox="0 0 460 250">'
+      + '<rect x="14" y="14" width="432" height="222" rx="12" fill="#fff" stroke="#cbd5e1"/>'
+      + '<path d="M210,136 L210,104 M210,104 L168,46 M210,104 L210,34 M210,104 L252,46 M185,72 L152,58 M235,72 L268,58" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<line x1="120" y1="62" x2="300" y2="62" stroke="#2563eb" stroke-width="3"/>'
+      + '<text x="308" y="66" font-size="11" font-weight="800" fill="#1d4ed8">Parallel fibre (+) [1]</text>'
+      + '<ellipse cx="210" cy="148" rx="18" ry="15" fill="#dc2626"/>'
+      + '<text x="210" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Soma</text>'
+      + '<path d="M135,215 C160,185 186,166 196,144 C202,130 222,120 218,98" fill="none" stroke="#d97706" stroke-width="2.8"/>'
+      + '<text x="26" y="210" font-size="11" font-weight="800" fill="#b45309">Climbing fibre (+) [1]</text>'
+      + '<text x="26" y="224" font-size="10" fill="#92400e">(Inferior olive / brainstem)</text>'
+      + '<line x1="210" y1="163" x2="210" y2="205" stroke="#dc2626" stroke-width="3.2"/>'
+      + '<rect x="155" y="206" width="110" height="22" rx="6" fill="#ede9fe" stroke="#6d28d9"/>'
+      + '<text x="210" y="221" text-anchor="middle" font-size="10.8" font-weight="800" fill="#4c1d95">Deep Nuclei (DCN)</text>'
+      + '<text x="276" y="192" font-size="11" font-weight="800" fill="#991b1b">Axon: − GABA inhibitory [1]</text>'
+      + '<text x="26" y="42" font-size="10.5" font-weight="700" fill="#475569">Large dendritic arbour</text>'
+      + '<text x="26" y="56" font-size="10.5" fill="#475569">+ many dendritic spines</text>'
+      + '</svg>';
+    steps = [
+      "画一个大梨形胞体（<b>Cell body</b>）＋ 上方巨大扇形树突（<b>Large dendritic arbour + spines</b>）＋ 下方一根轴突（<b>Axon</b>）。",
+      "连接 ①：画一根横线穿过树突，标 <b>Parallel fibre (granule cell axon, + excitatory)</b> [1 分]。",
+      "连接 ②：画一根线从下方爬上来缠绕胞体和近端树突，标 <b>Climbing fibre (from inferior olive / brainstem &amp; cortex, +)</b> [1 分]。",
+      "连接 ③：轴突向下指向 <b>Deep cerebellar nuclei (DCN)</b>，明确标出 <b>GABAergic, inhibitory (−)</b> [1 分]。"
+    ];
+  }
+  document.getElementById("draw-svg-wrap").innerHTML = svg;
+  var listHtml = '<h3 class="detail-title">' + title + '</h3><ol class="draw-steps">';
+  for (var i = 0; i < steps.length; i++) listHtml += '<li>' + steps[i] + '</li>';
+  listHtml += '</ol>';
+  document.getElementById("draw-detail").innerHTML = listHtml;
+}
+
+// ==================== 5-QUESTION BILINGUAL QUIZ ====================
+var QUIZ_DATA = [
+  {
+    stem: "Q1. 2021 Q4a 高频辨析：小脑的哪一分区直接接收脊髓输入，且其「旁正中带（paramedian zone）」专门控制远端肌（distal muscles）？",
+    opts: [
+      "A. Cerebrocerebellum（大脑小脑）",
+      "B. Spinocerebellum（脊髓小脑）",
+      "C. Vestibulocerebellum（前庭小脑）",
+      "D. Inferior olivary nucleus（下橄榄核）"
+    ],
+    ans: 1,
+    exp: "<strong>正解 B（Spinocerebellum 脊髓小脑）</strong>：直接接收脊髓输入；其中 <strong>Paramedian zone（旁正中带）→ 远端肌 distal muscles</strong>，<strong>Vermis（蚓部/正中带）→ 近端肌 proximal muscles、某些眼动与说话</strong>（课件 p.10）。"
+  },
+  {
+    stem: "Q2. 2021 Q4b/c 输出路径：下列哪一分区的 Purkinje 细胞「不经小脑深部核（DCN）」，而是直接终止于脑干前庭核（vestibular nuclei）再连向下运动神经元？",
+    opts: [
+      "A. Cerebrocerebellum（大脑小脑）",
+      "B. Spinocerebellum — Paramedian zone（旁正中带）",
+      "C. Spinocerebellum — Vermis（蚓部）",
+      "D. Vestibulocerebellum（前庭小脑）"
+    ],
+    ans: 3,
+    exp: "<strong>正解 D（Vestibulocerebellum 前庭小脑）</strong>：大脑小脑经齿状核、脊髓小脑经中间核与顶核输出；唯独前庭小脑（绒球＋小结）直接投射到脑干<strong>前庭核</strong>，再经前庭脊髓束至下运动神经元管平衡与 VOR（课件 p.20–21）。"
+  },
+  {
+    stem: "Q3. 2021 Q4g/h 纤维辨析：关于苔藓纤维（mossy fibres）、平行纤维（parallel fibres）和攀缘纤维（climbing fibres），哪项表述完全正确？",
+    opts: [
+      "A. 苔藓纤维起自下橄榄核，直接缠绕在 Purkinje 细胞胞体上形成抑制性突触",
+      "B. 平行纤维是外来传入纤维，起自脊髓并终止于颗粒细胞树突",
+      "C. 苔藓纤维起自脊髓和脑干并在颗粒细胞树突上形成兴奋性突触；颗粒细胞的轴突（平行纤维）再兴奋 Purkinje 树突",
+      "D. 攀缘纤维是小脑皮层中唯一的 GABA 能抑制性输出纤维"
+    ],
+    ans: 2,
+    exp: "<strong>正解 C</strong>：三种纤维全是<strong>兴奋性（+）</strong>！苔藓纤维起自脊髓与脑干 → 颗粒细胞树突（不直接接 Purkinje）；颗粒细胞轴突＝平行纤维 → Purkinje 树突；攀缘纤维起自下橄榄核 → 1对1直接缠绕 Purkinje（课件 p.30–32）。"
+  },
+  {
+    stem: "Q4. 2026 复习课 SAQ 3：Purkinje 神经元是 GABA 能抑制性细胞，它如何实现调节运动输出的功能？",
+    opts: [
+      "A. 直接向骨骼肌释放 GABA 防止过度收缩",
+      "B. 抑制性投射到小脑深部核（DCN），像刹车一样精准调制深部核送往丘脑与运动皮层的输出",
+      "C. 直接兴奋脊髓前角下运动神经元启动肌肉收缩",
+      "D. 抑制颗粒细胞使其不再向平行纤维发送信号"
+    ],
+    ans: 1,
+    exp: "<strong>正解 B</strong>：Purkinje 细胞是小脑皮层唯一输出神经元，GABA 能抑制<strong>深部核（DCN）</strong>；深部核再把调制后的反馈经上小脑脚送往丘脑 VL 和运动皮层，这就是 <em>modulation of movement via inhibition</em>（课件 p.29, p.31）。"
+  },
+  {
+    stem: "Q5. 临床定位陷阱（课件 p.42–43）：一位患者出现「宽基、小步拖沓步态（wide-based, shuffling gait）、快速交替翻掌困难与震颤」，另一位患者出现「站不直且眼睛盯不住（impaired standing upright & maintaining gaze）」，两人分别最可能受损于：",
+    opts: [
+      "A. 前者：前庭小脑；后者：大脑小脑",
+      "B. 前者：大脑小脑；后者：脊髓小脑",
+      "C. 前者：脊髓小脑；后者：前庭小脑",
+      "D. 两者均仅由大脑小脑外侧半球受损引起"
+    ],
+    ans: 2,
+    exp: "<strong>正解 C</strong>：必记高危易混点——<strong>走路宽基拖沓步态＋交替动作困难＋震颤 ＝ 脊髓小脑（Spinocerebellum）</strong>（长期酗酒常伤前蚓部）；<strong>站不直＋盯不住 ＝ 前庭小脑（Vestibulocerebellum）</strong>；弹琴/说话等熟练序列乱 ＝ 大脑小脑。"
+  }
+];
+
+var quizAnswers = {};
+
+function renderQuiz() {
+  var list = document.getElementById("quiz-list");
+  var html = "";
+  for (var i = 0; i < QUIZ_DATA.length; i++) {
+    var q = QUIZ_DATA[i];
+    var picked = quizAnswers[i];
+    var answered = (picked !== undefined);
+    html += '<div class="q-item"><p class="q-stem">' + q.stem + '</p><div class="q-opts">';
+    for (var j = 0; j < q.opts.length; j++) {
+      var cls = "q-opt";
+      if (answered) {
+        if (j === q.ans) cls += " correct";
+        else if (j === picked) cls += " wrong";
+      }
+      html += '<button class="' + cls + '" ' + (answered ? 'disabled' : '') + ' onclick="answerQ(' + i + ',' + j + ')">' + q.opts[j] + '</button>';
+    }
+    html += '</div><div class="q-exp' + (answered ? ' show' : '') + '">' + q.exp + '</div></div>';
+  }
+  list.innerHTML = html;
+  var totalAns = 0, correctCnt = 0;
+  for (var k in quizAnswers) {
+    if (Object.prototype.hasOwnProperty.call(quizAnswers, k)) {
+      totalAns++;
+      if (quizAnswers[k] === QUIZ_DATA[k].ans) correctCnt++;
+    }
+  }
+  document.getElementById("quiz-score").textContent = "已答 " + totalAns + " / " + QUIZ_DATA.length + " · 正确 " + correctCnt;
+}
+
+function answerQ(qi, oi) {
+  quizAnswers[qi] = oi;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  quizAnswers = {};
+  renderQuiz();
+}
+
+// ==================== INIT ====================
+if (typeof document !== "undefined") {
+  renderT1();
+  selectCell("purkinje");
+  updateBrakeSim();
+  setWrist("rest");
+  setVorStage("normal");
+  selectAtaxia("cerebro");
+  selectDrawing("q4a");
+  renderQuiz();
+}
+</script>
+</body>
+</html>
