@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch05 半对数纸 ×10 与三类拮抗曲线 · Semi-log DRC &amp; Antagonists</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .slider-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+  }
+  .slider-box.disabled { opacity: 0.45; pointer-events: none; }
+  .slider-box label { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .slider-box input[type=range] { flex: 1; accent-color: var(--blue); height: 6px; cursor: pointer; }
+  .slider-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--blue);
+    min-width: 62px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 15.5px; font-weight: 800; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch05 药效学 · 极简单点版</div>
+    <h1>半对数纸 ×10 与三类拮抗曲线</h1>
+    <p class="subtitle">只讲一件事：为什么画图必须用半对数坐标？可逆、不可逆、非竞争拮抗怎么一眼分清？</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">横轴坐标</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="btnLog" onclick="setScale('log')">半对数坐标（每大格 ×10 · 考场标准）</button>
+        <button class="pill" id="btnLin" onclick="setScale('lin')">线性坐标（看低浓度怎么被挤扁）</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">拮抗模式</span>
+      <div class="btn-group">
+        <button class="pill active" id="m-none" onclick="setMode('none')">仅激动剂（对照）</button>
+        <button class="pill" id="m-rev" onclick="setMode('rev')">可逆竞争性</button>
+        <button class="pill" id="m-irr" onclick="setMode('irr')">不可逆竞争性</button>
+        <button class="pill" id="m-non" onclick="setMode('non')">非竞争性</button>
+      </div>
+    </div>
+
+    <div class="slider-box disabled" id="sliderBox">
+      <label for="concRange">拮抗剂浓度 [B]</label>
+      <input type="range" id="concRange" min="10" max="90" step="10" value="30" oninput="onSlide(this.value)">
+      <span class="slider-val" id="concText">0 nM</span>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="chart" viewBox="0 0 680 330" aria-label="Dose-response curve interactive plot"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">表观 EC50（带单位）</div>
+        <div class="v" id="stEC50">1.0 nM</div>
+      </div>
+      <div class="stat">
+        <div class="k">最大反应 Emax</div>
+        <div class="v" id="stEmax">100%</div>
+      </div>
+      <div class="stat">
+        <div class="k" id="stExtraLabel">剂量比 r / 特征</div>
+        <div class="v" id="stExtra">对照基准</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：半对数纸 X 轴每一大格必须严格 ×10 递增（0.01 → 0.1 → 1 → 10 → 100 → 1000）；画图读 EC50/Emax 漏写单位直接扣 0.5–1 分！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 考场拿到半对数坐标纸画量效曲线（DRC），横轴刻度怎么标才不丢分？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,false)">A. 按线性等差标：0, 20, 40, 60, 80, 100 nM</button>
+        <button class="opt" onclick="answer(1,1,true)">B. 每一大格按 10 倍等距递增（如 0.01 → 0.1 → 1 → 10 → 100 nM），并标清单位</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 只要标出数字，坐标轴和读出的 EC50 不写单位也不扣分</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 加入某拮抗剂后，激动剂曲线「平行右移、EC50 从 1 nM 变 10 nM、但 Emax 仍为 100%」，这是哪类拮抗？若 [B] = 90 nM，则 K<sub>B</sub> 等于多少？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,true)">A. 可逆竞争性拮抗（可克服）；r = 10，K<sub>B</sub> = [B]/(r − 1) = 90 / 9 = 10 nM = 10⁻⁸ M</button>
+        <button class="opt" onclick="answer(2,1,false)">B. 不可逆竞争性拮抗（不可克服）；K<sub>B</sub> = 90 / 10 = 9 nM</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 非竞争性拮抗；增加激动剂浓度也无法回到 100% Emax</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch05 §2、§16–19 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+const BASE_EC50 = 1.0; // nM
+const KB = 10.0;       // nM
+
+let state = {
+  scale: 'log', // 'log' | 'lin'
+  mode: 'none', // 'none' | 'rev' | 'irr' | 'non'
+  conc: 30      // nM
+};
+
+const MODE_META = {
+  none: {
+    color: '#2563eb', soft: '#eff6ff', btnClass: 'active',
+    zh: '<strong>对照曲线（仅激动剂）</strong>：在半对数坐标下呈对称 S 形，中段接近直线，从 <strong>50% Emax</strong> 水平向右交曲线再垂直落到 X 轴，一眼读出 <strong>EC50 = 1.0 nM</strong>。切到「线性坐标」试试看低浓度段会被压成什么样！',
+    en: 'Semilogarithmic plot turns the compressed hyperbola into an S-shaped curve so EC50 (at 50% Emax) is easily read.'
+  },
+  rev: {
+    color: '#2563eb', soft: '#eff6ff', btnClass: 'active',
+    zh: '<strong>可逆竞争性拮抗（抢同一座位，可克服）</strong>：加大激动剂浓度就能把拮抗剂挤走，所以 <strong>DRC 平行右移（EC50 变大）、Emax 保持 100% 不变</strong>。Schild 方程：r − 1 = [B] / K<sub>B</sub>（K<sub>B</sub> = 10 nM，计算时记得把 nM 换算成 M）。',
+    en: 'Reversible competitive antagonist: parallel rightward shift (↑ apparent EC50), unchanged Emax, surmountable by higher agonist doses.'
+  },
+  irr: {
+    color: '#dc2626', soft: '#fef2f2', btnClass: 'active-red',
+    zh: '<strong>不可逆竞争性拮抗（共价焊死座位，不可克服）</strong>：永久废掉一部分受体，再加多少激动剂也达不到原平台，因此 <strong>Emax 明显压低</strong>（无储备受体时 EC50 基本不变；若组织有储备受体，低浓度会先右移再下压）。代表药：酚苄明 phenoxybenzamine。',
+    en: 'Irreversible competitive antagonist: binds covalently to the orthosteric site, depressing Emax (unsurmountable antagonism).'
+  },
+  non: {
+    color: '#7c3aed', soft: '#f5f3ff', btnClass: 'active-purple',
+    zh: '<strong>非竞争性拮抗（结合变构位点或阻断下游，不可克服）</strong>：不与激动剂抢正构位点，可表现为 <strong>曲线同时右移（EC50 增大）且平台下移（Emax 降低）</strong>，加再多激动剂也无法恢复原最大效应。',
+    en: 'Non-competitive antagonist: acts outside the orthosteric site; unsurmountable depression of Emax (often accompanied by a rightward shift in EC50).'
+  }
+};
+
+function getParams() {
+  const B = state.mode === 'none' ? 0 : state.conc;
+  if (state.mode === 'none') {
+    return { emax: 100, ec50: BASE_EC50, r: 1, tag: '基准对照' };
+  }
+  if (state.mode === 'rev') {
+    const r = 1 + B / KB;
+    return { emax: 100, ec50: BASE_EC50 * r, r: r, tag: 'r = ' + r.toFixed(1) + ' · 可克服' };
+  }
+  if (state.mode === 'irr') {
+    const frac = B / (B + 30);
+    const emax = 100 * (1 - frac);
+    return { emax: emax, ec50: BASE_EC50, r: 1, tag: '不可克服 · Emax↓' };
+  }
+  // non-competitive
+  const emax = 100 * (1 - B / (B + 45));
+  const ec50 = BASE_EC50 * (1 + B / 30);
+  return { emax: emax, ec50: ec50, r: ec50 / BASE_EC50, tag: '不可克服 · 右移+下移' };
+}
+
+function response(c, emax, ec50) {
+  return (emax * c) / (ec50 + c);
+}
+
+function setScale(sc) {
+  state.scale = sc;
+  document.getElementById('btnLog').className = 'pill' + (sc === 'log' ? ' active-teal' : '');
+  document.getElementById('btnLin').className = 'pill' + (sc === 'lin' ? ' active-teal' : '');
+  render();
+}
+
+function setMode(m) {
+  state.mode = m;
+  ['none', 'rev', 'irr', 'non'].forEach(id => {
+    const el = document.getElementById('m-' + id);
+    el.className = 'pill' + (id === m ? ' ' + MODE_META[id].btnClass : '');
+  });
+  const sb = document.getElementById('sliderBox');
+  if (m === 'none') {
+    sb.classList.add('disabled');
+  } else {
+    sb.classList.remove('disabled');
+  }
+  render();
+}
+
+function onSlide(v) {
+  state.conc = Number(v);
+  render();
+}
+
+function render() {
+  const svg = document.getElementById('chart');
+  const P = { l: 64, r: 24, t: 24, b: 56, w: 680, h: 330 };
+  const pw = P.w - P.l - P.r;
+  const ph = P.h - P.t - P.b;
+
+  const mapY = y => P.t + ph - (y / 105) * ph;
+  const mapX = c => {
+    if (state.scale === 'log') {
+      // 0.01 (10^-2) to 1000 (10^3): 5 decades
+      const lg = Math.log10(c);
+      return P.l + ((lg - (-2)) / 5) * pw;
+    } else {
+      return P.l + (c / 1000) * pw;
+    }
+  };
+
+  let out = [];
+
+  // Decade bands & grid
+  if (state.scale === 'log') {
+    const decades = [0.01, 0.1, 1, 10, 100, 1000];
+    for (let i = 0; i < 5; i++) {
+      const x1 = mapX(decades[i]);
+      const x2 = mapX(decades[i + 1]);
+      if (i % 2 === 0) {
+        out.push(`<rect x="${x1.toFixed(1)}" y="${P.t}" width="${(x2 - x1).toFixed(1)}" height="${ph}" fill="#f8fafc"/>`);
+      }
+      // ×10 badge between decades
+      const xm = (x1 + x2) / 2;
+      out.push(`<text x="${xm.toFixed(1)}" y="${P.t + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#0d9488">×10</text>`);
+      // Minor log ticks
+      for (let k = 2; k <= 9; k++) {
+        const xmTick = mapX(decades[i] * k);
+        out.push(`<line x1="${xmTick.toFixed(1)}" y1="${P.t}" x2="${xmTick.toFixed(1)}" y2="${P.t + ph}" stroke="#f1f5f9" stroke-width="1"/>`);
+      }
+    }
+    decades.forEach(d => {
+      const x = mapX(d);
+      out.push(`<line x1="${x.toFixed(1)}" y1="${P.t}" x2="${x.toFixed(1)}" y2="${P.t + ph}" stroke="#cbd5e1" stroke-width="1"/>`);
+      out.push(`<text x="${x.toFixed(1)}" y="${P.t + ph + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${d}</text>`);
+    });
+  } else {
+    [0, 200, 400, 600, 800, 1000].forEach(d => {
+      const x = mapX(d);
+      out.push(`<line x1="${x.toFixed(1)}" y1="${P.t}" x2="${x.toFixed(1)}" y2="${P.t + ph}" stroke="#e2e8f0" stroke-width="1"/>`);
+      out.push(`<text x="${x.toFixed(1)}" y="${P.t + ph + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${d}</text>`);
+    });
+    // Callout explaining why linear squashes low concentrations
+    out.push(`<rect x="${P.l + 18}" y="${P.t + 16}" width="315" height="32" rx="8" fill="#fef2f2" stroke="#fecaca"/>`);
+    out.push(`<text x="${P.l + 30}" y="${P.t + 36}" font-size="12" font-weight="700" fill="#b91c1c">看左边！0.01–10 nM 全挤死在 Y 轴上，根本读不出 EC50</text>`);
+  }
+
+  // Horizontal Y grid
+  [0, 25, 50, 75, 100].forEach(y => {
+    const py = mapY(y);
+    out.push(`<line x1="${P.l}" y1="${py.toFixed(1)}" x2="${P.l + pw}" y2="${py.toFixed(1)}" stroke="${y === 50 ? '#cbd5e1' : '#e2e8f0'}" stroke-dasharray="${y === 50 ? '4 4' : ''}" stroke-width="1"/>`);
+    out.push(`<text x="${P.l - 10}" y="${(py + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="600" fill="#475569">${y}%</text>`);
+  });
+
+  // Axes
+  out.push(`<line x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${P.t + ph}" stroke="#334155" stroke-width="2"/>`);
+  out.push(`<line x1="${P.l}" y1="${P.t + ph}" x2="${P.l + pw}" y2="${P.t + ph}" stroke="#334155" stroke-width="2"/>`);
+
+  // Axis Titles
+  const xLabel = state.scale === 'log'
+    ? '激动剂浓度 [Agonist] (nM · 半对数坐标，每大格 ×10)'
+    : '激动剂浓度 [Agonist] (nM · 线性坐标)';
+  out.push(`<text x="${P.l + pw / 2}" y="${P.h - 10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${xLabel}</text>`);
+  out.push(`<text x="18" y="${P.t + ph / 2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" transform="rotate(-90 18 ${P.t + ph / 2})">效应 Response (% Emax)</text>`);
+
+  // Build curve path helper
+  function buildPath(emax, ec50) {
+    const pts = [];
+    const N = 160;
+    for (let i = 0; i <= N; i++) {
+      let c;
+      if (state.scale === 'log') {
+        c = Math.pow(10, -2 + (5 * i) / N);
+      } else {
+        // Dense near 0 so hyperbola rises crisply
+        c = i < 40 ? (i / 40) * 20 : 20 + ((i - 40) / (N - 40)) * 980;
+      }
+      const x = mapX(c);
+      const y = mapY(response(c, emax, ec50));
+      pts.push((i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    return pts.join(' ');
+  }
+
+  const p = getParams();
+  const meta = MODE_META[state.mode];
+
+  // Baseline curve (dashed grey when antagonist active)
+  const basePath = buildPath(100, BASE_EC50);
+  if (state.mode === 'none') {
+    out.push(`<path d="${basePath}" fill="none" stroke="#2563eb" stroke-width="3.2"/>`);
+  } else {
+    out.push(`<path d="${basePath}" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 5"/>`);
+    const actPath = buildPath(p.emax, p.ec50);
+    out.push(`<path d="${actPath}" fill="none" stroke="${meta.color}" stroke-width="3.4"/>`);
+  }
+
+  // Guide lines for 50% of active Emax -> EC50 (shown cleanly in semi-log mode)
+  const halfY = p.emax / 2;
+  const gx = mapX(p.ec50);
+  const gy = mapY(halfY);
+  const gyMax = mapY(p.emax);
+  if (state.scale === 'log') {
+    // Emax plateau marker
+    out.push(`<line x1="${P.l}" y1="${gyMax.toFixed(1)}" x2="${(P.l + pw).toFixed(1)}" y2="${gyMax.toFixed(1)}" stroke="${meta.color}" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.55"/>`);
+    out.push(`<text x="${P.l + pw - 6}" y="${(gyMax - 5).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${meta.color}">Emax = ${p.emax.toFixed(0)}%</text>`);
+
+    // 50% Emax drop-down to EC50
+    out.push(`<line x1="${P.l}" y1="${gy.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3"/>`);
+    out.push(`<line x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${P.t + ph}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3"/>`);
+    out.push(`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="5" fill="#16a34a" stroke="#fff" stroke-width="2"/>`);
+    const labelX = Math.min(gx + 8, P.l + pw - 115);
+    out.push(`<rect x="${labelX.toFixed(1)}" y="${(gy + 6).toFixed(1)}" width="110" height="22" rx="6" fill="#f0fdf4" stroke="#86efac"/>`);
+    out.push(`<text x="${(labelX + 55).toFixed(1)}" y="${(gy + 21).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">EC50 = ${p.ec50.toFixed(1)} nM</text>`);
+  }
+
+  // Compact Legend
+  if (state.mode !== 'none') {
+    out.push(`<line x1="${P.l + 14}" y1="${P.t + 30}" x2="${P.l + 36}" y2="${P.t + 30}" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 4"/>`);
+    out.push(`<text x="${P.l + 42}" y="${P.t + 34}" font-size="11.5" font-weight="600" fill="#64748b">无拮抗剂（对照）</text>`);
+    out.push(`<line x1="${P.l + 14}" y1="${P.t + 48}" x2="${P.l + 36}" y2="${P.t + 48}" stroke="${meta.color}" stroke-width="3.2"/>`);
+    out.push(`<text x="${P.l + 42}" y="${P.t + 52}" font-size="11.5" font-weight="700" fill="${meta.color}">加入拮抗剂（${state.conc} nM）</text>`);
+  }
+
+  svg.innerHTML = out.join('');
+
+  // Update readouts & takeaway
+  document.getElementById('concText').textContent = state.mode === 'none' ? '0 nM' : (state.conc + ' nM');
+  document.getElementById('stEC50').textContent = p.ec50.toFixed(1) + ' nM';
+  document.getElementById('stEC50').style.color = meta.color;
+  document.getElementById('stEmax').textContent = p.emax.toFixed(0) + '%';
+  document.getElementById('stEmax').style.color = p.emax < 99.5 ? '#dc2626' : '#16a34a';
+  document.getElementById('stExtra').textContent = p.tag;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = meta.color;
+  tk.style.background = meta.soft;
+  tk.innerHTML = `<div>${meta.zh}</div><div class="en">${meta.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！半对数坐标纸横轴每一大格代表 1 个数量级（×10），且坐标轴与读出的 EC50/Emax 必须写单位（漏写单位扣 0.5–1 分）。',
+    no: '❌ 再看图顶部的绿色 ×10 标记：半对数纸 X 轴每大格必须是 10 倍等距递增（不能线性等差），而且全程强制写单位！'
+  },
+  2: {
+    ok: '✅ 正确！平行右移 + Emax 不变 = 可逆竞争性拮抗；Schild 方程必须用 r − 1（10 − 1 = 9），故 K_B = 90 nM / 9 = 10 nM = 10⁻⁸ M（pA2 = 8.0）。',
+    no: '❌ 注意两点：① Emax 仍能回到 100% 说明「可克服」→ 可逆竞争性拮抗；② Schild 方程分母是 r − 1（10 − 1 = 9），不是 r！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  const btns = box.querySelectorAll('button.opt');
+  btns.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>
