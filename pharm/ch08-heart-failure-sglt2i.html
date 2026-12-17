@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch08 心衰核心用药与 SGLT2i · HFrEF Pillars &amp; SGLT2i</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-green { background: var(--green); border-color: var(--green); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch08 心力衰竭 · 极简单点版</div>
+    <h1>HFrEF 核心用药支柱与 SGLT2 抑制剂</h1>
+    <p class="subtitle">只讲一件事：分清四大「降死亡率支柱」与「仅缓解症状药」，看懂 ARNI 36 h 洗脱、SGLT2i 排糖减前负荷与地高辛低钾增毒。</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">心衰支柱</span>
+      <div class="btn-group">
+        <button class="pill active" id="p-arni" onclick="setPillar('arni')">ACEi / ARNI</button>
+        <button class="pill" id="p-bb" onclick="setPillar('bb')">β 阻滞剂</button>
+        <button class="pill" id="p-mra" onclick="setPillar('mra')">MRA</button>
+        <button class="pill" id="p-sglt2" onclick="setPillar('sglt2')">SGLT2i 达格列净</button>
+        <button class="pill" id="p-symp" onclick="setPillar('symp')">袢利尿 + 地高辛</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="stage" viewBox="0 0 680 326" aria-label="Heart failure pillars and kidney SGLT2i diagram"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">降死亡率？</div>
+        <div class="v" id="stMort">✅ 是（核心支柱）</div>
+      </div>
+      <div class="stat">
+        <div class="k">核心机制</div>
+        <div class="v" id="stMech">抑 RAAS + 增利钠肽</div>
+      </div>
+      <div class="stat">
+        <div class="k">必背警报</div>
+        <div class="v" id="stWarn">换 ARNI 停 ACEi 36 h</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：HFrEF（LVEF &lt; 40%）降死亡率四大支柱 = ACEi/ARB/ARNI + β 阻滞剂（比索洛尔/卡维地洛）+ MRA + SGLT2i（NICE 2025 提前启用）；呋塞米与地高辛只缓解症状不降死亡率！启药及每次加量前后必查 Na⁺、K⁺ 与肾功能。</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 一名 HFrEF（LVEF 30%）患者拟由雷米普利（ACEi）换用沙库巴曲缬沙坦（Entresto®，ARNI），必须遵守哪条安全红线？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,false)">A. 两者直接联合叠加，以获得更强血管扩张</button>
+        <button class="opt" onclick="answer(1,1,true)">B. 严禁联用；启药前必须先停用 ACEi 满 36 小时，防止缓激肽叠加蓄积诱发严重血管性水肿</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 停药 6 小时即可换药，主要防范低血钾</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 达格列净（SGLT2 抑制剂）为什么对<strong>没有糖尿病</strong>的 HFrEF 患者同样降死亡率，且必须警惕哪种危及生命的副作用？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,true)">A. 阻断近曲小管 S1 段 SGLT2（平时重吸收 &gt; 90% 的 ~180 g/天滤过糖）致糖尿、渗透性利尿与排钠降前负荷；需警惕正常血糖型 DKA（必须测酮体！）</button>
+        <button class="opt" onclick="answer(2,1,false)">B. 阻断集合管 SGLT1 促排钾降后负荷；只要指尖血糖正常即可完全排除 DKA</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 抑制心肌 Na⁺/K⁺-ATPase 产生正性肌力；仅限合并 2 型糖尿病的心衰患者</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch08 §21–28 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let current = 'arni';
+
+const PILLARS = {
+  arni: {
+    btn: 'active', color: '#2563eb', soft: '#eff6ff',
+    mortBadge: '✅ 降死亡率 · 一线 / 专科替代支柱', mortBg: '#dcfce7', mortFg: '#15803d',
+    mortStat: '✅ 是（降死亡率）', mechStat: '降后/前负荷 · 抗重塑', warnStat: '换 ARNI 停 ACEi 36 h',
+    preload: '↓ 前负荷（排钠/利钠肽↑）', afterload: '↓↓ 后负荷（小动脉扩张）',
+    heart: '↓ 心肌肥厚 & 纤维化', hr: '心率变化不大',
+    site: 'raas',
+    panelTitle: 'ACEi / ARB 与 Entresto®（ARNI）',
+    bullets: [
+      '一线：ACEi（lisinopril、ramipril）；不耐受换 ARB',
+      'ARNI：沙库巴曲前药 → 抑脑啡肽酶（ANP/BNP↑）+ 缬沙坦',
+      '适应证：LVEF < 35%（或 NICE 2025 ACEi 不耐受）替代 ACEi',
+      '🚨 严禁与 ACEi 合用：换药前必停 ACEi 满 36 小时！'
+    ],
+    alertLine: '红线：脑啡肽酶抑制 + ACEi 均蓄积缓激肽 → 严重血管性水肿！',
+    zh: '<strong>ACEi / ARB / ARNI（沙库巴曲缬沙坦 Entresto®）</strong>：ACEi 是 HFrEF 一线降死亡率基石（降后负荷、减肥厚与纤维化）。ARNI 中沙库巴曲抑制脑啡肽酶放大有益利钠肽（排钠利尿、扩血管、抗纤维化），配缬沙坦阻断 AT₁；<strong>绝对禁止与 ACEi 合用，换药前必须停 ACEi 满 36 小时</strong>！',
+    en: 'ACEi (or ARB if intolerant) reduces afterload, hypertrophy and mortality; sacubitril/valsartan (ARNI) replaces ACEi/ARB in HFrEF (LVEF < 35% or ACEi intolerance per NICE 2025) — stop ACEi ≥ 36 h prior to prevent bradykinin angioedema.'
+  },
+  bb: {
+    btn: 'active-teal', color: '#0d9488', soft: '#f0fdfa',
+    mortBadge: '✅ 降死亡率 · 与 ACEi 同为一线', mortBg: '#dcfce7', mortFg: '#15803d',
+    mortStat: '✅ 是（一线核心）', mechStat: '阻心脏 & 肾 JG β₁', warnStat: 'Start low, go slow',
+    preload: '间接↓（抑肾素/醛固酮）', afterload: '轻度↓（卡维地洛兼 α₁）',
+    heart: '↓ 耗氧 · 逆转交感重塑', hr: '↓↓ 心率显著减慢',
+    site: 'jg',
+    panelTitle: '心衰专用 β 阻滞剂（β₁ 阻断双通路）',
+    bullets: [
+      '代表药：bisoprolol（比索洛尔）、carvedilol（卡维地洛）',
+      '心脏 β₁：↓ 心率与耗氧，延长舒张期充盈，降低死亡率',
+      '肾球旁细胞 β₁：↓ 肾素释放 → 打断 RAAS 恶性循环',
+      '⚠️ 初期会短暂压低收缩力 → 必须小剂量起步、缓慢加量！'
+    ],
+    alertLine: '注意：哮喘慎/禁用；水溶性阿替洛尔肾损易蓄积（查 CLcr）',
+    zh: '<strong>β 受体阻滞剂（比索洛尔、卡维地洛）</strong>：与 ACEi 同为 HFrEF 一线降死亡率药！同步阻断心脏 β₁（减慢心率与耗氧）和肾球旁细胞 β₁（减少肾素）。因初始会轻度抑制收缩力，临床严格遵循 <strong>start low, go slow（小剂量起步慢滴定）</strong>。',
+    en: 'Heart-failure β-blockers (bisoprolol, carvedilol) block cardiac and juxtaglomerular β₁-receptors to lower HR, O₂ demand, renin and mortality; start low and titrate slowly.'
+  },
+  mra: {
+    btn: 'active-purple', color: '#7c3aed', soft: '#f5f3ff',
+    mortBadge: '✅ 降死亡率 · 症状持续即加用', mortBg: '#dcfce7', mortFg: '#15803d',
+    mortStat: '✅ 是（降死亡率）', mechStat: '拮抗核受体 MR → ENaC↓', warnStat: '高血钾 · 查 K⁺/eGFR',
+    preload: '↓ 前负荷（集合管排钠）', afterload: '无直接强扩动脉作用',
+    heart: '↓↓ 显著抑制心肌纤维化', hr: '不影响心率',
+    site: 'cd',
+    panelTitle: '盐皮质激素受体拮抗剂（MRA）',
+    bullets: [
+      '代表药：spironolactone（螺内酯）、eplerenone（依普利酮）',
+      '机制：胞内竞争拮抗核受体 MR → ↓ ENaC 表达，保钾排钠',
+      '核心预后获益：强力减轻醛固酮介导的心肌纤维化',
+      '⚠️ 与 ACEi/ARB/ARNI 合用必严密监测 K⁺ 与肾功能！'
+    ],
+    alertLine: '副作用：高血钾（eGFR 30–45 减量）；螺内酯致男性乳房发育',
+    zh: '<strong>MRA（螺内酯、依普利酮）</strong>：一线 ACEi + β 阻滞剂后仍有症状时加用，既在集合管阻断核受体 MR 排钠减前负荷，又能<strong>直接减轻心肌纤维化、显著降低死亡率</strong>。与 RAAS 药叠加易致<strong>高血钾</strong>，启药及加量前后必查 Na⁺、K⁺、eGFR。',
+    en: 'MRAs (spironolactone, eplerenone) competitively block intracellular mineralocorticoid receptors to reduce ENaC expression and myocardial fibrosis, cutting mortality; monitor K⁺ and renal function closely.'
+  },
+  sglt2: {
+    btn: 'active-green', color: '#16a34a', soft: '#f0fdf4',
+    mortBadge: '✅ 降死亡率 · 非糖尿病亦获益（NICE 2025 提前用）', mortBg: '#dcfce7', mortFg: '#15803d',
+    mortStat: '✅ 是（降住院 & 死亡）', mechStat: '阻 PCT S1 SGLT2 排糖利尿', warnStat: '正常血糖 DKA（测酮体）',
+    preload: '↓↓ 前负荷（渗透利尿+排钠）', afterload: '轻度↓ 血压与血管张力',
+    heart: '非糖尿病 HFrEF 同样有效', hr: '不直接影响心率',
+    site: 'pct',
+    panelTitle: 'SGLT2 抑制剂（近曲小管 S1 段）',
+    bullets: [
+      '代表药：dapagliflozin（Forxiga®）、empagliflozin（Jardiance®）',
+      '正常肾每日滤过 ~180 g 糖：PCT S1 SGLT2 重吸收 >90%（SGLT1 10%）',
+      '阻断 SGLT2 → 糖尿（~70 g/天）+ 渗透性利尿 + 排钠 → 血容量↓前负荷↓',
+      '🚨 副作用：脱水、UTI/鹅口疮、正常血糖型 DKA（必须测酮体！）'
+    ],
+    alertLine: 'NICE 2025 更新：推荐更早启用，GP 可在专科指导下直接启动！',
+    zh: '<strong>SGLT2 抑制剂（达格列净、恩格列净）</strong>：高度选择性阻断近曲小管 S1 段 SGLT2（平时重吸收 <strong>&gt; 90%</strong> 的 ~180 g/天滤过葡萄糖），引起糖尿伴<strong>渗透性利尿和排钠 → 降低前负荷</strong>，在<strong>非糖尿病心衰患者中同样显著降住院与死亡率</strong>！务必警惕<strong>正常血糖型 DKA（血糖不高不能排除，必须测酮体）</strong>及 UTI/鹅口疮。',
+    en: 'Dapagliflozin/empagliflozin block PCT S1 SGLT2 (>90% of ~180 g/day filtered glucose) causing glycosuria, osmotic diuresis and natriuresis (↓ preload), reducing death in diabetic AND non-diabetic HF; watch for euglycaemic DKA (test ketones) and UTI/thrush.'
+  },
+  symp: {
+    btn: 'active-red', color: '#dc2626', soft: '#fef2f2',
+    mortBadge: '⚪ 仅缓解症状 / 减住院 · ❌ 不降死亡率', mortBg: '#fef3c7', mortFg: '#b45309',
+    mortStat: '❌ 否（仅缓解症状）', mechStat: '抑 NKCC / 抑 Na⁺-K⁺-ATPase', warnStat: '窄窗 0.8–2 · 低钾增毒',
+    preload: '↓↓ 呋塞米强力排水消肿', afterload: '无直接扩动脉降后负荷',
+    heart: '地高辛：↑ 胞内 Ca²⁺ 正性肌力', hr: '地高辛增迷走控房颤室率',
+    site: 'tal',
+    panelTitle: '袢利尿药（呋塞米）+ 强心苷（地高辛）',
+    bullets: [
+      '呋塞米：经 OAT 分泌入腔抑 TAL NKCC（排钠 20–25%），全程消肺/踝水肿',
+      '地高辛：抑 Na⁺/K⁺-ATPase → [Na⁺]i↑ → Na⁺/Ca²⁺ 排 Ca²⁺↓ → 正性肌力',
+      '地高辛窄治疗窗：0.8–2 ng/mL（>2 中毒），主要经肾排泄（eGFR 30–45 减量）',
+      '🚨 致命联动：呋塞米致低血钾 → K⁺ 与地高辛抢泵位点 → 地高辛中毒！'
+    ],
+    alertLine: '必背区分：两者均不降低死亡率！联用时必须严密监测血钾 K⁺',
+    zh: '<strong>袢利尿药（呋塞米）与地高辛：只缓解症状、不降死亡率</strong>！呋塞米强效排钠（20–25%）快速降前负荷消水肿；地高辛抑制心肌 Na⁺/K⁺-ATPase 间接升高胞内 Ca²⁺ 增强收缩（并控房颤室率），但治疗窗极窄（<strong>0.8–2 ng/mL</strong>），且<strong>呋塞米引起的低血钾会大幅加剧地高辛中毒</strong>！',
+    en: 'Furosemide (TAL NKCC block, ↓ preload) and digoxin (Na⁺/K⁺-ATPase inhibition → ↑[Ca²⁺]i, positive inotropy) relieve symptoms without reducing mortality; digoxin has a narrow window (0.8–2 ng/mL) and hypokalaemia markedly increases toxicity.'
+  }
+};
+
+function setPillar(id) {
+  current = id;
+  Object.keys(PILLARS).forEach(k => {
+    const el = document.getElementById('p-' + k);
+    el.className = 'pill' + (k === id ? ' ' + PILLARS[k].btn : '');
+  });
+  render();
+}
+
+function render() {
+  const d = PILLARS[current];
+  let s = [];
+
+  // Top mortality banner inside SVG
+  s.push(`<rect x="12" y="10" width="656" height="30" rx="9" fill="${d.mortBg}"/>`);
+  s.push(`<text x="340" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="${d.mortFg}">${d.mortBadge}</text>`);
+
+  // Left card: Heart & Haemodynamics
+  s.push(`<rect x="12" y="48" width="302" height="268" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>`);
+  s.push(`<text x="163" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#172033">心脏与血流动力学影响</text>`);
+
+  // Stylised Heart Icon
+  const hFill = current === 'symp' ? '#fee2e2' : d.soft;
+  s.push(`<path d="M163,196 C163,196 106,162 106,125 C106,105 122,92 138,92 C150,92 158,99 163,108 C168,99 176,92 188,92 C204,92 220,105 220,125 C220,162 163,196 163,196 Z" fill="${hFill}" stroke="${d.color}" stroke-width="3"/>`);
+  s.push(`<text x="163" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="${d.color}">HFrEF 心室</text>`);
+  s.push(`<text x="163" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">LVEF &lt; 40%</text>`);
+
+  // Preload & Afterload arrows
+  s.push(`<rect x="22" y="206" width="136" height="44" rx="8" fill="#ffffff" stroke="${d.color}" stroke-width="1.4"/>`);
+  s.push(`<text x="90" y="223" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">前负荷 Preload</text>`);
+  s.push(`<text x="90" y="240" text-anchor="middle" font-size="10.4" font-weight="800" fill="${d.color}">${d.preload}</text>`);
+
+  s.push(`<rect x="166" y="206" width="138" height="44" rx="8" fill="#ffffff" stroke="${d.color}" stroke-width="1.4"/>`);
+  s.push(`<text x="235" y="223" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">后负荷 Afterload</text>`);
+  s.push(`<text x="235" y="240" text-anchor="middle" font-size="10.4" font-weight="800" fill="${d.color}">${d.afterload}</text>`);
+
+  // Heart remodelling & HR strips
+  s.push(`<rect x="22" y="258" width="282" height="22" rx="6" fill="${d.soft}"/>`);
+  s.push(`<text x="163" y="273" text-anchor="middle" font-size="11" font-weight="800" fill="${d.color}">心肌效应：${d.heart}</text>`);
+  s.push(`<rect x="22" y="284" width="282" height="22" rx="6" fill="#ffffff" stroke="#e2e8f0"/>`);
+  s.push(`<text x="163" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">心率效应：${d.hr}</text>`);
+
+  // Right card: Kidney Nephron Strip + Mechanism Bullets
+  s.push(`<rect x="324" y="48" width="344" height="268" rx="12" fill="#ffffff" stroke="#e2e8f0"/>`);
+  s.push(`<text x="496" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="${d.color}">${d.panelTitle}</text>`);
+
+  // Mini Nephron 4-target bar
+  const segs = [
+    { id: 'jg', x: 336, label: 'JG 细胞 β₁', sub: '肾素' },
+    { id: 'pct', x: 418, label: 'PCT S1', sub: 'SGLT2 >90%' },
+    { id: 'tal', x: 500, label: '髓袢 TAL', sub: 'NKCC 20–25%' },
+    { id: 'cd', x: 582, label: '集合管 CD', sub: '核受体 MR' }
+  ];
+  segs.forEach(sg => {
+    const hit = d.site === sg.id || (d.site === 'raas' && (sg.id === 'jg' || sg.id === 'cd'));
+    s.push(`<rect x="${sg.x}" y="80" width="74" height="40" rx="8" fill="${hit ? d.soft : '#f8fafc'}" stroke="${hit ? d.color : '#cbd5e1'}" stroke-width="${hit ? 2.2 : 1}"/>`);
+    s.push(`<text x="${sg.x + 37}" y="97" text-anchor="middle" font-size="10.2" font-weight="800" fill="${hit ? d.color : '#94a3b8'}">${sg.label}</text>`);
+    s.push(`<text x="${sg.x + 37}" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="${hit ? '#172033' : '#94a3b8'}">${sg.sub}</text>`);
+  });
+
+  // 4 mechanism bullet cards
+  d.bullets.forEach((line, i) => {
+    const y = 130 + i * 35;
+    s.push(`<rect x="336" y="${y}" width="320" height="29" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>`);
+    s.push(`<text x="346" y="${y + 19}" font-size="10.8" font-weight="700" fill="#172033">${line}</text>`);
+  });
+
+  // Bottom red/amber alert bar inside right panel
+  s.push(`<rect x="336" y="274" width="320" height="30" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>`);
+  s.push(`<text x="496" y="293" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">${d.alertLine}</text>`);
+
+  document.getElementById('stage').innerHTML = s.join('');
+
+  // Stats & Takeaway
+  const sm = document.getElementById('stMort');
+  sm.textContent = d.mortStat;
+  sm.style.color = current === 'symp' ? '#dc2626' : '#16a34a';
+  document.getElementById('stMech').textContent = d.mechStat;
+  document.getElementById('stWarn').textContent = d.warnStat;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = d.color;
+  tk.style.background = d.soft;
+  tk.innerHTML = `<div>${d.zh}</div><div class="en">${d.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！ARNI（沙库巴曲/缬沙坦）是替代而非叠加 ACEi/ARB；因为脑啡肽酶抑制剂和 ACEi 均致缓激肽蓄积，换药前必须先停用 ACEi 满 36 小时，避免致命血管性水肿！',
+    no: '❌ 必背安全红线：ARNI 绝不可与 ACEi 合用，换药前必须先停用 ACEi 满 36 小时（两者叠加致缓激肽暴增、引发严重血管性水肿）！'
+  },
+  2: {
+    ok: '✅ 正确！SGLT2 位于近曲小管 S1 段，平时重吸收 > 90% 的滤过葡萄糖（约 180 g/天）；阻断后致糖尿、渗透性利尿与排钠降低前负荷，非糖尿病心衰患者同样降住院与死亡率；但必须警惕血糖正常型 DKA 并查酮体！',
+    no: '❌ 再看 SGLT2i 核心考点：靶点在近曲小管 S1 段 SGLT2（不是 SGLT1，也不是 Na⁺/K⁺-ATPase），非糖尿病心衰一样有效，而且 DKA 可表现为血糖正常（euglycaemic DKA），必须测酮体！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  box.querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

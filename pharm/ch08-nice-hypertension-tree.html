@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch08 NICE 高血压选药决策树 · NICE NG136 Algorithm</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ctrl-row.disabled { opacity: 0.42; pointer-events: none; }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .alert-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--red-soft);
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .alert-box.show { display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch08 高血压 · 极简单点版</div>
+    <h1>NICE 高血压选药决策树（Step 1 → 4）</h1>
+    <p class="subtitle">只讲一件事：切换年龄、非裔加勒比裔、2 型糖尿病、妊娠与血钾，立刻点亮 NICE NG136 唯一正确路径与红线警告。</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">患者开关</span>
+      <div class="btn-group">
+        <button class="pill active" id="sw-age" onclick="toggle('age55')">年龄：&lt; 55 岁</button>
+        <button class="pill" id="sw-black" onclick="toggle('black')">非裔/加勒比裔：否</button>
+        <button class="pill" id="sw-dm" onclick="toggle('t2dm')">2 型糖尿病：否</button>
+        <button class="pill" id="sw-preg" onclick="toggle('pregnant')">妊娠：否</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row" id="kRow">
+      <span class="ctrl-label">Step 4 血钾</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="k-low" onclick="setK('low')">血钾 K⁺ ≤ 4.5 mmol/L</button>
+        <button class="pill" id="k-high" onclick="setK('high')">血钾 K⁺ &gt; 4.5 mmol/L</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="tree" viewBox="0 0 680 340" aria-label="NICE NG136 hypertension treatment algorithm"></svg>
+    </div>
+
+    <div class="alert-box" id="alertBox"></div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">Step 1 首选药</div>
+        <div class="v" id="stStep1">ACEi 或 ARB</div>
+      </div>
+      <div class="stat">
+        <div class="k">Step 4 顽固加药</div>
+        <div class="v" id="stStep4">小剂量螺内酯</div>
+      </div>
+      <div class="stat">
+        <div class="k">核心副作用红线</div>
+        <div class="v" id="stSide">ACEi 干咳 · 高血钾</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：有 2 型糖尿病不管几岁先走 A 类；非裔/加勒比裔用 A 类时优先 ARB（降血管性水肿风险）；D 类首选噻嗪样（吲达帕胺、氯噻酮）；严禁 ACEi + ARB 合用；妊娠/计划妊娠绝对禁用 ACEi 与 ARB！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 一名 58 岁非裔加勒比裔男性，新确诊 Stage 2 高血压且合并 2 型糖尿病。按 NICE NG136，Step 1 应首选哪类药？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,false)">A. 二氢吡啶类 CCB（如氨氯地平），因为年龄 ≥ 55 岁且为非裔加勒比裔</button>
+        <button class="opt" onclick="answer(1,1,true)">B. ARB（如氯沙坦）：合并 2 型糖尿病优先走 A 类，且非裔/加勒比裔优先选 ARB 而非 ACEi</button>
+        <button class="opt" onclick="answer(1,2,false)">C. ACEi 与 ARB 联用，以提供更强肾脏保护</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 患者已用「雷米普利 + 氨氯地平 + 吲达帕胺」血压仍未达标（顽固性高血压），查血钾 K⁺ = 4.9 mmol/L，且诉双侧脚踝水肿。以下处置与水肿机制哪项正确？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. Step 4 加小剂量螺内酯；氨氯地平致钠水潴留引起踝水肿，加利尿药可快速消肿</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 因 K⁺ &gt; 4.5 mmol/L，Step 4 改加 α 或 β 阻滞剂（禁加螺内酯防高血钾）；踝水肿系 CCB 扩毛细血管前小动脉致静水压 Pc↑，利尿药效果差</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 换成 ACEi + ARB 联用；踝水肿与缓激肽蓄积有关</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch08 §9–13 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let st = {
+  age55: false,
+  black: false,
+  t2dm: false,
+  pregnant: false,
+  kHigh: false
+};
+
+function toggle(key) {
+  st[key] = !st[key];
+  syncButtons();
+  render();
+}
+
+function setK(val) {
+  st.kHigh = (val === 'high');
+  syncButtons();
+  render();
+}
+
+function syncButtons() {
+  const bAge = document.getElementById('sw-age');
+  bAge.textContent = st.age55 ? '年龄：≥ 55 岁' : '年龄：< 55 岁';
+  bAge.className = 'pill ' + (st.age55 ? 'active-teal' : 'active');
+
+  const bBlk = document.getElementById('sw-black');
+  bBlk.textContent = st.black ? '非裔/加勒比裔：是' : '非裔/加勒比裔：否';
+  bBlk.className = 'pill' + (st.black ? ' active-purple' : '');
+
+  const bDm = document.getElementById('sw-dm');
+  bDm.textContent = st.t2dm ? '2 型糖尿病：是' : '2 型糖尿病：否';
+  bDm.className = 'pill' + (st.t2dm ? ' active' : '');
+
+  const bPr = document.getElementById('sw-preg');
+  bPr.textContent = st.pregnant ? '妊娠：是（红线）' : '妊娠：否';
+  bPr.className = 'pill' + (st.pregnant ? ' active-red' : '');
+
+  document.getElementById('k-low').className = 'pill' + (!st.kHigh ? ' active-teal' : '');
+  document.getElementById('k-high').className = 'pill' + (st.kHigh ? ' active-red' : '');
+
+  const kr = document.getElementById('kRow');
+  if (st.pregnant) kr.classList.add('disabled');
+  else kr.classList.remove('disabled');
+}
+
+function render() {
+  const routeA = !st.pregnant && (st.t2dm || (!st.age55 && !st.black));
+  const routeC = !st.pregnant && !routeA;
+  const preg = st.pregnant;
+  const aDrug = st.black ? 'ARB（黑人优先于 ACEi）' : 'ACEi 或 ARB';
+  const aShort = st.black ? 'ARB（优选）' : 'ACEi / ARB';
+
+  const box = (x, y, w, h, title, sub, active, col, soft) => {
+    const fill = active ? soft : '#f8fafc';
+    const stroke = active ? col : '#cbd5e1';
+    const sw = active ? 2.4 : 1.2;
+    const tCol = active ? col : '#94a3b8';
+    const sCol = active ? '#172033' : '#94a3b8';
+    return `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="${tCol}">${title}</text>
+      <text x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-size="10.8" font-weight="600" fill="${sCol}">${sub}</text>
+    `;
+  };
+
+  const line = (x1, y1, x2, y2, active, col) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${active ? col : '#cbd5e1'}" stroke-width="${active ? 2.6 : 1.3}" stroke-dasharray="${active ? '' : '4 3'}"/>`;
+
+  let s = [];
+  // Step lane labels on far left
+  const lanes = [['Step 1', 76], ['Step 2', 148], ['Step 3', 220], ['Step 4', 292]];
+  lanes.forEach(([txt, cy]) => {
+    s.push(`<rect x="10" y="${cy - 14}" width="52" height="28" rx="7" fill="#f1f5f9"/>`);
+    s.push(`<text x="36" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">${txt}</text>`);
+  });
+
+  // Top decision summary bar
+  const profText = preg
+    ? '妊娠 / 计划妊娠 → 绕开常规 A 类路径，直走妊娠安全降压线！'
+    : (routeA
+      ? (st.t2dm ? '合并 2 型糖尿病（不限年龄/族裔）→ 走路线 A' : '< 55 岁且非非裔加勒比裔 → 走路线 A')
+      : (st.black ? '非裔/加勒比裔（无 2 型糖尿病，低肾素型）→ 走路线 C' : '≥ 55 岁（无 2 型糖尿病，低肾素型）→ 走路线 C'));
+  const topCol = preg ? '#dc2626' : (routeA ? '#2563eb' : '#0d9488');
+  const topSoft = preg ? '#fef2f2' : (routeA ? '#eff6ff' : '#f0fdfa');
+  s.push(`<rect x="72" y="10" width="596" height="30" rx="9" fill="${topSoft}" stroke="${topCol}" stroke-width="1.6"/>`);
+  s.push(`<text x="370" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="${topCol}">${profText}</text>`);
+
+  // Connectors from top to Step 1
+  s.push(line(174, 40, 174, 52, routeA, '#2563eb'));
+  s.push(line(384, 40, 384, 52, routeC, '#0d9488'));
+  s.push(line(580, 40, 580, 52, preg, '#dc2626'));
+
+  // Step 1 boxes
+  s.push(box(72, 52, 204, 48, `路线 A：${aShort}`, '2 型糖尿病 或 <55 岁非黑人', routeA, '#2563eb', '#eff6ff'));
+  s.push(box(286, 52, 196, 48, '路线 C：CCB（氨氯地平）', '≥55 岁 或 黑人（低肾素）', routeC, '#0d9488', '#f0fdfa'));
+  s.push(box(494, 52, 174, 120, '妊娠高血压专线', '首选：拉贝洛尔 Labetalol', preg, '#dc2626', '#fef2f2'));
+  s.push(`<text x="581" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="${preg ? '#991b1b' : '#94a3b8'}">备选：硝苯地平 / 甲基多巴</text>`);
+  s.push(`<rect x="506" y="122" width="150" height="36" rx="7" fill="${preg ? '#fee2e2' : '#f1f5f9'}"/>`);
+  s.push(`<text x="581" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="${preg ? '#b91c1c' : '#94a3b8'}">❌ 严禁 ACEi &amp; ARB</text>`);
+  s.push(`<text x="581" y="152" text-anchor="middle" font-size="9.8" font-weight="600" fill="${preg ? '#7f1d1d' : '#94a3b8'}">致胎毒 / 胎儿肾发育损害</text>`);
+
+  // Step 1 -> Step 2 connectors
+  s.push(line(174, 100, 174, 124, routeA, '#2563eb'));
+  s.push(line(384, 100, 384, 124, routeC, '#0d9488'));
+
+  // Step 2 boxes
+  s.push(box(72, 124, 204, 48, `${aShort} + C 或 D`, '加 CCB 或噻嗪样利尿药', routeA, '#2563eb', '#eff6ff'));
+  s.push(box(286, 124, 196, 48, `CCB + ${aShort} 或 D`, st.black ? '黑人加 A 优先 ARB' : '加 ACEi/ARB 或噻嗪样', routeC, '#0d9488', '#f0fdfa'));
+
+  // Step 2 -> Step 3 converging connectors
+  s.push(line(174, 172, 240, 196, routeA, '#2563eb'));
+  s.push(line(384, 172, 320, 196, routeC, '#0d9488'));
+
+  // Step 3 converged box
+  const step3Col = routeA ? '#2563eb' : '#0d9488';
+  const step3Soft = routeA ? '#eff6ff' : '#f0fdfa';
+  s.push(box(72, 196, 410, 48, `三联：${aDrug} + CCB + 噻嗪样利尿药`, '噻嗪样首选吲达帕胺 / 氯噻酮 · 严禁 ACEi + ARB 合用', !preg, step3Col, step3Soft));
+
+  // Hallmark side-effects compact card on bottom right
+  s.push(`<rect x="494" y="196" width="174" height="128" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>`);
+  s.push(`<text x="581" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">3 大高频副作用</text>`);
+  s.push(`<text x="504" y="238" font-size="10.4" font-weight="700" fill="#172033">• ACEi：持续干咳 10–30%</text>`);
+  s.push(`<text x="512" y="252" font-size="9.8" fill="#64748b">缓激肽蓄积 → 换 ARB</text>`);
+  s.push(`<text x="504" y="272" font-size="10.4" font-weight="700" fill="#172033">• CCB：脚踝水肿</text>`);
+  s.push(`<text x="512" y="286" font-size="9.8" fill="#64748b">Pc↑ 利尿无效→拉西/乐卡</text>`);
+  s.push(`<text x="504" y="306" font-size="10.4" font-weight="700" fill="#b91c1c">• A类/螺内酯：高血钾</text>`);
+  s.push(`<text x="512" y="319" font-size="9.8" fill="#64748b">查肾功能与电解质</text>`);
+
+  // Step 3 -> Step 4 split connectors
+  s.push(line(200, 244, 174, 268, !preg && !st.kHigh, '#0d9488'));
+  s.push(line(354, 244, 384, 268, !preg && st.kHigh, '#dc2626'));
+
+  // Step 4 boxes
+  s.push(box(72, 268, 204, 56, 'K⁺ ≤ 4.5：小剂量螺内酯', '先确认依从性与 ABPM · 测 K⁺', !preg && !st.kHigh, '#0d9488', '#f0fdfa'));
+  s.push(box(286, 268, 196, 56, 'K⁺ > 4.5：α 或 β 阻滞剂', '如 doxazosin / atenolol（禁螺内酯）', !preg && st.kHigh, '#dc2626', '#fef2f2'));
+
+  document.getElementById('tree').innerHTML = s.join('');
+
+  // Alert box
+  const ab = document.getElementById('alertBox');
+  if (preg) {
+    ab.textContent = '🚨 妊娠红线触发：ACEi 与 ARB 绝对禁用（致胎儿毒性与肾发育损害）！首选拉贝洛尔（labetalol），备选硝苯地平（nifedipine）或甲基多巴（methyldopa）。';
+    ab.classList.add('show');
+  } else if (st.kHigh) {
+    ab.textContent = '⚠️ 高血钾红线触发（K⁺ > 4.5 mmol/L）：Step 4 禁止再加保钾的螺内酯（与 A 类叠加易致致命高血钾），应改加 α 阻滞剂或 β 阻滞剂！';
+    ab.classList.add('show');
+  } else if (st.black) {
+    ab.textContent = '⚠️ 非裔/加勒比裔处方红线：无论在 Step 1（合并 2 型糖尿病）还是 Step 2–3 需要 A 类药物时，一律优先选 ARB 而非 ACEi（ACEi 血管性水肿风险更高）。';
+    ab.classList.add('show');
+  } else {
+    ab.classList.remove('show');
+  }
+
+  // Stats & Takeaway
+  const st1 = document.getElementById('stStep1');
+  const st4 = document.getElementById('stStep4');
+  const stS = document.getElementById('stSide');
+  const tk = document.getElementById('takeawayBox');
+
+  if (preg) {
+    st1.textContent = '拉贝洛尔（首选）'; st1.style.color = '#dc2626';
+    st4.textContent = '妊娠专线（不走 A/D）';
+    stS.textContent = '严禁 ACEi & ARB';
+    tk.style.borderLeftColor = '#dc2626'; tk.style.background = '#fef2f2';
+    tk.innerHTML = '<div><strong>妊娠期高血压</strong>：计划妊娠、妊娠及哺乳期<strong>严禁 ACEi 和 ARB</strong>（致胎毒与胎儿肾发育损害）。首选 <strong>labetalol（拉贝洛尔）</strong>，备选 <strong>nifedipine（硝苯地平）</strong>或 <strong>methyldopa（甲基多巴）</strong>。</div><div class="en">ACEi and ARBs are contraindicated in pregnancy/breastfeeding (foetal toxicity); use labetalol first-line, or nifedipine / methyldopa.</div>';
+  } else if (routeA) {
+    st1.textContent = st.black ? 'ARB（黑人优先）' : 'ACEi 或 ARB';
+    st1.style.color = '#2563eb';
+    st4.textContent = st.kHigh ? 'α 或 β 阻滞剂' : '小剂量螺内酯';
+    stS.textContent = st.black ? '避 ACEi 血管性水肿' : 'ACEi 干咳 · 高血钾';
+    tk.style.borderLeftColor = '#2563eb'; tk.style.background = '#eff6ff';
+    const why = st.t2dm
+      ? (st.black ? '合并 <strong>2 型糖尿病</strong>优先走 A 类护肾，又因属<strong>非裔/加勒比裔</strong>故优先选 <strong>ARB</strong>（如 losartan）而非 ACEi。' : '合并 <strong>2 型糖尿病</strong>（不限年龄）Step 1 直接选 <strong>ACEi 或 ARB</strong>。')
+      : '<strong>&lt; 55 岁非黑人</strong>肾素水平较高，Step 1 首选 <strong>ACEi（-pril）或 ARB（-sartan）</strong>；若 ACEi 引起持续干咳（缓激肽蓄积），直接换 ARB。';
+    tk.innerHTML = `<div><strong>路线 A → Step 2 加 C 或 D → Step 3 三联（A+C+D）</strong>：${why} 血压目标：&lt; 80 岁诊室 &lt; 140/90（≥ 80 岁 &lt; 150/90）。</div><div class="en">NICE NG136 Step 1: ACEi or ARB (prefer ARB in Black African/African-Caribbean origin) for T2DM or age &lt; 55 non-Black; Step 3 = A + C + thiazide-like diuretic; Step 4 split at K⁺ = 4.5 mmol/L.</div>`;
+  } else {
+    st1.textContent = 'CCB（氨氯地平）'; st1.style.color = '#0d9488';
+    st4.textContent = st.kHigh ? 'α 或 β 阻滞剂' : '小剂量螺内酯';
+    stS.textContent = 'CCB 脚踝水肿（Pc↑）';
+    tk.style.borderLeftColor = '#0d9488'; tk.style.background = '#f0fdfa';
+    tk.innerHTML = `<div><strong>路线 C → Step 2 加 ${aShort} 或 D → Step 3 三联</strong>：<strong>≥ 55 岁</strong>或无 2 型糖尿病的<strong>非裔/加勒比裔</strong>多属低肾素型高血压，对 RAAS 抑制剂单药反应差，Step 1 首选二氢吡啶类 <strong>CCB（如 amlodipine）</strong>。若出现踝部水肿（前小动脉扩张致静水压 Pc↑，利尿药无效），可换拉西地平/乐卡地平。</div><div class="en">Low-renin hypertension (age ≥ 55 or Black origin without T2DM): start with a CCB; if adding an A-drug at Step 2–3 in Black patients, prefer an ARB over an ACEi.</div>`;
+  }
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！2 型糖尿病优先压过年龄/族裔限制走 A 类；同时因为患者是非裔加勒比裔，NICE 明确规定优先选 ARB（如 losartan）而非 ACEi（减少血管性水肿）。严禁 ACEi + ARB 合用！',
+    no: '❌ 注意两个 NICE 硬规矩：① 有 2 型糖尿病不管年龄和族裔，Step 1 一律走 A 类；② 非裔/加勒比裔用 A 类优先 ARB；③ 绝不能把 ACEi 和 ARB 联用！'
+  },
+  2: {
+    ok: '✅ 正确！Step 4 血钾分界线是 4.5 mmol/L：K⁺ > 4.5 不可加保钾螺内酯，应改加 α 或 β 阻滞剂；二氢吡啶 CCB 只扩毛细血管前小动脉不扩小静脉，静水压 Pc 升高把液体挤出（Starling 力），故利尿药效果差。',
+    no: '❌ 看清两点：① 血钾 4.9 > 4.5 mmol/L，再加螺内酯会引发高血钾危机，应选 α 或 β 阻滞剂；② 氨氯地平踝水肿是毛细血管前小动脉扩张致静水压 Pc↑，不是水钠潴留！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  box.querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+syncButtons();
+render();
+</script>
+</body>
+</html>

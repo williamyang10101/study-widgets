@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch01 给药途径起效快慢与首过效应 · Routes &amp; First-Pass Metabolism</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch01 / Ch02 药代基础 · 极简单点版</div>
+    <h1>给药途径起效快慢与首过效应</h1>
+    <p class="subtitle">只讲一件事：不同给药途径谁快谁慢？为什么只有口服要经肝门静脉经历首过代谢？</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">给药途径</span>
+      <div class="btn-group">
+        <button class="pill active" id="r-iv" onclick="setRoute('iv')">IV 静脉</button>
+        <button class="pill" id="r-im" onclick="setRoute('im')">IM 肌内</button>
+        <button class="pill" id="r-sc" onclick="setRoute('sc')">SC 皮下</button>
+        <button class="pill" id="r-sl" onclick="setRoute('sl')">Sublingual 舌下</button>
+        <button class="pill" id="r-oral" onclick="setRoute('oral')">Oral (PO) 口服</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="scene" viewBox="0 0 680 310" aria-label="Route of administration pathway and plasma curve"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">起效速度</div>
+        <div class="v" id="stSpeed">最快（瞬时入血）</div>
+      </div>
+      <div class="stat">
+        <div class="k">生物利用度 F / 首过</div>
+        <div class="v" id="stBio">F = 1.0 (100%) · 无首过</div>
+      </div>
+      <div class="stat">
+        <div class="k">代表药 / 临床用途</div>
+        <div class="v" id="stDrug">急救药 / 静脉麻醉</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：全身起效速度排序记死 IV &gt; IM &gt; SC &gt; topical &gt; oral（肌肉血供远比皮下丰富，IM 必快于 SC）；别掉坑——舌下（GTN、丁丙诺啡）与直肠虽属「肠内给药」，但直接回流腔静脉、避开肝脏首过！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 按产生全身效应的起效速度从快到慢排序，哪一项完全符合课程考纲？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,false)">A. IV &gt; SC &gt; IM &gt; topical &gt; oral</button>
+        <button class="opt" onclick="answer(1,1,true)">B. IV &gt; IM &gt; SC &gt; topical &gt; oral</button>
+        <button class="opt" onclick="answer(1,2,false)">C. IV &gt; oral &gt; IM &gt; SC &gt; topical</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 心绞痛急性发作时为何采用「舌下含服硝酸甘油（GTN）」而非吞服？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 舌下属于肠外给药，所以生物利用度一定是 100%</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 口腔黏膜静脉直接汇入腔静脉（vena cava），绕开肝门静脉与肝脏首过代谢</button>
+        <button class="opt" onclick="answer(2,2,false)">C. GTN 在胃酸中完全失活，但进入肝脏后不会被酶代谢</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch01 §7 &amp; Ch02 §8–12 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+const ROUTES = {
+  iv: {
+    name: 'IV 静脉注射（25°）',
+    color: '#2563eb', soft: '#eff6ff', btnClass: 'active',
+    speed: '最快（t = 0 瞬时达峰）',
+    bio: 'F = 1.0 (100%) · 无首过',
+    drug: '急救药 · 利多卡因 · 肾上腺素',
+    firstPass: false,
+    sysPct: '100% 到达体循环',
+    tmaxLabel: 'Tmax = 0',
+    fLabel: 'F = 1.0',
+    // curve parameters: type 'iv'
+    curve: t => 92 * Math.exp(-0.24 * t),
+    zh: '<strong>静脉注射（IV，肠外给药）</strong>：药物绕过吸收屏障直接进入体循环，<strong>生物利用度 F = 1（100%）</strong>，无首过代谢，起效最快，是计算口服生物利用度 F<sub>oral</sub> = AUC<sub>oral</sub> / AUC<sub>IV</sub> 的基准。',
+    en: 'Intravenous (IV) injection bypasses absorption and hepatic first-pass metabolism, entering the systemic circulation directly (F = 1, fastest onset).'
+  },
+  im: {
+    name: 'IM 肌内注射（90°）',
+    color: '#0d9488', soft: '#f0fdfa', btnClass: 'active-teal',
+    speed: '快（仅次于 IV，快于 SC）',
+    bio: '高（F ≈ 0.8–1.0）· 避开首过',
+    drug: '疫苗 · 肾上腺素肌注（过敏）',
+    firstPass: false,
+    sysPct: '~90% 直接入体静脉',
+    tmaxLabel: 'Tmax 短（快峰）',
+    fLabel: 'F 高 · 无首过',
+    curve: t => 108 * (Math.exp(-0.24 * t) - Math.exp(-1.55 * t)),
+    zh: '<strong>肌内注射（IM，肠外给药，90° 进针）</strong>：骨骼肌的毛细血管血供比皮下组织丰富得多，因此药物吸收速度 <strong>IM 明显快于 SC</strong>；药物经局部体静脉回心，避开肝首过代谢。',
+    en: 'Intramuscular (IM) injection avoids first-pass metabolism and has a faster onset than SC because skeletal muscle has a richer blood supply than subcutaneous tissue.'
+  },
+  sc: {
+    name: 'SC 皮下注射（45°）',
+    color: '#0284c7', soft: '#f0f9ff', btnClass: 'active-teal',
+    speed: '中等（慢于 IM，快于口服）',
+    bio: '高（F ≈ 0.75–1.0）· 避开首过',
+    drug: '胰岛素 Insulin · 肝素 Heparin',
+    firstPass: false,
+    sysPct: '~85% 稳步入体静脉',
+    tmaxLabel: 'Tmax 较 IM 晚',
+    fLabel: 'F 较高 · 无首过',
+    curve: t => 98 * (Math.exp(-0.22 * t) - Math.exp(-0.82 * t)),
+    zh: '<strong>皮下注射（SC，肠外给药，45° 进针）</strong>：皮下脂肪层血流较肌肉少，吸收与起效比 IM 慢而平稳；适合在胃肠道易被消化酶破坏的肽类/大分子药（如<strong>胰岛素</strong>），避开首过代谢。',
+    en: 'Subcutaneous (SC) injection avoids the GI tract and first-pass metabolism, giving slower, steadier absorption than IM due to lower subcutaneous blood flow.'
+  },
+  sl: {
+    name: 'Sublingual 舌下含服',
+    color: '#7c3aed', soft: '#f5f3ff', btnClass: 'active-purple',
+    speed: '较快（黏膜吸收直入腔静脉）',
+    bio: '高 · 避开肝首过（肠内例外）',
+    drug: '硝酸甘油 GTN · 丁丙诺啡',
+    firstPass: false,
+    sysPct: '~80% 直入腔静脉',
+    tmaxLabel: 'Tmax 短',
+    fLabel: '绕开肝脏首过',
+    curve: t => 100 * (Math.exp(-0.24 * t) - Math.exp(-1.25 * t)),
+    zh: '<strong>舌下给药（Sublingual，属肠内给药但无首过！）</strong>：药物经口腔黏膜毛细血管吸收后直接汇入<strong>腔静脉（vena cava）</strong>，绕开肝门静脉；用于肝首过极重的 <strong>GTN（心绞痛）</strong> 与 <strong>丁丙诺啡（药物成瘾）</strong>。',
+    en: 'Sublingual delivery is an enteral route that drains directly into the vena cava rather than the hepatic portal vein, avoiding hepatic first-pass metabolism (e.g. GTN, buprenorphine).'
+  },
+  oral: {
+    name: 'Oral (PO) 口服给药',
+    color: '#dc2626', soft: '#fef2f2', btnClass: 'active-red',
+    speed: '最慢（溶出 → 小肠 → 肝脏）',
+    bio: 'F 常较低（F = AUCoral / AUCIV）',
+    drug: '普萘洛尔 · 吗啡 · GTN（重首过）',
+    firstPass: true,
+    sysPct: '仅约 25–35% 逃过首过',
+    tmaxLabel: 'Tmax 最晚',
+    fLabel: 'F ≈ 0.30（重首过）',
+    curve: t => 44 * (Math.exp(-0.20 * t) - Math.exp(-0.58 * t)),
+    zh: '<strong>口服给药（PO，肠内给药）</strong>：虽然方便无创，但必须先溶出、经<strong>小肠（表面积最大）</strong>吸收，再经<strong>肝门静脉</strong>先流经肝脏；大量原药被肠壁与肝酶<strong>首过代谢</strong>灭活，导致峰晚、AUC 缩小、F 降低。克服法：① 加大口服量（普萘洛尔）；② 改走非口服途径。',
+    en: 'Oral (PO) drugs are absorbed mainly in the small intestine and carried via the hepatic portal vein to the liver, where first-pass metabolism lowers bioavailability (F = AUCoral / AUCIV) and delays onset.'
+  }
+};
+
+let cur = 'iv';
+
+function setRoute(id) {
+  cur = id;
+  ['iv', 'im', 'sc', 'sl', 'oral'].forEach(k => {
+    const el = document.getElementById('r-' + k);
+    el.className = 'pill' + (k === id ? ' ' + ROUTES[k].btnClass : '');
+  });
+  render();
+}
+
+function render() {
+  const r = ROUTES[cur];
+  const svg = document.getElementById('scene');
+  const isOral = cur === 'oral';
+  const out = [];
+
+  // Marker definitions
+  out.push(`<defs>
+    <marker id="arrActive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="${r.color}"/>
+    </marker>
+    <marker id="arrMute" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>`);
+
+  // Left panel title & divider
+  out.push(`<text x="16" y="22" font-size="12.5" font-weight="800" fill="#1e293b">① 解剖吸收通路（是否过肝脏？）</text>`);
+  out.push(`<line x1="422" y1="14" x2="422" y2="296" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+  out.push(`<text x="438" y="22" font-size="12.5" font-weight="800" fill="#1e293b">② 同剂量血药曲线（Cp–t）</text>`);
+
+  // Top banner badge on anatomy side
+  const bannerBg = isOral ? '#fef2f2' : '#f0fdf4';
+  const bannerBd = isOral ? '#fecaca' : '#86efac';
+  const bannerTx = isOral ? '#b91c1c' : '#15803d';
+  const bannerTxt = isOral
+    ? '⚠ 经肝门静脉先入肝 → 经历首过代谢（原形药大量折损）'
+    : '✓ 直接汇入体静脉 / 腔静脉 → 绕开肝脏，避开首过代谢';
+  out.push(`<rect x="14" y="32" width="394" height="26" rx="8" fill="${bannerBg}" stroke="${bannerBd}"/>`);
+  out.push(`<text x="211" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="${bannerTx}">${bannerTxt}</text>`);
+
+  // --- Anatomy nodes ---
+  // 1) GI Tract box (top-left)
+  const giFill = isOral ? '#fef2f2' : '#f8fafc';
+  const giStroke = isOral ? '#dc2626' : '#cbd5e1';
+  out.push(`<rect x="16" y="76" width="112" height="60" rx="11" fill="${giFill}" stroke="${giStroke}" stroke-width="${isOral ? 2.4 : 1.2}"/>`);
+  out.push(`<text x="72" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="${isOral ? '#991b1b' : '#64748b'}">胃肠道 GI</text>`);
+  out.push(`<text x="72" y="117" text-anchor="middle" font-size="10.5" font-weight="600" fill="${isOral ? '#dc2626' : '#94a3b8'}">小肠主要吸收</text>`);
+  out.push(`<text x="72" y="130" text-anchor="middle" font-size="9.5" fill="#94a3b8">Oral (PO)</text>`);
+
+  // 2) Liver box (top-middle)
+  const livFill = isOral ? '#fee2e2' : '#f8fafc';
+  const livStroke = isOral ? '#dc2626' : '#cbd5e1';
+  out.push(`<rect x="174" y="72" width="114" height="68" rx="12" fill="${livFill}" stroke="${livStroke}" stroke-width="${isOral ? 2.4 : 1.2}"/>`);
+  out.push(`<text x="231" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="${isOral ? '#991b1b' : '#64748b'}">肝脏 Liver</text>`);
+  out.push(`<text x="231" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isOral ? '#dc2626' : '#94a3b8'}">${isOral ? 'CYP 首过灭活！' : '本次已绕开'}</text>`);
+  out.push(`<text x="231" y="129" text-anchor="middle" font-size="9.5" fill="${isOral ? '#b91c1c' : '#94a3b8'}">${isOral ? '大量失活 → F ↓' : '无首过损失'}</text>`);
+
+  // Arrow GI -> Liver (Hepatic Portal Vein)
+  out.push(`<line x1="128" y1="106" x2="170" y2="106" stroke="${isOral ? '#dc2626' : '#cbd5e1'}" stroke-width="${isOral ? 3 : 1.5}" marker-end="url(#${isOral ? 'arrActive' : 'arrMute'})"/>`);
+  out.push(`<text x="150" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isOral ? '#b91c1c' : '#94a3b8'}">门静脉</text>`);
+
+  // 3) Direct Systemic Entry box (bottom-left) - 4 sub-pills for IV, IM, SC, SL
+  const nonOralNodes = [
+    { id: 'iv', label: 'IV 静脉', sub: '直入血 25°', y: 162 },
+    { id: 'im', label: 'IM 肌内', sub: '血供丰富 90°', y: 196 },
+    { id: 'sc', label: 'SC 皮下', sub: '血流较缓 45°', y: 230 },
+    { id: 'sl', label: '舌下 SL', sub: '口腔黏膜', y: 264 }
+  ];
+  nonOralNodes.forEach(n => {
+    const active = cur === n.id;
+    const col = ROUTES[n.id].color;
+    const bg = active ? ROUTES[n.id].soft : '#f8fafc';
+    const bd = active ? col : '#cbd5e1';
+    out.push(`<g style="cursor:pointer" onclick="setRoute('${n.id}')">`);
+    out.push(`<rect x="16" y="${n.y}" width="118" height="28" rx="8" fill="${bg}" stroke="${bd}" stroke-width="${active ? 2.2 : 1.1}"/>`);
+    out.push(`<text x="25" y="${n.y + 18}" font-size="11.5" font-weight="800" fill="${active ? col : '#475569'}">${n.label}</text>`);
+    out.push(`<text x="128" y="${n.y + 17.5}" text-anchor="end" font-size="9.5" font-weight="600" fill="${active ? col : '#94a3b8'}">${n.sub}</text>`);
+    out.push(`</g>`);
+  });
+
+  // 4) Vena Cava / Systemic Vein channel (bottom-middle)
+  const vcActive = !isOral;
+  out.push(`<rect x="174" y="198" width="114" height="54" rx="11" fill="${vcActive ? r.soft : '#f8fafc'}" stroke="${vcActive ? r.color : '#cbd5e1'}" stroke-width="${vcActive ? 2.2 : 1.2}"/>`);
+  out.push(`<text x="231" y="221" text-anchor="middle" font-size="11.5" font-weight="800" fill="${vcActive ? r.color : '#64748b'}">腔静脉 / 体静脉</text>`);
+  out.push(`<text x="231" y="238" text-anchor="middle" font-size="10" font-weight="600" fill="${vcActive ? r.color : '#94a3b8'}">Vena Cava（直达心）</text>`);
+
+  // Connector from active non-oral node to Vena Cava
+  if (!isOral) {
+    const actNode = nonOralNodes.find(n => n.id === cur);
+    const sy = actNode.y + 14;
+    out.push(`<path d="M134,${sy} C154,${sy} 154,225 170,225" fill="none" stroke="${r.color}" stroke-width="3" marker-end="url(#arrActive)"/>`);
+  } else {
+    out.push(`<path d="M134,225 L170,225" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrMute)"/>`);
+  }
+
+  // 5) Systemic Circulation box (right side of anatomy)
+  out.push(`<rect x="316" y="122" width="92" height="106" rx="13" fill="${r.soft}" stroke="${r.color}" stroke-width="2.4"/>`);
+  out.push(`<text x="362" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="${r.color}">体循环</text>`);
+  out.push(`<text x="362" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Systemic</text>`);
+  out.push(`<text x="362" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Circulation</text>`);
+  out.push(`<rect x="322" y="194" width="80" height="24" rx="6" fill="#fff" stroke="${r.color}" stroke-width="1"/>`);
+  out.push(`<text x="362" y="210" text-anchor="middle" font-size="10" font-weight="800" fill="${r.color}">${r.fLabel}</text>`);
+
+  // Arrows into Systemic Circulation: Liver -> Systemic vs Vena Cava -> Systemic
+  out.push(`<path d="M288,106 C304,106 302,148 313,152" fill="none" stroke="${isOral ? '#dc2626' : '#cbd5e1'}" stroke-width="${isOral ? 2.4 : 1.4}" stroke-dasharray="${isOral ? '5 3' : ''}" marker-end="url(#${isOral ? 'arrActive' : 'arrMute'})"/>`);
+  out.push(`<path d="M288,225 C304,225 302,198 313,194" fill="none" stroke="${vcActive ? r.color : '#cbd5e1'}" stroke-width="${vcActive ? 3 : 1.4}" marker-end="url(#${vcActive ? 'arrActive' : 'arrMute'})"/>`);
+
+  // Lost fraction badge under liver when oral
+  if (isOral) {
+    out.push(`<rect x="174" y="148" width="114" height="24" rx="6" fill="#fef2f2" stroke="#fca5a5"/>`);
+    out.push(`<text x="231" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">↓ 代谢失活 ~70%</text>`);
+  }
+
+  // --- Right Panel: Mini Cp-t Curve ---
+  const G = { l: 462, r: 18, t: 48, b: 46, w: 680, h: 310 };
+  const gw = G.w - G.l - G.r;
+  const gh = G.h - G.t - G.b;
+  const mapX = t => G.l + (t / 10) * gw;
+  const mapY = y => G.t + gh - (y / 100) * gh;
+
+  // Grid lines
+  [25, 50, 75, 100].forEach(y => {
+    const py = mapY(y);
+    out.push(`<line x1="${G.l}" y1="${py.toFixed(1)}" x2="${G.l + gw}" y2="${py.toFixed(1)}" stroke="#eef2f6" stroke-width="1"/>`);
+  });
+
+  // Axes
+  out.push(`<line x1="${G.l}" y1="${G.t}" x2="${G.l}" y2="${G.t + gh}" stroke="#334155" stroke-width="1.8"/>`);
+  out.push(`<line x1="${G.l}" y1="${G.t + gh}" x2="${G.l + gw}" y2="${G.t + gh}" stroke="#334155" stroke-width="1.8"/>`);
+  out.push(`<text x="${G.l + gw / 2}" y="${G.h - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">时间 Time (h)</text>`);
+  out.push(`<text x="${G.l - 22}" y="${G.t + gh / 2}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 ${G.l - 22} ${G.t + gh / 2})">血药浓度 Cp</text>`);
+
+  // Build curve helper
+  function buildPts(fn) {
+    const pts = [];
+    let maxY = -1, maxT = 0;
+    for (let i = 0; i <= 80; i++) {
+      const t = (10 * i) / 80;
+      const val = Math.max(0, fn(t));
+      if (val > maxY) { maxY = val; maxT = t; }
+      pts.push([mapX(t), mapY(val)]);
+    }
+    const lineD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const areaD = lineD + ` L${mapX(10).toFixed(1)},${mapY(0).toFixed(1)} L${mapX(0).toFixed(1)},${mapY(0).toFixed(1)} Z`;
+    return { lineD, areaD, maxX: mapX(maxT), maxY: mapY(maxY) };
+  }
+
+  const ivC = buildPts(ROUTES.iv.curve);
+  const actC = buildPts(r.curve);
+
+  // Reference IV dashed curve if not IV
+  if (cur !== 'iv') {
+    out.push(`<path d="${ivC.lineD}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>`);
+    out.push(`<text x="${G.l + 8}" y="${G.t + 16}" font-size="10" font-weight="700" fill="#64748b">虚线：同剂量 IV 对照 (F=1)</text>`);
+  }
+
+  // Active shaded AUC + stroke
+  out.push(`<path d="${actC.areaD}" fill="${r.color}" opacity="0.14"/>`);
+  out.push(`<path d="${actC.lineD}" fill="none" stroke="${r.color}" stroke-width="3"/>`);
+
+  // Tmax marker
+  out.push(`<line x1="${actC.maxX.toFixed(1)}" y1="${actC.maxY.toFixed(1)}" x2="${actC.maxX.toFixed(1)}" y2="${(G.t + gh).toFixed(1)}" stroke="${r.color}" stroke-width="1.4" stroke-dasharray="3 3"/>`);
+  out.push(`<circle cx="${actC.maxX.toFixed(1)}" cy="${actC.maxY.toFixed(1)}" r="4.5" fill="${r.color}" stroke="#fff" stroke-width="1.8"/>`);
+  const tagX = Math.min(actC.maxX + 8, G.l + gw - 74);
+  const tagY = Math.max(actC.maxY - 6, G.t + 32);
+  out.push(`<text x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" font-size="10.5" font-weight="800" fill="${r.color}">${r.tmaxLabel}</text>`);
+  out.push(`<text x="${G.l + gw - 4}" y="${G.t + gh - 8}" text-anchor="end" font-size="10.5" font-weight="700" fill="${r.color}">阴影面积 = AUC</text>`);
+
+  svg.innerHTML = out.join('');
+
+  // Stats & Takeaway
+  document.getElementById('stSpeed').textContent = r.speed;
+  document.getElementById('stSpeed').style.color = r.color;
+  document.getElementById('stBio').textContent = r.bio;
+  document.getElementById('stBio').style.color = isOral ? '#dc2626' : '#16a34a';
+  document.getElementById('stDrug').textContent = r.drug;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = r.color;
+  tk.style.background = r.soft;
+  tk.innerHTML = `<div>${r.zh}</div><div class="en">${r.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！IV 绕过吸收最快；骨骼肌血供比皮下丰富得多，故 IM 快于 SC；口服需经溶出、小肠吸收与肝脏首过代谢最慢（IV > IM > SC > topical > oral）。',
+    no: '❌ 易错点就在 IM 与 SC 的先后！骨骼肌毛细血管血流远高于皮下脂肪，所以必然是 IV > IM > SC > topical > oral。'
+  },
+  2: {
+    ok: '✅ 正确！舌下与直肠虽归为「肠内给药」，但静脉血直接汇入腔静脉（vena cava）而非肝门静脉，因此避开肝脏首过代谢（GTN 与丁丙诺啡均如此）。',
+    no: '❌ 舌下仍属肠内给药（enteral），避开首过的原因不是「属于肠外」，而是口腔黏膜血液直接回流腔静脉、不经肝门静脉进肝脏！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  box.querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

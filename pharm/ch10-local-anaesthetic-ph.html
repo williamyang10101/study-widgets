@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch10 局麻药 pH 捕获与使用依赖性 · Local Anaesthetic pH &amp; Use-Dependence</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .slider-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+  }
+  .slider-box label { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .slider-box input[type=range] { flex: 1; accent-color: var(--blue); height: 6px; cursor: pointer; }
+  .slider-hint { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .slider-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--blue);
+    min-width: 112px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--teal);
+    background: var(--teal-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+    .slider-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch10 镇痛与局麻 · 极简单点版</div>
+    <h1>局麻药 pH 捕获与使用依赖性</h1>
+    <p class="subtitle">只讲一件事：弱碱局麻药（如利多卡因）为何在发炎酸性组织失效？为何高频痛觉神经最先被堵死？</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">放电状态</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="f-open" onclick="setFiring('open')">高频痛觉开放（Aδ/C 活跃放电）</button>
+        <button class="pill" id="f-rest" onclick="setFiring('rest')">静息关闭（低频/休眠神经）</button>
+      </div>
+    </div>
+
+    <div class="slider-box">
+      <label for="phRange">胞外组织 pH</label>
+      <span class="slider-hint">6.0 发炎</span>
+      <input type="range" id="phRange" min="6.0" max="7.4" step="0.1" value="7.4" oninput="onSlide(this.value)">
+      <span class="slider-hint">7.4 正常</span>
+      <span class="slider-val" id="phText">pH 7.4 正常</span>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="diagram" viewBox="0 0 680 330" aria-label="Local anaesthetic membrane crossing and Na+ channel block"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">胞外非电离 %（pKa = 8.0）</div>
+        <div class="v" id="stFrac">20.1% B</div>
+      </div>
+      <div class="stat">
+        <div class="k">能否穿膜入胞</div>
+        <div class="v" id="stCross">顺利穿膜</div>
+      </div>
+      <div class="stat">
+        <div class="k">局麻效果</div>
+        <div class="v" id="stEffect">强效阻断（使用依赖）</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：① 细纤维（Aδ、C 痛觉）比粗纤维（Aβ 触觉、Aα 运动）更先被阻断；② 酰胺类（lidocaine、bupivacaine）比酯类（procaine、cocaine，血浆酯酶水解）更稳定；③ 合用肾上腺素可缩血管延长局麻，但手指等肢端禁用（防缺血坏死）！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 脓肿或发炎部位组织偏酸（pH ≈ 6.0），注射弱碱局麻药（如利多卡因，pKa ≈ 8.0）后局麻效果显著变差，根本原因是什么？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,true)">A. 酸性环境使绝大多数药物质子化为带正电 BH⁺（约 99%），被困在细胞膜外无法穿膜进入轴浆</button>
+        <button class="opt" onclick="answer(1,1,false)">B. 酸性环境会瞬间切断酰胺键，使利多卡因在细胞外被血浆酯酶水解失活</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 酸性环境使电压门控 Na⁺ 通道永久关闭，动作电位原本就无法产生</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 关于局麻药的「使用依赖性阻断（use-dependent block）」，以下哪项描述最准确？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 局麻药带电形式直接从细胞外侧堵住静息关闭的 Na⁺ 通道</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 不带电形式 B 穿膜入胞后转为带电 BH⁺，在 Na⁺ 通道开放/失活时从胞内侧结合 S6 螺旋堵住孔道，高频放电神经阻断更快</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 粗大有髓的运动神经纤维（Aα）比细小痛觉纤维（Aδ、C）最先被阻断</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch10 §26–28 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+const PKA = 8.0;
+
+let state = {
+  pH: 7.4,
+  firing: 'open' // 'open' | 'rest'
+};
+
+function calcUnionisedPct(pH) {
+  return 100 / (1 + Math.pow(10, PKA - pH));
+}
+
+function setFiring(f) {
+  state.firing = f;
+  document.getElementById('f-open').className = 'pill' + (f === 'open' ? ' active-teal' : '');
+  document.getElementById('f-rest').className = 'pill' + (f === 'rest' ? ' active' : '');
+  render();
+}
+
+function onSlide(v) {
+  state.pH = Number(v);
+  render();
+}
+
+function render() {
+  const pctB = calcUnionisedPct(state.pH);
+  const pctBH = 100 - pctB;
+  const isAcidic = state.pH <= 6.5;
+  const isMildAcid = state.pH > 6.5 && state.pH < 7.1;
+  const isOpen = state.firing === 'open';
+  const blocked = isOpen && !isAcidic;
+
+  // Extracellular tint by pH
+  const extFill = isAcidic ? '#fef2f2' : (isMildAcid ? '#fffbeb' : '#eff6ff');
+  const extStroke = isAcidic ? '#fca5a5' : (isMildAcid ? '#fcd34d' : '#bfdbfe');
+  const phTag = isAcidic ? '发炎偏酸' : (isMildAcid ? '轻度偏酸' : '正常组织');
+
+  // Visual molecule counts out of 12 extracellular molecules (at least 1 B if pctB >= 4, 0 B if <= 2.5)
+  const numB = pctB <= 2.5 ? 0 : Math.max(1, Math.round((pctB / 100) * 12));
+
+  const svg = document.getElementById('diagram');
+  const out = [];
+
+  out.push(`<defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+  </defs>`);
+
+  // 1. Extracellular region
+  out.push(`<rect x="10" y="8" width="660" height="122" rx="12" fill="${extFill}" stroke="${extStroke}" stroke-width="1.4"/>`);
+  out.push(`<text x="22" y="28" font-size="12.5" font-weight="800" fill="#1e293b">胞外组织液 Extracellular（pH ${state.pH.toFixed(1)} · ${phTag}）</text>`);
+  out.push(`<rect x="392" y="14" width="266" height="24" rx="7" fill="#ffffff" stroke="${extStroke}"/>`);
+  out.push(`<text x="525" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">弱碱 pKa 8.0 ｜ <tspan fill="#0d9488">B ${pctB.toFixed(1)}%</tspan> · <tspan fill="#dc2626">BH⁺ ${pctBH.toFixed(1)}%</tspan></text>`);
+
+  // 12 extracellular molecules (2 rows x 6)
+  for (let i = 0; i < 12; i++) {
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    const mx = 42 + col * 48;
+    const my = 58 + row * 40;
+    const isUncharged = i < numB;
+    out.push(`<circle cx="${mx}" cy="${my}" r="14" fill="${isUncharged ? '#0d9488' : '#ef4444'}" opacity="${isUncharged ? 1 : 0.88}"/>`);
+    out.push(`<text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${isUncharged ? 'B' : 'BH⁺'}</text>`);
+  }
+
+  // 2. Intracellular axoplasm region
+  out.push(`<rect x="10" y="198" width="660" height="124" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>`);
+  out.push(`<text x="22" y="310" font-size="12" font-weight="800" fill="#334155">轴浆胞内 Intracellular Axoplasm（生理 pH ≈ 7.2 · B 入胞后重新电离为 BH⁺）</text>`);
+
+  // 3. Lipid Bilayer Membrane (split around Na+ channel at x=418..538)
+  out.push(`<rect x="10" y="132" width="406" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>`);
+  out.push(`<rect x="540" y="132" width="130" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>`);
+  out.push(`<text x="214" y="185" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e">轴突脂质双分子层（Axon Membrane · 仅疏水非电离 B 可穿过）</text>`);
+
+  // Membrane crossing arrows
+  if (!isAcidic) {
+    const sw = isMildAcid ? 2.2 : 3.5;
+    out.push(`<line x1="76" y1="112" x2="76" y2="226" stroke="#0d9488" stroke-width="${sw}" marker-end="url(#arr-g)"/>`);
+    out.push(`<rect x="22" y="138" width="108" height="22" rx="6" fill="#f0fdfa" stroke="#0d9488"/>`);
+    out.push(`<text x="76" y="153" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">B 顺利穿膜入胞</text>`);
+  } else {
+    out.push(`<line x1="76" y1="112" x2="76" y2="138" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3"/>`);
+    out.push(`<path d="M 318 106 Q 336 132 354 106" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r)"/>`);
+    out.push(`<rect x="22" y="138" width="210" height="24" rx="6" fill="#fef2f2" stroke="#dc2626"/>`);
+    out.push(`<text x="127" y="154" text-anchor="middle" font-size="10.8" font-weight="800" fill="#b91c1c">99% BH⁺ 带电被困膜外（pH 捕获）</text>`);
+  }
+
+  // Always show BH+ bounce on membrane if not acidic
+  if (!isAcidic) {
+    out.push(`<path d="M 318 106 Q 336 132 354 106" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-r)"/>`);
+    out.push(`<text x="336" y="96" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b91c1c">BH⁺ 被膜弹回</text>`);
+  }
+
+  // 4. Voltage-gated Na+ Channel (4 Domains, S5-S6 pore) at x=418..538
+  out.push(`<rect x="418" y="114" width="34" height="96" rx="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.8"/>`);
+  out.push(`<rect x="504" y="114" width="34" height="96" rx="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.8"/>`);
+  out.push(`<text x="435" y="160" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">S5</text>`);
+  out.push(`<text x="435" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">S6</text>`);
+  out.push(`<text x="521" y="160" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">S5</text>`);
+  out.push(`<text x="521" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">S6</text>`);
+  out.push(`<text x="478" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">电压门控 Na⁺ 通道</text>`);
+
+  // Pore interior
+  out.push(`<rect x="452" y="118" width="52" height="88" fill="${blocked ? '#eef2ff' : '#ffffff'}" stroke="#cbd5e1" stroke-width="1"/>`);
+
+  // Extracellular Na+ ions hovering above pore
+  [460, 478, 496].forEach(nx => {
+    out.push(`<circle cx="${nx}" cy="64" r="11" fill="#f97316"/>`);
+    out.push(`<text x="${nx}" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Na⁺</text>`);
+  });
+
+  // Intracellular activation gate
+  if (!isOpen) {
+    out.push(`<rect x="452" y="198" width="52" height="10" rx="4" fill="#475569"/>`);
+    out.push(`<text x="478" y="224" text-anchor="middle" font-size="10.8" font-weight="800" fill="#475569">胞内门关闭（静息态）</text>`);
+  } else {
+    out.push(`<line x1="452" y1="202" x2="438" y2="218" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>`);
+    out.push(`<line x1="504" y1="202" x2="518" y2="218" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>`);
+    out.push(`<text x="478" y="226" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">通道高频开放/失活</text>`);
+  }
+
+  // Intracellular re-ionisation & pore interaction
+  if (!isAcidic) {
+    // Drug entered: B -> BH+
+    out.push(`<circle cx="76" cy="248" r="14" fill="#0d9488"/>`);
+    out.push(`<text x="76" y="252" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">B</text>`);
+    out.push(`<text x="150" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">+ H⁺ ⇌ 胞内重电离</text>`);
+    out.push(`<circle cx="242" cy="248" r="15" fill="#7c3aed"/>`);
+    out.push(`<text x="242" y="252" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">BH⁺</text>`);
+
+    if (isOpen) {
+      // BH+ sweeps up into open S6 pore and plugs it!
+      out.push(`<path d="M 260 248 C 365 248, 478 260, 478 184" fill="none" stroke="#7c3aed" stroke-width="2.8" marker-end="url(#arr-b)"/>`);
+      out.push(`<circle cx="478" cy="162" r="16" fill="#7c3aed" stroke="#fff" stroke-width="2.5"/>`);
+      out.push(`<text x="478" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">BH⁺</text>`);
+      // Na+ blocked bounce
+      out.push(`<path d="M 478 80 L 478 134" stroke="#f97316" stroke-width="2" stroke-dasharray="3 3"/>`);
+      out.push(`<text x="478" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">✕</text>`);
+      // Right status badge
+      out.push(`<rect x="548" y="142" width="114" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>`);
+      out.push(`<text x="605" y="161" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">胞内堵死 S6</text>`);
+      out.push(`<text x="605" y="177" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">阻断动作电位 ✓</text>`);
+    } else {
+      // Resting closed: BH+ bounces off closed gate
+      out.push(`<path d="M 260 248 C 350 248, 410 248, 444 222" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>`);
+      out.push(`<rect x="548" y="142" width="114" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>`);
+      out.push(`<text x="605" y="161" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1d4ed8">门关·难入孔道</text>`);
+      out.push(`<text x="605" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e40af">亲水阻断极弱</text>`);
+    }
+  } else {
+    // Acidic failure: almost no drug inside
+    out.push(`<text x="200" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">胞内药量极低（绝大多数 BH⁺ 被困膜外）</text>`);
+    if (isOpen) {
+      // Na+ streams straight through!
+      out.push(`<line x1="478" y1="80" x2="478" y2="262" stroke="#ea580c" stroke-width="3.6" marker-end="url(#arr-o)"/>`);
+      out.push(`<circle cx="478" cy="278" r="12" fill="#f97316"/>`);
+      out.push(`<text x="478" y="282" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Na⁺</text>`);
+      out.push(`<rect x="548" y="142" width="114" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>`);
+      out.push(`<text x="605" y="161" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">Na⁺ 照常内流</text>`);
+      out.push(`<text x="605" y="177" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">发炎局麻失效 ✕</text>`);
+    } else {
+      out.push(`<rect x="548" y="142" width="114" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>`);
+      out.push(`<text x="605" y="161" text-anchor="middle" font-size="11.2" font-weight="800" fill="#b91c1c">既进不去</text>`);
+      out.push(`<text x="605" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991b1b">通道又未开放</text>`);
+    }
+  }
+
+  svg.innerHTML = out.join('');
+
+  // Update readouts
+  const phText = document.getElementById('phText');
+  phText.textContent = `pH ${state.pH.toFixed(1)} ${phTag}`;
+  phText.style.color = isAcidic ? '#dc2626' : (isMildAcid ? '#b45309' : '#2563eb');
+
+  const stFrac = document.getElementById('stFrac');
+  stFrac.textContent = pctB.toFixed(1) + '% B';
+  stFrac.style.color = isAcidic ? '#dc2626' : '#0d9488';
+
+  const stCross = document.getElementById('stCross');
+  stCross.textContent = isAcidic ? '被困膜外（几乎不穿）' : (isMildAcid ? '穿膜明显下降' : '顺利穿膜入胞');
+  stCross.style.color = isAcidic ? '#dc2626' : (isMildAcid ? '#b45309' : '#16a34a');
+
+  const stEffect = document.getElementById('stEffect');
+  let tkColor, tkSoft, zh, en;
+  if (isAcidic) {
+    stEffect.textContent = '局麻失效！';
+    stEffect.style.color = '#dc2626';
+    tkColor = '#dc2626'; tkSoft = '#fef2f2';
+    zh = `<strong>酸性发炎组织局麻失效（pH 离子捕获）</strong>：局麻药为弱碱（pKa ≈ 8.0），在 pH ${state.pH.toFixed(1)} 下非电离形式 B 仅剩 <strong>${pctB.toFixed(1)}%</strong>，绝大多数变成带正电 <strong>BH⁺（${pctBH.toFixed(1)}%）</strong>被困细胞膜外，无法进入轴浆堵住 Na⁺ 通道！`;
+    en = `In acidic inflamed/infected tissue (pH ${state.pH.toFixed(1)}), weak-base local anaesthetics (pKa ~8.0) are mostly ionised (BH⁺ ${pctBH.toFixed(1)}%) and trapped outside the axon membrane, causing local anaesthetic block to fail.`;
+  } else if (isOpen) {
+    stEffect.textContent = isMildAcid ? '阻断减弱' : '强效阻断（使用依赖）';
+    stEffect.style.color = isMildAcid ? '#b45309' : '#16a34a';
+    tkColor = isMildAcid ? '#b45309' : '#0d9488';
+    tkSoft = isMildAcid ? '#fffbeb' : '#f0fdfa';
+    zh = `<strong>经典两步 + 使用依赖性阻断</strong>：在 pH ${state.pH.toFixed(1)} 下，<strong>${pctB.toFixed(1)}% 不带电形式 B</strong> 顺利穿过脂质膜 → 在胞内重新电离为带电 <strong>BH⁺</strong> → 趁高频痛觉神经的 <strong>Na⁺ 通道开放/失活</strong>，从胞内侧结合 <strong>S6 螺旋</strong>堵死孔道（越频繁放电越易阻断）！`;
+    en = 'Uncharged base (B) crosses the axon membrane, re-ionises to BH⁺ inside the axoplasm, and plugs the intracellular S6 site of open/inactivated voltage-gated Na⁺ channels (use-dependent block).';
+  } else {
+    stEffect.textContent = '静息态阻断弱';
+    stEffect.style.color = '#2563eb';
+    tkColor = '#2563eb'; tkSoft = '#eff6ff';
+    zh = `<strong>为何需要「使用依赖」？</strong>虽然在 pH ${state.pH.toFixed(1)} 下非电离 <strong>B（${pctB.toFixed(1)}%）</strong>能正常穿膜入胞并转为带电 BH⁺，但静息状态下 Na⁺ 通道<strong>胞内门关闭</strong>，亲水带电 BH⁺ 进不去孔道！切回「高频痛觉开放」看看通道打开后如何瞬间堵死。`;
+    en = 'When the Na⁺ channel gate is closed at rest, intracellular charged BH⁺ cannot access the pore via the hydrophilic pathway—explaining why actively firing nociceptive fibres are blocked preferentially.';
+  }
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = tkColor;
+  tk.style.background = tkSoft;
+  tk.innerHTML = `<div>${zh}</div><div class="en">${en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！按 Henderson–Hasselbalch 方程，弱碱（pKa 8.0）在 pH 6.0 时仅约 1% 不带电（99% 带正电 BH⁺），带电分子穿不过脂质双分子层，因此脓肿/发炎部位打局麻常失效。',
+    no: '❌ 把上方 pH 滑块拖到 6.0 看看：99% 变成红色带电 BH⁺ 被脂质膜弹回！而且酰胺类（利多卡因）稳定，不被血浆酯酶水解（酯类如普鲁卡因才被酯酶水解）。'
+  },
+  2: {
+    ok: '✅ 正确！「不带电过安检，进门再充电」——B 穿膜入胞变为带电 BH⁺，从胞内侧结合开放/失活态 Na⁺ 通道的 S6 螺旋，故高频放电的细 Aδ/C 痛觉纤维最先被阻断。',
+    no: '❌ 注意两点：① 带电 BH⁺ 只能从「细胞内侧」进入「开放/失活」的 Na⁺ 通道结合 S6；② 细痛觉纤维（Aδ、C）比粗运动纤维（Aα）更先被阻断！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  const btns = box.querySelectorAll('button.opt');
+  btns.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

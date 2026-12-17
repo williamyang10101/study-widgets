@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch09 止吐药五大通路与受体靶点 · Antiemetics &amp; Emetic Pathways</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--teal);
+    background: var(--teal-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch09 消化系统 · 极简单点版</div>
+    <h1>止吐药五大通路与受体靶点</h1>
+    <p class="subtitle">只讲一件事：呕吐信号从哪条路进入延髓？按通路受体精准匹配一线止吐药</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">致吐情境</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="m-motion" onclick="setMode('motion')">晕动/前庭</button>
+        <button class="pill" id="m-chemo" onclick="setMode('chemo')">化疗致吐</button>
+        <button class="pill" id="m-ctz" onclick="setMode('ctz')">CTZ 毒素与药物</button>
+        <button class="pill" id="m-adj" onclick="setMode('adj')">辅助止吐</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="diagram" viewBox="0 0 680 330" aria-label="Emetic pathways and antiemetic targets"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">核心通路</div>
+        <div class="v" id="stPath">前庭核 → 延髓 VC</div>
+      </div>
+      <div class="stat">
+        <div class="k">阻断受体</div>
+        <div class="v" id="stRec">H₁ / M₁ 受体</div>
+      </div>
+      <div class="stat">
+        <div class="k">一线代表药</div>
+        <div class="v" id="stDrug">Hyoscine / Cyclizine</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：「甲五多七」记死疗程——甲氧氯普胺 ≤ 5 天（过 BBB 致锥体外系）、多潘立酮 ≤ 7 天（不过 BBB 但致 QT 延长）；D₂ 拮抗剂治不了晕动病；5-HT₃ 拮抗剂致「便秘」非腹泻；所有止吐药均不能有效治恶心与干呕！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 多潘立酮（domperidone）不能通过血脑屏障（BBB），为何既能有效止吐又很少引起锥体外系反应，且最长只能用几天？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,true)">A. CTZ 位于 BBB 外故可阻断 D₂ 止吐，进不了基底节故锥体外系少；因致 QT 延长最长用 7 天</button>
+        <button class="opt" onclick="answer(1,1,false)">B. 它阻断前庭核 H₁ 受体止吐，专门用于晕动病，最长用 5 天</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 它仅阻断肠道 5-HT₃ 受体，因此既不致高催乳素血症也不影响心电图 QT 间期</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 高致吐化疗药（如顺铂）引发的急性呕吐应首选哪类止吐药？下列哪项属于其典型不良反应？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 抗毒蕈碱药 hyoscine；典型不良反应为严重腹泻与溢乳</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 5-HT₃ 拮抗剂（ondansetron / granisetron）；典型不良反应为头痛、便秘与大剂量 QT 延长</button>
+        <button class="opt" onclick="answer(2,2,false)">C. H₁ 拮抗剂 cyclizine；通过阻断迷走传入 5-HT₃ 通道起效</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch09 §46、§49–53 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let currentMode = 'motion';
+
+const MODES = {
+  motion: {
+    color: '#0d9488',
+    soft: '#f0fdfa',
+    stroke: '#5eead4',
+    btnClass: 'active-teal',
+    activeNodes: ['vest', 'vc'],
+    pathStat: '前庭核 → 延髓 VC',
+    recStat: 'H₁ / M₁ 受体',
+    drugStat: 'Hyoscine / Cyclizine',
+    rxTitle: '前庭通路阻断方案',
+    rxLine1: '抗毒蕈碱：Hyoscine（东莨菪碱 · 稍强但耐受差）',
+    rxLine2: 'H₁ 拮抗剂：Cyclizine、Promethazine（耐受好）',
+    rxNote: '注意：D₂ 拮抗剂对晕动病无效；异丙嗪可用于孕吐',
+    zh: '<strong>晕动病 / 前庭刺激</strong>：运动激活内耳与<strong>前庭核（含 H₁、M₁ 受体）</strong>传向呕吐中枢。<strong>东莨菪碱（hyoscine）</strong>疗效略强但兼有中枢/外周抗胆碱副作用、耐受较差；镇静性 <strong>H₁ 拮抗剂（cyclizine 赛克利嗪、promethazine 异丙嗪）</strong>耐受性更好。<strong>D₂ 拮抗剂对晕动病无效</strong>。',
+    en: 'Motion stimulates vestibular nuclei (H₁ and M₁ receptors): hyoscine is slightly more effective but less tolerated, whereas cyclizine and promethazine (H₁) are better tolerated; D₂ antagonists are ineffective.'
+  },
+  chemo: {
+    color: '#dc2626',
+    soft: '#fef2f2',
+    stroke: '#fca5a5',
+    btnClass: 'active-red',
+    activeNodes: ['gi', 'ctz', 'vc'],
+    pathStat: '肠迷走传入 + CTZ',
+    recStat: '5-HT₃（阳离子通道）',
+    drugStat: 'Ondansetron / Granisetron',
+    rxTitle: '化疗急性 & 术后呕吐首选',
+    rxLine1: '5-HT₃ 拮抗剂（-setron）：Ondansetron、Granisetron',
+    rxLine2: '双点阻断：肠道迷走传入 + BBB 外 CTZ 的 5-HT₃',
+    rxNote: '不良反应：头痛/失眠/嗜睡、便秘（非腹泻）、大剂量 QT 延长',
+    zh: '<strong>化疗急性呕吐 &amp; 术后呕吐</strong>：顺铂等细胞毒药损伤肠嗜铬细胞释放大量 5-HT，激活<strong>胃肠迷走传入</strong>及 BBB 外 <strong>CTZ 的 5-HT₃ 受体</strong>。首选 <strong>-setron 类（ondansetron 昂丹司琼、granisetron 格拉司琼）</strong>；副作用牢记<strong>便秘（不致腹泻）</strong>、头痛/失眠/嗜睡及大剂量 <strong>QT 延长</strong>。',
+    en: '5-HT₃ antagonists (-setron: ondansetron, granisetron) block gut vagal afferent and CTZ 5-HT₃ receptors for acute chemotherapy-induced and postoperative vomiting; adverse effects include headache, constipation and high-dose QT prolongation.'
+  },
+  ctz: {
+    color: '#2563eb',
+    soft: '#eff6ff',
+    stroke: '#93c5fd',
+    btnClass: 'active',
+    activeNodes: ['ctz', 'vc'],
+    pathStat: '血源毒素 → BBB 外 CTZ',
+    recStat: '多巴胺 D₂ 受体',
+    drugStat: 'Domperidone / Metoclopramide',
+    rxTitle: '放疗 / 药物 / 术后呕吐（CTZ D₂）',
+    rxLine1: 'Domperidone（不过 BBB ≤ 7 天）· Prochlorperazine',
+    rxLine2: 'Metoclopramide（过 BBB ≤ 5 天；兼 5-HT₄ 促动力）',
+    rxNote: '共性：垂体也在 BBB 外 → 高催乳素血症；腹泻；治不了晕动病',
+    zh: '<strong>CTZ（最后区）位于血脑屏障（BBB）外</strong>，直接感受血中阿片类、左旋多巴、放疗/毒素刺激（<strong>D₂ 受体</strong>）。<strong>多潘立酮（domperidone）</strong>不过 BBB 故锥体外系极少，但致 <strong>QT 延长（≤ 7 天）</strong>；<strong>甲氧氯普胺（metoclopramide）</strong>过 BBB 易致锥体外系反应（<strong>≤ 5 天</strong>，高量兼阻 5-HT₃，并激动 5-HT₄ 促动力）；另含<strong>丙氯拉嗪（prochlorperazine）</strong>。',
+    en: 'Domperidone, metoclopramide and prochlorperazine block D₂ receptors at the CTZ (outside the BBB): domperidone avoids CNS extrapyramidal effects (max 7 days, QT prolongation), whereas metoclopramide crosses the BBB (max 5 days; also 5-HT₄ prokinetic).'
+  },
+  adj: {
+    color: '#7c3aed',
+    soft: '#f5f3ff',
+    stroke: '#c4b5fd',
+    btnClass: 'active-purple',
+    activeNodes: ['higher', 'ctz', 'vc'],
+    pathStat: '高级中枢 + 化疗联用',
+    recStat: '激素 / 大麻素通路',
+    drugStat: 'Dexamethasone / Nabilone',
+    rxTitle: '化疗联合增效 & 迟发呕吐',
+    rxLine1: '糖皮质激素：Dexamethasone（化疗前大剂量 IV → 口服）',
+    rxLine2: '大麻素类：Nabilone（化疗前给药）',
+    rxNote: '共同局限：六类止吐药均不能有效治疗恶心与干呕',
+    zh: '<strong>辅助与迟发性止吐</strong>：<strong>地塞米松（dexamethasone）</strong>机制未详，单用偏弱但与 5-HT₃/D₂ 拮抗剂合用具相加作用——<strong>化疗前大剂量静脉给药，随后口服预防迟发性呕吐</strong>；<strong>大麻隆（nabilone）</strong>为化疗前给药的大麻素类止吐药。所有止吐药<strong>均不能有效缓解恶心和干呕</strong>。',
+    en: 'Dexamethasone (high-dose IV before chemotherapy then oral for delayed emesis) provides additive antiemetic efficacy, and nabilone (cannabinoid) is given before chemotherapy; none effectively treat nausea or retching.'
+  }
+};
+
+function setMode(m) {
+  currentMode = m;
+  ['motion', 'chemo', 'ctz', 'adj'].forEach(id => {
+    const el = document.getElementById('m-' + id);
+    el.className = 'pill' + (id === m ? ' ' + MODES[id].btnClass : '');
+  });
+  render();
+}
+
+function render() {
+  const cfg = MODES[currentMode];
+  const isAct = id => cfg.activeNodes.indexOf(id) !== -1;
+  const svg = document.getElementById('diagram');
+  const out = [];
+
+  out.push(`<defs>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#cbd5e1"/>
+    </marker>
+    <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="${cfg.color}"/>
+    </marker>
+  </defs>`);
+
+  // Outside BBB Zone framing CTZ & GI Vagal
+  out.push(`<rect x="10" y="150" width="230" height="170" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="5 4"/>`);
+  out.push(`<text x="20" y="166" font-size="11" font-weight="800" fill="#c2410c">血脑屏障外（Outside BBB · 血源药物直接可达）</text>`);
+
+  // Inside BBB subtle zone tag
+  out.push(`<rect x="10" y="10" width="230" height="132" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>`);
+  out.push(`<text x="20" y="25" font-size="10.5" font-weight="700" fill="#64748b">血脑屏障内（Inside BBB · 中枢通路）</text>`);
+
+  // Connector paths to VC (x=302..468, y=72..172, center y=122)
+  const links = [
+    { id: 'higher', d: 'M 232 54 C 264 54, 264 96, 300 96' },
+    { id: 'vest',   d: 'M 232 108 L 300 112' },
+    { id: 'ctz',    d: 'M 232 206 C 258 206, 258 134, 300 134' },
+    { id: 'gi',     d: 'M 232 282 C 266 282, 266 154, 300 154' }
+  ];
+  links.forEach(l => {
+    const act = isAct(l.id);
+    out.push(`<path d="${l.d}" fill="none" stroke="${act ? cfg.color : '#cbd5e1'}" stroke-width="${act ? 3.2 : 1.8}" marker-end="url(#${act ? 'arr-act' : 'arr-dim'})"/>`);
+  });
+
+  // VC -> Emesis arrow
+  out.push(`<line x1="468" y1="122" x2="514" y2="122" stroke="${cfg.color}" stroke-width="3" marker-end="url(#arr-act)"/>`);
+  // Block shield X badge on VC->Emesis line
+  out.push(`<circle cx="490" cy="122" r="11" fill="#fff" stroke="${cfg.color}" stroke-width="2.2"/>`);
+  out.push(`<text x="490" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="${cfg.color}">Rx</text>`);
+
+  // Helper to draw input nodes
+  function drawNode(id, x, y, w, h, title, sub, chips) {
+    const act = isAct(id);
+    const fill = act ? cfg.soft : '#ffffff';
+    const stroke = act ? cfg.color : '#cbd5e1';
+    const sw = act ? 2.4 : 1.3;
+    const tc = act ? '#0f172a' : '#475569';
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+    out.push(`<text x="${x + 10}" y="${y + 18}" font-size="12.5" font-weight="800" fill="${tc}">${title}</text>`);
+    out.push(`<text x="${x + 10}" y="${y + 33}" font-size="10.8" fill="#64748b">${sub}</text>`);
+    if (chips && chips.length) {
+      let cx = x + 10;
+      chips.forEach(ch => {
+        const cw = ch.length * 7.5 + 14;
+        const cFill = act ? cfg.color : '#e2e8f0';
+        const cTxt = act ? '#ffffff' : '#475569';
+        out.push(`<rect x="${cx}" y="${y + h - 22}" width="${cw}" height="17" rx="5" fill="${cFill}"/>`);
+        out.push(`<text x="${cx + cw / 2}" y="${y + h - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${cTxt}">${ch}</text>`);
+        cx += cw + 5;
+      });
+    }
+  }
+
+  drawNode('higher', 18, 32, 214, 42, '高级皮层 & 杏仁核', '情绪、气味、预期、颅内压', []);
+  drawNode('vest',   18, 80, 214, 56, '前庭核 Vestibular', '运动 / 晕动 / 内耳刺激', ['H₁', 'M₁']);
+  drawNode('ctz',    18, 174, 214, 68, 'CTZ（最后区 · BBB外）', '血中毒素、阿片、左旋多巴、化疗药', ['D₂', '5-HT₃', 'NK₁']);
+  drawNode('gi',     18, 250, 214, 62, '胃肠迷走传入 GI Vagal', '肠嗜铬细胞释放 5-HT / 胃肠刺激', ['5-HT₃']);
+
+  // Vomiting Centre box
+  out.push(`<rect x="302" y="72" width="166" height="100" rx="14" fill="#eff6ff" stroke="${cfg.color}" stroke-width="2.6"/>`);
+  out.push(`<text x="385" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">延髓呕吐中枢</text>`);
+  out.push(`<text x="385" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Vomiting Centre (VC)</text>`);
+  out.push(`<rect x="330" y="128" width="46" height="19" rx="5" fill="#1e3a8a"/><text x="353" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">M₁</text>`);
+  out.push(`<rect x="386" y="128" width="52" height="19" rx="5" fill="#1e3a8a"/><text x="412" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">NK₁</text>`);
+  out.push(`<text x="385" y="162" text-anchor="middle" font-size="10.5" fill="#64748b">整合 5 路传入触发反射</text>`);
+
+  // Emesis output box
+  out.push(`<rect x="518" y="88" width="146" height="68" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>`);
+  out.push(`<text x="591" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">呕吐反射 Emesis</text>`);
+  out.push(`<text x="591" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="${cfg.color}">阻断靶受体 → 止吐</text>`);
+  out.push(`<text x="591" y="148" text-anchor="middle" font-size="10" fill="#64748b">（对恶心/干呕均无效）</text>`);
+
+  // Bottom-right Active Rx Drug Card
+  out.push(`<rect x="292" y="198" width="374" height="122" rx="12" fill="${cfg.soft}" stroke="${cfg.color}" stroke-width="2"/>`);
+  out.push(`<rect x="304" y="209" width="10" height="18" rx="3" fill="${cfg.color}"/>`);
+  out.push(`<text x="322" y="223" font-size="13" font-weight="800" fill="${cfg.color}">${cfg.rxTitle}</text>`);
+  out.push(`<text x="306" y="248" font-size="11.6" font-weight="700" fill="#0f172a">• ${cfg.rxLine1}</text>`);
+  out.push(`<text x="306" y="270" font-size="11.6" font-weight="700" fill="#0f172a">• ${cfg.rxLine2}</text>`);
+  out.push(`<rect x="304" y="284" width="350" height="26" rx="7" fill="#ffffff" stroke="${cfg.stroke}"/>`);
+  out.push(`<text x="314" y="301" font-size="10.8" font-weight="700" fill="#334155">${cfg.rxNote}</text>`);
+
+  svg.innerHTML = out.join('');
+
+  // Update stats & takeaway
+  const stPath = document.getElementById('stPath');
+  const stRec = document.getElementById('stRec');
+  const stDrug = document.getElementById('stDrug');
+  stPath.textContent = cfg.pathStat;
+  stRec.textContent = cfg.recStat;
+  stRec.style.color = cfg.color;
+  stDrug.textContent = cfg.drugStat;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = cfg.color;
+  tk.style.background = cfg.soft;
+  tk.innerHTML = `<div>${cfg.zh}</div><div class="en">${cfg.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！CTZ 与垂体都在血脑屏障（BBB）外，多潘立酮不过 BBB 仍能阻断 CTZ D₂ 止吐（且极少致锥体外系反应，但仍致高催乳素血症）；因 QT 延长室性心律失常风险最长用 7 天（甲氧氯普胺过 BBB 最长 5 天）。',
+    no: '❌ 回看左下方橙色虚线框：CTZ 在 BBB 外！多潘立酮不进脑所以锥体外系少，但因 QT 延长最多用 7 天（口诀「甲五多七」），且 D₂ 拮抗剂对晕动病无效。'
+  },
+  2: {
+    ok: '✅ 正确！化疗急性呕吐激活肠道迷走传入与 CTZ 的 5-HT₃ 受体，首选 -setron 类（ondansetron / granisetron）；牢记副作用是「便秘」（不是腹泻）、头痛/失眠/嗜睡及大剂量 QT 延长。',
+    no: '❌ 化疗急性呕吐靠 5-HT₃ 受体介导（肠嗜铬细胞释放 5-HT），首选 ondansetron / granisetron；hyoscine 与 cyclizine 用于前庭通路晕动病。'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  const btns = box.querySelectorAll('button.opt');
+  btns.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

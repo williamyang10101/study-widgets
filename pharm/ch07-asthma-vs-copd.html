@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch07 哮喘与 COPD 选药阶梯 · Asthma vs COPD &amp; Inhaler Choice</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #e2e8f0;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #f0fdf4; --amber: #b45309; --amber-soft: #fffbeb;
+    --radius: 16px; --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff; padding: 18px 20px; border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.18); padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .ctrl-row.disabled { opacity: 0.42; pointer-events: none; }
+  .ctrl-label { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 68px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 10px;
+    cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .svg-wrap {
+    width: 100%; background: #fcfdff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 6px; overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .stat {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 10px; text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  .takeaway {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    border-left: 4px solid var(--blue); background: var(--blue-soft); font-size: 13.5px;
+  }
+  .takeaway .en { margin-top: 5px; font-size: 12.5px; color: #1e3a8a; font-weight: 600; }
+  .exam-tip {
+    margin-top: 10px; padding: 9px 13px; border-radius: 10px;
+    background: var(--amber-soft); border: 1px solid #fde68a;
+    color: var(--amber); font-size: 12.5px; font-weight: 600;
+  }
+
+  .quiz-title { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left; border: 1.5px solid var(--line); background: #fff;
+    padding: 9px 12px; border-radius: 10px; font-size: 13px; color: var(--ink);
+    cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none; margin-top: 7px; padding: 8px 11px; border-radius: 9px;
+    font-size: 12.5px; background: #f8fafc; border: 1px solid var(--line); color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch07 呼吸系统 · 极简单点版</div>
+    <h1>哮喘与 COPD 选药阶梯 &amp; 吸入装置</h1>
+    <p class="subtitle">只讲一件事：分清 Asthma only / COPD only / Both、缓解药 vs 预防药本质区别，以及 5 岁儿童选 pMDI + 储雾罐。</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">临床场景</span>
+      <div class="btn-group">
+        <button class="pill active" id="sc-asthma" onclick="setScene('asthma')">哮喘 Asthma</button>
+        <button class="pill" id="sc-copd" onclick="setScene('copd')">慢阻肺 COPD</button>
+        <button class="pill" id="sc-child" onclick="setScene('child')">5 岁儿童选装置</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row" id="roleRow">
+      <span class="ctrl-label">药物角色</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="rl-reliever" onclick="setRole('reliever')">缓解药 Reliever</button>
+        <button class="pill" id="rl-preventer" onclick="setRole('preventer')">预防药 Preventer</button>
+        <button class="pill" id="rl-addon" onclick="setRole('addon')">附加 / 单抗</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="stage" viewBox="0 0 680 310" aria-label="Asthma vs COPD airway and inhaler diagram"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">药物清单归属</div><div class="v" id="stScope">Both（两者都用）</div></div>
+      <div class="stat"><div class="k">治疗底层炎症？</div><div class="v" id="stInflam">❌ 否（仅扩气道）</div></div>
+      <div class="stat"><div class="k">核心靶点 / 规则</div><div class="v" id="stTarget">β₂ → cAMP↑</div></div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：缓解药（支扩剂）绝不治疗底层炎症！清单专属界限：COPD only = 抗毒蕈碱药（-ium）+ 罗氟司特（PDE4）；Asthma only = 孟鲁司特、齐留通、色甘酸、抗 IgE/IL-5 单抗；5 岁儿童首选 pMDI + 储雾罐。</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 按 2025–26 药物清单，哪一组药物列为「COPD only」，且其中哪一个是口服抗炎预防药？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,true)">A. 抗毒蕈碱支扩剂（ipratropium、tiotropium）与口服 PDE4 抑制剂 roflumilast（抗炎预防药）</button>
+        <button class="opt" onclick="answer(1,1,false)">B. 白三烯受体拮抗剂（montelukast）与 5-LOX 抑制剂（zileuton）</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 吸入性糖皮质激素（ICS）与 β₂ 激动剂（salbutamol、formoterol）</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 5 岁哮喘患儿需要吸入缓解药与低剂量 ICS 预防药，以下装置选择与用药原则哪项正确？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 发作时单吸沙丁胺醇即可清除气道炎症，不必每天规律用 ICS</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 首选 pMDI + 储雾罐（spacer）：免手口协调、滤除口咽大颗粒；每月最多洗洁精水洗 1 次并自然晾干防静电；ICS 每日规律抗炎</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 粒径越小（&lt; 1 µm）沉积支气管越多，储雾罐洗后应擦干</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch07 §15–20 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let state = { scene: 'asthma', role: 'reliever' };
+
+const DATA = {
+  'asthma:reliever': {
+    color: '#0d9488', soft: '#f0fdfa', badge: 'Both · 哮喘 + COPD 共用', bg: '#ccfbf1', fg: '#0f766e',
+    scope: 'Both（两者都用）', inflam: '❌ 否（仅扩气道）', target: 'β₂ → cAMP↑ / 抑 PDE',
+    asmRelax: true, wallCalm: false, cells: '嗜酸细胞 · 肥大细胞 · Th2（仍活跃！）',
+    lumenNote: '平滑肌舒张 → 管腔快速打开', wallNote: '气道壁炎症完全未消除！',
+    drugs: [
+      'SABA：salbutamol、terbutaline（按需救急）',
+      'LABA：formoterol（快+长，可做 AIR/MART）；salmeterol 慢不能救急',
+      '黄嘌呤：theophylline（抑 PDE，窄窗需 TDM）'
+    ],
+    ladder: 'NG245（2024）：废除单用 SABA → 首选 AIR（按需 ICS/福莫特罗）',
+    zh: '<strong>哮喘缓解药（支扩剂）</strong>：β₂ 激动剂与茶碱松弛气道平滑肌，但<strong>绝不治疗底层炎症</strong>。NG245 取消单用 SABA，推荐首步按需低剂量 ICS/福莫特罗（AIR）；沙美特罗亲脂起效慢，禁作缓解药。',
+    en: 'Relievers dilate smooth muscle but DO NOT treat underlying inflammation; NG245 replaces SABA monotherapy with as-needed ICS/formoterol (AIR).'
+  },
+  'asthma:preventer': {
+    color: '#2563eb', soft: '#eff6ff', badge: 'Both · 哮喘长期控制基石', bg: '#dbeafe', fg: '#1d4ed8',
+    scope: 'Both（哮喘基石）', inflam: '✅ 是（抗炎治本）', target: '抑制 PLA₂ 炎症级联',
+    asmRelax: false, wallCalm: true, cells: '嗜酸 / Th2 炎症显著受抑',
+    lumenNote: '黏液减少 · 气道高反应性↓', wallNote: '气道壁消肿（须每日规律用）',
+    drugs: [
+      'ICS：beclometasone、budesonide、fluticasone（Qvar® ≠ Clenil®）',
+      '局部副作用：声嘶、鹅口疮 → 吸后漱口 / 加储雾罐',
+      '重度急性哮喘：IV hydrocortisone + 口服 prednisolone'
+    ],
+    ladder: 'NG245：AIR → 低剂量 MART → 中剂量 MART（规律抗炎是基石）',
+    zh: '<strong>哮喘预防药（ICS）</strong>：抑制最上游 PLA₂ 治底层气道炎症，须<strong>每天规律使用</strong>。60–90% 留口咽易致鹅口疮与声嘶，吸后务必漱口；口服激素 &gt; 3 周致肾上腺抑制，绝不可骤停。',
+    en: 'Inhaled corticosteroids are first-choice daily preventers targeting airway inflammation; rinse mouth after use and prescribe Qvar®/Clenil® by brand.'
+  },
+  'asthma:addon': {
+    color: '#7c3aed', soft: '#f5f3ff', badge: 'Asthma only · 仅限哮喘', bg: '#ede9fe', fg: '#6d28d9',
+    scope: 'Asthma only（仅哮喘）', inflam: '✅ 是（靶向抗炎）', target: 'CysLT₁ / 5-LOX / IgE·IL-5',
+    asmRelax: true, wallCalm: true, cells: '阻断肥大细胞 / 白三烯 / IgE·IL-5',
+    lumenNote: '减少白三烯介导支气管收缩', wallNote: '靶向阻断过敏性炎症通路',
+    drugs: [
+      '口服：montelukast（堵 CysLT₁）、zileuton（抑 5-LOX）',
+      '吸入：cromoglicate / nedocromil（稳定肥大细胞）',
+      '注射单抗（重度未控）：omalizumab（抗 IgE）、mepolizumab（抗 IL-5）'
+    ],
+    ladder: 'NG245 中剂量 MART 未控：FeNO/嗜酸高转专科（单抗）；不高试 LTRA/LAMA',
+    zh: '<strong>哮喘专属药（Asthma only）</strong>：因哮喘由肥大细胞、白三烯、IgE 与嗜酸细胞驱动，<strong>孟鲁司特、齐留通、色甘酸类与抗 IgE/IL-5 单抗均只用于哮喘</strong>（不用于 COPD）。',
+    en: 'Asthma-only preventers: oral montelukast (CysLT₁) and zileuton (5-LOX), inhaled cromones (mast-cell stabilisers), and anti-IgE/anti-IL-5 mAbs.'
+  },
+  'copd:reliever': {
+    color: '#dc2626', soft: '#fef2f2', badge: 'COPD only* · 抗毒蕈碱核心', bg: '#fee2e2', fg: '#b91c1c',
+    scope: 'COPD only*（抗毒蕈碱）', inflam: '❌ 否（解除迷走收缩）', target: '阻断 ASM M₃（Gq→IP₃）',
+    asmRelax: true, wallCalm: false, cells: '中性粒 · 巨噬 · CD8⁺ Tc1（激素差）',
+    lumenNote: '阻断迷走 ACh→M₃，解除可逆收缩', wallNote: '气道重塑与肺气肿不可逆',
+    drugs: [
+      'SAMA/LAMA（COPD only*）：ipratropium、tiotropium、aclidinium',
+      '联用（Both）：SABA/LABA（salbutamol、formoterol、indacaterol）',
+      '副作用：口干、闭角型青光眼加重、便秘、尿潴留（前列腺增生慎用）'
+    ],
+    ladder: 'NG115：戒烟+疫苗+肺康复 → 按需 SABA/SAMA → LABA + LAMA',
+    zh: '<strong>COPD 核心支扩药（抗毒蕈碱）</strong>：COPD 可逆收缩主要来自迷走张力，<strong>SAMA/LAMA 阻断 M₃ 受体</strong>是核心支扩药（清单列 COPD only；注：哮喘后期可试用 LAMA）。青光眼与前列腺增生慎用。',
+    en: 'Antimuscarinics (ipratropium, tiotropium) block ASM M₃ receptors to relieve vagal bronchoconstriction (listed as COPD only on Drug List); caution in glaucoma/BPH.'
+  },
+  'copd:preventer': {
+    color: '#b45309', soft: '#fffbeb', badge: 'Both · COPD 限指征用 ICS', bg: '#fef3c7', fg: '#92400e',
+    scope: 'Both（COPD 限指征）', inflam: '⚠️ 仅减加重 · 激素差', target: '戒烟首位 · ICS 增肺炎',
+    asmRelax: false, wallCalm: true, cells: '中性粒细胞主导 → 对激素反应差',
+    lumenNote: 'ICS 不延缓 FEV₁ 进行性下降', wallNote: '仅减急性加重 · ⚠️ 肺炎风险↑',
+    drugs: [
+      '首要干预：戒烟（唯一最重要延缓病情进展措施）',
+      'ICS：仅用于有哮喘特征/激素反应性或频繁加重（必告肺炎风险↑）',
+      'COPD 急性加重：口服 prednisolone 7–14 天'
+    ],
+    ladder: 'NG115：有哮喘特征 → LABA+ICS；无特征 → LABA+LAMA',
+    zh: '<strong>COPD 抗炎定位（与哮喘相反！）</strong>：COPD 由中性粒细胞主导、对激素反应差。ICS <strong>不延缓肺功能下降且增加肺炎风险</strong>，仅用于有激素反应性或反复加重者；<strong>戒烟</strong>排第一位。',
+    en: 'COPD is neutrophil/CD8⁺ driven with poor steroid response: smoking cessation is paramount; ICS do not slow FEV₁ decline and increase pneumonia risk.'
+  },
+  'copd:addon': {
+    color: '#dc2626', soft: '#fef2f2', badge: 'COPD only · 口服 PDE4 抑制剂', bg: '#fee2e2', fg: '#b91c1c',
+    scope: 'COPD only（仅 COPD）', inflam: '✅ 是（抗炎预防药）', target: '抑制炎症细胞 PDE4',
+    asmRelax: true, wallCalm: true, cells: '抑炎症细胞 PDE4 → cAMP↑ 抗炎',
+    lumenNote: '三联吸入：LABA + LAMA + ICS', wallNote: '罗氟司特是抗炎药，非支扩剂！',
+    drugs: [
+      'PDE4 抑制剂（COPD only）：roflumilast 罗氟司特（口服抗炎预防药）',
+      '易混区分：茶碱 = 支扩剂（Both）；罗氟司特 = 抗炎预防药（COPD only）',
+      'NG115 三联：影响生活质量或 ≥1 重 / ≥2 中度加重/年 → LABA+LAMA+ICS'
+    ],
+    ladder: 'NG115 终阶：LABA + LAMA + ICS 三联 / 口服罗氟司特',
+    zh: '<strong>COPD 专属口服抗炎药与三联</strong>：<strong>罗氟司特（roflumilast）</strong>抑制炎症细胞 PDE4，属<strong>抗炎预防药（非支扩剂）</strong>且<strong>仅用于 COPD</strong>。反复加重者升至 LABA+LAMA+ICS 三联。',
+    en: 'Oral roflumilast inhibits PDE4 in inflammatory cells (anti-inflammatory preventer, COPD only); escalate to LABA + LAMA + ICS triple therapy for frequent exacerbations.'
+  },
+  'child:device': {
+    color: '#2563eb', soft: '#eff6ff', badge: '5 岁儿童首选 · pMDI + Spacer', bg: '#dbeafe', fg: '#1d4ed8',
+    scope: '5 岁儿童首选装置', inflam: '✅ 肺沉积↑ 口咽↓', target: '最佳粒径 2–5 µm',
+    zh: '<strong>5 岁儿童首选：pMDI + 储雾罐（spacer）</strong>！免去按压与吸气手口协调（正常潮式呼吸即可），把 <strong>&gt; 10 µm 大颗粒留在罐壁</strong>（减少口咽鹅口疮与吞下），把 <strong>2–5 µm 细雾</strong>送入支气管。每月最多用洗洁精水洗 1 次并<strong>自然晾干勿擦干</strong>（防静电）。',
+    en: 'pMDI + spacer is first choice for a 5-year-old: removes coordination need, traps > 10 µm particles (less thrush) and delivers 2–5 µm aerosol; wash ≤ 1×/month in detergent water and air-dry (anti-static).'
+  }
+};
+
+function setScene(sc) {
+  state.scene = sc;
+  ['asthma', 'copd', 'child'].forEach(id => {
+    document.getElementById('sc-' + id).className = 'pill' + (id === sc ? (id === 'copd' ? ' active-red' : ' active') : '');
+  });
+  document.getElementById('roleRow').className = 'ctrl-row' + (sc === 'child' ? ' disabled' : '');
+  render();
+}
+
+function setRole(rl) {
+  state.role = rl;
+  ['reliever', 'preventer', 'addon'].forEach(id => {
+    const cls = id === 'reliever' ? ' active-teal' : (id === 'addon' ? ' active-purple' : ' active');
+    document.getElementById('rl-' + id).className = 'pill' + (id === rl ? cls : '');
+  });
+  render();
+}
+
+function renderAirway(d) {
+  const outerR = d.asmRelax ? 94 : 84;
+  const wallInR = d.wallCalm ? (d.asmRelax ? 66 : 54) : (d.asmRelax ? 50 : 34);
+  const cx = 152, cy = 144;
+  let s = [
+    `<rect x="12" y="12" width="280" height="286" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>`,
+    `<text x="152" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#172033">${state.scene === 'asthma' ? '哮喘气道横截面（可逆）' : 'COPD 气道横截面（不可逆为主）'}</text>`,
+    `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="${d.asmRelax ? '#ccfbf1' : '#fecaca'}" stroke="${d.asmRelax ? '#0d9488' : '#dc2626'}" stroke-width="5"/>`,
+    `<circle cx="${cx}" cy="${cy}" r="${outerR - 14}" fill="${d.wallCalm ? '#dbeafe' : '#fed7aa'}" stroke="${d.wallCalm ? '#60a5fa' : '#f97316'}" stroke-width="2.5"/>`,
+    `<circle cx="${cx}" cy="${cy}" r="${wallInR}" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>`
+  ];
+  const dotCol = state.scene === 'asthma' ? '#7c3aed' : '#b45309';
+  const dotR = (outerR - 14 + wallInR) / 2, n = d.wallCalm ? 4 : 10;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + 0.3;
+    s.push(`<circle cx="${(cx + Math.cos(a) * dotR).toFixed(1)}" cy="${(cy + Math.sin(a) * dotR).toFixed(1)}" r="${d.wallCalm ? 3 : 4.2}" fill="${dotCol}" opacity="${d.wallCalm ? 0.4 : 0.85}"/>`);
+  }
+  if (!d.wallCalm) {
+    s.push(`<ellipse cx="${cx}" cy="${cy + wallInR - 9}" rx="${Math.max(14, wallInR * 0.55)}" ry="7" fill="#fde047" stroke="#ca8a04"/>`);
+    s.push(`<text x="${cx}" y="${cy + wallInR - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#854d0e">黏液</text>`);
+  }
+  s.push(
+    `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12" font-weight="800" fill="${d.asmRelax ? '#0f766e' : '#1e293b'}">${d.asmRelax ? '管腔扩宽' : '管腔偏窄'}</text>`,
+    `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${d.asmRelax ? 'ASM 舒张' : 'ASM 未直接扩'}</text>`,
+    `<rect x="24" y="246" width="256" height="20" rx="6" fill="${d.asmRelax ? '#f0fdfa' : '#fef2f2'}" stroke="${d.asmRelax ? '#99f6e4' : '#fecaca'}"/>`,
+    `<text x="152" y="260" text-anchor="middle" font-size="10.8" font-weight="700" fill="${d.asmRelax ? '#0f766e' : '#b91c1c'}">${d.lumenNote}</text>`,
+    `<rect x="24" y="270" width="256" height="20" rx="6" fill="${d.wallCalm ? '#eff6ff' : '#fff7ed'}" stroke="${d.wallCalm ? '#bfdbfe' : '#fed7aa'}"/>`,
+    `<text x="152" y="284" text-anchor="middle" font-size="10.8" font-weight="700" fill="${d.wallCalm ? '#1d4ed8' : '#c2410c'}">${d.wallNote}</text>`,
+    `<rect x="306" y="12" width="362" height="286" rx="12" fill="#ffffff" stroke="#e2e8f0"/>`,
+    `<rect x="320" y="24" width="222" height="26" rx="13" fill="${d.bg}"/>`,
+    `<text x="431" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="${d.fg}">${d.badge}</text>`,
+    `<text x="322" y="68" font-size="11.5" font-weight="700" fill="#64748b">炎症背景：${d.cells}</text>`
+  );
+  d.drugs.forEach((line, i) => {
+    const y = 84 + i * 48;
+    s.push(`<rect x="320" y="${y}" width="334" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>`);
+    s.push(`<circle cx="334" cy="${y + 19}" r="4" fill="${d.color}"/>`);
+    s.push(`<text x="345" y="${y + 23}" font-size="11.5" font-weight="700" fill="#172033">${line}</text>`);
+  });
+  s.push(
+    `<rect x="320" y="238" width="334" height="48" rx="9" fill="${d.soft}" stroke="${d.color}" stroke-width="1.3"/>`,
+    `<text x="330" y="257" font-size="11" font-weight="800" fill="${d.color}">指南阶梯定位</text>`,
+    `<text x="330" y="275" font-size="11.3" font-weight="700" fill="#172033">${d.ladder}</text>`
+  );
+  return s.join('');
+}
+
+function renderChildDevice() {
+  let s = [
+    `<rect x="12" y="12" width="368" height="286" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>`,
+    `<text x="196" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">5 岁儿童首选：pMDI + 储雾罐（Spacer）</text>`,
+    `<rect x="36" y="72" width="28" height="70" rx="5" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>`,
+    `<rect x="42" y="54" width="16" height="20" rx="3" fill="#2563eb"/>`,
+    `<rect x="36" y="122" width="52" height="24" rx="5" fill="#3b82f6"/>`,
+    `<text x="50" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">pMDI 喷 1 下</text>`,
+    `<path d="M88,118 L126,88 L248,88 L282,120 L282,148 L248,180 L126,180 L88,150 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>`,
+    `<text x="186" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">塑料储雾罐（免手口协调）</text>`,
+    `<circle cx="124" cy="102" r="6" fill="#f97316"/><circle cx="148" cy="168" r="6" fill="#f97316"/><circle cx="174" cy="170" r="6" fill="#f97316"/>`,
+    `<text x="190" y="170" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">&gt;10 µm 大颗粒留罐壁</text>`,
+    `<circle cx="160" cy="130" r="3" fill="#0d9488"/><circle cx="192" cy="126" r="3" fill="#0d9488"/><circle cx="226" cy="136" r="3" fill="#0d9488"/><circle cx="258" cy="132" r="3" fill="#0d9488"/>`,
+    `<text x="204" y="148" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0f766e">2–5 µm 细雾随潮式呼吸入肺 →</text>`,
+    `<rect x="282" y="118" width="38" height="32" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>`,
+    `<text x="336" y="139" font-size="11.5" font-weight="800" fill="#0f766e">面罩/吸嘴</text>`,
+    `<rect x="26" y="204" width="340" height="82" rx="10" fill="#fffbeb" stroke="#fde68a"/>`,
+    `<text x="38" y="224" font-size="11.8" font-weight="800" fill="#b45309">储雾罐 3 条考场必背用法</text>`,
+    `<text x="38" y="243" font-size="11.2" font-weight="600" fill="#78350f">1. 每次按 1 下尽快吸入（潮式呼吸 = 单次深吸）</text>`,
+    `<text x="38" y="261" font-size="11.2" font-weight="600" fill="#78350f">2. 每月最多洗 1 次：洗洁精+清水，自然晾干勿擦干（防静电）</text>`,
+    `<text x="38" y="279" font-size="11.2" font-weight="600" fill="#78350f">3. 适用：儿童/老人、技术差、高剂量 ICS（减鹅口疮）</text>`,
+    `<rect x="392" y="12" width="276" height="286" rx="12" fill="#ffffff" stroke="#e2e8f0"/>`,
+    `<text x="530" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#172033">吸入粒径去向（不是越小越好！）</text>`
+  ];
+  const rows = [
+    ['&gt; 10 µm', '撞击口咽部 → 被吞下', '致 ICS 鹅口疮 / 声嘶', '#fef2f2', '#fecaca', '#b91c1c'],
+    ['2–5 µm ★', '沉积支气管 &amp; 细支气管', '最佳目标气道沉积粒径！', '#f0fdf4', '#86efac', '#15803d'],
+    ['&lt; 1 µm', '直达肺泡 → 入血或被呼出', '全身吸收↑ / 留不住', '#f5f3ff', '#ddd6fe', '#6d28d9']
+  ];
+  rows.forEach((r, i) => {
+    const y = 50 + i * 76;
+    s.push(`<rect x="406" y="${y}" width="248" height="64" rx="10" fill="${r[3]}" stroke="${r[4]}" stroke-width="1.5"/>`);
+    s.push(`<text x="418" y="${y + 22}" font-size="13" font-weight="800" fill="${r[5]}">${r[0]}</text>`);
+    s.push(`<text x="418" y="${y + 40}" font-size="11.5" font-weight="700" fill="#172033">${r[1]}</text>`);
+    s.push(`<text x="418" y="${y + 56}" font-size="11" font-weight="600" fill="#475569">${r[2]}</text>`);
+  });
+  s.push(`<text x="530" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">缺点：体积大不便携，可能影响依从性</text>`);
+  return s.join('');
+}
+
+function render() {
+  const d = DATA[state.scene === 'child' ? 'child:device' : (state.scene + ':' + state.role)];
+  document.getElementById('stage').innerHTML = state.scene === 'child' ? renderChildDevice() : renderAirway(d);
+  document.getElementById('stScope').textContent = d.scope;
+  document.getElementById('stScope').style.color = d.color;
+  document.getElementById('stInflam').textContent = d.inflam;
+  document.getElementById('stTarget').textContent = d.target;
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = d.color;
+  tk.style.background = d.soft;
+  tk.innerHTML = `<div>${d.zh}</div><div class="en">${d.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！药物清单列为 COPD only 的就是两类：抗毒蕈碱支扩剂（ipratropium、tiotropium 等）与口服 PDE4 抑制剂 roflumilast（抗炎预防药）；montelukast 与 zileuton 属 Asthma only。',
+    no: '❌ 再核对药物清单：COPD only = 抗毒蕈碱支扩剂（-ium）+ roflumilast（口服 PDE4 抗炎预防药）；montelukast/zileuton 是 Asthma only；ICS 与 β₂ 激动剂两者都用。'
+  },
+  2: {
+    ok: '✅ 正确！5 岁儿童难以手口协调，首选 pMDI + 储雾罐（截留 > 10 µm 大颗粒、送 2–5 µm 入肺，洗洁精水洗 ≤ 1 次/月并自然晾干防静电）；且缓解药不抗炎，ICS 须每日规律用。',
+    no: '❌ 注意三个陷阱：① 沙丁胺醇是缓解药，绝不治底层炎症；② 最佳粒径是 2–5 µm（< 1 µm 会被呼出或入血）；③ 储雾罐切勿擦干，必须自然晾干防静电！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  document.getElementById('q' + qNum).querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

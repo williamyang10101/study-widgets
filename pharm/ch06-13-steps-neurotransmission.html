@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch06 突触传递 13 步配药图 · 13 Steps of Chemical Neurotransmission</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .num-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  button.num-btn {
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    width: 34px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    padding: 0;
+  }
+  button.num-btn:hover { border-color: #94a3b8; }
+  button.num-btn.hy { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+  button.num-btn.dim { opacity: 0.35; }
+  button.num-btn.sel { background: var(--blue); border-color: var(--blue); color: #fff; opacity: 1; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .step-node { cursor: pointer; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .chain {
+    margin-top: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.78);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch06 §3 神经传递 · 极简单点版</div>
+    <h1>突触传递 13 步配药图</h1>
+    <p class="subtitle">只讲一件事：点击突触图上的编号 ①–⑬，把 ANS 与 CNS 必背代表药及 4 步机制链一一对号入座。</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">显示模式</span>
+      <div class="btn-group">
+        <button class="pill active" id="f-all" onclick="setFilter('all')">全部 13 步</button>
+        <button class="pill" id="f-hy" onclick="setFilter('hy')">高频考药 6 步（③ ④ ⑨ ⑩ ⑪ ⑬）</button>
+      </div>
+    </div>
+
+    <div class="num-strip" id="numStrip" aria-label="Quick select steps 1 to 13"></div>
+
+    <div class="svg-wrap">
+      <svg id="synapse" viewBox="0 0 680 356" aria-label="13 steps of chemical neurotransmission interactive diagram"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">当前步骤</div>
+        <div class="v" id="stStep">⑪ 神经元再摄取</div>
+      </div>
+      <div class="stat">
+        <div class="k">所在部位</div>
+        <div class="v" id="stSite">突触前膜转运体</div>
+      </div>
+      <div class="stat">
+        <div class="k">ANS / CNS 代表药</div>
+        <div class="v" id="stDrug">Fluoxetine · NET 抑制剂</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：大题常直接给编号跨章考 ANS + CNS 药物！牢记灭活分水岭：单胺类（NA、5-HT）主靠 ⑪ 神经元再摄取（NET / SERT）终止信号；乙酰胆碱（ACh）主靠 ⑩ 间隙酶解（AChE）终止信号。</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 跨章大题给出 13 步突触图，抗抑郁药氟西汀（fluoxetine, SSRI）、抗帕金森药司来吉兰（selegiline, MAO-B 抑制剂）与降压药可乐定（clonidine）分别对应哪三步？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,true)">A. Fluoxetine → ⑪ 再摄取；Selegiline → ④ 胞内降解；Clonidine → ⑬ 突触前反馈</button>
+        <button class="opt" onclick="answer(1,1,false)">B. Fluoxetine → ⑩ 酶解灭活；Selegiline → ③ 囊泡储存；Clonidine → ⑨ 突触后受体</button>
+        <button class="opt" onclick="answer(1,2,false)">C. Fluoxetine → ① 前体摄取；Selegiline → ② 递质合成；Clonidine → ⑥ Ca²⁺ 内流</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 对比利血平（reserpine）与新斯的明（neostigmine）在 13 步中的靶点与结果，哪项正确？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 两者均作用于 ⑨ 突触后受体，直接模拟内源递质</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 利血平阻断 ③ 囊泡储存（VMAT）致 NA 耗竭；新斯的明抑制 ⑩ 间隙酶解（AChE）延长 ACh 作用</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 利血平抑制 ⑪ 再摄取升高 NA；新斯的明阻断 ⑦ 胞吐释放减少 ACh</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch06 §3、§11、§13 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+const CIRC = ['', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬'];
+const HY = new Set([3, 4, 9, 10, 11, 13]);
+
+const STEPS = {
+  1: {
+    zh: '前体摄取', enName: 'Precursor uptake', site: '突触前膜载体', hy: false,
+    x: 118, y: 74, lx: 58, ly: 60, anchor: 'middle', short: '前体摄取',
+    color: '#2563eb', soft: '#eff6ff',
+    drugs: 'Hemicholinium 密胆碱（工具药）',
+    chain: '密胆碱 → 抑制胆碱转运体 → 胞内胆碱前体 ↓ → ACh 合成受阻',
+    zhDesc: '神经元从胞外摄取递质前体（如胆碱能末梢摄取胆碱、去甲肾上腺素能末梢摄取酪氨酸），为合成提供原料。',
+    enDesc: 'Step 1 (Precursor uptake): precursors such as choline or tyrosine enter the terminal; hemicholinium blocks choline uptake and lowers ACh synthesis.'
+  },
+  2: {
+    zh: '递质合成', enName: 'Transmitter synthesis', site: '突触前胞质酶', hy: false,
+    x: 194, y: 80, lx: 194, ly: 108, anchor: 'middle', short: '递质合成',
+    color: '#2563eb', soft: '#eff6ff',
+    drugs: 'α-Methyltyrosine α-甲基酪氨酸',
+    chain: 'α-甲基酪氨酸 → 抑制酪氨酸羟化酶（限速酶）→ L-DOPA / DA ↓ → NA 合成减少',
+    zhDesc: '前体在胞质酶催化下合成递质（如酪氨酸经限速酶酪氨酸羟化酶合成 L-DOPA，胆碱 + 乙酰辅酶 A 经 ChAT 合成 ACh）。',
+    enDesc: 'Step 2 (Synthesis): α-methyltyrosine inhibits tyrosine hydroxylase (rate-limiting enzyme), reducing noradrenaline synthesis.'
+  },
+  3: {
+    zh: '囊泡储存', enName: 'Vesicular storage', site: '突触囊泡（VMAT / VAChT）', hy: true,
+    x: 294, y: 108, lx: 294, ly: 62, anchor: 'middle', short: '囊泡储存',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Reserpine 利血平 · Vesamicol 维沙密',
+    chain: '利血平 → 阻断 VMAT → NA 无法入囊泡 → 留胞质被 MAO 降解 → 递质耗竭',
+    zhDesc: '递质由囊泡转运体（单胺用 <strong>VMAT</strong>、ACh 用 <strong>VAChT</strong>）泵入囊泡储存以防被胞内酶降解；利血平阻断 VMAT 导致交感末梢 NA 耗竭。',
+    enDesc: 'Step 3 (Vesicular storage): reserpine blocks VMAT so cytoplasmic NA is degraded by MAO, causing transmitter depletion (vesamicol blocks VAChT).'
+  },
+  4: {
+    zh: '胞内降解', enName: 'Intracellular breakdown', site: '线粒体外膜（MAO）', hy: true,
+    x: 396, y: 92, lx: 396, ly: 120, anchor: 'middle', short: '胞内降解',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Selegiline 司来吉兰 · MAO 抑制剂',
+    chain: 'Selegiline / MAOI → 抑制胞内 MAO → 游离 DA / NA / 5-HT 降解 ↓ → 突触可用递质 ↑',
+    zhDesc: '未被囊泡保护的胞质单胺递质会被<strong>单胺氧化酶（MAO）</strong>降解。CNS 抗帕金森药 <strong>selegiline（MAO-B 抑制剂）</strong>与抗抑郁 MAOI 即作用于此步。',
+    enDesc: 'Step 4 (Intracellular breakdown): selegiline and MAO inhibitors block MAO-mediated degradation, increasing available monoamines (DA, NA, 5-HT).'
+  },
+  5: {
+    zh: '动作电位去极化', enName: 'Depolarisation', site: '轴突与末梢 Na⁺ 通道', hy: false,
+    x: 118, y: 138, lx: 56, ly: 142, anchor: 'middle', short: '去极化',
+    color: '#0d9488', soft: '#f0fdfa',
+    drugs: 'Lidocaine 利多卡因（局麻药）',
+    chain: '利多卡因 → 阻断电压门控 Na⁺ 通道 → 阻断去极化与动作电位传导 → 局部麻醉',
+    zhDesc: '动作电位沿轴突传至神经末梢引起膜去极化；局部麻醉药 <strong>lidocaine</strong> 阻断电压门控 Na⁺ 通道，从上游切断神经冲动传导。',
+    enDesc: 'Step 5 (Depolarisation): action potential propagation depends on voltage-gated Na⁺ channels; lidocaine blocks these channels to halt conduction.'
+  },
+  6: {
+    zh: 'Ca²⁺ 内流', enName: 'Ca²⁺ influx', site: '末梢电压门控 Ca²⁺ 通道', hy: false,
+    x: 158, y: 194, lx: 92, ly: 198, anchor: 'middle', short: 'Ca²⁺内流',
+    color: '#0d9488', soft: '#f0fdfa',
+    drugs: '突触前 α₂ 激活可间接抑制此步',
+    chain: '膜去极化 → 电压门控 Ca²⁺ 通道开放 → 胞外 Ca²⁺ 内流 → 触发囊泡锚定融合',
+    zhDesc: '去极化打开突触前膜电压门控 Ca²⁺ 通道，Ca²⁺ 内流是触发囊泡胞吐释放递质的直接生理开关。',
+    enDesc: 'Step 6 (Ca²⁺ influx): depolarisation opens voltage-gated Ca²⁺ channels; Ca²⁺ entry is the essential trigger for exocytotic release.'
+  },
+  7: {
+    zh: '胞吐释放', enName: 'Exocytosis', site: '突触前膜活性区', hy: false,
+    x: 286, y: 206, lx: 234, ly: 184, anchor: 'middle', short: '胞吐释放',
+    color: '#0d9488', soft: '#f0fdfa',
+    drugs: 'Botulinum toxin 肉毒杆菌毒素',
+    chain: '肉毒毒素 → 切割囊泡融合蛋白 → 阻断 ACh 胞吐释放 → 肌肉弛缓麻痹',
+    zhDesc: '囊泡与突触前膜融合并将递质以胞吐（exocytosis）释放入突触间隙（注：间接拟交感胺苯丙胺走 NET 反向转运，不靠 Ca²⁺ 与胞吐）。',
+    enDesc: 'Step 7 (Exocytosis): vesicles fuse with the presynaptic membrane to release transmitter; botulinum toxin inhibits ACh exocytosis.'
+  },
+  8: {
+    zh: '间隙扩散', enName: 'Diffusion across cleft', site: '突触间隙', hy: false,
+    x: 286, y: 250, lx: 238, ly: 238, anchor: 'middle', short: '间隙扩散',
+    color: '#2563eb', soft: '#eff6ff',
+    drugs: '物理扩散（无经典临床靶点）',
+    chain: '递质释放入间隙 → 顺浓度梯度快速扩散 → 抵达突触后膜受体或灭活酶',
+    zhDesc: '释放的神经递质在极窄的突触间隙内快速被动扩散，抵达对侧突触后膜受体或被间隙酶/转运体清除。',
+    enDesc: 'Step 8 (Diffusion): released neurotransmitter diffuses rapidly across the synaptic cleft to reach postsynaptic receptors.'
+  },
+  9: {
+    zh: '突触后受体', enName: 'Postsynaptic receptors', site: '靶细胞突触后膜', hy: true,
+    x: 286, y: 294, lx: 348, ly: 318, anchor: 'middle', short: '突触后受体',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Salbutamol · Atenolol · Atropine · Pramipexole',
+    chain: '激动剂/拮抗剂 → 结合突触后受体（β₂/β₁/M/D₂）→ 模拟或阻断信号 → 改变靶器官效应',
+    zhDesc: '<strong>最庞大的一类临床药物靶点</strong>：ANS 中 <strong>salbutamol</strong>（β₂ 激动平喘）、<strong>atenolol</strong>（β₁ 拮抗降压）、<strong>atropine</strong>（M 拮抗）；CNS 中 <strong>pramipexole</strong>（D₂/D₃ 激动治帕金森）。',
+    enDesc: 'Step 9 (Postsynaptic receptors): direct agonists/antagonists bind effector receptors — e.g. salbutamol (β₂), atenolol (β₁), atropine (mAChR) and pramipexole (D₂/D₃).'
+  },
+  10: {
+    zh: '间隙酶解灭活', enName: 'Enzymatic inactivation', site: '突触间隙（AChE）', hy: true,
+    x: 176, y: 250, lx: 112, ly: 254, anchor: 'middle', short: '酶解灭活',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Neostigmine 新斯的明（抗胆碱酯酶）',
+    chain: '新斯的明 → 抑制突触间隙 AChE → ACh 水解减慢 → 间隙 ACh ↑ → 增强胆碱能传递',
+    zhDesc: '<strong>乙酰胆碱（ACh）的主要终止方式</strong>：间隙中乙酰胆碱酯酶（AChE）将 ACh 水解为胆碱 + 乙酸；<strong>neostigmine</strong> 抑制 AChE 治疗重症肌无力并逆转非去极化肌松。',
+    enDesc: 'Step 10 (Enzymatic inactivation): AChE hydrolyses synaptic ACh; neostigmine inhibits AChE to prolong ACh action in myasthenia gravis.'
+  },
+  11: {
+    zh: '神经元再摄取', enName: 'Neuronal reuptake', site: '突触前膜（SERT / NET）', hy: true,
+    x: 462, y: 172, lx: 462, ly: 146, anchor: 'middle', short: '再摄取',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Fluoxetine (SSRI) · NET 抑制剂 (TCAs)',
+    chain: 'Fluoxetine / NET 抑制剂 → 阻断 SERT / NET（Uptake 1）→ 清除减慢 → 突触 5-HT / NA ↑',
+    zhDesc: '<strong>单胺递质（NA、5-HT）的主要灭活途径（Uptake 1）</strong>：CNS 抗抑郁药 <strong>fluoxetine（SSRI）</strong>选择性阻断 SERT，<strong>reboxetine / TCAs</strong> 阻断 NET，均升高间隙单胺浓度。',
+    enDesc: 'Step 11 (Neuronal reuptake): primary inactivation route for monoamines; fluoxetine blocks SERT (SSRI) and TCAs/reboxetine block NET (uptake 1).'
+  },
+  12: {
+    zh: '非神经元摄取', enName: 'Non-neuronal uptake', site: '周围/胶质细胞（EMT）', hy: false,
+    x: 584, y: 220, lx: 592, ly: 249, anchor: 'middle', short: '非神经元摄取',
+    color: '#7c3aed', soft: '#f5f3ff',
+    drugs: 'EMT (Uptake 2) → COMT 降解',
+    chain: '多余单胺溢出 → 经 EMT（Uptake 2）入非神经元细胞 → 被 COMT 甲基化降解失活',
+    zhDesc: '部分单胺递质被周围非神经元细胞（如胶质细胞或效应细胞）经 <strong>EMT（uptake 2）</strong>摄取，随后由 <strong>COMT</strong> 酶降解灭活。',
+    enDesc: 'Step 12 (Non-neuronal uptake): extraneuronal monoamine transporter (EMT, uptake 2) takes up NA into non-neuronal cells for degradation by COMT.'
+  },
+  13: {
+    zh: '突触前受体反馈', enName: 'Presynaptic feedback', site: '突触前膜自身受体（α₂）', hy: true,
+    x: 388, y: 206, lx: 388, ly: 180, anchor: 'middle', short: '突触前反馈',
+    color: '#dc2626', soft: '#fef2f2',
+    drugs: 'Clonidine 可乐定（α₂ 激动剂）',
+    chain: '可乐定 → 激动突触前 α₂（Gi/Go）→ cAMP ↓、Ca²⁺ 内流 ↓ → NA 释放 ↓ → 血压下降',
+    zhDesc: '突触前 <strong>α₂ 自身受体</strong>（autoreceptor）是递质释放的「刹车」；<strong>clonidine</strong>（主要在中枢）激动 α₂ 减少 NA 释放以治疗高血压（yohimbine 则拮抗 α₂ 解除刹车）。',
+    enDesc: 'Step 13 (Presynaptic feedback): clonidine activates Gi/Go-coupled presynaptic α₂ autoreceptors to reduce Ca²⁺ influx and NA release, lowering blood pressure.'
+  }
+};
+
+let filterMode = 'all'; // 'all' | 'hy'
+let activeStep = 11;
+
+function setFilter(mode) {
+  filterMode = mode;
+  document.getElementById('f-all').className = 'pill' + (mode === 'all' ? ' active' : '');
+  document.getElementById('f-hy').className = 'pill' + (mode === 'hy' ? ' active-red' : '');
+  if (mode === 'hy' && !HY.has(activeStep)) activeStep = 11;
+  render();
+}
+
+function selectStep(n) {
+  activeStep = n;
+  render();
+}
+
+function render() {
+  // 1. Quick number strip
+  const strip = document.getElementById('numStrip');
+  const btns = [];
+  for (let i = 1; i <= 13; i++) {
+    const isSel = i === activeStep;
+    const isHy = HY.has(i);
+    const dim = filterMode === 'hy' && !isHy && !isSel;
+    let cls = 'num-btn';
+    if (isSel) cls += ' sel';
+    else if (isHy) cls += ' hy';
+    if (dim) cls += ' dim';
+    btns.push(`<button class="${cls}" onclick="selectStep(${i})" title="${CIRC[i]} ${STEPS[i].zh}">${CIRC[i]}</button>`);
+  }
+  strip.innerHTML = btns.join('');
+
+  // 2. Synapse SVG
+  const svg = document.getElementById('synapse');
+  const out = [];
+
+  out.push(`<defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+  </defs>`);
+
+  // Presynaptic nerve terminal bulb
+  out.push(`<path d="M238,8 L238,34 C150,38 112,72 112,132 C112,192 155,216 286,216 C418,216 468,194 468,132 C468,72 428,38 338,34 L338,8 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`);
+  out.push(`<text x="288" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">突触前神经末梢 Presynaptic Terminal</text>`);
+
+  // Vesicle circle around Step 3
+  out.push(`<circle cx="294" cy="108" r="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>`);
+
+  // Synaptic cleft subtle label
+  out.push(`<text x="20" y="254" font-size="11" font-weight="700" fill="#64748b">突触间隙</text>`);
+  out.push(`<text x="20" y="268" font-size="9.5" font-weight="600" fill="#94a3b8">Synaptic cleft</text>`);
+
+  // Postsynaptic cell
+  out.push(`<rect x="116" y="294" width="348" height="56" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>`);
+  out.push(`<text x="290" y="340" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">突触后靶细胞 Postsynaptic Effector Cell</text>`);
+
+  // Non-neuronal / glial cell on right
+  out.push(`<rect x="518" y="176" width="148" height="96" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>`);
+  out.push(`<text x="592" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">非神经元细胞</text>`);
+  out.push(`<text x="592" y="264" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7c3aed">EMT (Uptake 2) / COMT</text>`);
+
+  // Flow arrows between steps
+  out.push(`<line x1="74" y1="74" x2="100" y2="74" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>`); // precursor in -> 1
+  out.push(`<line x1="134" y1="76" x2="176" y2="79" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>`); // 1 -> 2
+  out.push(`<line x1="210" y1="84" x2="256" y2="98" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>`); // 2 -> 3
+  out.push(`<line x1="330" y1="100" x2="378" y2="94" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arr)"/>`); // 3 -> 4
+  out.push(`<path d="M84,116 L96,124 L88,132 L102,136" fill="none" stroke="#0d9488" stroke-width="2"/>`); // AP bolt -> 5
+  out.push(`<line x1="126" y1="152" x2="148" y2="178" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr)"/>`); // 5 -> 6
+  out.push(`<line x1="176" y1="196" x2="268" y2="204" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)"/>`); // 6 -> 7
+  out.push(`<line x1="292" y1="143" x2="288" y2="188" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr)"/>`); // 3 -> 7
+  out.push(`<line x1="286" y1="222" x2="286" y2="233" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>`); // 7 -> 8
+  out.push(`<line x1="286" y1="266" x2="286" y2="277" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>`); // 8 -> 9
+  out.push(`<line x1="268" y1="250" x2="195" y2="250" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)"/>`); // 8 -> 10
+  out.push(`<path d="M304,250 C354,250 384,242 388,224" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)"/>`); // 8 -> 13 feedback
+  out.push(`<path d="M304,256 C424,264 468,242 464,191" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>`); // 8 -> 11 reuptake
+  out.push(`<path d="M432,254 C484,254 510,228 565,223" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>`); // cleft -> 12
+
+  // Draw all 13 interactive step nodes
+  for (let i = 1; i <= 13; i++) {
+    const s = STEPS[i];
+    const isSel = i === activeStep;
+    const isHy = HY.has(i);
+    const dim = filterMode === 'hy' && !isHy && !isSel;
+    const op = dim ? 0.28 : 1;
+
+    const fill = isSel ? s.color : (isHy ? '#fef2f2' : '#ffffff');
+    const stroke = isSel ? s.color : (isHy ? '#dc2626' : '#64748b');
+    const txtCol = isSel ? '#ffffff' : (isHy ? '#b91c1c' : '#1e293b');
+    const lblCol = isSel ? s.color : (isHy ? '#991b1b' : '#475569');
+
+    out.push(`<g class="step-node" opacity="${op}" onclick="selectStep(${i})">`);
+    if (isSel) {
+      out.push(`<circle cx="${s.x}" cy="${s.y}" r="21" fill="${s.color}" opacity="0.2"/>`);
+    } else if (filterMode === 'hy' && isHy) {
+      out.push(`<circle cx="${s.x}" cy="${s.y}" r="19" fill="none" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 2"/>`);
+    }
+    out.push(`<circle cx="${s.x}" cy="${s.y}" r="15" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.6 : 1.8}"/>`);
+    out.push(`<text x="${s.x}" y="${s.y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${txtCol}">${i}</text>`);
+    out.push(`<text x="${s.lx}" y="${s.ly}" text-anchor="${s.anchor}" font-size="10.5" font-weight="${isSel || isHy ? 800 : 600}" fill="${lblCol}">${s.short}</text>`);
+    out.push(`</g>`);
+  }
+
+  svg.innerHTML = out.join('');
+
+  // 3. Stats & Takeaway
+  const cur = STEPS[activeStep];
+  document.getElementById('stStep').textContent = `${CIRC[activeStep]} ${cur.zh}`;
+  document.getElementById('stStep').style.color = cur.color;
+  document.getElementById('stSite').textContent = cur.site;
+  document.getElementById('stDrug').textContent = cur.drugs;
+  document.getElementById('stDrug').style.color = cur.hy ? '#b91c1c' : '#1e293b';
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = cur.color;
+  tk.style.background = cur.soft;
+  tk.innerHTML = `
+    <div><strong>${CIRC[activeStep]} ${cur.zh}（${cur.enName}）</strong>：${cur.zhDesc}</div>
+    <div class="chain">4 步机制链：${cur.chain}</div>
+    <div class="en">${cur.enDesc}</div>
+  `;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！Fluoxetine（SSRI）阻断 SERT 对应 ⑪ 神经元再摄取；Selegiline 抑制线粒体 MAO-B 对应 ④ 胞内降解；Clonidine 激动突触前 α₂ 自身受体对应 ⑬ 突触前反馈。',
+    no: '❌ 重新核对三步编号：再摄取（SERT/NET）在 ⑪，胞内 MAO 降解在 ④，突触前 α₂ 自身受体负反馈在 ⑬！'
+  },
+  2: {
+    ok: '✅ 正确！利血平阻断 VMAT（③ 囊泡储存）使 NA 被胞内 MAO 降解耗竭；新斯的明抑制间隙 AChE（⑩ 酶解灭活）减少 ACh 分解，从而增强胆碱能传递。',
+    no: '❌ 利血平作用于突触前囊泡 VMAT（③），不是突触后受体；新斯的明作用于突触间隙的乙酰胆碱酯酶 AChE（⑩）延长 ACh 作用！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  box.querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

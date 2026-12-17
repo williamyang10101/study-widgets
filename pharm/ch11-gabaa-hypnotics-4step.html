@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch11 GABA-A 安眠药 4 步机制链 · GABA-A 4-Step Mechanism</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch11 焦虑与失眠 · 极简单点版</div>
+    <h1>GABA-A 安眠药 4 步机制链</h1>
+    <p class="subtitle">只讲一件事：苯二氮䓬与 Z 类药结合在哪个位点？如何写全满分 4 步机制链？</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">给药切换</span>
+      <div class="btn-group">
+        <button class="pill" id="d-gaba" onclick="setDrug('gaba')">仅内源 GABA</button>
+        <button class="pill active" id="d-bzd" onclick="setDrug('bzd')">苯二氮䓬 Diazepam</button>
+        <button class="pill" id="d-zdrug" onclick="setDrug('zdrug')">Z-drugs Zolpidem</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="diagram" viewBox="0 0 680 340" aria-label="GABA-A pentameric receptor and 4-step mechanism chain"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">结合位点</div>
+        <div class="v" id="stSite">α/γ 界面变构位点</div>
+      </div>
+      <div class="stat">
+        <div class="k">亚基选择性</div>
+        <div class="v" id="stSub">全部 α1–α6（全谱）</div>
+      </div>
+      <div class="stat">
+        <div class="k">细胞效应</div>
+        <div class="v" id="stCell">强 Cl⁻ 内流 → 超极化</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：简答题只写半句靶点仅得 0.5/3 分！务必写全 4 步：① 变构结合（Z-drugs 必写「distinct from both GABA and BZD sites」）→ ② 提高对 GABA 亲和力 → ③ 打开配体门控 Cl⁻ 通道 → ④ Cl⁻ influx hyperpolarises the neuron。口诀：α1 睡、α2 安；BZD 过量用拮抗剂 flumazenil！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 关于 Z 类药（zolpidem、zopiclone）与苯二氮䓬（diazepam、lorazepam、midazolam）的对比，哪项完全准确？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,false)">A. Z 类药属苯二氮䓬家族，结合于 α/β 界面直接替代内源 GABA 打开 Cl⁻ 通道</button>
+        <button class="opt" onclick="answer(1,1,true)">B. Z 类药结构非苯二氮䓬，结合在同时独立于 GABA 与 BZD 位点的变构位点，且只选 α₁ 亚基（只催眠、无抗焦虑）</button>
+        <button class="opt" onclick="answer(1,2,false)">C. Z 类药高度选择 α₂ 亚基，因此专治广泛性焦虑障碍而无催眠效应</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 写苯二氮䓬或 Z 类药的满分 4 步机制链时，第 ③、④ 步（通道与细胞电位）必须答出什么？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 打开电压门控 Na⁺ 通道 → Na⁺ 内流使神经元去极化</button>
+        <button class="opt" onclick="answer(2,1,false)">B. 关闭 K⁺ 通道 → 提高神经元动作电位发放频率</button>
+        <button class="opt" onclick="answer(2,2,true)">C. 打开配体门控 Cl⁻ 通道 → Cl⁻ 内流使神经元超极化（Cl⁻ influx hyperpolarises the neuron）</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch11 §4、§9 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let currentDrug = 'bzd';
+
+const DRUGS = {
+  gaba: {
+    color: '#0d9488',
+    soft: '#f0fdfa',
+    btnClass: 'active-teal',
+    siteStat: 'α/β 正构位点',
+    subStat: '内源递质（基础）',
+    cellStat: '基础 Cl⁻ 内流抑制',
+    poreR: 22,
+    fluxLabel: 'Cl⁻ 基础内流',
+    vmLabel: '轻度超极化（基础抑制）',
+    vmPct: 48,
+    steps: [
+      { t: '① 内源 GABA 结合正构位点', d: '2 分子 GABA 结合在 α/β 亚基界面（无变构药）' },
+      { t: '② 基础亲和力状态', d: '受体对 GABA 维持基础亲和力（未变构放大）' },
+      { t: '③ 打开配体门控 Cl⁻ 通道', d: 'GABA-A 受体介导中枢抑制性突触传递，通道开放' },
+      { t: '④ Cl⁻ 内流使神经元超极化', d: 'Cl⁻ influx hyperpolarises the neuron（基础抑制）' }
+    ],
+    zh: '<strong>仅内源 GABA（对照基准）</strong>：GABA-A 受体是最主要的中枢抑制性<strong>五聚体配体门控 Cl⁻ 通道</strong>（最常见组成 <strong>(α₁)₂(β₂)₂γ₂</strong>）。内源 GABA 结合于 <strong>α/β 界面</strong>正构位点打开孔道，引起 Cl⁻ 内流超极化。记住：BZD 与 Z 类药自己都<strong>不直接开通道</strong>，必须依赖内源 GABA 存在！',
+    en: 'Endogenous GABA binds the orthosteric α/β interfaces of the pentameric ligand-gated Cl⁻ channel (α₁)₂(β₂)₂γ₂, opening the pore so Cl⁻ influx hyperpolarises the neuron.'
+  },
+  bzd: {
+    color: '#2563eb',
+    soft: '#eff6ff',
+    btnClass: 'active',
+    siteStat: 'α/γ 界面变构位点',
+    subStat: '全部 α1–α6（全谱）',
+    cellStat: '强 Cl⁻ 内流 → 超极化',
+    poreR: 28,
+    fluxLabel: 'Cl⁻ 内流 ↑↑',
+    vmLabel: '显著超极化（抗焦虑 + 催眠）',
+    vmPct: 86,
+    steps: [
+      { t: '① 结合 α/γ 界面变构位点', d: 'Diazepam / Lorazepam / Midazolam（自身不开通道）' },
+      { t: '② 增强对内源 GABA 亲和力 ↑', d: '变构调节提高 GABA-A 受体对内源 GABA 的亲和力' },
+      { t: '③ 打开配体门控 Cl⁻ 通道 ↑↑', d: '通道开放频率显著增加（介导中枢抑制性传递）' },
+      { t: '④ Cl⁻ 内流使神经元超极化', d: 'Cl⁻ influx hyperpolarises the neuron（增强抑制）' }
+    ],
+    zh: '<strong>苯二氮䓬（diazepam、lorazepam、midazolam）</strong>：结合在 <strong>α/γ 界面变构位点</strong>，变构提高受体对内源 GABA 的亲和力 → 配体门控 Cl⁻ 通道开放频率大增 → <strong>Cl⁻ 内流使神经元超极化</strong>。因作用全部 α1–α6（<strong>α1 催眠/抗惊厥/成瘾、α2 抗焦虑</strong>），兼具 5 大效应；仅限短期 2–4 周（防耐受/依赖）。',
+    en: 'Benzodiazepines bind an allosteric site at the α/γ interface to increase GABA affinity, opening ligand-gated Cl⁻ channels so Cl⁻ influx hyperpolarises the neuron; non-selective across α1–α6 (anxiolytic, hypnotic, muscle relaxant, anticonvulsant, amnesic).'
+  },
+  zdrug: {
+    color: '#7c3aed',
+    soft: '#f5f3ff',
+    btnClass: 'active-purple',
+    siteStat: '独立于 GABA & BZD 位点',
+    subStat: '仅选 α₁（只催眠）',
+    cellStat: '强 Cl⁻ 内流 → 超极化',
+    poreR: 28,
+    fluxLabel: 'Cl⁻ 内流 ↑↑',
+    vmLabel: '显著超极化（仅催眠 · 无抗焦虑）',
+    vmPct: 86,
+    steps: [
+      { t: '① 结合独立变构位点（仅 α₁）', d: 'Zolpidem / Zopiclone：独立于 GABA 与 BZD 位点' },
+      { t: '② 增强对内源 GABA 亲和力 ↑', d: '变构提高 α₁ 亚型受体对内源 GABA 的亲和力' },
+      { t: '③ 打开配体门控 Cl⁻ 通道 ↑↑', d: '配体门控 Cl⁻ 通道开放频率增加（仅经 α₁）' },
+      { t: '④ Cl⁻ 内流使神经元超极化', d: 'Cl⁻ influx hyperpolarises the neuron（仅催眠）' }
+    ],
+    zh: '<strong>Z 类药（zolpidem 唑吡坦、zopiclone 佐匹克隆）</strong>：化学结构<strong>非苯二氮䓬</strong>，结合在 GABA-A 受体上<strong>同时独立于 GABA 位点与 BZD 位点的变构位点</strong>，沿相同 4 步链增强 GABA 亲和力 → 开 Cl⁻ 通道 → <strong>Cl⁻ 内流使神经元超极化</strong>；因<strong>仅选择性作用于 α₁ 亚基</strong>，故<strong>只催眠、不抗焦虑</strong>！',
+    en: 'Z-drugs (zolpidem, zopiclone) are structurally unrelated to benzodiazepines, bind an allosteric site distinct from BOTH the GABA and BZD sites to increase GABA affinity (opening Cl⁻ channels so Cl⁻ influx hyperpolarises the neuron), and are selective for α₁ only (hypnotic, no anxiolytic action).'
+  }
+};
+
+function setDrug(d) {
+  currentDrug = d;
+  ['gaba', 'bzd', 'zdrug'].forEach(id => {
+    const el = document.getElementById('d-' + id);
+    el.className = 'pill' + (id === d ? ' ' + DRUGS[id].btnClass : '');
+  });
+  render();
+}
+
+function render() {
+  const cfg = DRUGS[currentDrug];
+  const isBzd = currentDrug === 'bzd';
+  const isZ = currentDrug === 'zdrug';
+  const svg = document.getElementById('diagram');
+  const out = [];
+
+  out.push(`<defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="${cfg.color}"/>
+    </marker>
+  </defs>`);
+
+  // Left card: Pentameric GABA-A Receptor
+  out.push(`<rect x="10" y="10" width="322" height="320" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>`);
+  out.push(`<text x="171" y="31" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">GABA-A 五聚体俯视 (α₁)₂(β₂)₂γ₂</text>`);
+
+  // Subunit positions around (171, 148), R=56
+  const cx = 171, cy = 148, R = 56;
+  const subs = [
+    { name: 'α₁', deg: -90, fill: '#dbeafe', stroke: '#3b82f6', tc: '#1e3a8a', isA1: true },
+    { name: 'β₂', deg: -18, fill: '#f1f5f9', stroke: '#64748b', tc: '#334155', isA1: false },
+    { name: 'α₁', deg:  54, fill: '#dbeafe', stroke: '#3b82f6', tc: '#1e3a8a', isA1: true },
+    { name: 'β₂', deg: 126, fill: '#f1f5f9', stroke: '#64748b', tc: '#334155', isA1: false },
+    { name: 'γ₂', deg: 198, fill: '#fef3c7', stroke: '#d97706', tc: '#92400e', isA1: false }
+  ];
+
+  // Outer ring connector
+  out.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="9"/>`);
+
+  // Draw 5 subunits
+  subs.forEach(s => {
+    const rad = (s.deg * Math.PI) / 180;
+    const sx = cx + R * Math.cos(rad);
+    const sy = cy + R * Math.sin(rad);
+    const hlZ = isZ && s.isA1;
+    const fill = hlZ ? '#ede9fe' : s.fill;
+    const stroke = hlZ ? '#7c3aed' : s.stroke;
+    const sw = hlZ ? 2.8 : 1.8;
+    out.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="23" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+    out.push(`<text x="${sx.toFixed(1)}" y="${(sy + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${hlZ ? '#5b21b6' : s.tc}">${s.name}</text>`);
+  });
+
+  // Central Cl- pore
+  const poreR = cfg.poreR - 2;
+  out.push(`<circle cx="${cx}" cy="${cy}" r="${poreR}" fill="${cfg.soft}" stroke="${cfg.color}" stroke-width="2.5"/>`);
+  out.push(`<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="12" font-weight="900" fill="${cfg.color}">Cl⁻</text>`);
+  out.push(`<text x="${cx}" y="${cy + 11}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${cfg.color}">${cfg.fluxLabel}</text>`);
+
+  // 2x GABA orthosteric binding sites (α/β interfaces)
+  out.push(`<line x1="256" y1="74" x2="206" y2="106" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>`);
+  out.push(`<rect x="230" y="50" width="88" height="24" rx="12" fill="#0d9488"/>`);
+  out.push(`<text x="274" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">GABA α/β</text>`);
+
+  out.push(`<line x1="146" y1="226" x2="171" y2="200" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>`);
+  out.push(`<rect x="82" y="226" width="86" height="24" rx="12" fill="#0d9488"/>`);
+  out.push(`<text x="125" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">GABA α/β</text>`);
+
+  // BZD allosteric site (α/γ interface at upper-left)
+  out.push(`<line x1="108" y1="78" x2="136" y2="108" stroke="${isBzd ? '#2563eb' : '#cbd5e1'}" stroke-width="${isBzd ? 2.6 : 1.4}" stroke-dasharray="3 2"/>`);
+  out.push(`<rect x="18" y="50" width="104" height="28" rx="8" fill="${isBzd ? '#2563eb' : '#f8fafc'}" stroke="${isBzd ? '#1d4ed8' : '#cbd5e1'}" stroke-width="${isBzd ? 2 : 1.2}"/>`);
+  out.push(`<text x="70" y="68" text-anchor="middle" font-size="10.8" font-weight="800" fill="${isBzd ? '#fff' : '#94a3b8'}">BZD 位点 (α/γ)</text>`);
+
+  // Z-drugs distinct allosteric site (on α1, away from BOTH GABA and BZD!)
+  out.push(`<line x1="242" y1="222" x2="218" y2="208" stroke="${isZ ? '#7c3aed' : '#cbd5e1'}" stroke-width="${isZ ? 2.6 : 1.4}" stroke-dasharray="3 2"/>`);
+  out.push(`<rect x="206" y="222" width="116" height="32" rx="8" fill="${isZ ? '#7c3aed' : '#f8fafc'}" stroke="${isZ ? '#6d28d9' : '#cbd5e1'}" stroke-width="${isZ ? 2 : 1.2}"/>`);
+  out.push(`<text x="264" y="236" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isZ ? '#fff' : '#94a3b8'}">Z-drugs 独立位点</text>`);
+  out.push(`<text x="264" y="249" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isZ ? '#ede9fe' : '#94a3b8'}">仅选 α₁ · 异于 BZD</text>`);
+
+  // Hyperpolarisation meter at bottom of left panel
+  out.push(`<rect x="24" y="266" width="294" height="50" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>`);
+  out.push(`<text x="34" y="283" font-size="10.8" font-weight="800" fill="#334155">膜电位变化：${cfg.vmLabel}</text>`);
+  out.push(`<rect x="34" y="292" width="274" height="12" rx="6" fill="#e2e8f0"/>`);
+  const barW = (274 * cfg.vmPct) / 100;
+  out.push(`<rect x="34" y="292" width="${barW.toFixed(1)}" height="12" rx="6" fill="${cfg.color}"/>`);
+
+  // Right side: 4-Step Full-Mark Mechanism Chain
+  out.push(`<text x="352" y="28" font-size="12.5" font-weight="800" fill="#1e293b">机制题满分 4 步链（Full-Mark Chain）</text>`);
+
+  cfg.steps.forEach((st, idx) => {
+    const y = 40 + idx * 72;
+    const isStep1Dim = currentDrug === 'gaba' && idx === 1;
+    const fill = isStep1Dim ? '#f8fafc' : cfg.soft;
+    const stroke = isStep1Dim ? '#cbd5e1' : cfg.color;
+    out.push(`<rect x="348" y="${y}" width="320" height="58" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="${isStep1Dim ? 1.3 : 2}"/>`);
+    out.push(`<text x="362" y="${y + 22}" font-size="12.5" font-weight="800" fill="${isStep1Dim ? '#64748b' : cfg.color}">${st.t}</text>`);
+    out.push(`<text x="362" y="${y + 42}" font-size="11.2" font-weight="600" fill="#334155">${st.d}</text>`);
+    if (idx < 3) {
+      out.push(`<line x1="508" y1="${y + 58}" x2="508" y2="${y + 70}" stroke="${cfg.color}" stroke-width="2.2" marker-end="url(#arr-s)"/>`);
+    }
+  });
+
+  svg.innerHTML = out.join('');
+
+  // Update stats & takeaway
+  const stSite = document.getElementById('stSite');
+  const stSub = document.getElementById('stSub');
+  const stCell = document.getElementById('stCell');
+  stSite.textContent = cfg.siteStat;
+  stSite.style.color = cfg.color;
+  stSub.textContent = cfg.subStat;
+  stCell.textContent = cfg.cellStat;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = cfg.color;
+  tk.style.background = cfg.soft;
+  tk.innerHTML = `<div>${cfg.zh}</div><div class="en">${cfg.en}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！Z 类药（zolpidem、zopiclone）结构上不是苯二氮䓬，结合于同时独立于 GABA 位点与 BZD 位点的变构位点，且只选 α₁ 亚基，因此仅催眠而无抗焦虑作用（α₂ 才管抗焦虑）。',
+    no: '❌ 点上方「Z-drugs Zolpidem」对比紫框与蓝框：Z 类药结构非 BZD，结合位点同时独立于 GABA 和 BZD 位点，且只选 α₁（口诀「α1 睡、α2 安」）。'
+  },
+  2: {
+    ok: '✅ 正确！配体门控 Cl⁻ 通道开放 → Cl⁻ 内流使神经元超极化（Cl⁻ influx hyperpolarises the neuron），配合前两步（变构结合 + 提高对 GABA 亲和力）即可拿满分！',
+    no: '❌ GABA-A 是抑制性「配体门控 Cl⁻ 通道」：Cl⁻ 带负电，内流使膜电位更负即「超极化」，从而抑制神经元兴奋。'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  const btns = box.querySelectorAll('button.opt');
+  btns.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ch03 肝酶诱导与抑制（CYP 相互作用）· CYP Induction &amp; Inhibition</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #52607a;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(23, 32, 51, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 14px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 68px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  button.pill {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  button.pill:hover { border-color: #94a3b8; }
+  button.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.pill.active-red { background: var(--red); border-color: var(--red); color: #fff; }
+  button.pill.active-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+  button.pill.active-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .svg-wrap {
+    width: 100%;
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+
+  .takeaway {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+    background: var(--blue-soft);
+    font-size: 13.5px;
+  }
+  .takeaway .en {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .rx-strip {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(30, 58, 138, 0.2);
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .exam-tip {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .quiz-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-item { margin-bottom: 14px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 6px; }
+  button.opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button.opt:hover { border-color: #94a3b8; }
+  button.opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
+  button.opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+  .q-fb {
+    display: none;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .q-fb.show { display: block; }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .foot a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .ctrl-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">英方药理学 · Ch03 药代动力学 · 极简单点版</div>
+    <h1>肝酶诱导与抑制（CYP 相互作用）</h1>
+    <p class="subtitle">只讲一件事：加 CYP 抑制剂为何首剂即易中毒？加 CYP 诱导剂为何 2–3 周后药效失效？</p>
+  </header>
+
+  <section class="card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">底物药物</span>
+      <div class="btn-group">
+        <button class="pill active-teal" id="s-warfarin" onclick="setSub('warfarin')">Warfarin 华法林（CYP2C9）</button>
+        <button class="pill" id="s-simvastatin" onclick="setSub('simvastatin')">Simvastatin 辛伐他汀（CYP3A4）</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">合用模式</span>
+      <div class="btn-group">
+        <button class="pill active" id="m-ctrl" onclick="setMode('ctrl')">单用对照（稳态）</button>
+        <button class="pill" id="m-inhib" onclick="setMode('inhib')">加 CYP 抑制剂</button>
+        <button class="pill" id="m-induc" onclick="setMode('induc')">加 CYP 诱导剂</button>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="chart" viewBox="0 0 680 320" aria-label="CYP induction and inhibition plasma concentration curve"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">CYP 酶活性</div>
+        <div class="v" id="stCyp">正常基线（100%）</div>
+      </div>
+      <div class="stat">
+        <div class="k">血药浓度变化</div>
+        <div class="v" id="stConc">稳定在治疗窗内</div>
+      </div>
+      <div class="stat">
+        <div class="k">临床后果</div>
+        <div class="v" id="stClin">安全达标抗凝</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeawayBox"></div>
+    <div class="exam-tip">考场铁律：记牢 4 组必考反差——① 乙醇：长期饮酒 = 诱导，急性大量饮酒 = 抑制；② 抗癫痫药：carbamazepine / phenytoin 诱导，sodium valproate 抑制；③ 抗结核药：rifampicin 诱导，isoniazid 抑制；④ 抑制起效快（首剂即起），诱导起效慢（需合成新酶，2–3 周达峰）！</div>
+  </section>
+
+  <section class="card">
+    <h2 class="quiz-title">2 道极简快测（点选项看解析）</h2>
+
+    <div class="q-item" id="q1">
+      <div class="q-stem">1. 长期服用辛伐他汀（simvastatin）的患者因感染合用克拉霉素/红霉素（clarithromycin / erythromycin），最可能迅速发生什么？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(1,0,true)">A. 大环内酯快速抑制 CYP3A4 → 辛伐他汀浓度迅速升高 → 肌病或横纹肌溶解（rhabdomyolysis）</button>
+        <button class="opt" onclick="answer(1,1,false)">B. 大环内酯诱导 CYP3A4 → 2–3 周后降脂药效丧失</button>
+        <button class="opt" onclick="answer(1,2,false)">C. 两者互不影响，因为辛伐他汀主要经肾小球原形滤过</button>
+      </div>
+      <div class="q-fb" id="fb1"></div>
+    </div>
+
+    <div class="q-item" id="q2">
+      <div class="q-stem">2. 稳定服用华法林（warfarin）的患者自行加服圣约翰草（St John's wort）或利福平（rifampicin），血药浓度曲线与时程如何变化？</div>
+      <div class="q-opts">
+        <button class="opt" onclick="answer(2,0,false)">A. 第一剂起浓度立刻飙升，当天即出现严重出血</button>
+        <button class="opt" onclick="answer(2,1,true)">B. 因需合成新 CYP 酶，起效较慢（2 天后起效、2–3 周达最大），华法林浓度下降导致抗凝失效</button>
+        <button class="opt" onclick="answer(2,2,false)">C. 仅在急性大量饮酒时诱导 CYP，草药不改变微粒体酶活性</button>
+      </div>
+      <div class="q-fb" id="fb2"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    英方药理学 Ch03 §4–6 · <a href="../index.html">返回全科互动课件总目录</a>
+  </div>
+</div>
+
+<script>
+let state = {
+  sub: 'warfarin', // 'warfarin' | 'simvastatin'
+  mode: 'ctrl'     // 'ctrl' | 'inhib' | 'induc'
+};
+
+const SUB_META = {
+  warfarin: {
+    name: 'Warfarin 华法林',
+    enzyme: 'CYP2C9（窄治疗窗）',
+    ctrlClin: '安全抗凝（INR 达标）',
+    inhibClin: '抗凝过度 → 严重出血！',
+    inducClin: '抗凝失效 → 血栓风险！',
+    inhibDrugs: 'clarithromycin / erythromycin、ketoconazole / fluconazole、ciprofloxacin、omeprazole、sodium valproate、acute alcohol',
+    inducDrugs: 'carbamazepine、rifampicin、phenytoin、St John\'s wort、chronic alcohol、smoking',
+    inhibBanner: '首剂即抑制 CYP → 越过中毒线 → 严重出血风险！',
+    inducBanner: '2 天起效、2–3 周达最低（合成新酶慢）→ 抗凝失效！',
+    ctrlZh: '<strong>Warfarin 华法林单用稳态</strong>：主要经 <strong>CYP2C9</strong> 代谢，治疗窗很窄。单用时血药浓度稳定维持在绿色治疗窗内，抗凝安全有效。',
+    inhibZh: '<strong>Warfarin + CYP 抑制剂（起效快）</strong>：抑制剂从<strong>第 1 剂</strong>起直接阻断现存 CYP 酶 → 华法林代谢减慢、血浆浓度迅速跃过红色中毒阈值 → 抗凝过度，引发<strong>牙龈出血或致命大出血</strong>。',
+    inducZh: '<strong>Warfarin + CYP 诱导剂（起效慢）</strong>：诱导剂促使肝细胞从头<strong>合成新 CYP 酶</strong>（约 2 天后见效、<strong>2–3 周达最大</strong>）→ 华法林代谢加速、跌出绿色治疗窗 → <strong>抗凝疗效丧失</strong>（同样，St John\'s wort 也会致口服避孕药失效）。'
+  },
+  simvastatin: {
+    name: 'Simvastatin 辛伐他汀',
+    enzyme: 'CYP3A4',
+    ctrlClin: '平稳降脂（无肌毒）',
+    inhibClin: '蓄积 → 肌病 / 横纹肌溶解！',
+    inducClin: '血药浓度↓ → 降脂失效',
+    inhibDrugs: 'clarithromycin / erythromycin、ketoconazole / fluconazole、grapefruit juice（西柚汁）、ciprofloxacin、omeprazole、sodium valproate、acute alcohol',
+    inducDrugs: 'carbamazepine、rifampicin、phenytoin、St John\'s wort、chronic alcohol、smoking',
+    inhibBanner: '首剂即抑制 CYP3A4 → 越过中毒线 → 横纹肌溶解风险！',
+    inducBanner: '2 天起效、2–3 周达最低（合成新酶慢）→ 降脂疗效下降！',
+    ctrlZh: '<strong>Simvastatin 辛伐他汀单用稳态</strong>：高度依赖 <strong>CYP3A4</strong> 代谢消除。单用维持在绿色治疗窗内，可平稳降低 LDL 胆固醇而不伤肌肉。',
+    inhibZh: '<strong>Simvastatin + CYP3A4 抑制剂（起效快）</strong>：合用<strong>大环内酯（clarithromycin/erythromycin）、唑类抗真菌药（ketoconazole/fluconazole）或西柚汁（grapefruit juice）</strong>，第 1 剂即抑制 CYP3A4 → 辛伐他汀蓄积超标 → <strong>肌痛、肌病甚至横纹肌溶解（rhabdomyolysis）</strong>。',
+    inducZh: '<strong>Simvastatin + CYP 诱导剂（起效慢）</strong>：诱导剂通过上调新酶合成（2 天起效、<strong>2–3 周达最大</strong>）大幅提高 CYP3A4 清除率 → 辛伐他汀浓度跌破有效阈值 → <strong>降脂治疗失败</strong>。'
+  }
+};
+
+const MODE_META = {
+  ctrl: {
+    color: '#2563eb', soft: '#eff6ff', btnClass: 'active',
+    cyp: '正常基线（100%）', conc: '稳定在治疗窗内',
+    en: 'Baseline steady state: CYP metabolic clearance matches dosing rate, keeping plasma concentration safely inside the therapeutic window.'
+  },
+  inhib: {
+    color: '#dc2626', soft: '#fef2f2', btnClass: 'active-red',
+    cyp: '明显受抑 ↓（直抑现存酶）', conc: '迅速升高 ↑（首剂即始）',
+    en: 'CYP inhibition starts with the very first dose (fast onset), decreasing substrate metabolism and raising plasma levels above the toxic threshold.'
+  },
+  induc: {
+    color: '#7c3aed', soft: '#f5f3ff', btnClass: 'active-purple',
+    cyp: '显著诱导 ↑（新酶合成↑）', conc: '缓慢下降 ↓（2–3 周达谷）',
+    en: 'CYP induction has a slow onset (seen after ~2 days, maximal at 2–3 weeks) because new enzyme protein must be synthesised, lowering substrate levels below MEC.'
+  }
+};
+
+function setSub(s) {
+  state.sub = s;
+  document.getElementById('s-warfarin').className = 'pill' + (s === 'warfarin' ? ' active-teal' : '');
+  document.getElementById('s-simvastatin').className = 'pill' + (s === 'simvastatin' ? ' active-teal' : '');
+  render();
+}
+
+function setMode(m) {
+  state.mode = m;
+  ['ctrl', 'inhib', 'induc'].forEach(id => {
+    document.getElementById('m-' + id).className = 'pill' + (id === m ? ' ' + MODE_META[id].btnClass : '');
+  });
+  render();
+}
+
+// Concentration model on 0..100 scale:
+// Therapeutic Window = 35..68 (Baseline steady state = 52)
+// Toxic Threshold (MTC) = 68; Min Effective Conc (MEC) = 35
+// Co-drug added Day 4, stopped Day 20 (total 28 days)
+function concAt(day, mode) {
+  const base = 52;
+  if (mode === 'ctrl') return base;
+  if (mode === 'inhib') {
+    if (day < 4) return base;
+    if (day <= 20) {
+      // Fast onset immediately from day 4
+      const dt = day - 4;
+      return base + 36 * (1 - Math.exp(-dt / 1.8));
+    }
+    const dt2 = day - 20;
+    const peak = base + 36 * (1 - Math.exp(-16 / 1.8));
+    return base + (peak - base) * Math.exp(-dt2 / 2.2);
+  }
+  // induction: ~2-day lag, slow fall over 2-3 weeks, slow recovery after day 20
+  if (day < 6) return base;
+  if (day <= 20) {
+    const dt = day - 6;
+    return base - 34 * (1 - Math.exp(-dt / 6.2));
+  }
+  const dt2 = day - 20;
+  const trough = base - 34 * (1 - Math.exp(-14 / 6.2));
+  return base + (trough - base) * Math.exp(-dt2 / 5.5);
+}
+
+function render() {
+  const svg = document.getElementById('chart');
+  const sub = SUB_META[state.sub];
+  const m = MODE_META[state.mode];
+
+  const P = { l: 60, r: 22, t: 28, b: 50, w: 680, h: 320 };
+  const pw = P.w - P.l - P.r;
+  const ph = P.h - P.t - P.b;
+  const mapX = d => P.l + (d / 28) * pw;
+  const mapY = y => P.t + ph - (y / 100) * ph;
+
+  const yTop = mapY(100);
+  const yMTC = mapY(68);
+  const yMEC = mapY(35);
+  const yBot = mapY(0);
+
+  const out = [];
+
+  // 3 horizontal clinical zones
+  out.push(`<rect x="${P.l}" y="${yTop.toFixed(1)}" width="${pw}" height="${(yMTC - yTop).toFixed(1)}" fill="#fef2f2"/>`);
+  out.push(`<rect x="${P.l}" y="${yMTC.toFixed(1)}" width="${pw}" height="${(yMEC - yMTC).toFixed(1)}" fill="#f0fdf4"/>`);
+  out.push(`<rect x="${P.l}" y="${yMEC.toFixed(1)}" width="${pw}" height="${(yBot - yMEC).toFixed(1)}" fill="#fffbeb"/>`);
+
+  // Threshold dashed lines & right-aligned zone labels
+  out.push(`<line x1="${P.l}" y1="${yMTC.toFixed(1)}" x2="${P.l + pw}" y2="${yMTC.toFixed(1)}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>`);
+  out.push(`<line x1="${P.l}" y1="${yMEC.toFixed(1)}" x2="${P.l + pw}" y2="${yMEC.toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>`);
+
+  out.push(`<text x="${P.l + pw - 8}" y="${(yTop + 16).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">中毒区 Toxic (&gt; MTC)</text>`);
+  out.push(`<text x="${P.l + pw - 8}" y="${(yMTC + 16).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#15803d">安全治疗窗 Therapeutic Window</text>`);
+  out.push(`<text x="${P.l + pw - 8}" y="${(yBot - 8).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#b45309">无效区 Sub-therapeutic (&lt; MEC)</text>`);
+
+  // Co-drug window vertical markers (Day 4 to Day 20)
+  if (state.mode !== 'ctrl') {
+    const xStart = mapX(4);
+    const xEnd = mapX(20);
+    out.push(`<rect x="${xStart.toFixed(1)}" y="${P.t}" width="${(xEnd - xStart).toFixed(1)}" height="${ph}" fill="${m.color}" opacity="0.06"/>`);
+    out.push(`<line x1="${xStart.toFixed(1)}" y1="${P.t}" x2="${xStart.toFixed(1)}" y2="${P.t + ph}" stroke="${m.color}" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+    out.push(`<line x1="${xEnd.toFixed(1)}" y1="${P.t}" x2="${xEnd.toFixed(1)}" y2="${P.t + ph}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+    out.push(`<text x="${(xStart + 4).toFixed(1)}" y="${P.t - 8}" font-size="11" font-weight="800" fill="${m.color}">Day 4 开始合用</text>`);
+    out.push(`<text x="${(xEnd + 4).toFixed(1)}" y="${P.t - 8}" font-size="11" font-weight="700" fill="#475569">Day 20 停合用药</text>`);
+  }
+
+  // X ticks (days)
+  [0, 4, 7, 14, 20, 28].forEach(d => {
+    const x = mapX(d);
+    out.push(`<line x1="${x.toFixed(1)}" y1="${P.t + ph}" x2="${x.toFixed(1)}" y2="${P.t + ph + 5}" stroke="#334155" stroke-width="1.5"/>`);
+    out.push(`<text x="${x.toFixed(1)}" y="${P.t + ph + 19}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${d}天</text>`);
+  });
+
+  // Axes
+  out.push(`<line x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${P.t + ph}" stroke="#334155" stroke-width="2"/>`);
+  out.push(`<line x1="${P.l}" y1="${P.t + ph}" x2="${P.l + pw}" y2="${P.t + ph}" stroke="#334155" stroke-width="2"/>`);
+  out.push(`<text x="${P.l + pw / 2}" y="${P.h - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">给药时间 Time (Days · 观察起效快慢)</text>`);
+  out.push(`<text x="18" y="${P.t + ph / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 18 ${P.t + ph / 2})">${sub.name} 血药浓度</text>`);
+
+  // Baseline steady-state dashed line
+  const yBase = mapY(52);
+  out.push(`<line x1="${P.l}" y1="${yBase.toFixed(1)}" x2="${P.l + pw}" y2="${yBase.toFixed(1)}" stroke="${state.mode === 'ctrl' ? '#2563eb' : '#94a3b8'}" stroke-width="${state.mode === 'ctrl' ? 3.2 : 2}" stroke-dasharray="${state.mode === 'ctrl' ? '' : '6 5'}"/>`);
+
+  // Active curve if inhib or induc
+  if (state.mode !== 'ctrl') {
+    const pts = [];
+    for (let i = 0; i <= 140; i++) {
+      const d = (28 * i) / 140;
+      const x = mapX(d);
+      const y = mapY(concAt(d, state.mode));
+      pts.push((i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    out.push(`<path d="${pts.join(' ')}" fill="none" stroke="${m.color}" stroke-width="3.4"/>`);
+
+    // Highlight callout box
+    const isInhib = state.mode === 'inhib';
+    const cx = mapX(isInhib ? 11 : 17);
+    const cy = mapY(concAt(isInhib ? 11 : 17, state.mode));
+    out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${m.color}" stroke="#fff" stroke-width="2"/>`);
+
+    const bx = P.l + 108;
+    const by = isInhib ? (yBase + 8) : (yTop + 26);
+    const bw = 352;
+    out.push(`<rect x="${bx}" y="${by.toFixed(1)}" width="${bw}" height="26" rx="7" fill="#fff" stroke="${m.color}" stroke-width="1.4"/>`);
+    out.push(`<text x="${bx + bw / 2}" y="${(by + 17).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${m.color}">${isInhib ? sub.inhibBanner : sub.inducBanner}</text>`);
+  } else {
+    out.push(`<rect x="${P.l + 14}" y="${(yBase - 32).toFixed(1)}" width="248" height="24" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>`);
+    out.push(`<text x="${P.l + 138}" y="${(yBase - 16).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">单用稳态：经 ${sub.enzyme} 正常清除</text>`);
+  }
+
+  svg.innerHTML = out.join('');
+
+  // Stats
+  document.getElementById('stCyp').textContent = m.cyp;
+  document.getElementById('stCyp').style.color = m.color;
+  document.getElementById('stConc').textContent = m.conc;
+  document.getElementById('stConc').style.color = m.color;
+  const clinTxt = state.mode === 'ctrl' ? sub.ctrlClin : (state.mode === 'inhib' ? sub.inhibClin : sub.inducClin);
+  document.getElementById('stClin').textContent = clinTxt;
+  document.getElementById('stClin').style.color = state.mode === 'ctrl' ? '#16a34a' : m.color;
+
+  // Takeaway
+  const zhText = state.mode === 'ctrl' ? sub.ctrlZh : (state.mode === 'inhib' ? sub.inhibZh : sub.inducZh);
+  const rxLine = state.mode === 'ctrl'
+    ? `<strong>2025–26 必背对照</strong>：点击上方「加 CYP 抑制剂」或「加 CYP 诱导剂」对比浓度走向与起效快慢。`
+    : state.mode === 'inhib'
+      ? `<strong>2025–26 必背抑制剂（SICKFACES.COM + 1）</strong>：${sub.inhibDrugs}`
+      : `<strong>2025–26 必背诱导剂（CRAP GPS + 2）</strong>：${sub.inducDrugs}`;
+
+  const tk = document.getElementById('takeawayBox');
+  tk.style.borderLeftColor = m.color;
+  tk.style.background = m.soft;
+  tk.innerHTML = `<div>${zhText}</div><div class="en">${m.en}</div><div class="rx-strip">${rxLine}</div>`;
+}
+
+const FB = {
+  1: {
+    ok: '✅ 正确！克拉霉素/红霉素是强 CYP3A4 抑制剂，第 1 剂即抑制辛伐他汀代谢，使其血药浓度迅速冲破中毒阈值，引发肌病甚至横纹肌溶解（西柚汁、酮康唑同理）。',
+    no: '❌ 大环内酯类（erythromycin / clarithromycin）属于 SICKFACES.COM 里的 CYP 抑制剂，会快速升高辛伐他汀浓度致肌肉毒性，而非诱导降效！'
+  },
+  2: {
+    ok: '✅ 正确！圣约翰草与利福平均为强 CYP 诱导剂，因需要时间合成新酶蛋白，起效慢（2 天起效、2–3 周达最大），使华法林浓度跌出治疗窗导致抗凝失效。',
+    no: '❌ 区分快慢与方向：诱导剂（rifampicin、carbamazepine、phenytoin、St John\'s wort、chronic alcohol）通过合成新酶起效慢（2–3 周达最大），使底物浓度↓而失效！'
+  }
+};
+
+function answer(qNum, idx, isCorrect) {
+  const box = document.getElementById('q' + qNum);
+  box.querySelectorAll('button.opt').forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === idx) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  const fb = document.getElementById('fb' + qNum);
+  fb.textContent = isCorrect ? FB[qNum].ok : FB[qNum].no;
+  fb.classList.add('show');
+}
+
+render();
+</script>
+</body>
+</html>
