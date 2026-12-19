@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC21 血红素：合成 4 站、阻断点（铅、急性间歇性卟啉病、先天性红细胞生成性卟啉病）与降解黄疸</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC21 氨基酸衍生物（血红素）· 互动课件</div>
+    <h1>血红素：合成哪里会断，降解怎么变颜色</h1>
+    <p class="subtitle">Heme Synthesis (δ-Aminolevulinate Synthase → Porphobilinogen → Hydroxymethylbilane → Heme) · Lead Poisoning · Porphyrias · Bilirubin &amp; Jaundice</p>
+  </header>
+  <div class="card" id="s0"><h2 class="section-title">第一步：血红素合成 4 站 <span class="pill ">CW2 H1–H3</span><span class="pill ">选择题高频</span></h2><p class="hint">合成在线粒体和胞质两处，所有组织都做，骨髓和肝最多。从原料开始按顺序点产物。</p>
+<div class="tca"><div><div class="bank"></div><div class="ledger"></div>
+<div class="btns"><button class="btn ghost do-reset" type="button">重来</button></div><div class="msg"></div></div>
+<ol class="seq-log"></ol></div></div><div class="card" id="s1"><h2 class="section-title">第二步：模拟缺陷：哪里断了、什么堆积 <span class="pill amber">病 ↔ 酶 ↔ 堆积物</span></h2><p class="hint">选择题最爱换阻断位置。点一种情况，对照第一步的 4 站。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div><div class="card blanks-sec" id="s2" data-extra="heme oxygenase|NADH|肝外" data-done=""><h2 class="section-title">第三步：降解：血红素 → 胆红素 → 尿和粪的颜色 <span class="pill ">CW2 H5、H6</span><span class="pill red">🆕 新生儿黄疸</span></h2><p class="hint">点词再点空。</p>
+<div class="blank-area">
+<div class="flow"><span class="node">heme</span><span class="arr">O₂ 开环<br>放出 <span class="blank" data-ans="Fe²⁺">？</span> 和 <span class="blank" data-ans="CO">？</span></span><span class="blank" data-ans="biliverdin">？</span><small>（绿）</small><span class="arr"><span class="blank" data-ans="biliverdin reductase">？</span><br>用 <span class="blank" data-ans="NADPH">？</span></span><span class="blank" data-ans="bilirubin">？</span><small>（红橙，难溶）</small></div>
+<div class="flow"><span class="node">bilirubin 经胆汁进肠道</span><span class="arr">肠道细菌</span><span class="blank" data-ans="urobilinogen">？</span></div>
+<div class="flow"><span class="arr">部分重吸收到肾</span><span class="blank" data-ans="urobilin">？</span><small>（黄，尿色）</small><span class="arr">大部分留在大肠</span><span class="blank" data-ans="stercobilin">？</span><small>（深棕，粪色）</small></div>
+<div class="zone red" style="margin-top:10px"><h4>黄疸</h4>
+<ul class="mode-notes"><li>bilirubin 难溶，血里高了就沉积在皮肤和眼白。提示：红细胞破坏过快、肝功能障碍或胆管梗阻。</li>
+<li>🆕 2026 新增（L33 p39）：新生儿暂时性黄疸 = 结合 bilirubin 的酶还 <span class="blank" data-ans="未成熟">？</span>（肝内黄疸特征）+ 缺肠道细菌排不出去（<span class="blank" data-ans="肝后">？</span>黄疸特征），两者都有。</li>
+<li>新生儿血脑屏障没发育好，高 bilirubin 有神经毒性。治疗：<span class="blank" data-ans="光疗">？</span>，把 bilirubin 光化学转化成更易溶的异构体（CW2 H6 考过）。</li></ul></div>
+<div class="note-box">瘀青从紫变绿再变黄 = 血红蛋白 → biliverdin → bilirubin。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L33 Amino Acid Derivatives）和 [BC21 氨基酸衍生物] 笔记第 13–19 点；课本补充的基因名和 heme oxygenase 没放进必背（heme oxygenase 只作干扰项）。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [{"start": "glycine + succinyl CoA（线粒体）", "steps": [{"item": "δ-aminolevulinate", "detail": "δ-aminolevulinate synthase · 调控点（第一步，在线粒体）· 放出 CoA 和 CO₂"}, {"item": "porphobilinogen", "detail": "porphobilinogen synthase · 2 个 δ-aminolevulinate 缩合 · <b>铅抑制这一步</b>"}, {"item": "hydroxymethylbilane", "detail": "porphobilinogen deaminase · 4 个 porphobilinogen 头尾相连成线性四吡咯 · <b>急性间歇性卟啉病缺这个酶（肝）</b>"}, {"item": "heme", "detail": "再经多步关环、改侧链、插入 Fe²⁺ → heme，装进珠蛋白"}], "extra": ["biliverdin", "bilirubin", "glutamate"], "done": "✓ 原料 glycine + succinyl CoA；调控点在第一步。下面点不同的病，看每个阻断点堆积什么。", "id": "s0"}], "switches": [{"id": "s1", "rows": ["出问题的一步", "堆积的东西", "尿", "主要表现", "记住"], "modes": [{"name": "正常", "small": "", "vals": ["–", "–", "正常", "–", "原料 glycine + succinyl CoA；调控点 δ-aminolevulinate synthase"], "notes": []}, {"name": "铅中毒", "small": "抑制 porphobilinogen synthase", "vals": ["porphobilinogen synthase 被抑制", "δ-aminolevulinate 堆积（血）", "–", "精神症状", "δ-aminolevulinate 结构像 gamma-aminobutyric acid（GABA），可能是精神症状的原因"], "notes": ["急性铅中毒的主要表现之一。"]}, {"name": "急性间歇性卟啉病", "small": "最常见，5–10/100,000", "vals": ["肝 porphobilinogen deaminase 缺乏", "δ-aminolevulinate + porphobilinogen 堆积", "大量 δ-aminolevulinate、porphobilinogen（红 / 黑尿）", "间歇性腹痛、神经功能障碍；焦虑、激越、幻觉、谵妄或抑郁", "课件打红箭头的两种之一（CW2 H4 考过）"], "notes": ["卟啉病 = 遗传缺陷导致血红素合成出错的一组病，课件列了 8 种，重点看这个和下一个。"]}, {"name": "先天性红细胞生成性卟啉病", "small": "🆕 2026：狼人 / 吸血鬼传说", "vals": ["课件只写堆积物", "uroporphyrinogen I、coproporphyrinogen I 堆积", "红尿", "红褐色荧光牙齿、皮肤光敏溃疡结疤、面部四肢毛发增多、渴求血红素", "2026 课件首尾两页专门讲（L33 p2、p44）"], "notes": ["常被叫「吸血鬼病」：怕光、红牙、渴血（记忆用）。"]}]}], "quiz": [{"q": "1. 血红素合成第一步的原料是？", "options": ["A. glycine + succinyl CoA", "B. glutamate + acetyl CoA", "C. glycine + acetyl CoA", "D. serine + succinyl CoA", "E. aspartate + carbamoyl phosphate"], "ans": 0, "exp": "δ-aminolevulinate synthase 在线粒体里把 glycine 和 succinyl CoA 合成 δ-aminolevulinate，是调控点（CW2 H1–H3）。"}, {"q": "2. 急性间歇性卟啉病缺哪个酶？", "options": ["A. δ-aminolevulinate synthase", "B. porphobilinogen synthase", "C. porphobilinogen deaminase", "D. biliverdin reductase", "E. ferrochelatase"], "ans": 2, "exp": "肝 porphobilinogen deaminase 缺乏 → 尿里大量 δ-aminolevulinate 和 porphobilinogen，间歇性腹痛和精神症状（CW2 H4）。"}, {"q": "3. 铅中毒时血里堆积的主要是？", "options": ["A. porphobilinogen", "B. δ-aminolevulinate", "C. bilirubin", "D. uroporphyrinogen I", "E. heme"], "ans": 1, "exp": "铅抑制 porphobilinogen synthase，它的底物 δ-aminolevulinate 堆积；δ-aminolevulinate 结构像 GABA。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

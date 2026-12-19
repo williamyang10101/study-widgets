@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC17 脂肪酸合成：柠檬酸穿梭、乙酰辅酶 A 羧化酶与四步一圈</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC17 脂肪酸合成 · 互动课件</div>
+    <h1>脂肪酸合成：柠檬酸穿梭 → 乙酰辅酶 A 羧化酶 → 缩还脱还</h1>
+    <p class="subtitle">Citrate (Tricarboxylate) Transport · Acetyl CoA Carboxylase (Committed Step) · Four Steps per Round · Reciprocal Regulation with β-Oxidation</p>
+  </header>
+  <div class="card blanks-sec" id="s0" data-extra="carnitine|NADH|acetyl CoA carboxylase" data-done="闭卷在纸上再画一遍：左线粒体、右胞质、中间一道内膜。"><h2 class="section-title">第一步：柠檬酸穿梭默画 <span class="pill red">24 考</span><span class="pill ">CW2 B1</span></h2><p class="hint">乙酰 CoA 在线粒体里生成、穿不过膜，脂肪酸却在胞质里合成。点词再点空，把这一圈补全。</p>
+<div class="blank-area">
+<div class="compart">
+  <div class="zone mito"><h4>线粒体基质</h4>
+    <div class="flow"><span class="node">acetyl CoA + oxaloacetate</span><span class="arr">citrate synthase</span><span class="blank" data-ans="citrate">？</span><span class="arr">过内膜</span></div>
+    <div class="flow"><span class="node">pyruvate</span><span class="arr"><span class="blank" data-ans="pyruvate carboxylase">？</span></span><span class="node">oxaloacetate（回到起点）</span></div>
+  </div>
+  <div class="zone cyto"><h4>胞质</h4>
+    <div class="flow"><span class="node">citrate</span><span class="arr"><span class="blank" data-ans="ATP-citrate lyase">？</span></span><span class="node hl">acetyl CoA → 合成脂肪酸</span></div>
+    <div class="flow"><span class="node">oxaloacetate</span><span class="arr"><span class="blank" data-ans="malate dehydrogenase">？</span></span><span class="blank" data-ans="malate">？</span><span class="arr"><span class="blank" data-ans="malic enzyme">？</span></span><span class="node">+ <span class="blank" data-ans="NADPH">？</span></span></div>
+    <div class="flow"><span class="arr">回线粒体</span><span class="blank" data-ans="pyruvate">？</span></div>
+  </div>
+</div>
+<div class="note-box">口诀（只帮记）：乙酰坐柠檬酸的车出门，草酰乙酸换成丙酮酸坐车回家，路上顺手赚一个 NADPH。<b>别混：</b>乙酰基出线粒体靠 citrate；脂酰基进线粒体靠 carnitine（BC16）。</div>
+</div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card"><h2 class="section-title">第二步：定向步骤 acetyl CoA carboxylase <span class="pill ">大题范围图</span><span class="pill ">CW2 B3</span></h2><div class="flow" style="font-size:15px"><span class="node">acetyl CoA</span><span class="arr">acetyl CoA carboxylase<br>biotin · HCO₃⁻ · ATP</span><span class="node hl">malonyl CoA</span></div>
+<ul class="mode-notes"><li>两步：biotin 先接上 CO₂（来自 HCO₃⁻，耗 ATP），再把羧基交给 acetyl CoA。和 pyruvate carboxylase 一样是 biotin 酶。</li>
+<li>生成 malonyl CoA 是脂肪酸合成的<b>定向步骤</b>，也是主要调节点（第五步开关）。</li>
+<li>malonyl CoA 同时<b>抑制 carnitine palmitoyl transferase I</b>：合成时脂酰基进不了线粒体，不会边合成边烧。</li></ul></div><div class="card" id="s2"><h2 class="section-title">第三步：在 acyl carrier protein 上一圈加两个碳 <span class="pill ">缩 · 还 · 脱 · 还</span></h2><p class="hint">从「acetyl ACP + malonyl ACP」开始，按顺序点每一步的产物。一圈完成后点「下一圈」，一直加到 palmitate（C16），看 NADPH 和 CO₂ 的账。</p>
+<div class="tca"><div><div class="bank"></div><div class="ledger"></div>
+<div class="btns"><button class="btn do-next" type="button" style="display:none">下一圈</button><button class="btn ghost do-ff" type="button">快进到最后</button><button class="btn ghost do-reset" type="button">重来</button></div><div class="msg"></div></div>
+<ol class="seq-log"></ol></div><div class="note-box">碳数：起点 acetyl 2 个碳，每圈 +2。第 2 圈起产物名字变了（butyryl → hexanoyl …），这里沿用第一圈的名字只为练顺序。</div></div><div class="card blanks-sec" id="s3" data-extra="" data-done=""><h2 class="section-title">第四步：合成 vs β-氧化 6 个不同 <span class="pill red">24 考：对比</span></h2><p class="hint">合成看起来像 β-氧化倒着走，但 6 处不一样。</p>
+<div class="blank-area">
+<table class="t">
+<tr><th>比较</th><th>β-氧化（分解）</th><th>脂肪酸合成</th></tr>
+<tr><td>在哪</td><td><span class="blank" data-ans="mitochondrial matrix">？</span></td><td><span class="blank" data-ans="cytosol">？</span></td></tr>
+<tr><td>酰基挂在哪</td><td><span class="blank" data-ans="CoA">？</span></td><td><span class="blank" data-ans="acyl carrier protein">？</span></td></tr>
+<tr><td>电子载体</td><td><span class="blank" data-ans="FAD、NAD⁺（接电子）">？</span></td><td><span class="blank" data-ans="NADPH（给电子）">？</span></td></tr>
+<tr><td>3-羟脂酰中间物</td><td><span class="blank" data-ans="L 型">？</span></td><td><span class="blank" data-ans="D 型">？</span></td></tr>
+<tr><td>二碳单位</td><td><span class="blank" data-ans="产物 acetyl CoA">？</span></td><td><span class="blank" data-ans="供体 malonyl CoA">？</span></td></tr>
+<tr><td>过线粒体膜</td><td><span class="blank" data-ans="carnitine shuttle（脂酰基进）">？</span></td><td><span class="blank" data-ans="citrate 转运（乙酰基出）">？</span></td></tr>
+</table></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card blanks-sec" id="s4" data-extra="16|2" data-done=""><h2 class="section-title">第五步：NADPH 账 <span class="pill ">CW2 B2、B5、B6</span></h2><p class="hint">数字和来源都要会。</p>
+<div class="blank-area">
+<div class="flow" style="font-size:15px">1 palmitate（C16）= <span class="blank" data-ans="1">？</span> acetyl CoA + <span class="blank" data-ans="7">？</span> malonyl CoA + <span class="blank" data-ans="14">？</span> NADPH</div>
+<div class="flow" style="font-size:15px">NADPH 里 <span class="blank" data-ans="8">？</span> 个来自 malic enzyme（每运出 1 个 acetyl CoA 产 1 个），另外 <span class="blank" data-ans="6">？</span> 个来自 <span class="blank" data-ans="pentose phosphate pathway">？</span></div>
+<div class="note-box">Stieglitz（1212）：「If you have fatty acid synthesis, what other pathway is most likely also very active? The pentose phosphate pathway」。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card" id="s5"><h2 class="section-title">第六步：谁开谁关 acetyl CoA carboxylase <span class="pill amber">调节</span></h2><p class="hint">点不同状态，看 acetyl CoA carboxylase、malonyl CoA 和两条通路怎么跟着变。规律和糖原一样：饥饿激素 → 磷酸化 → 关合成。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L25 Fatty Acid Synthesis）和 [BC17 脂肪酸合成] 笔记第 2–13 点；酶和分子写全称。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [{"start": "acetyl ACP + malonyl ACP", "steps": [{"item": "acetoacetyl ACP", "detail": "① 缩合（condensation）· β-ketoacyl synthase · 放出 CO₂", "led": {"co2": 1}}, {"item": "D-3-hydroxybutyryl ACP", "detail": "② 还原（reduction）· β-ketoacyl reductase · 用 NADPH · 生成 D 型", "led": {"nadph": 1}}, {"item": "crotonyl ACP", "detail": "③ 脱水（dehydration）· 3-hydroxyacyl dehydratase · 放出 H₂O", "led": {}}, {"item": "butyryl ACP", "detail": "④ 还原（reduction）· enoyl reductase · 用 NADPH · 链长 +2", "led": {"nadph": 1, "carbon": 2}}], "extra": ["L-3-hydroxybutyryl ACP", "acetoacetyl CoA"], "ledger": [["round", "圈数", 1], ["carbon", "碳数", 2], ["nadph", "NADPH 用掉", 0], ["co2", "CO₂ 放出", 0]], "rounds": 7, "perRound": {"round": 1}, "roundMsg": "✓ 第 {r} 圈完成：链长 +2。点「下一圈」再接一个 malonyl ACP。", "final": {"round": 7, "carbon": 16, "nadph": 14, "co2": 7}, "done": "✓ 7 圈到 palmitate（C16）：用了 7 个 malonyl CoA、14 个 NADPH，放出 7 个 CO₂。每圈加进 3 个碳的 malonyl，放掉 1 个 CO₂，所以只长 2 个碳。", "id": "s2"}], "switches": [{"id": "s5", "rows": ["acetyl CoA carboxylase", "malonyl CoA", "carnitine palmitoyl transferase I", "脂肪酸合成", "β-氧化", "磷酸戊糖途径"], "modes": [{"name": "吃饱：insulin + citrate 多", "small": "原料多、能量足", "vals": ["去磷酸化 → 激活；citrate 前馈激活", "↑", "被 malonyl CoA 抑制", "↑ 开", "↓ 关", "↑ 同时开（供 NADPH）"], "notes": ["insulin 让 acetyl CoA carboxylase 去磷酸化而激活。", "citrate 是别构激活剂（前馈）：乙酰基多 → citrate 多 → 合成快。"]}, {"name": "饥饿 / 运动：glucagon、adrenaline", "small": "cAMP → protein kinase A", "vals": ["磷酸化 → 抑制", "↓", "解除抑制", "↓ 关", "↑ 开", "–"], "notes": ["cAMP 别构激活 protein kinase A，磷酸化关掉 acetyl CoA carboxylase。", "malonyl CoA 下降 → carnitine palmitoyl transferase I 放开 → 脂肪酸进线粒体 β-氧化。"]}, {"name": "能量低：AMP 升高", "small": "AMP-activated protein kinase", "vals": ["磷酸化 → 抑制", "↓", "解除抑制", "↓ 关", "↑ 开", "–"], "notes": ["AMP-activated protein kinase 结合 AMP 时被激活、被 ATP 抑制，感知细胞能量水平。", "药：metformin 是 AMP-activated protein kinase 激活剂（BC23）。"]}]}], "quiz": [{"q": "1. 三羧酸转运系统每把 1 个 acetyl CoA 运到胞质，顺带产生什么？", "options": ["A. NADH", "B. NADPH", "C. FADH₂", "D. ATP", "E. GTP"], "ans": 1, "exp": "胞质里 oxaloacetate → malate（malate dehydrogenase）→ pyruvate（malic enzyme），malic enzyme 这一步产 1 个 NADPH。"}, {"q": "2. 合成脂肪酸时，哪个分子抑制 carnitine palmitoyl transferase I，防止刚合成的脂肪酸被 β-氧化？", "options": ["A. citrate", "B. acetyl CoA", "C. malonyl CoA", "D. palmitoyl CoA", "E. NADPH"], "ans": 2, "exp": "acetyl CoA carboxylase 的产物 malonyl CoA 抑制 carnitine palmitoyl transferase I（胞质侧那个），脂酰基进不了线粒体。"}, {"q": "3. 下列哪项是脂肪酸合成和 β-氧化的区别？", "options": ["A. 两者都在线粒体基质", "B. 合成用 NADH 做还原剂", "C. 合成的 3-羟脂酰中间物是 D 型，挂在 acyl carrier protein 上", "D. 合成的二碳供体是 acetyl CoA 本身", "E. 合成靠 carnitine 把乙酰基运出线粒体"], "ans": 2, "exp": "合成在胞质、挂在 acyl carrier protein 上、用 NADPH、中间物是 D 型、二碳供体是 malonyl CoA、乙酰基靠 citrate 运出。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

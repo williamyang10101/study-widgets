@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC16 酮体：肝里生成 4 步、外周利用与糖尿病酮症酸中毒</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC16 脂肪酸分解与酮体 · 互动课件</div>
+    <h1>酮体：肝里造 4 步 → 外周变回乙酰辅酶 A → 糖尿病酮症酸中毒</h1>
+    <p class="subtitle">Ketogenesis (Liver Mitochondria) · Ketone Body Utilisation (Heart, Kidney Cortex, Starving Brain) · Diabetic Ketoacidosis Chain</p>
+  </header>
+  <div class="card"><h2 class="section-title">先想清楚：为什么会造酮体 <span class="pill ">大题范围图</span></h2><div class="flow" style="font-size:15px"><span class="node">没有葡萄糖</span><span class="arr"></span><span class="node">oxaloacetate ↓</span><span class="arr"></span><span class="node">acetyl CoA 进不了三羧酸循环<br><small>（进循环要先和 oxaloacetate 缩合）</small></span><span class="arr">肝</span><span class="node hl">ketone bodies</span></div>
+<ul class="mode-notes"><li>平时 oxaloacetate 靠 pyruvate carboxylase 从葡萄糖来的 pyruvate 补充（回补反应）。</li>
+<li>三种酮体：<b>acetoacetate</b>、<b>D-3-hydroxybutyrate</b>、<b>acetone</b>；后两个都从 acetoacetate 来。</li>
+<li>易错：根本原因是 <b>oxaloacetate 不够</b>，不是单纯「acetyl CoA 太多」。</li></ul></div><div class="card" id="s1"><h2 class="section-title">第一步：肝线粒体里造酮体 4 步 <span class="pill red">默画</span></h2><p class="hint">从 2 个 acetyl CoA 开始，按顺序点产物；每步会写出酶和进出的分子。</p>
+<div class="tca"><div><div class="bank"></div><div class="ledger"></div>
+<div class="btns"><button class="btn ghost do-reset" type="button">重来</button></div><div class="msg"></div></div>
+<ol class="seq-log"></ol></div><div class="note-box">3-hydroxy-3-methylglutaryl CoA 也是胆固醇的起点：在胞质里走 3-hydroxy-3-methylglutaryl CoA reductase → mevalonate（BC18B）；在肝线粒体里被切成 acetoacetate。</div></div><div class="card blanks-sec" id="s2" data-extra="3-hydroxy-3-methylglutaryl CoA synthase|FADH₂|malonyl CoA" data-done="闭卷再画一遍，三个酶写全称。"><h2 class="section-title">第二步：外周组织把酮体变回 acetyl CoA <span class="pill red">往年复习课 SAQ 图</span><span class="pill ">CW2 A9</span></h2><p class="hint">去年复习课单独放了这张示意图要求默画（只写物质名 + 箭头 + 酶名）。</p>
+<div class="blank-area">
+<div class="zone cyto"><h4>心肌、肾皮质、饥饿时的脑（线粒体里）</h4>
+<div class="flow"><span class="node">D-3-hydroxybutyrate</span><span class="arr"><span class="blank" data-ans="D-3-hydroxybutyrate dehydrogenase">？</span><br>产 <span class="blank" data-ans="NADH">？</span></span><span class="blank" data-ans="acetoacetate">？</span></div>
+<div class="flow"><span class="arr"><span class="blank" data-ans="3-ketoacyl CoA transferase">？</span><br>CoA 来自 <span class="blank" data-ans="succinyl CoA">？</span> → succinate</span><span class="blank" data-ans="acetoacetyl CoA">？</span><span class="arr"><span class="blank" data-ans="thiolase">？</span><br>+ CoA</span><span class="node hl">2 acetyl CoA → 三羧酸循环</span></div>
+</div>
+<div class="note-box red"><b>CW2 A9 考过：</b>肝<b>缺 3-ketoacyl CoA transferase</b>，所以肝造酮体但自己不用，只供给别的器官。饥饿时脑最多 75% 的燃料靠 acetoacetate。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card" id="s3"><h2 class="section-title">第三步：糖尿病酮症酸中毒链条（课件 6 步） <span class="pill amber">整合题 · Stieglitz 点名</span></h2><p class="hint">按课件图上的顺序点。前提：缺 insulin，葡萄糖进不了肝细胞和脂肪细胞。</p>
+<div class="tca"><div><div class="bank"></div><div class="ledger"></div>
+<div class="btns"><button class="btn ghost do-reset" type="button">重来</button></div><div class="msg"></div></div>
+<ol class="seq-log"></ol></div></div><div class="card" id="s4"><h2 class="section-title">第四步：饱食、饥饿、糖尿病酮症酸中毒对比 <span class="pill amber">别混</span></h2><p class="hint">生理性酮症（饥饿）≠ 糖尿病酮症酸中毒。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L24 Fatty Acid Degradation）和 [BC16 脂肪酸分解与酮体] 笔记第 15–21 点；酶和分子写全称。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [{"start": "2 acetyl CoA", "steps": [{"item": "acetoacetyl CoA", "detail": "① thiolase · 两个 acetyl CoA 缩合，放出 1 个 CoA（β-氧化第 4 步倒过来，可逆）", "led": {"acoa": 2}}, {"item": "3-hydroxy-3-methylglutaryl CoA", "detail": "② 3-hydroxy-3-methylglutaryl CoA synthase · 再加第 3 个 acetyl CoA 和 H₂O", "led": {"acoa": 1}}, {"item": "acetoacetate", "detail": "③ 3-hydroxy-3-methylglutaryl CoA cleavage enzyme · 切下 1 个 acetyl CoA，留下 acetoacetate", "led": {"acoa": -1}}, {"item": "D-3-hydroxybutyrate", "detail": "④ D-3-hydroxybutyrate dehydrogenase · 用 NADH 还原；多少由线粒体 NADH / NAD⁺ 比值决定", "led": {"nadh": 1}}], "extra": ["malonyl CoA", "mevalonate", "acetyl carnitine"], "ledger": [["acoa", "净用 acetyl CoA", 0], ["nadh", "NADH 用掉", 0]], "done": "✓ 4 步完成：净用 2 个 acetyl CoA 得 1 个 acetoacetate，再还原成 D-3-hydroxybutyrate。acetoacetate 也会慢慢自发脱羧成 acetone（放 CO₂）。", "id": "s1"}, {"start": "缺 insulin，葡萄糖进不了细胞", "steps": [{"item": "肝里 oxaloacetate 下降", "detail": "葡萄糖来的 pyruvate 不够，补不了 oxaloacetate"}, {"item": "三羧酸循环变慢", "detail": "acetyl CoA 进不了循环，堆起来"}, {"item": "脂肪组织放出大量脂肪酸", "detail": "没有 insulin，脂解不受抑制"}, {"item": "肝生成大量酮体", "detail": "acetyl CoA 被分流成 acetoacetate、D-3-hydroxybutyrate"}, {"item": "血 pH 下降", "detail": "酮体是中等强度的酸 → 酸中毒"}, {"item": "昏迷", "detail": "血 pH 下降 + 脱水 + 缺葡萄糖，最受影响的是中枢神经系统"}], "extra": ["血糖下降", "malonyl CoA 上升"], "done": "✓ 链条完整。答题时一句一个箭头写出来就是得分点。", "id": "s3"}], "switches": [{"id": "s4", "rows": ["血糖", "insulin", "肝里 oxaloacetate", "酮体生成", "血 pH", "脑的燃料"], "modes": [{"name": "饱食", "small": "insulin 高", "vals": ["正常偏高", "↑", "够用", "↓ 基本不造", "正常", "glucose"], "notes": ["葡萄糖充足，acetyl CoA 正常进三羧酸循环或去合成脂肪酸。"]}, {"name": "饥饿（生理性酮症）", "small": "glucagon 高", "vals": ["偏低但靠糖异生维持", "↓", "↓", "↑ 酮体成为主要燃料", "基本正常", "最多 75% 靠 acetoacetate"], "notes": ["脂肪组织放脂肪酸和甘油 → 肝把脂肪酸变酮体、把甘油变葡萄糖 → 心肌、肾皮质、脑把酮体烧掉。"]}, {"name": "糖尿病酮症酸中毒", "small": "缺 insulin", "vals": ["↑ 很高（进不了细胞）", "↓ 缺", "↓", "↑↑ 过多", "↓ 酸中毒", "缺葡萄糖 → 昏迷"], "notes": ["区别：酮体多到血 pH 下降，还伴随高血糖和脱水。", "1 型糖尿病不产 insulin；2 型是 insulin 抵抗（BC23）。"]}]}], "quiz": [{"q": "1. 肝能造酮体却不能利用酮体，因为肝缺哪个酶？", "options": ["A. thiolase", "B. D-3-hydroxybutyrate dehydrogenase", "C. 3-ketoacyl CoA transferase", "D. 3-hydroxy-3-methylglutaryl CoA synthase", "E. carnitine palmitoyl transferase I"], "ans": 2, "exp": "3-ketoacyl CoA transferase 用 succinyl CoA 的 CoA 把 acetoacetate 活化成 acetoacetyl CoA；肝没有它（CW2 A9）。"}, {"q": "2. 饥饿或未控制的糖尿病时，脂肪酸来的 acetyl CoA 进不了三羧酸循环，根本原因是？", "options": ["A. citrate synthase 缺乏", "B. oxaloacetate 水平下降", "C. NAD⁺ 太多", "D. acetyl CoA 运不进线粒体", "E. pyruvate dehydrogenase complex 被激活"], "ans": 1, "exp": "没有葡萄糖时 oxaloacetate 下降，acetyl CoA 没有缩合对象，只能在肝里变酮体。"}, {"q": "3. 下列哪个不是酮体？", "options": ["A. acetoacetate", "B. D-3-hydroxybutyrate", "C. acetone", "D. 3-hydroxy-3-methylglutaryl CoA", "E. 以上都是酮体"], "ans": 3, "exp": "三种酮体是 acetoacetate、D-3-hydroxybutyrate、acetone；3-hydroxy-3-methylglutaryl CoA 是生成过程中的中间物。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

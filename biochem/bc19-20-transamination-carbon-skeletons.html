@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC19+BC20 氨基怎么走、碳骨架去哪：转氨、谷氨酸脱氢酶、葡萄糖-丙氨酸循环与 7 个去向</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC19 蛋白质降解与尿素循环 + BC20 氨基酸分解 · 互动课件</div>
+    <h1>氨基酸分解两条线：氨基 → 尿素，碳骨架 → 7 个去向</h1>
+    <p class="subtitle">Transamination (Alanine / Aspartate Aminotransferase) · Glutamate Dehydrogenase · Glutamine & Glucose–Alanine Cycle · Glucogenic vs Ketogenic</p>
+  </header>
+  <div class="card"><h2 class="section-title">先看全局：一个氨基酸拆成两半 <span class="pill ">大题范围图：Amino Acids → Urea / Pyruvate / TCA Cycle</span></h2><div class="compart"><div class="zone red"><h4>氨基（氮）</h4><div class="flow"><span class="node">各种氨基酸</span><span class="arr">转氨</span><span class="node">glutamate</span><span class="arr">glutamate dehydrogenase</span><span class="node">NH₄⁺</span><span class="arr">尿素循环（肝）</span><span class="node hl">urea</span></div></div>
+<div class="zone cyto"><h4>碳骨架</h4><div class="flow"><span class="node">α-keto acid</span><span class="arr"></span><span class="node hl">7 个中间物</span><span class="arr"></span><span class="node">glucose / 脂肪酸 / 三羧酸循环烧掉</span></div></div></div>
+<p class="hint" style="margin-top:8px">氨基酸没有储存形式，多余的只能拆：氮走左边（BC19），碳走右边（BC20）。</p></div><div class="card blanks-sec" id="s1" data-extra="glutamine|urea|carbamoyl phosphate synthetase I" data-done="去年复习课的评分点：通式 + 两个例子 + 酶名。"><h2 class="section-title">第一步：转氨 + 氧化脱氨 <span class="pill red">往年复习课：Describe the mechanism of a transamination reaction</span><span class="pill ">CW2 E1、E2</span></h2><p class="hint">点词再点空。两个主要的 aminotransferase 都把氨基交给 α-ketoglutarate。</p>
+<div class="blank-area">
+<div class="zone"><h4>通式（aminotransferase）</h4>
+<div class="flow">amino acid₁ + <span class="blank" data-ans="α-keto acid₂">？</span> ⇌ <span class="blank" data-ans="α-keto acid₁">？</span> + amino acid₂</div></div>
+<div class="zone" style="margin-top:10px"><h4>两个主要的转氨反应：氨基都汇到 glutamate</h4>
+<div class="flow">alanine + α-ketoglutarate ⇌ <span class="blank" data-ans="pyruvate">？</span> + <span class="blank" data-ans="glutamate">？</span><span class="arr"><span class="blank" data-ans="alanine aminotransferase">？</span></span></div>
+<div class="flow">aspartate + α-ketoglutarate ⇌ <span class="blank" data-ans="oxaloacetate">？</span> + glutamate<span class="arr"><span class="blank" data-ans="aspartate aminotransferase">？</span></span></div></div>
+<div class="zone" style="margin-top:10px"><h4>氧化脱氨：把氮放出来</h4>
+<div class="flow">glutamate + NAD⁺（或 NADP⁺）+ H₂O → <span class="blank" data-ans="α-ketoglutarate">？</span> + <span class="blank" data-ans="NH₄⁺">？</span> + NADH<span class="arr"><span class="blank" data-ans="glutamate dehydrogenase">？</span></span></div></div>
+<div class="note-box">总账：α-amino acid + NAD⁺ + H₂O ⇌ α-keto acid + NH₄⁺ + NADH + H⁺。<br>血里 alanine aminotransferase、aspartate aminotransferase 升高 = 肝损伤（病毒性肝炎、长期饮酒、paracetamol 等药物）。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card blanks-sec" id="s2" data-extra="lactate|glutamate dehydrogenase" data-done=""><h2 class="section-title">第二步：肌肉的氮怎么安全运到肝 <span class="pill red">24 考：氨的清除与运输</span><span class="pill ">CW2 E3</span></h2><p class="hint">两种运输形式：glutamine 和 glucose–alanine cycle。</p>
+<div class="blank-area">
+<div class="compart">
+<div class="zone red"><h4>肌肉（做不了尿素）</h4>
+<div class="flow"><b>方式一</b> glutamate + NH₄⁺ + ATP<span class="arr"><span class="blank" data-ans="glutamine synthetase">？</span></span><span class="blank" data-ans="glutamine">？</span><span class="arr">经血</span></div>
+<div class="flow"><b>方式二</b> glycogen → glucose →<span class="blank" data-ans="pyruvate">？</span></div>
+<div class="flow">支链氨基酸的氨基交给 pyruvate<span class="arr"></span><span class="blank" data-ans="alanine">？</span><span class="arr">经血到肝</span></div></div>
+<div class="zone cyto"><h4>肝</h4>
+<div class="flow">alanine → pyruvate + 氨基<span class="arr"></span>氮去做 <span class="blank" data-ans="urea">？</span></div>
+<div class="flow">pyruvate<span class="arr"><span class="blank" data-ans="gluconeogenesis">？</span></span><span class="blank" data-ans="glucose">？</span><span class="arr">经血回肌肉</span></div></div></div>
+<div class="note-box red"><b>别混：</b>Cori 循环运 lactate（只运碳）；glucose–alanine cycle 运 alanine（碳 + 氮）。Stieglitz：肌肉的氨要先运到肝，「because the liver is doing the urea cycle」。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card blanks-sec" id="s3" data-extra="" data-done=""><h2 class="section-title">第三步：碳骨架 7 个去向（课件总表） <span class="pill ">大题范围图</span><span class="pill ">CW2 F7</span></h2><p class="hint">把每组氨基酸放到它的去向上，再标生糖还是生酮。threonine 出现在两行，aspartate 也出现在两行（经尿素循环放出 fumarate），课件表就是这样。</p>
+<div class="blank-area"><table class="t"><tr><th>碳骨架去向</th><th>哪些氨基酸</th><th>生糖 / 生酮</th></tr><tr><td><b>pyruvate</b></td><td><span class="blank" data-ans="alanine、cysteine、glycine、serine、threonine、tryptophan">？</span></td><td><span class="blank" data-ans="生糖">？</span></td></tr><tr><td><b>oxaloacetate</b></td><td><span class="blank" data-ans="asparagine、aspartate">？</span></td><td><span class="blank" data-ans="生糖">？</span></td></tr><tr><td><b>α-ketoglutarate</b></td><td><span class="blank" data-ans="arginine、glutamate、glutamine、histidine、proline">？</span></td><td><span class="blank" data-ans="生糖">？</span></td></tr><tr><td><b>succinyl CoA</b></td><td><span class="blank" data-ans="isoleucine、methionine、threonine、valine">？</span></td><td><span class="blank" data-ans="生糖">？</span></td></tr><tr><td><b>fumarate</b></td><td><span class="blank" data-ans="aspartate、phenylalanine、tyrosine">？</span></td><td><span class="blank" data-ans="生糖">？</span></td></tr><tr><td><b>acetoacetyl CoA</b></td><td><span class="blank" data-ans="leucine、lysine、phenylalanine、tryptophan、tyrosine">？</span></td><td><span class="blank" data-ans="生酮">？</span></td></tr><tr><td><b>acetyl CoA</b></td><td><span class="blank" data-ans="isoleucine、leucine、tryptophan">？</span></td><td><span class="blank" data-ans="生酮">？</span></td></tr></table><div class="note-box"><b>纯生酮只有 leucine、lysine</b>（CW2 F7 考过；口诀「亮赖」）。isoleucine、phenylalanine、tryptophan、tyrosine 既生糖又生酮。生糖的 5 个去向都能经 oxaloacetate 走糖异生；acetyl CoA、acetoacetyl CoA 不能净生糖（pyruvate → acetyl CoA 不可逆）。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card blanks-sec" id="s4" data-extra="carbamoyl phosphate synthetase I|urea|1000" data-done=""><h2 class="section-title">第四步：固氮 → 铵进入氨基酸 <span class="pill red">24 考大题 4 分</span><span class="pill ">CW2 F6</span></h2><p class="hint">学姐说只有几页却考了 4 分。总工 1219-1：在简答范围内（氨基酸那一支），按大题准备。</p>
+<div class="blank-area">
+<div class="flow">N₂（N≡N 三键 <span class="blank" data-ans="940">？</span> kJ/mol，极难进攻）<span class="arr"><span class="blank" data-ans="diazotrophs">？</span><br>如 <span class="blank" data-ans="Rhizobium">？</span> 在豆科根瘤里</span><span class="blank" data-ans="NH₃">？</span></div>
+<div class="flow">NH₄⁺ + α-ketoglutarate + NAD(P)H<span class="arr"><span class="blank" data-ans="glutamate dehydrogenase">？</span></span><span class="blank" data-ans="glutamate">？</span><small>（BC19 氧化脱氨反过来）</small></div>
+<div class="flow">glutamate + NH₄⁺ + ATP<span class="arr"><span class="blank" data-ans="glutamine synthetase">？</span><br>经 <span class="blank" data-ans="acyl phosphate">？</span> 中间体</span><span class="blank" data-ans="glutamine">？</span></div>
+<div class="note-box">大气约 80% 是氮，大多数生物用不了；固氮生物每年固定约 10¹¹ kg N₂，约占地球新固定氮的 60%。glutamate 是合成氨基酸的氮源，glutamine 是多用途的氮供体（CW2 F6 考过 glutamine synthetase）。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L30 Nitrogen Disposal、L31 Amino Acid Degradation）和 [BC19] 第 10–13 点、[BC20] 第 1–5 点笔记；酶和分子写全称。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [], "switches": [], "quiz": [{"q": "1. alanine aminotransferase 催化 alanine + α-ketoglutarate ⇌ ?", "options": ["A. oxaloacetate + glutamate", "B. pyruvate + glutamate", "C. pyruvate + glutamine", "D. lactate + glutamate", "E. pyruvate + NH₄⁺"], "ans": 1, "exp": "alanine 的氨基交给 α-ketoglutarate，得到 pyruvate 和 glutamate；aspartate aminotransferase 得到的是 oxaloacetate + glutamate。"}, {"q": "2. 哪两个氨基酸是纯生酮的？", "options": ["A. leucine、lysine", "B. isoleucine、valine", "C. phenylalanine、tyrosine", "D. tryptophan、threonine", "E. alanine、glycine"], "ans": 0, "exp": "只有 leucine、lysine 纯生酮（CW2 F7）；phenylalanine、tyrosine、tryptophan、isoleucine 既生糖又生酮。"}, {"q": "3. glucose–alanine cycle 和 Cori 循环最关键的区别是？", "options": ["A. glucose–alanine cycle 不经过肝", "B. Cori 循环把氮运到肝", "C. glucose–alanine cycle 同时把碳和氮从肌肉运到肝", "D. 两者都运 lactate", "E. glucose–alanine cycle 在肝里产生 lactate"], "ans": 2, "exp": "alanine 带着碳骨架（pyruvate）和氨基到肝：氮去做尿素，pyruvate 经糖异生回到 glucose；Cori 循环的 lactate 只运碳。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC22 核苷酸：化疗药靶点、胸苷酸循环与 Lesch-Nyhan / 重症联合免疫缺陷（只考选择）</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC22 核苷酸合成与降解 · 互动课件</div>
+    <h1>核苷酸：药 ↔ 靶点、病 ↔ 酶（只考选择题）</h1>
+    <p class="subtitle">Thymidylate Synthase &amp; Dihydrofolate Reductase (Fluorouracil, Methotrexate) · Ribonucleotide Reductase · Xanthine Oxidase · Lesch-Nyhan · Adenosine Deaminase Deficiency</p>
+  </header>
+  <div class="card"><h2 class="section-title">先记住：这一篇只考选择题 <span class="pill ">两位老师都把核苷酸从简答删了</span></h2><p class="hint" style="margin:0">2026 两位老师都说核苷酸代谢只出选择题；今年的总图也没有核酸那一支。所以这里只练高频的「药 ↔ 靶点」「病 ↔ 酶」和投票题考点。</p></div><div class="card blanks-sec" id="s1" data-extra="adenosine deaminase|hypoxanthine-guanine phosphoribosyltransferase" data-done=""><h2 class="section-title">第一步：药 ↔ 靶点 <span class="pill red">高频</span></h2><p class="hint">点词再点空。</p>
+<div class="blank-area"><table class="t"><tr><th>药</th><th>靶点</th><th>怎么抑制</th></tr>
+<tr><td>fluorouracil</td><td><span class="blank" data-ans="thymidylate synthase">？</span></td><td>癌细胞把它变成 fluorodeoxyuridylate，自杀性抑制</td></tr>
+<tr><td>methotrexate、aminopterin</td><td><span class="blank" data-ans="dihydrofolate reductase">？</span></td><td>竞争性抑制，四氢叶酸再生不了</td></tr>
+<tr><td>gemcitabine</td><td><span class="blank" data-ans="ribonucleotide reductase">？</span></td><td>变成二磷酸后自杀性抑制</td></tr>
+<tr><td>clofarabine、cladribine</td><td><span class="blank" data-ans="ribonucleotide reductase">？</span></td><td>变成三磷酸后变构抑制</td></tr>
+<tr><td>allopurinol</td><td><span class="blank" data-ans="xanthine oxidase">？</span></td><td>次黄嘌呤类似物，被羟化后卡在活性位点（自杀性抑制）→ 嘌呤以 xanthine、hypoxanthine 排出</td></tr>
+<tr><td>acyclovir</td><td><span class="blank" data-ans="病毒 thymidine kinase">？</span></td><td>被病毒的激酶激活成自杀性抑制剂，治疱疹；🆕 2026：对巨细胞病毒活性最弱</td></tr></table></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card" id="s2"><h2 class="section-title">第二步：胸苷酸循环：两种化疗药卡在哪 <span class="pill amber">多步推理</span></h2><p class="hint">dUMP → dTMP 要 thymidylate synthase 和 N⁵,N¹⁰-methylenetetrahydrofolate；用完变成 dihydrofolate，要 dihydrofolate reductase 用 NADPH 还原回来。快速分裂的细胞最需要 dTMP（唯一 DNA 专用的核苷酸）。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div><div class="card" id="s3"><h2 class="section-title">第三步：病 ↔ 酶 <span class="pill red">高频</span><span class="pill ">🆕 泡泡男孩</span></h2><p class="hint">点一种病看缺什么、哪个分子出问题。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div><div class="card blanks-sec" id="s4" data-extra="carbamoyl phosphate|serine" data-done=""><h2 class="section-title">第四步：嘌呤环原子来源 + 承诺步 <span class="pill ">2026 投票题</span></h2>
+<div class="blank-area"><table class="t"><tr><th>嘌呤环原子</th><th>来源</th></tr>
+<tr><td>N1</td><td><span class="blank" data-ans="aspartate">？</span></td></tr><tr><td>C2、C8</td><td><span class="blank" data-ans="N¹⁰-formyltetrahydrofolate">？</span></td></tr>
+<tr><td>N3、N9</td><td><span class="blank" data-ans="glutamine">？</span></td></tr><tr><td>C4、C5、N7</td><td><span class="blank" data-ans="glycine">？</span></td></tr><tr><td>C6</td><td><span class="blank" data-ans="CO₂">？</span></td></tr></table>
+<div class="flow">承诺步：5-phosphoribosyl-1-pyrophosphate + glutamine<span class="arr"><span class="blank" data-ans="glutamine phosphoribosyl amidotransferase">？</span></span><span class="node">5-phosphoribosyl-1-amine</span></div>
+<div class="flow">第一个完整的嘌呤环：<span class="blank" data-ans="inosine monophosphate">？</span>；做 AMP 要 <span class="blank" data-ans="GTP">？</span>，做 GMP 要 <span class="blank" data-ans="ATP">？</span>（互相制衡）</div>
+<div class="note-box">嘌呤直接在核糖上合成；嘧啶是先做环再接糖。2026 复习课投票题考过 inosine monophosphate 和承诺步。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L35 Nucleotide Synthesis、L36 Nucleotide Degradation）和 [BC22 核苷酸合成与降解] 笔记；酶和分子写全称（dUMP、dTMP、dATP 是课件写法）。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [], "switches": [{"id": "s2", "rows": ["thymidylate synthase", "dihydrofolate reductase", "dihydrofolate", "四氢叶酸（再生）", "dTMP", "DNA 合成 / 快速分裂细胞"], "modes": [{"name": "正常", "small": "", "vals": ["工作", "工作", "被及时还原", "正常再生", "正常", "正常"], "notes": ["两个酶都是抗癌药靶。"]}, {"name": "+ fluorouracil", "small": "自杀性抑制 thymidylate synthase", "vals": ["↓ 被 fluorodeoxyuridylate 不可逆抑制", "工作", "不再产生", "–", "↓", "↓ 停止"], "notes": ["癌细胞自己把 fluorouracil 变成 fluorodeoxyuridylate（dUMP 的类似物），卡死 thymidylate synthase。"]}, {"name": "+ methotrexate", "small": "竞争性抑制 dihydrofolate reductase", "vals": ["↓ 缺辅因子而停", "↓ 被竞争性抑制", "↑ 堆积", "↓ 再生不了", "↓", "↓ 停止；正常快速分裂细胞也受伤（副作用大）"], "notes": ["aminopterin 同理。methotrexate 不分好坏，杀所有快速分裂的细胞。"]}]}, {"id": "s3", "rows": ["缺什么", "关键分子变化", "结果", "人群 / 遗传", "治疗"], "modes": [{"name": "Lesch-Nyhan", "small": "X 连锁", "vals": ["hypoxanthine-guanine phosphoribosyltransferase（补救酶）", "5-phosphoribosyl-1-pyrophosphate 堆积 → 激活承诺步 → 嘌呤合成和分解都 ↑，尿酸 ↑", "青少年痛风、痉挛、智力低下、攻击和自残（咬唇咬指）", "多为男性", "–"], "notes": ["🆕 2026：L36 第 18 页加了自残临床照片页。"]}, {"name": "重症联合免疫缺陷", "small": "adenosine deaminase 缺乏", "vals": ["adenosine deaminase", "dATP 升高 50–100 倍 → 抑制 ribonucleotide reductase", "DNA 合成 ↓，淋巴细胞不能增殖，T 细胞缺失，反复感染", "常早年死亡", "早期与环境完全隔离"], "notes": ["🆕 2026：L36 第 2、19–27 页用 7 页讲「泡泡男孩」David Vetter（无菌泡泡、NASA 太空服）。"]}, {"name": "痛风", "small": "高尿酸血症", "vals": ["尿酸太多（嘌呤分解终产物）", "尿酸盐结晶堆在关节", "大脚趾根部剧痛炎症；也可伤肾", "约 1% 人群，男:女 = 9:1；富嘌呤饮食、酗酒、超重", "allopurinol 抑制 xanthine oxidase"], "notes": ["xanthine oxidase 催化嘌呤分解的两步（hypoxanthine → xanthine → uric acid）。"]}, {"name": "von Gierke 引起的青少年痛风", "small": "BC12 联动", "vals": ["glucose 6-phosphatase", "glucose 6-phosphate ↑ → 磷酸戊糖途径 ↑ → 5-phosphoribosyl-1-pyrophosphate ↑ → 嘌呤合成 ↑", "青少年痛风（另有空腹低血糖、肝大）", "–", "–"], "notes": ["跨章选择题常考这条链。"]}]}], "quiz": [{"q": "1. fluorouracil 在癌细胞内变成的活性形式抑制哪个酶？", "options": ["A. dihydrofolate reductase", "B. thymidylate synthase", "C. ribonucleotide reductase", "D. xanthine oxidase", "E. adenosine deaminase"], "ans": 1, "exp": "fluorouracil → fluorodeoxyuridylate，自杀性抑制 thymidylate synthase；methotrexate 才是 dihydrofolate reductase 的竞争性抑制剂。"}, {"q": "2. adenosine deaminase 缺乏导致重症联合免疫缺陷，机制是？", "options": ["A. 尿酸堆积损伤淋巴细胞", "B. dATP 升高抑制 ribonucleotide reductase", "C. 5-phosphoribosyl-1-pyrophosphate 缺乏", "D. 四氢叶酸不能再生", "E. GTP 不足"], "ans": 1, "exp": "dATP 升高 50–100 倍，抑制 ribonucleotide reductase，DNA 合成受阻，淋巴细胞不能快速增殖。"}, {"q": "3. 嘌呤合成的第一个完整嘌呤环是？", "options": ["A. AMP", "B. GMP", "C. inosine monophosphate", "D. xanthine", "E. orotate"], "ans": 2, "exp": "AMP 和 GMP 都从 inosine monophosphate 分出来：做 AMP 要 GTP，做 GMP 要 ATP。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

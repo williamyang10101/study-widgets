@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC23+ 代谢总图：简答范围图（每条箭头背后的通路都可能考）· Cellular Metabolic Pathways</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · 全代谢篇（BC11–BC23）· 互动课件</div>
+    <h1>代谢总图：简答范围图</h1>
+    <p class="subtitle">Cellular Metabolic Pathways（2026 复习课删减总图）· 简答考图上任何一部分背后的内容（中间物、酶、调节、病），不只是默画 · 先默画 11 个节点 → 再逐条箭头写酶 → 三羧酸循环排序 → 激素开关</p>
+  </header>
+
+  <div class="card">
+    <h2 class="section-title">第一步：默画总图 <span class="pill">11 个空</span><span class="pill red">简答范围 = 图上每条箭头背后的通路</span></h2>
+    <p class="hint">先点下面一个词，再点图上的虚线框放进去；点已填的框可以取回。箭头已经画好，照箭头想位置。词库里混了 2 个干扰项。</p>
+    <div class="svgbox"><svg id="map" viewBox="0 0 820 680" aria-label="代谢总图"></svg></div>
+    <div class="bank" id="bank"></div>
+    <div class="btns">
+      <button class="btn" id="checkMap" type="button">检查</button>
+      <button class="btn ghost" id="showMap" type="button">显示答案</button>
+      <button class="btn ghost" id="resetMap" type="button">重来</button>
+    </div>
+    <div class="msg" id="mapMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">第二步：每条箭头背后的酶 <span class="pill" id="arrowProgress">0 / 11</span></h2>
+    <p class="hint">点图上的箭头或下面的按钮。在酶库里选出<b>属于这条箭头</b>的酶（混了别的箭头的酶），点「检查」后会显示定向 / 调节步骤、怎么考，以及深入练这条通路的互动课件链接（总图只是目录，简答考的是每条通路里的具体内容）。标 <span class="tag24">24 考</span> 的是 24 级学姐说考过的。</p>
+    <div class="arrow-list" id="arrowList"></div>
+    <div class="panel" id="panel"><div class="sub">← 先选一条箭头</div></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">第三步：三羧酸循环 8 步排序 <span class="pill red">今年加回 · 最高档</span></h2>
+    <p class="hint">学姐说 24 级删了三羧酸循环、25 级加回，两年没进简答。从 oxaloacetate + acetyl CoA 开始，按顺序点下一个中间物；点对了会写出这一步的酶和产物。</p>
+    <div class="tca">
+      <div>
+        <div class="bank" id="tcaBank"></div>
+        <div class="ledger" id="ledger"></div>
+        <div class="btns"><button class="btn ghost" id="tcaReset" type="button">重来</button></div>
+        <div class="msg" id="tcaMsg"></div>
+      </div>
+      <ol class="tca-log" id="tcaLog"></ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">第四步：激素一拨，哪些箭头开、哪些关 <span class="pill amber">整合题</span></h2>
+    <p class="hint">绿色实线 = 开（箭头指向当前方向），灰色虚线 = 基本关。看完对照下面的要点，再回第二步找调节酶。</p>
+    <div class="modes" id="modes"></div>
+    <div class="svgbox"><svg id="map2" viewBox="0 0 820 680" aria-label="激素开关图"></svg></div>
+    <ul class="mode-notes" id="modeNotes"></ul>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill">已答 0 / 3 · 答对 0</span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+
+  <p class="foot">只用 2026 课件和本课笔记（BC11–BC20、BC23，速查「00-代谢整合总图」第 0 节）；酶和分子写全称。Claude 12-19 样板。</p>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  // ---------- 节点 ----------
+  const NODES = {
+    proteins: { x: 150, y: 60,  w: 150, label: 'Proteins' },
+    aa:       { x: 150, y: 150, w: 170, label: 'Amino Acids' },
+    urea:     { x: 150, y: 560, w: 120, label: 'Urea' },
+    glycogen: { x: 410, y: 60,  w: 150, label: 'Glycogen' },
+    glucose:  { x: 410, y: 150, w: 150, label: 'Glucose' },
+    pyruvate: { x: 410, y: 380, w: 150, label: 'Pyruvate' },
+    acetyl:   { x: 410, y: 460, w: 160, label: 'Acetyl CoA' },
+    tca:      { x: 410, y: 560, w: 150, label: 'TCA Cycle' },
+    co2:      { x: 410, y: 645, w: 100, label: 'CO₂' },
+    lipids:   { x: 660, y: 100, w: 130, label: 'Lipids' },
+    fag:      { x: 660, y: 215, w: 220, label: 'Fatty Acids & Glycerol' }
+  };
+  const H = 40;
+  const DISTRACT = ['Lactate', 'Ketone Bodies'];
+
+  // ---------- 箭头（a → b 为正方向） ----------
+  const EDGES = [
+    { id: 'e1',  pts: [[150, 80], [150, 130]], a: 'proteins', b: 'aa', bi: true },
+    { id: 'e2',  pts: [[410, 80], [410, 130]], a: 'glycogen', b: 'glucose', bi: true },
+    { id: 'e3',  pts: [[410, 170], [410, 360]], a: 'glucose', b: 'pyruvate', bi: true },
+    { id: 'e4',  pts: [[660, 120], [660, 195]], a: 'lipids', b: 'fag', bi: true },
+    { id: 'e5',  pts: [[600, 235], [490, 372]], a: 'fag', b: 'pyruvate', bi: true },
+    { id: 'e6',  pts: [[625, 235], [495, 450]], a: 'fag', b: 'acetyl', bi: false },
+    { id: 'e7',  pts: [[490, 460], [775, 460], [775, 100], [725, 100]], a: 'acetyl', b: 'lipids', bi: false },
+    { id: 'e8',  pts: [[150, 380], [150, 540]], a: 'aa', b: 'urea', bi: false },
+    { id: 'e9',  pts: [[150, 380], [335, 380]], a: 'aa', b: 'pyruvate', bi: false },
+    { id: 'e10', pts: [[150, 430], [340, 548]], a: 'aa', b: 'tca', bi: false },
+    { id: 'e0',  pts: [[150, 380], [150, 170]], a: 'aa', b: 'aa', bi: false, trunk: true },
+    { id: 'e11', pts: [[410, 400], [410, 440]], a: 'pyruvate', b: 'acetyl', bi: false },
+    { id: 'e12', pts: [[410, 480], [410, 522]], a: 'acetyl', b: 'tca', bi: false },
+    { id: 'e13', pts: [[410, 598], [410, 625]], a: 'tca', b: 'co2', bi: false }
+  ];
+
+  // ---------- 每条箭头的内容 ----------
+  const ARROWS = [
+    { id: 'A1', edges: ['e1'], name: 'Proteins ⇄ Amino Acids', sub: '蛋白质降解（溶酶体、泛素–蛋白酶体）/ 消化 · BC19、BC09',
+      ok: ['26S proteasome', 'pepsin', 'trypsin', 'chymotrypsin', 'carboxypeptidase'],
+      key: '细胞内：泛素连成 K48 链做标记 → 26S proteasome 降解；溶酶体走自噬。消化道：pepsin（胃）→ trypsin、chymotrypsin、carboxypeptidase（胰）。',
+      exam: '氨基酸没有储存形式，多余的只能分解（碳骨架 + 氮）。' },
+    { id: 'A2', go: [["bc04-12-glycogen-structure-enzymes.html", "糖原结构与三个酶"], ["bc12-glycogen-hormone-cascade.html", "激素磷酸化级联"]], edges: ['e2'], name: 'Glycogen ⇄ Glucose', sub: '糖原分解 / 合成 + cAMP 级联 · BC12',
+      ok: ['glycogen phosphorylase', 'debranching enzyme', 'phosphoglucomutase', 'UDP-glucose pyrophosphorylase', 'glycogen synthase', 'branching enzyme'],
+      key: '<b class="k">分解关键酶 glycogen phosphorylase</b>（b → a 靠磷酸化；肝里 glucose 关它，肌肉里 AMP 开它）；<b class="k">合成关键酶 glycogen synthase</b>（被 protein kinase A、glycogen synthase kinase 磷酸化而抑制）。激素 → cAMP → protein kinase A：开分解、关合成。',
+      exam: '复习课 SAQ 样题「描述糖原」：3 个事实 + 结构 3 分（α-1,4 主链、约每 10 个残基一个 α-1,6 分支）。2026 新增：glycogenin 先合成至少 8 个葡萄糖的引物。' },
+    { id: 'A3', go: [["bc11-glycolysis-steps-gluconeogenesis.html", "糖酵解 10 步与糖异生绕道"], ["bc11-glycolysis-gluconeogenesis-regulation.html", "互反调节"]], edges: ['e3'], name: 'Glucose ⇄ Pyruvate', sub: '糖酵解 / 糖异生 + 互反调节 · BC11', t24: '每步反应类型',
+      ok: ['hexokinase', 'phosphofructokinase-1', 'pyruvate kinase', 'pyruvate carboxylase', 'phosphoenolpyruvate carboxykinase', 'fructose 1,6-bisphosphatase', 'glucose 6-phosphatase'],
+      key: '<b class="k">定向步骤 phosphofructokinase-1</b>；三个不可逆酶 hexokinase、phosphofructokinase-1、pyruvate kinase，糖异生各用绕道酶。fructose 2,6-bisphosphate 激活 phosphofructokinase-1、抑制 fructose 1,6-bisphosphatase（互反调节）。',
+      exam: '24 级按小问考每步中间物、酶、反应类型：phosphorylation、isomerization、cleavage、oxidation + phosphorylation、phosphoryl transfer to ADP、mutase、dehydration。不考水的个数、不考总反应式。phosphoenolpyruvate 的磷酰基转移势能最高。' },
+    { id: 'A4', edges: ['e4'], name: 'Lipids ⇄ Fatty Acids & Glycerol', sub: '脂肪动员 / 甘油三酯合成 · BC16、BC18B',
+      ok: ['adipose triglyceride lipase', 'hormone-sensitive lipase', 'monoacylglycerol lipase', 'lipoprotein lipase'],
+      key: 'adrenaline、glucagon → cAMP → protein kinase A → 磷酸化 perilipin 和 hormone-sensitive lipase；顺序 adipose triglyceride lipase（triacylglycerol → diacylglycerol）→ hormone-sensitive lipase → monoacylglycerol lipase。insulin 抑制。',
+      exam: '会画「激素 → cAMP → protein kinase A → 三个脂肪酶」链条。' },
+    { id: 'A5', edges: ['e5'], name: 'Glycerol ⇄ Pyruvate', sub: '甘油进肝接糖酵解 / 糖异生 · BC16',
+      ok: ['glycerol kinase', 'glycerol 3-phosphate dehydrogenase'],
+      key: 'glycerol → glycerol 3-phosphate（glycerol kinase，肝）→ dihydroxyacetone phosphate（glycerol 3-phosphate dehydrogenase）→ 糖酵解或糖异生。',
+      exam: '甘油能生糖，偶数碳脂肪酸不能（因为 Pyruvate → Acetyl CoA 不可逆）。' },
+    { id: 'A6', go: [["bc16-beta-oxidation-carnitine.html", "肉碱穿梭与 β-氧化"], ["bc16-ketone-bodies-dka.html", "酮体与糖尿病酮症酸中毒"]], edges: ['e6'], name: 'Fatty Acids → Acetyl CoA', sub: 'β-氧化（+ 酮体）· BC16', t24: '画肉碱穿梭 · β-氧化填空',
+      ok: ['acyl CoA synthetase', 'carnitine palmitoyl transferase I', 'carnitine palmitoyl transferase II', 'acyl CoA dehydrogenase', 'enoyl CoA hydratase', 'L-3-hydroxyacyl CoA dehydrogenase', 'thiolase'],
+      key: '<b class="k">malonyl CoA 抑制 carnitine palmitoyl transferase I</b>（合成时不分解）。β-氧化 4 步：氧化（FADH₂）→ 加水 → 氧化（NADH）→ 硫解。',
+      exam: 'palmitate 7 轮 → 8 acetyl CoA + 7 FADH₂ + 7 NADH → 106 ATP。糖不够时 oxaloacetate 下降，acetyl CoA 在肝里变酮体。24 级考过画肉碱穿梭、Zellweger。' },
+    { id: 'A7', go: [["bc17-citrate-shuttle-fatty-acid-synthesis.html", "柠檬酸穿梭与脂肪酸合成"], ["bc18b-cholesterol-lipoproteins.html", "胆固醇与脂蛋白"]], edges: ['e7'], name: 'Acetyl CoA → Lipids', sub: '脂肪酸合成（柠檬酸穿梭）+ 胆固醇合成 · BC17、BC18B', t24: '柠檬酸穿梭',
+      ok: ['ATP-citrate lyase', 'malic enzyme', 'acetyl CoA carboxylase', 'fatty acid synthase', '3-hydroxy-3-methylglutaryl CoA reductase'],
+      key: 'acetyl CoA 以 citrate 出线粒体（ATP-citrate lyase）；<b class="k">定向步骤 acetyl CoA carboxylase</b>（biotin、ATP → malonyl CoA）；citrate 前馈激活、insulin 去磷酸化激活；AMP-activated protein kinase 磷酸化抑制。胆固醇的关键酶是 3-hydroxy-3-methylglutaryl CoA reductase（statins 抑制）。',
+      exam: '1 palmitate = 1 acetyl CoA + 7 malonyl CoA + 14 NADPH（8 来自 malic enzyme、6 来自磷酸戊糖途径）。脂肪酸合成和磷酸戊糖途径同时开，和 β-氧化不同时开（Stieglitz）。' },
+    { id: 'A8', go: [["bc19-20-transamination-carbon-skeletons.html", "转氨与氨的运输"], ["bc19-urea-cycle-compartments.html", "尿素循环"]], edges: ['e0', 'e8'], name: 'Amino Acids → Urea', sub: '转氨 + 氧化脱氨 + 尿素循环 · BC19', t24: '尿素循环（分值最重）· 氨的运输',
+      ok: ['alanine aminotransferase', 'aspartate aminotransferase', 'glutamate dehydrogenase', 'carbamoyl phosphate synthetase I', 'ornithine transcarbamoylase', 'argininosuccinate synthetase', 'argininosuccinase', 'arginase'],
+      key: '转氨把氨基汇到 glutamate → glutamate dehydrogenase 放 NH₄⁺。<b class="k">尿素循环定向步骤 carbamoyl phosphate synthetase I</b>（线粒体），需要 N-acetylglutamate 激活。',
+      exam: '尿素两个 N：一个来自 NH₄⁺（经 carbamoyl phosphate），一个来自 aspartate；C 来自 bicarbonate。肌肉运氮靠 glutamine 和 glucose–alanine cycle。' },
+    { id: 'A9', go: [["bc19-20-transamination-carbon-skeletons.html", "碳骨架 7 个去向与固氮"]], edges: ['e0', 'e9', 'e10'], name: 'Amino Acids → Pyruvate / TCA Cycle', sub: '碳骨架 7 个去向（生糖 / 生酮）· BC20',
+      ok: ['alanine aminotransferase', 'aspartate aminotransferase', 'glutamate dehydrogenase'],
+      key: 'alanine → pyruvate（alanine aminotransferase）；aspartate → oxaloacetate（aspartate aminotransferase）；glutamate → α-ketoglutarate（glutamate dehydrogenase）。',
+      exam: '7 个去向：pyruvate、oxaloacetate、α-ketoglutarate、succinyl CoA、fumarate（生糖）；acetyl CoA、acetoacetyl CoA（生酮）。只有 leucine、lysine 是纯生酮（CW2 考过）。' },
+    { id: 'A10', go: [["bc14-pdh-citric-acid-cycle.html", "丙酮酸脱氢酶复合体"]], edges: ['e11'], name: 'Pyruvate → Acetyl CoA', sub: '丙酮酸脱氢酶复合体（不可逆）· BC14',
+      ok: ['pyruvate dehydrogenase', 'dihydrolipoyl transacetylase', 'dihydrolipoyl dehydrogenase', 'pyruvate dehydrogenase kinase', 'pyruvate dehydrogenase phosphatase'],
+      key: '第 1 步脱羧（thiamine pyrophosphate）是限速步；<b class="k">pyruvate dehydrogenase kinase 磷酸化 → 失活</b>，phosphatase 去磷酸化 → 激活；NADH、acetyl CoA、ATP 抑制，pyruvate、ADP 激活。',
+      exam: '不可逆 → 偶数碳脂肪酸不能净生糖。缺维生素 B₁ → beriberi。' },
+    { id: 'A11', go: [["bc14-pdh-citric-acid-cycle.html", "三羧酸循环产能账本"]], edges: ['e12', 'e13'], name: 'Acetyl CoA → TCA Cycle → CO₂', sub: '三羧酸循环 · BC14、BC15', t24: '今年加回',
+      ok: ['citrate synthase', 'aconitase', 'isocitrate dehydrogenase', 'α-ketoglutarate dehydrogenase complex', 'succinyl CoA synthetase', 'succinate dehydrogenase', 'fumarase', 'malate dehydrogenase'],
+      key: '<b class="k">两个调控点：isocitrate dehydrogenase、α-ketoglutarate dehydrogenase complex</b>（两次氧化脱羧）；ATP、NADH 高就减慢。回补：pyruvate carboxylase 补 oxaloacetate。',
+      exam: '每圈 2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP；NADH = 2.5、FADH₂ = 1.5 → 每 acetyl CoA 10 ATP。第三步去排序。' }
+  ];
+  const ALL_ENZ = [...new Set(ARROWS.flatMap(a => a.ok))];
+
+  // ---------- 画图 ----------
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function defs(svg) {
+    const d = el('defs', {}, svg);
+    [['ah', '#64748b'], ['ahSel', '#d97706'], ['ahOn', '#16a34a'], ['ahDone', '#16a34a'], ['ahOff', '#cbd5e1'], ['ahWeak', '#dc2626']].forEach(([id, c]) => {
+      const m = el('marker', { id: svg.id + id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 14, markerHeight: 14, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' }, d);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', fill: c }, m);
+    });
+  }
+  function ptsStr(p) { return p.map(q => q.join(',')).join(' '); }
+  function drawEdges(svg, clickable) {
+    const g = el('g', {}, svg); const map = {};
+    EDGES.forEach(e => {
+      const line = el('polyline', { points: ptsStr(e.pts), class: 'edge', 'data-id': e.id }, g);
+      map[e.id] = line;
+      if (clickable && !e.trunk) {
+        const hit = el('polyline', { points: ptsStr(e.pts), class: 'edge-hit' }, g);
+        hit.addEventListener('click', () => { const a = ARROWS.find(x => x.edges.includes(e.id) && (e.id !== 'e0')); if (a) selectArrow(a.id); });
+      }
+    });
+    return map;
+  }
+  function setMarkers(line, e, dir, kind) {
+    const id = line.ownerSVGElement.id + kind;
+    line.removeAttribute('marker-end'); line.removeAttribute('marker-start');
+    if (e.trunk) { if (dir === 'r') line.setAttribute('marker-end', `url(#${id})`); return; }
+    if (dir === 'f' || dir === 'b') line.setAttribute('marker-end', `url(#${id})`);
+    if (dir === 'r' || dir === 'b') line.setAttribute('marker-start', `url(#${id})`);
+  }
+  function defaultDir(e) { return e.trunk ? 'r' : (e.bi ? 'b' : 'f'); }
+
+  // ===== 第一步 =====
+  const svg = document.getElementById('map'); defs(svg);
+  const edgeEls = drawEdges(svg, true);
+  EDGES.forEach(e => setMarkers(edgeEls[e.id], e, defaultDir(e), 'ah'));
+  const slotG = el('g', {}, svg); const slots = {};
+  const placed = {}; // nodeId -> label
+  let picked = null;
+  Object.entries(NODES).forEach(([id, n]) => {
+    const g = el('g', { class: 'slot', transform: `translate(${n.x - n.w / 2},${n.y - H / 2})` }, slotG);
+    el('rect', { width: n.w, height: H, rx: 10 }, g);
+    const t = el('text', { x: n.w / 2, y: H / 2 + 6, 'text-anchor': 'middle', class: 'q' }, g); t.textContent = '?';
+    g.addEventListener('click', () => onSlot(id));
+    slots[id] = { g, t };
+  });
+  const bankEl = document.getElementById('bank');
+  let bankWords = [];
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function renderBank() {
+    bankEl.innerHTML = '';
+    const used = Object.values(placed);
+    bankWords.forEach(w => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = w;
+      if (used.includes(w)) b.classList.add('used');
+      if (picked === w) b.classList.add('sel');
+      b.addEventListener('click', () => { if (used.includes(w)) return; picked = picked === w ? null : w; renderBank(); markTargets(); });
+      bankEl.appendChild(b);
+    });
+  }
+  function markTargets() { Object.values(slots).forEach(s => s.g.classList.toggle('target', !!picked)); }
+  function renderSlots() {
+    Object.entries(slots).forEach(([id, s]) => {
+      s.g.classList.remove('ok', 'no');
+      if (placed[id]) { s.g.classList.add('filled'); s.t.textContent = placed[id]; s.t.setAttribute('class', ''); }
+      else { s.g.classList.remove('filled'); s.t.textContent = '?'; s.t.setAttribute('class', 'q'); }
+    });
+  }
+  function onSlot(id) {
+    const msg = document.getElementById('mapMsg'); msg.textContent = ''; msg.className = 'msg';
+    if (picked) { placed[id] = picked; picked = null; }
+    else if (placed[id]) { delete placed[id]; }
+    renderSlots(); renderBank(); markTargets();
+  }
+  function resetMap() { for (const k in placed) delete placed[k]; picked = null; bankWords = shuffle(Object.values(NODES).map(n => n.label).concat(DISTRACT)); renderSlots(); renderBank(); markTargets(); const m = document.getElementById('mapMsg'); m.textContent = ''; m.className = 'msg'; }
+  document.getElementById('resetMap').addEventListener('click', resetMap);
+  document.getElementById('showMap').addEventListener('click', () => { Object.entries(NODES).forEach(([id, n]) => placed[id] = n.label); picked = null; renderSlots(); renderBank(); markTargets(); });
+  document.getElementById('checkMap').addEventListener('click', () => {
+    let right = 0; const total = Object.keys(NODES).length;
+    Object.entries(slots).forEach(([id, s]) => {
+      s.g.classList.remove('ok', 'no');
+      if (!placed[id]) return;
+      const ok = placed[id] === NODES[id].label; s.g.classList.add(ok ? 'ok' : 'no'); if (ok) right++;
+    });
+    const m = document.getElementById('mapMsg');
+    if (right === total) { m.textContent = '✓ 11 个全对！闭卷在纸上再画一遍，然后去第二步给每条箭头写酶。'; m.className = 'msg ok'; }
+    else { m.textContent = `对了 ${right} / ${total}。红框点一下取回，再放一次。提示：Lactate、Ketone Bodies 不在这张删减图上。`; m.className = 'msg no'; }
+  });
+  resetMap();
+
+  // ===== 第二步 =====
+  const done = new Set(); let cur = null; let chosen = new Set(); let checked = false; let bankFor = [];
+  const listEl = document.getElementById('arrowList');
+  ARROWS.forEach(a => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'arrow-btn'; b.textContent = a.name; b.dataset.id = a.id;
+    b.addEventListener('click', () => selectArrow(a.id)); listEl.appendChild(b);
+  });
+  function paintEdges() {
+    EDGES.forEach(e => {
+      const line = edgeEls[e.id]; line.classList.remove('sel', 'done');
+      const inCur = cur && cur.edges.includes(e.id);
+      const isDone = ARROWS.some(a => done.has(a.id) && a.edges.includes(e.id) && !e.trunk);
+      if (inCur) line.classList.add('sel'); else if (isDone) line.classList.add('done');
+      setMarkers(line, e, defaultDir(e), inCur ? 'ahSel' : (isDone ? 'ahDone' : 'ah'));
+    });
+    [...listEl.children].forEach(b => { b.classList.toggle('sel', cur && b.dataset.id === cur.id); b.classList.toggle('done', done.has(b.dataset.id)); });
+    document.getElementById('arrowProgress').textContent = `${done.size} / ${ARROWS.length}`;
+  }
+  function selectArrow(id) {
+    cur = ARROWS.find(a => a.id === id); chosen = new Set(); checked = false;
+    const pool = shuffle(ALL_ENZ.filter(x => !cur.ok.includes(x))).slice(0, Math.max(3, Math.min(5, 12 - cur.ok.length)));
+    bankFor = shuffle(cur.ok.concat(pool));
+    renderPanel(); paintEdges();
+  }
+  window.selectArrow = selectArrow;
+  function renderPanel() {
+    const p = document.getElementById('panel'); p.innerHTML = '';
+    const h = document.createElement('h3'); h.textContent = cur.name; p.appendChild(h);
+    const s = document.createElement('div'); s.className = 'sub'; s.textContent = cur.sub; p.appendChild(s);
+    if (cur.t24) { const t = document.createElement('span'); t.className = 'tag24'; t.textContent = '24 考：' + cur.t24; p.appendChild(t); }
+    const bk = document.createElement('div'); bk.className = 'bank';
+    bankFor.forEach(w => {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+      const good = cur.ok.includes(w);
+      if (checked) { if (chosen.has(w)) c.classList.add(good ? 'ok' : 'no'); else if (good) c.classList.add('miss'); }
+      else if (chosen.has(w)) c.classList.add('sel');
+      c.addEventListener('click', () => { if (checked) return; chosen.has(w) ? chosen.delete(w) : chosen.add(w); renderPanel(); });
+      bk.appendChild(c);
+    });
+    p.appendChild(bk);
+    const btns = document.createElement('div'); btns.className = 'btns';
+    const ck = document.createElement('button'); ck.type = 'button'; ck.className = 'btn'; ck.textContent = checked ? '再练一次' : '检查';
+    ck.addEventListener('click', () => { if (checked) { selectArrow(cur.id); return; } checked = true; done.add(cur.id); renderPanel(); paintEdges(); });
+    btns.appendChild(ck); p.appendChild(btns);
+    if (checked) {
+      const hits = [...chosen].filter(w => cur.ok.includes(w)).length; const wrong = [...chosen].length - hits;
+      const m = document.createElement('div'); m.className = 'msg ' + (hits === cur.ok.length && wrong === 0 ? 'ok' : 'no');
+      m.textContent = hits === cur.ok.length && wrong === 0 ? `✓ ${cur.ok.length} 个全选对。` : `选对 ${hits} / ${cur.ok.length}，多选 ${wrong} 个。绿色虚线框是漏选的，红色是别的箭头的酶。`;
+      p.appendChild(m);
+    }
+    const r = document.createElement('div'); r.className = 'reveal' + (checked ? ' show' : '');
+    r.innerHTML = `<div><b>定向 / 调节：</b>${cur.key}</div><div style="margin-top:6px"><b>怎么考：</b>${cur.exam}</div>`;
+    if (cur.go) { const d = document.createElement('div'); d.style.marginTop = '8px'; d.innerHTML = '<b>深入练这条通路：</b>'; cur.go.forEach(([f, t]) => { const a = document.createElement('a'); a.href = encodeURI(f); a.textContent = t; a.style.marginRight = '12px'; a.style.fontWeight = '700'; d.appendChild(a); }); r.appendChild(d); }
+    p.appendChild(r);
+  }
+  paintEdges();
+
+  // ===== 第三步：三羧酸循环 =====
+  const TCA = [
+    { m: 'citrate', enz: 'citrate synthase', out: 'oxaloacetate + acetyl CoA 缩合', led: {} },
+    { m: 'isocitrate', enz: 'aconitase', out: '异构（经 cis-aconitate）', led: {} },
+    { m: 'α-ketoglutarate', enz: 'isocitrate dehydrogenase（调控点）', out: '氧化脱羧：NADH + CO₂', led: { NADH: 1, CO2: 1 } },
+    { m: 'succinyl CoA', enz: 'α-ketoglutarate dehydrogenase complex（调控点）', out: '氧化脱羧：NADH + CO₂', led: { NADH: 1, CO2: 1 } },
+    { m: 'succinate', enz: 'succinyl CoA synthetase', out: '底物水平磷酸化：GTP（ATP）', led: { GTP: 1 } },
+    { m: 'fumarate', enz: 'succinate dehydrogenase', out: '氧化：FADH₂（也是复合体 II）', led: { FADH2: 1 } },
+    { m: 'malate', enz: 'fumarase', out: '加水', led: {} },
+    { m: 'oxaloacetate', enz: 'malate dehydrogenase', out: '氧化：NADH，oxaloacetate 再生', led: { NADH: 1 } }
+  ];
+  let tcaStep = 0; let tcaBankWords = []; const ledger = { NADH: 0, FADH2: 0, GTP: 0, CO2: 0 };
+  function renderTca() {
+    const bk = document.getElementById('tcaBank'); bk.innerHTML = '';
+    tcaBankWords.forEach(w => {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+      const doneIdx = TCA.findIndex(x => x.m === w);
+      if (doneIdx < tcaStep) c.classList.add('used');
+      c.addEventListener('click', () => {
+        const msg = document.getElementById('tcaMsg');
+        if (tcaStep >= TCA.length || doneIdx < tcaStep) return;
+        if (w === TCA[tcaStep].m) {
+          const st = TCA[tcaStep]; for (const k in st.led) ledger[k] += st.led[k];
+          const li = document.createElement('li'); li.innerHTML = `${tcaStep + 1}. → <b>${st.m}</b><small>${st.enz} · ${st.out}</small>`;
+          document.getElementById('tcaLog').appendChild(li); tcaStep++;
+          msg.className = 'msg ok'; msg.textContent = tcaStep === TCA.length ? '✓ 一圈完成：3 NADH + 1 FADH₂ + 1 GTP + 2 CO₂ → 3×2.5 + 1.5 + 1 = 10 ATP。' : '✓ 对，下一个？';
+        } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在 ${tcaStep === 0 ? 'oxaloacetate + acetyl CoA' : TCA[tcaStep - 1].m}。`; }
+        renderTca();
+      });
+      bk.appendChild(c);
+    });
+    document.getElementById('ledger').innerHTML = `<span>NADH ${ledger.NADH}</span><span>FADH₂ ${ledger.FADH2}</span><span>GTP ${ledger.GTP}</span><span>CO₂ ${ledger.CO2}</span>`;
+  }
+  function resetTca() { tcaStep = 0; for (const k in ledger) ledger[k] = 0; document.getElementById('tcaLog').innerHTML = ''; const m = document.getElementById('tcaMsg'); m.textContent = ''; m.className = 'msg'; tcaBankWords = shuffle(TCA.map(x => x.m)); renderTca(); }
+  document.getElementById('tcaReset').addEventListener('click', resetTca);
+  resetTca();
+
+  // ===== 第四步：激素开关 =====
+  const svg2 = document.getElementById('map2'); defs(svg2);
+  const edge2 = drawEdges(svg2, false);
+  const lab2 = el('g', {}, svg2);
+  Object.entries(NODES).forEach(([id, n]) => {
+    const g = el('g', { transform: `translate(${n.x - n.w / 2},${n.y - H / 2})` }, svg2);
+    el('rect', { width: n.w, height: H, rx: 10, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }, g);
+    const t = el('text', { x: n.w / 2, y: H / 2 + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1e3a8a' }, g); t.textContent = n.label;
+  });
+  const ketoG = el('g', { transform: 'translate(560,520)', visibility: 'hidden' }, svg2);
+  el('rect', { width: 170, height: 40, rx: 10, fill: '#fef2f2', stroke: '#dc2626', 'stroke-width': 2 }, ketoG);
+  const kt = el('text', { x: 85, y: 26, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#991b1b' }, ketoG); kt.textContent = 'Ketone Bodies ↑';
+  const ketoLine = el('polyline', { points: '490,470 560,530', class: 'edge weak', visibility: 'hidden', 'marker-end': 'url(#map2ahWeak)' }, svg2);
+
+  const MODES = [
+    { id: 'ins', name: 'Insulin（饱食）', small: '血糖高：储存', dirs: { e1: 'r', e2: 'r', e3: 'f', e4: 'r', e7: 'f', e11: 'f', e12: 'f', e13: 'f' },
+      notes: ['Glucose → Glycogen：glycogen synthase 去磷酸化而激活。', 'Glucose → Pyruvate → Acetyl CoA → Lipids：糖变脂肪；acetyl CoA carboxylase 被 insulin 去磷酸化激活，citrate 前馈激活。', 'Fatty Acids & Glycerol → Lipids：储存甘油三酯；insulin 抑制脂解。', '同时磷酸戊糖途径供 NADPH（Stieglitz：和脂肪酸合成同时开）。'] },
+    { id: 'glu', name: 'Glucagon / Adrenaline（空腹）', small: '血糖低：动员', dirs: { e0: 'd', e1: 'f', e2: 'f', e3: 'r', e4: 'f', e5: 'f', e6: 'f', e8: 'f', e9: 'f', e12: 'f', e13: 'f' },
+      notes: ['cAMP → protein kinase A：开 glycogen phosphorylase、关 glycogen synthase（肝 Glycogen → Glucose）。', 'Pyruvate → Glucose：糖异生（肝），原料是 lactate（Cori 循环）、alanine（glucose–alanine cycle）、glycerol。', 'Lipids → Fatty Acids & Glycerol → β-氧化：脂肪供能；malonyl CoA 下降，carnitine palmitoyl transferase I 解除抑制。', 'Amino Acids → Urea：碳骨架去糖异生，氮走尿素循环。'] },
+    { id: 'dka', name: '无 insulin：糖尿病酮症酸中毒', small: '整合题常考链条', dirs: { e0: 'd', e1: 'f', e2: 'f', e3: 'r', e4: 'f', e5: 'f', e6: 'f', e8: 'f', e9: 'f', e12: 'w', e13: 'w' }, keto: true,
+      notes: ['无 insulin → 脂解 ↑ → 大量 acetyl CoA。', '缺 glucose，oxaloacetate 被抽去糖异生 → acetyl CoA 进不了三羧酸循环（红色虚线）。', '肝把 acetyl CoA 变成 ketone bodies（acetoacetate、D-3-hydroxybutyrate、acetone）→ 血 pH ↓；加上脱水、缺葡萄糖 → 昏迷。'] }
+  ];
+  const modesEl = document.getElementById('modes');
+  MODES.forEach(m => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small}</small>`; b.dataset.id = m.id;
+    b.addEventListener('click', () => setMode(m.id)); modesEl.appendChild(b);
+  });
+  function setMode(id) {
+    const m = MODES.find(x => x.id === id);
+    [...modesEl.children].forEach(b => b.classList.toggle('sel', b.dataset.id === id));
+    EDGES.forEach(e => {
+      const line = edge2[e.id]; line.setAttribute('class', 'edge');
+      const d = m.dirs[e.id];
+      if (d === 'w') { line.classList.add('weak'); setMarkers(line, e, 'f', 'ahWeak'); }
+      else if (d) { line.classList.add('on'); setMarkers(line, e, d, 'ahOn'); }
+      else { line.classList.add('off'); setMarkers(line, e, defaultDir(e), 'ahOff'); }
+    });
+    ketoG.setAttribute('visibility', m.keto ? 'visible' : 'hidden'); ketoLine.setAttribute('visibility', m.keto ? 'visible' : 'hidden');
+    const ul = document.getElementById('modeNotes'); ul.innerHTML = ''; m.notes.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+  setMode('ins');
+
+  // ===== 自测 =====
+  const questions = [
+    { q: '1. 总图上哪一条箭头不可逆，所以偶数碳脂肪酸不能净生成葡萄糖？', options: ['A. Glucose ⇄ Pyruvate', 'B. Pyruvate → Acetyl CoA', 'C. Lipids ⇄ Fatty Acids & Glycerol', 'D. Acetyl CoA → TCA Cycle', 'E. Glycogen ⇄ Glucose'], ans: 1, exp: 'pyruvate dehydrogenase complex 催化的 Pyruvate → Acetyl CoA 不可逆；脂肪酸 β-氧化只产 acetyl CoA，回不到 pyruvate。甘油可以生糖。' },
+    { q: '2. Acetyl CoA → Lipids 这条箭头的定向步骤由哪个酶催化？', options: ['A. ATP-citrate lyase', 'B. fatty acid synthase', 'C. acetyl CoA carboxylase', 'D. carnitine palmitoyl transferase I', 'E. malic enzyme'], ans: 2, exp: 'acetyl CoA carboxylase（biotin、ATP）把 acetyl CoA 变成 malonyl CoA，是脂肪酸合成的定向步骤；malonyl CoA 同时抑制 carnitine palmitoyl transferase I。' },
+    { q: '3. Amino Acids → Urea：尿素的两个氮原子来自哪里？', options: ['A. 两个都来自 glutamine', 'B. NH₄⁺ 和 aspartate', 'C. NH₄⁺ 和 glutamate', 'D. aspartate 和 arginine', 'E. 两个都来自 NH₄⁺'], ans: 1, exp: '一个 N 来自游离 NH₄⁺（经 carbamoyl phosphate synthetase I 生成 carbamoyl phosphate），另一个来自 aspartate（argininosuccinate synthetase 那一步）；碳来自 bicarbonate。' }
+  ];
+  const answered = {};
+  function renderQuiz() {
+    const box = document.getElementById('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    document.getElementById('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  document.getElementById('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

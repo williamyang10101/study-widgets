@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC04+BC12 糖原：结构（SAQ 原题）与分解、合成的三个酶</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC04 糖类 + BC12 糖原分解与合成 · 互动课件</div>
+    <h1>糖原：动手切一切、接一接</h1>
+    <p class="subtitle">Glycogen Structure (α-1,4 / α-1,6) · Glycogen Phosphorylase, Transferase, Debranching Enzyme · Glycogenin, Glycogen Synthase, Branching Enzyme</p>
+  </header>
+  <div class="card"><h2 class="section-title">第一步：动手模拟一条带分支的糖原 <span class="pill ">大题范围图：Glycogen ⇄ Glucose</span></h2><p class="hint">先选「分解」或「合成」，再按你认为对的顺序点酶。顺序错了会告诉你为什么不行。</p>
+<div class="modes" id="gmodes">
+  <button class="mode-btn sel" type="button" data-m="deg">分解<small>glycogen phosphorylase → transferase → debranching enzyme</small></button>
+  <button class="mode-btn" type="button" data-m="syn">合成<small>glycogenin → glycogen synthase → branching enzyme</small></button>
+</div>
+<div class="svgbox"><svg id="gsvg" viewBox="0 0 820 250" aria-label="糖原链"></svg></div>
+<div class="btns" id="gbtns"></div>
+<div class="ledger" id="gled"></div>
+<div class="msg" id="gmsg"></div>
+<div class="note-box" id="gnote"></div>
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg', svg=document.getElementById('gsvg');
+  let mode='deg', st={};
+  function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  const X=i=>70+46*i, YM=190, YB=85;
+  function resetDeg(){st={main:14,b:5,br:8,g1p:0,glc:0,moved:-1,fresh:[]};}
+  function resetSyn(){st={main:0,b:-1,br:0,udp:0,a14:0,a16:0,fresh:[]};}
+  function draw(){
+    svg.innerHTML='';
+    el('rect',{x:8,y:YM-18,width:40,height:36,rx:8,fill:'#fef3c7',stroke:'#d97706','stroke-width':2});
+    const t0=el('text',{x:28,y:YM+5,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#92400e'});t0.textContent='蛋白';
+    const tl=el('text',{x:8,y:YM+42,'font-size':11,fill:'#92400e'});tl.textContent='glycogenin（还原端）';
+    for(let i=0;i<st.main;i++){ if(i>0) el('line',{x1:X(i-1)+16,y1:YM,x2:X(i)-16,y2:YM,stroke:'#64748b','stroke-width':3}); else el('line',{x1:48,y1:YM,x2:X(0)-16,y2:YM,stroke:'#d97706','stroke-width':3}); }
+    if(st.b>=0&&st.br>0){ el('line',{x1:X(st.b),y1:YM-16,x2:X(st.b),y2:YB+16,stroke:'#7c3aed','stroke-width':4});
+      const lb=el('text',{x:X(st.b)+6,y:(YM+YB)/2+4,'font-size':12,'font-weight':700,fill:'#7c3aed'});lb.textContent='α-1,6';
+      for(let k=1;k<st.br;k++) el('line',{x1:X(st.b+k-1)+16,y1:YB,x2:X(st.b+k)-16,y2:YB,stroke:'#64748b','stroke-width':3}); }
+    for(let i=0;i<st.main;i++){ const f=st.fresh.includes('m'+i); el('circle',{cx:X(i),cy:YM,r:15,fill:f?'#dbeafe':'#fff',stroke:i===st.b?'#7c3aed':(f?'#2563eb':'#0d9488'),'stroke-width':i===st.b?4:2.5}); }
+    if(st.b>=0) for(let k=0;k<st.br;k++){ const f=st.fresh.includes('b'+k); el('circle',{cx:X(st.b+k),cy:YB,r:15,fill:f?'#dbeafe':'#fff',stroke:f?'#2563eb':'#0d9488','stroke-width':2.5}); }
+    const ends=[]; if(st.main>0) ends.push([X(st.main-1),YM]); if(st.b>=0&&st.br>0) ends.push([X(st.b+st.br-1),YB]);
+    ends.forEach(([x,y])=>{const t=el('text',{x:x,y:y-22,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#b91c1c'});t.textContent='非还原端';});
+    const cap=el('text',{x:810,y:240,'text-anchor':'end','font-size':11,fill:'#52607a'});cap.textContent='每个圆 = 1 个 glucose；横线 = α-1,4；紫色竖线 = α-1,6 分支点';
+    led();
+  }
+  function led(){ const L=document.getElementById('gled');
+    L.innerHTML = mode==='deg' ? `<span>glucose 1-phosphate ${st.g1p}</span><span>游离 glucose ${st.glc}</span>` : `<span>UDP-glucose 用掉 ${st.udp}</span><span>α-1,4 键 ${Math.max(0,st.main-1)+Math.max(0,st.br-1)}</span><span>α-1,6 分支 ${st.b>=0&&st.br>0?1:0}</span>`; }
+  function say(t,ok){const m=document.getElementById('gmsg');m.textContent=t;m.className='msg '+(ok?'ok':'no');}
+  const ACT={
+    phos(){ st.fresh=[]; const beyond=st.main-st.b-1;
+      if(st.b>=0&&st.br>0){ if(st.br>4&&st.br>=beyond){st.br--;st.g1p++;say('✓ 磷酸解：从非还原端切下一个 α-1,4 键，放出 glucose 1-phosphate（Pi 进攻，不是水）。',1);}
+        else if(beyond>4){st.main--;st.g1p++;say('✓ 磷酸解：从非还原端切下一个 glucose 1-phosphate。',1);}
+        else say('✕ 两条链都只剩离分支点 4 个残基：glycogen phosphorylase 在分支点附近切不动，也只会切 α-1,4。下一步该谁？');}
+      else if(st.main>1){st.main--;st.g1p++;say('✓ 分支没了，磷酸化酶继续沿直链切，放出 glucose 1-phosphate。',1);} else say('演示到这里：链基本切完了。点「重来」再练一次。',1); draw(); },
+    trans(){ st.fresh=[]; const beyond=st.main-st.b-1;
+      if(!(st.b>=0&&st.br>0)) return say('✕ 已经没有分支了。');
+      if(st.br===1) return say('✕ 分支上只剩分支点那 1 个残基了，下一步是切 α-1,6 键。');
+      if(st.br>4||beyond>4) return say('✕ 还早：先让 glycogen phosphorylase 把两条链都切到离分支点 4 个残基。');
+      st.br=1; for(let k=0;k<3;k++) st.fresh.push('m'+(st.main+k)); st.main+=3; say('✓ transferase 把分支上 4 个里的 3 个（蓝色）整段搬到主链末端，用 α-1,4 接上；分支点只剩 1 个 glucose。',1); draw(); },
+    debr(){ st.fresh=[];
+      if(!(st.b>=0&&st.br>0)) return say('✕ 已经没有分支了。');
+      if(st.br>1) return say(`✕ 分支点上还挂着 ${st.br} 个残基。debranching enzyme 只切最后那 1 个的 α-1,6 键。`);
+      st.br=0; st.b=-1; st.glc++; say('✓ debranching enzyme（α-1,6-glucosidase）水解 α-1,6 键，放出 1 个游离 glucose（不是 glucose 1-phosphate）。现在磷酸化酶又能继续切了。',1); draw(); },
+    prim(){ st.fresh=[]; if(st.main>0) return say('✕ 引物已经有了。'); st.main=8; st.udp+=8; for(let i=0;i<8;i++) st.fresh.push('m'+i);
+      say('✓ glycogenin 用自己的 tyrosine 给自己加 glucose，用掉 8 个 UDP-glucose，做出至少 8 个 glucose 的引物（2026 新增）。',1); draw(); },
+    syn(){ st.fresh=[]; if(st.main===0) return say('✕ glycogen synthase 不能从零开始，需要引物。先让 glycogenin 做引物。');
+      const canB=st.b>=0&&st.br>0&&st.br<13, canM=st.main<15;
+      if(canB&&(st.br<=st.main-st.b-1||!canM)){st.br++;st.udp++;st.fresh.push('b'+(st.br-1));}
+      else if(canM){st.main++;st.udp++;st.fresh.push('m'+(st.main-1));}
+      else return say('演示到这里：链已经够长了。点「重来」再练一次。',1);
+      say('✓ glycogen synthase 把 UDP-glucose 上的 glucose 接到非还原端的 C4 上：α-1,4（只会做 α-1,4）。',1); draw(); },
+    brch(){ st.fresh=[]; if(st.b>=0) return say('演示只做一个分支。继续用 glycogen synthase 把两条链都延长。',1);
+      if(st.main<11) return say(`✕ 链只有 ${st.main} 个残基。branching enzyme 要从至少 11 个残基长的链上切。`);
+      const nm=st.main-7; st.main=nm; st.b=Math.max(1,nm-4); st.br=7; for(let k=0;k<7;k++) st.fresh.push('b'+k);
+      say('✓ branching enzyme 切断一个 α-1,4 键，把带非还原端的约 7 个 glucose（蓝色）用 α-1,6 挂到链内侧。分支越多，非还原端越多，溶解度也更好。',1); draw(); }
+  };
+  const BTN={deg:[['phos','glycogen phosphorylase'],['trans','transferase'],['debr','debranching enzyme']],syn:[['prim','glycogenin'],['syn','glycogen synthase'],['brch','branching enzyme']]};
+  const NOTE={deg:'规则：glycogen phosphorylase 从非还原端<b>磷酸解</b> α-1,4 键，停在离分支点 4 个残基处 → transferase 搬走 3 个 → debranching enzyme 水解 α-1,6，放出游离 glucose。glucose 1-phosphate 再由 phosphoglucomutase 变成 glucose 6-phosphate。',
+              syn:'规则：UDP-glucose 是活化的葡萄糖（glucose 1-phosphate + UTP，焦磷酸水解让它不可逆）→ glycogenin 做引物 → glycogen synthase 只做 α-1,4 → branching enzyme 从 ≥ 11 个残基的链上搬约 7 个做 α-1,6 分支。'};
+  function setMode(m){ mode=m; m==='deg'?resetDeg():resetSyn();
+    document.querySelectorAll('#gmodes .mode-btn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
+    const bb=document.getElementById('gbtns'); bb.innerHTML='';
+    BTN[m].forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=lab;b.addEventListener('click',ACT[k]);bb.appendChild(b);});
+    const r=document.createElement('button');r.type='button';r.className='btn ghost';r.textContent='重来';r.addEventListener('click',()=>setMode(mode));bb.appendChild(r);
+    document.getElementById('gnote').innerHTML=NOTE[m]; say('',1); draw(); }
+  document.querySelectorAll('#gmodes .mode-btn').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+  setMode('deg');
+})();
+</script></div><div class="card blanks-sec" id="s1" data-extra="plants|β-1,4|C2" data-done=""><h2 class="section-title">第二步：复习课 SAQ 原题：描述糖原 <span class="pill red">复习课 SAQ [6]</span><span class="pill ">Stieglitz 认为可能出</span></h2><p class="hint">点词再点空，把得分句补全。</p>
+<div class="blank-area">
+<div class="zone"><h4>Describe glycogen and draw its structure. [6]（任写 3 个事实各 1 分 + 结构 3 分）</h4>
+<ul class="mode-notes">
+<li>Glycogen is the glucose storage molecule in <span class="blank" data-ans="animals">？</span>.</li>
+<li>It is a <span class="blank" data-ans="homopolysaccharide">？</span> of glucose（highly branched）.</li>
+<li>It is stored mostly in <span class="blank" data-ans="liver">？</span> and <span class="blank" data-ans="muscle">？</span>.</li>
+<li>Most glucose units are linked by <span class="blank" data-ans="α-1,4">？</span> glycosidic bonds.</li>
+<li>About <span class="blank" data-ans="one in ten">？</span> bonds is <span class="blank" data-ans="α-1,6">？</span>, forming a branch point.</li>
+<li>画图：三个 glucose 环，C1 → <span class="blank" data-ans="C4">？</span> 连成链，另一个用 C1 → <span class="blank" data-ans="C6">？</span> 接出分支。</li></ul></div>
+<div class="note-box">Stieglitz（1212）讲明给分：任写 3 个事实各 1 分 + 结构 3 分。2026 课件第 6 页把 glycogen 误印成 oligosaccharide，答题仍写 polysaccharide / homopolymer of glucose。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card blanks-sec" id="s2" data-extra="glycogen synthase|glucose 6-phosphatase|UDP-glucose" data-done=""><h2 class="section-title">第三步：糖原 → glucose 6-phosphate 的三个酶（预测 SAQ） <span class="pill amber">预测题</span></h2><p class="hint">按顺序写出酶和产物。</p>
+<div class="blank-area"><div class="flow"><span class="node">glycogen</span><span class="arr"><span class="blank" data-ans="glycogen phosphorylase">？</span><br>磷酸解 α-1,4</span><span class="blank" data-ans="glucose 1-phosphate">？</span><span class="arr"><span class="blank" data-ans="phosphoglucomutase">？</span><br>经 glucose 1,6-bisphosphate</span><span class="blank" data-ans="glucose 6-phosphate">？</span></div>
+<div class="flow"><span class="node">分支点附近</span><span class="arr"><span class="blank" data-ans="transferase">？</span><br>搬 3 个</span><span class="node">只剩 1 个</span><span class="arr"><span class="blank" data-ans="debranching enzyme">？</span><br>水解 α-1,6</span><span class="blank" data-ans="游离 glucose">？</span></div>
+<div class="note-box">glucose 6-phosphate 的去路：肝有 glucose 6-phosphatase，放出 glucose 进血；肌肉没有，只能自己走糖酵解。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L5 Carbohydrates、L21–22 Glycogen）和 [BC04]、[BC12 糖原分解与合成] 笔记第 1–5、15–18 点；酶和分子写全称。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [], "switches": [], "quiz": [{"q": "1. glycogen phosphorylase 切下来的产物是什么？", "options": ["A. 游离 glucose", "B. glucose 1-phosphate", "C. glucose 6-phosphate", "D. UDP-glucose", "E. maltose"], "ans": 1, "exp": "它用 Pi 磷酸解非还原端的 α-1,4 键，放出 glucose 1-phosphate；只有分支点那 1 个是 debranching enzyme 水解出来的游离 glucose。"}, {"q": "2. 糖原合成中，谁形成 α-1,6 分支？", "options": ["A. glycogen synthase", "B. glycogenin", "C. branching enzyme", "D. debranching enzyme", "E. UDP-glucose pyrophosphorylase"], "ans": 2, "exp": "glycogen synthase 只会做 α-1,4；branching enzyme 从至少 11 个残基的链上切下约 7 个，用 α-1,6 接到别处。"}, {"q": "3. 下列关于糖原结构哪项正确？", "options": ["A. 只有 α-1,4 键，没有分支", "B. 约每 10 个键有 1 个 α-1,6 分支", "C. 由 β-1,4 键连成直链", "D. 主要储存在脑和红细胞", "E. 是葡萄糖和半乳糖的杂多糖"], "ans": 1, "exp": "糖原是葡萄糖的同多糖，大部分 α-1,4，约每 10 个键 1 个 α-1,6 分支，主要存在肝和肌肉。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BC18B 胆固醇：合成三阶段、固醇调节元件结合蛋白开关、脂蛋白三条路线与家族性高胆固醇血症</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #172033; --muted: #52607a; --line: #dbe3ef;
+    --blue: #2563eb; --blue-soft: #eff6ff; --teal: #0d9488; --teal-soft: #f0fdfa;
+    --red: #dc2626; --red-soft: #fef2f2; --amber: #d97706; --amber-soft: #fffbeb;
+    --purple: #7c3aed; --purple-soft: #f5f3ff; --green: #16a34a; --green-soft: #f0fdf4;
+    --slate: #475569; --slate-soft: #f1f5f9; --radius: 16px; --shadow: 0 4px 18px rgba(23,32,51,0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px 14px 48px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); color: #fff; padding: 22px 22px 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; }
+  .subtitle { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.92); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .svgbox { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .slot rect { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; rx: 10; }
+  .slot.filled rect { stroke: var(--blue); stroke-dasharray: none; fill: var(--blue-soft); }
+  .slot.ok rect { stroke: var(--green); fill: var(--green-soft); stroke-dasharray: none; }
+  .slot.no rect { stroke: var(--red); fill: var(--red-soft); stroke-dasharray: none; }
+  .slot.target rect { stroke: var(--amber); stroke-width: 3; }
+  .slot text { font-size: 17px; font-weight: 700; fill: #1e3a8a; pointer-events: none; }
+  .slot .q { fill: #94a3b8; font-weight: 600; font-size: 15px; }
+  .slot { cursor: pointer; }
+  .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+  .edge-hit { stroke: transparent; stroke-width: 26; fill: none; cursor: pointer; }
+  .edge.sel { stroke: var(--amber); stroke-width: 6; }
+  .edge.done { stroke: var(--green); }
+  .edge.on { stroke: var(--green); stroke-width: 5; }
+  .edge.off { stroke: #cbd5e1; stroke-dasharray: 5 6; }
+  .edge.weak { stroke: var(--red); stroke-width: 4; stroke-dasharray: 3 5; }
+  .elabel { font-size: 12.5px; font-weight: 700; fill: var(--muted); pointer-events: none; }
+  .elabel.on { fill: #15803d; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .chip.used { opacity: .35; }
+  .chip.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .chip.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .chip.miss { border-color: var(--green); border-style: dashed; color: #166534; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn { min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+  .msg.ok { color: #15803d; } .msg.no { color: #b91c1c; }
+  .arrow-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+  .arrow-btn { min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .arrow-btn.sel { border-color: var(--amber); background: var(--amber-soft); }
+  .arrow-btn.done { border-color: var(--green); }
+  .arrow-btn.done::after { content: " ✓"; color: var(--green); }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: var(--slate-soft); }
+  .panel h3 { margin: 0 0 4px; font-size: 16px; }
+  .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .reveal { display: none; margin-top: 12px; background: #fff; border-left: 4px solid var(--teal); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .reveal.show { display: block; }
+  .reveal b.k { color: #0f766e; }
+  .tag24 { display: inline-block; font-size: 12px; font-weight: 700; background: var(--red-soft); color: var(--red); border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+  .tca { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .tca { grid-template-columns: 1fr; } }
+  .tca-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tca-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .tca-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .ledger { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .ledger span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mode-btn { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink); }
+  .mode-btn small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .mode-btn.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-notes { font-size: 14px; margin: 10px 0 0; padding-left: 20px; }
+  .quiz-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .quiz-card p { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+  .opts { display: grid; gap: 6px; }
+  .opt-btn { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { display: none; margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; }
+  .feedback.show { display: block; } .feedback.ok { background: var(--green-soft); color: #166534; } .feedback.no { background: var(--red-soft); color: #991b1b; }
+  .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+  .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 36px; padding: 3px 10px; margin: 2px; border: 2px dashed #94a3b8; border-radius: 9px; background: #fff; font-weight: 700; font-size: 14px; color: #94a3b8; cursor: pointer; vertical-align: middle; }
+  .blank.filled { border-style: solid; border-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+  .blank.ok { border-color: var(--green); background: var(--green-soft); color: #166534; }
+  .blank.no { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+  .picking .blank { border-color: var(--amber); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+  .node { padding: 7px 11px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; }
+  .node.hl { border-color: var(--teal); background: var(--teal-soft); }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--muted); min-width: 40px; }
+  .arr::after { content: "→"; font-size: 20px; line-height: 1; color: #64748b; }
+  .arr.down::after { content: "↓"; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .compart { grid-template-columns: 1fr; } }
+  .zone { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .zone h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .zone.mito { background: #fff7ed; border-color: #fed7aa; }
+  .zone.cyto { background: #f0f9ff; border-color: #bae6fd; }
+  .zone.blue { background: var(--blue-soft); } .zone.red { background: var(--red-soft); border-color: #fecaca; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.t th { background: var(--slate-soft); }
+  td.up { color: #15803d; font-weight: 700; } td.down { color: #b91c1c; font-weight: 700; } td.flat { color: var(--muted); font-weight: 600; }
+  .seq-log { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .seq-log li { padding: 7px 10px; border-radius: 10px; background: var(--green-soft); margin-bottom: 6px; border: 1px solid #bbf7d0; }
+  .seq-log li.dim { opacity: .75; }
+  .seq-log li small { display: block; color: var(--muted); font-weight: 500; }
+  .note-box { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 10px; }
+  .note-box.red { background: var(--red-soft); border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">SNU213 生物化学 · BC18B 胆固醇、脂蛋白与类固醇 · 互动课件</div>
+    <h1>胆固醇：怎么造、谁来管、怎么运、哪里坏</h1>
+    <p class="subtitle">3-Hydroxy-3-Methylglutaryl CoA Reductase (Committed Step) · SREBP / SCAP / Insig · Chylomicron → VLDL → IDL → LDL, HDL · Familial Hypercholesterolaemia, Statins</p>
+  </header>
+  <div class="card" id="s0"><h2 class="section-title">第一步：从 acetyl CoA 到胆固醇（🆕 三阶段定位） <span class="pill red">🆕 2026 新增 p8</span><span class="pill ">大题范围图：Acetyl CoA → Lipids</span></h2><p class="hint">按主干顺序点。注意哪几步在胞质、哪几步在内质网（2026 新增必背原句：第 1 阶段在胞质，第 2、3 阶段在内质网）。</p>
+<div class="tca"><div><div class="bank"></div><div class="ledger"></div>
+<div class="btns"><button class="btn ghost do-reset" type="button">重来</button></div><div class="msg"></div></div>
+<ol class="seq-log"></ol></div></div><div class="card" id="s1"><h2 class="section-title">第二步：胆固醇高低怎么拨动合成 <span class="pill amber">多步推理</span></h2><p class="hint">反馈靠改变 3-hydroxy-3-methylglutaryl CoA reductase 的量和活性。点三种情况，看 SCAP-SREBP 复合体在内质网和高尔基体之间怎么走。</p>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div><div class="card blanks-sec" id="s2" data-extra="albumin|E" data-done=""><h2 class="section-title">第三步：脂蛋白三条路线 <span class="pill ">易混</span></h2><p class="hint">点词再点空。</p>
+<div class="blank-area">
+<div class="zone"><h4>外源性（饮食）</h4><div class="flow">饮食脂肪和胆固醇 → 小肠 →<span class="blank" data-ans="chylomicron">？</span><span class="arr">淋巴 → 血；脂肪组织和外周组织拿走脂肪酸</span><span class="blank" data-ans="chylomicron remnant">？</span><span class="arr"></span>被肝收回</div></div>
+<div class="zone" style="margin-top:8px"><h4>内源性（肝做的）</h4><div class="flow">肝 →<span class="blank" data-ans="very-low-density lipoprotein">？</span><span class="arr">放出脂肪酸</span><span class="blank" data-ans="intermediate-density lipoprotein">？</span><span class="arr"></span><span class="blank" data-ans="low-density lipoprotein">？</span><span class="arr"><span class="blank" data-ans="low-density lipoprotein receptor">？</span><br>受体介导内吞 → 溶酶体放出胆固醇</span><span class="node">外周组织（和肝）</span></div></div>
+<div class="zone" style="margin-top:8px"><h4>逆向转运</h4><div class="flow">外周组织、巨噬细胞里的胆固醇<span class="arr"><span class="blank" data-ans="high-density lipoprotein">？</span></span><span class="node">肝 → 做胆汁盐或排出</span></div></div>
+<table class="t" style="margin-top:8px"><tr><th>载脂蛋白</th><th>chylomicron</th><th>low-density lipoprotein</th><th>high-density lipoprotein</th></tr><tr><td>主要</td><td><span class="blank" data-ans="B48">？</span></td><td><span class="blank" data-ans="B100">？</span></td><td><span class="blank" data-ans="A">？</span></td></tr></table>
+<div class="note-box">密度：脂类比例越高密度越低 → chylomicron 最低，high-density lipoprotein 最高。low-density lipoprotein 是血里胆固醇的主要运输者；核心是胆固醇酯，外壳是磷脂、未酯化胆固醇和一个 apolipoprotein B-100。</div></div>
+<div class="bank"></div>
+<div class="btns"><button class="btn do-check" type="button">检查</button><button class="btn ghost do-show" type="button">显示答案</button><button class="btn ghost do-reset" type="button">重来</button></div>
+<div class="msg"></div></div><div class="card" id="s3"><h2 class="section-title">第四步：病和药 <span class="pill red">选择题高频</span></h2>
+<div class="modes"></div>
+<table class="t"><thead><tr><th>看什么</th><th>这时候</th></tr></thead><tbody></tbody></table>
+<ul class="mode-notes"></ul></div>
+  <div class="card">
+    <h2 class="section-title" style="margin:0 0 10px;">自测小测（3 题） <span class="pill" id="score-pill"></span></h2>
+    <div id="quiz-container"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="quizReset">重做</button></div>
+  </div>
+  <p class="foot">只用 2026 课件（L27-28 Lipid Metabolism: Cholesterol and Derivatives）和 [BC18B] 笔记第 2–15 点；酶和分子写全称（SREBP、SCAP、Insig、ABCA1 是课件写法，已注全称）。Claude 12-19。</p>
+</div>
+<script>window.__W = {"seqs": [{"start": "acetyl CoA", "steps": [{"item": "acetoacetyl CoA", "detail": "两个 acetyl CoA 缩合"}, {"item": "3-hydroxy-3-methylglutaryl CoA", "detail": "再加一个 acetyl CoA（同一分子在肝线粒体里会去做酮体，BC16）"}, {"item": "mevalonate", "detail": "<b>3-hydroxy-3-methylglutaryl CoA reductase · 用 2 NADPH · 定向步骤</b>，statins 的靶点"}, {"item": "isopentenyl pyrophosphate", "detail": "<b>阶段 1（胞质）</b>：mevalonate → isopentenyl pyrophosphate（课件拼作 isopentyl pyrophosphate）"}, {"item": "farnesyl pyrophosphate", "detail": "阶段 2（内质网）：isopentenyl pyrophosphate 逐个缩合"}, {"item": "squalene", "detail": "<b>阶段 2（内质网）</b>：6 个 isopentenyl pyrophosphate → squalene（30 C）"}, {"item": "lanosterol", "detail": "<b>阶段 3（内质网）</b>：squalene 环化"}, {"item": "cholesterol", "detail": "阶段 3（内质网）：lanosterol → cholesterol（27 C）要 19 步；全程共 26 步"}], "extra": ["malonyl CoA", "acetoacetate", "pregnenolone"], "done": "✓ 定向步骤是 mevalonate 的生成；成人每天合成约 800 mg，肝是主要部位。去向：细胞膜、维生素 D、胆汁酸、类固醇激素（从 pregnenolone 开始）。", "id": "s0"}], "switches": [{"id": "s1", "rows": ["SCAP（胆固醇传感器）", "SCAP-SREBP 在哪", "SREBP", "3-hydroxy-3-methylglutaryl CoA reductase 基因转录", "胆固醇合成"], "modes": [{"name": "细胞内胆固醇低", "small": "开基因", "vals": ["结合囊泡蛋白", "运到高尔基体", "丝氨酸蛋白酶、金属蛋白酶切两刀 → DNA 结合结构域进核 → 结合 sterol regulatory element", "↑", "↑"], "notes": ["SREBP = sterol regulatory element binding protein，平时在内质网里结合在 SCAP 上。"]}, {"name": "细胞内胆固醇高", "small": "关基因", "vals": ["结合胆固醇 → 结构改变 → 结合 Insig", "留在内质网（Insig 是锚蛋白）", "不被切，没有活性", "↓", "↓"], "notes": ["Insig = insulin-induced gene protein。"]}, {"name": "吃 statins", "small": "竞争性抑制还原酶", "vals": ["细胞内胆固醇下降 → 结合囊泡蛋白", "运到高尔基体", "被切，激活", "↑（但酶被 statins 抑制）", "↓"], "notes": ["lovastatin 的一部分结构像 mevalonate，是 3-hydroxy-3-methylglutaryl CoA reductase 的竞争性抑制剂。", "课本补充：SREBP 激活也会多造 low-density lipoprotein receptor，把更多 low-density lipoprotein 从血里拿走。"]}]}, {"id": "s3", "rows": ["出问题 / 作用点", "血浆胆固醇", "后果", "治疗"], "modes": [{"name": "家族性高胆固醇血症（杂合子）", "small": "", "vals": ["缺功能性 low-density lipoprotein receptor", "约 680 mg/dL（理想 < 200）", "动脉粥样硬化、早发心梗", "statins、胆汁盐结合树脂"], "notes": ["研究它帮助理解了生活方式引起的高胆固醇。"]}, {"name": "家族性高胆固醇血症（纯合子）", "small": "", "vals": ["几乎没有功能受体", "更高", "多数童年死于冠心病", "只能肝移植"], "notes": []}, {"name": "Tangier 病", "small": "", "vals": ["ABCA1 转运体（把胆固醇交给 high-density lipoprotein）", "–", "胆固醇外排出问题", "–"], "notes": ["内吞（受体）或外排（ABCA1）出问题都会致病。"]}, {"name": "泡沫细胞与动脉粥样硬化", "small": "", "vals": ["多余的 low-density lipoprotein 被氧化 → 巨噬细胞吞进去", "高", "巨噬细胞像泡沫 → 困在血管壁", "high-density lipoprotein 逆向转运能保护"], "notes": ["诊断上看 low-density lipoprotein / high-density lipoprotein 比值。"]}, {"name": "胆汁盐结合树脂", "small": "药 1", "vals": ["在肠道结合胆汁盐，阻止重吸收", "↓", "肝只好用更多胆固醇去做新胆汁盐", "–"], "notes": []}, {"name": "statins", "small": "药 2", "vals": ["竞争性抑制 3-hydroxy-3-methylglutaryl CoA reductase", "↓", "新胆固醇合成被阻止", "–"], "notes": []}]}], "quiz": [{"q": "1. 胆固醇合成的定向步骤生成什么、由哪个酶催化？", "options": ["A. squalene；squalene synthase", "B. mevalonate；3-hydroxy-3-methylglutaryl CoA reductase", "C. 3-hydroxy-3-methylglutaryl CoA；3-hydroxy-3-methylglutaryl CoA synthase", "D. lanosterol；cyclase", "E. acetoacetyl CoA；thiolase"], "ans": 1, "exp": "3-hydroxy-3-methylglutaryl CoA reductase 用 2 NADPH 生成 mevalonate，是定向步骤，也是 statins 的靶点。"}, {"q": "2. 细胞内胆固醇高时，SCAP-SREBP 复合体会怎样？", "options": ["A. 运到高尔基体被切开", "B. 被 Insig 留在内质网", "C. 直接进入细胞核", "D. 被溶酶体降解", "E. 结合 low-density lipoprotein receptor"], "ans": 1, "exp": "SCAP 结合胆固醇后改为结合 Insig，复合体留在内质网，SREBP 不被激活，还原酶基因转录下降。"}, {"q": "3. 家族性高胆固醇血症的原因是？", "options": ["A. 3-hydroxy-3-methylglutaryl CoA reductase 过度活跃", "B. 缺乏功能性 low-density lipoprotein receptor", "C. ABCA1 转运体缺陷", "D. 缺乏 high-density lipoprotein", "E. 饮食胆固醇过多"], "ans": 1, "exp": "low-density lipoprotein 收不进细胞，血浆胆固醇升高；ABCA1 缺陷是 Tangier 病。纯合子只能肝移植。"}]};</script>
+<script>(function () {
+  const D = window.__W;
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- 填空（点词 → 点空） ----------
+  document.querySelectorAll('.blanks-sec').forEach(sec => {
+    const blanks = [...sec.querySelectorAll('.blank')];
+    const extra = (sec.dataset.extra || '').split('|').filter(Boolean);
+    const bankEl = sec.querySelector('.bank'); const msg = sec.querySelector('.msg');
+    let chips = []; let picked = null;
+    function reset() {
+      chips = shuffle(blanks.map(b => b.dataset.ans).concat(extra)).map((w, i) => ({ w, i, used: false }));
+      blanks.forEach(b => { b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled', 'ok', 'no'); });
+      picked = null; msg.textContent = ''; msg.className = 'msg'; render();
+    }
+    function render() {
+      bankEl.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.w;
+        if (c.used) b.classList.add('used'); if (picked === c.i) b.classList.add('sel');
+        b.addEventListener('click', () => { if (c.used) return; picked = picked === c.i ? null : c.i; render(); });
+        bankEl.appendChild(b);
+      });
+      sec.classList.toggle('picking', picked !== null);
+    }
+    blanks.forEach(b => b.addEventListener('click', () => {
+      b.classList.remove('ok', 'no'); msg.textContent = ''; msg.className = 'msg';
+      if (picked !== null) {
+        if (b.dataset.chip !== '') chips[+b.dataset.chip].used = false;
+        const c = chips.find(x => x.i === picked); c.used = true;
+        b.textContent = c.w; b.dataset.val = c.w; b.dataset.chip = c.i; b.classList.add('filled'); picked = null;
+      } else if (b.dataset.chip !== '') {
+        chips[+b.dataset.chip].used = false; b.textContent = '？'; b.dataset.val = ''; b.dataset.chip = ''; b.classList.remove('filled');
+      }
+      render();
+    }));
+    sec.querySelector('.do-check').addEventListener('click', () => {
+      let ok = 0; blanks.forEach(b => { b.classList.remove('ok', 'no'); if (!b.dataset.val) return; const g = b.dataset.val === b.dataset.ans; b.classList.add(g ? 'ok' : 'no'); if (g) ok++; });
+      if (ok === blanks.length) { msg.textContent = '✓ 全对！' + (sec.dataset.done || ''); msg.className = 'msg ok'; }
+      else { msg.textContent = `对了 ${ok} / ${blanks.length}。红色的点一下取回再放。`; msg.className = 'msg no'; }
+    });
+    sec.querySelector('.do-show').addEventListener('click', () => { blanks.forEach(b => { b.textContent = b.dataset.ans; b.dataset.val = b.dataset.ans; b.dataset.chip = ''; b.classList.add('filled'); b.classList.remove('no'); }); chips.forEach(c => c.used = true); picked = null; render(); });
+    sec.querySelector('.do-reset').addEventListener('click', reset);
+    reset();
+  });
+
+  // ---------- 排序 ----------
+  (D.seqs || []).forEach(S => {
+    const root = $(S.id); const bank = root.querySelector('.bank'); const log = root.querySelector('.seq-log');
+    const msg = root.querySelector('.msg'); const led = root.querySelector('.ledger'); const nextBtn = root.querySelector('.do-next');
+    let step = 0, round = 1, words = [], L = {};
+    function initRound() { step = 0; words = shuffle(S.steps.map(x => x.item).concat(S.extra || [])); render(); }
+    function resetAll() { round = 1; L = {}; (S.ledger || []).forEach(k => L[k[0]] = k[2] || 0); log.innerHTML = ''; msg.textContent = ''; msg.className = 'msg'; if (nextBtn) nextBtn.style.display = 'none'; initRound(); }
+    function render() {
+      bank.innerHTML = '';
+      words.forEach(w => {
+        const idx = S.steps.findIndex(x => x.item === w);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = w;
+        if (idx > -1 && idx < step) c.classList.add('used');
+        c.addEventListener('click', () => {
+          if (step >= S.steps.length || (idx > -1 && idx < step)) return;
+          if (w === S.steps[step].item) {
+            const st = S.steps[step]; for (const k in (st.led || {})) L[k] = (L[k] || 0) + st.led[k];
+            const li = document.createElement('li'); li.innerHTML = `${S.rounds ? '第 ' + round + ' 圈 · ' : ''}${step + 1}. → <b>${st.item}</b><small>${st.detail}</small>`;
+            if (S.rounds && round > 1) li.classList.add('dim');
+            log.appendChild(li); step++;
+            if (step === S.steps.length) {
+              msg.className = 'msg ok';
+              if (S.rounds && round < S.rounds) { msg.textContent = (S.roundMsg || '✓ 一圈完成。').replace('{r}', round); if (nextBtn) nextBtn.style.display = 'inline-block'; }
+              else { msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; }
+            } else { msg.className = 'msg ok'; msg.textContent = '✓ 对，下一个？'; }
+          } else { msg.className = 'msg no'; msg.textContent = `✕ ${w} 不是下一个。现在在：${step === 0 ? S.start : S.steps[step - 1].item}。`; }
+          render();
+        });
+        bank.appendChild(c);
+      });
+      if (led) led.innerHTML = (S.ledger || []).map(k => `<span>${k[1]} ${L[k[0]] ?? 0}</span>`).join('');
+    }
+    if (nextBtn) nextBtn.addEventListener('click', () => { round++; for (const k in (S.perRound || {})) L[k] += S.perRound[k]; nextBtn.style.display = 'none'; msg.textContent = ''; initRound(); });
+    const ff = root.querySelector('.do-ff');
+    if (ff) ff.addEventListener('click', () => { L = {}; (S.ledger || []).forEach(k => L[k[0]] = S.final[k[0]]); step = S.steps.length; round = S.rounds; msg.className = 'msg ok'; msg.textContent = S.done; if (nextBtn) nextBtn.style.display = 'none'; render(); });
+    root.querySelector('.do-reset').addEventListener('click', resetAll);
+    resetAll();
+  });
+
+  // ---------- 开关 ----------
+  (D.switches || []).forEach(S => {
+    const root = $(S.id); const modes = root.querySelector('.modes'); const tbody = root.querySelector('tbody'); const notes = root.querySelector('.mode-notes');
+    S.modes.forEach((m, mi) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mode-btn'; b.innerHTML = `${m.name}<small>${m.small || ''}</small>`;
+      b.addEventListener('click', () => set(mi)); modes.appendChild(b);
+    });
+    function set(mi) {
+      [...modes.children].forEach((b, i) => b.classList.toggle('sel', i === mi));
+      const m = S.modes[mi]; tbody.innerHTML = '';
+      S.rows.forEach((r, ri) => {
+        const v = m.vals[ri]; const tr = document.createElement('tr');
+        const cls = /解除|↑|开|激活|升|堆积/.test(v) ? 'up' : (/↓|关|抑制|降|缺/.test(v) ? 'down' : 'flat');
+        tr.innerHTML = `<td>${r}</td><td class="${cls}">${v}</td>`; tbody.appendChild(tr);
+      });
+      notes.innerHTML = ''; (m.notes || []).forEach(t => { const li = document.createElement('li'); li.innerHTML = t; notes.appendChild(li); });
+    }
+    set(0);
+  });
+
+  // ---------- 自测 ----------
+  const questions = D.quiz; const answered = {};
+  function renderQuiz() {
+    const box = $('quiz-container'); box.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const p = document.createElement('p'); p.textContent = q.q; card.appendChild(p);
+      const opts = document.createElement('div'); opts.className = 'opts';
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt;
+        if (answered[qi] !== undefined) { btn.disabled = true; if (oi === q.ans) btn.classList.add('correct'); else if (oi === answered[qi]) btn.classList.add('wrong'); }
+        btn.addEventListener('click', () => { if (answered[qi] !== undefined) return; answered[qi] = oi; renderQuiz(); });
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div'); fb.className = 'feedback';
+      if (answered[qi] !== undefined) { const ok = answered[qi] === q.ans; fb.classList.add('show', ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ 回答正确！' : '✕ 再看解析：') + q.exp; }
+      card.appendChild(fb); box.appendChild(card);
+    });
+    const total = Object.keys(answered).length; const right = Object.keys(answered).filter(k => answered[k] === questions[k].ans).length;
+    $('score-pill').textContent = `已答 ${total} / ${questions.length} · 答对 ${right}`;
+  }
+  $('quizReset').addEventListener('click', () => { for (const k in answered) delete answered[k]; renderQuiz(); });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
